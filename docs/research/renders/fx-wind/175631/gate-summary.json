@@ -1,0 +1,165 @@
+{
+  "scope": "Pack-free C1 default-off gate; not a showcase or wind-on test.",
+  "requests": {
+    "010": {
+      "world": "examples/worlds/castle-dragon.world.json",
+      "cameras_file": null,
+      "reported_asset_fallbacks_match": true,
+      "jobs": [
+        {
+          "stage": "base",
+          "job_id": "20261126-191108-59761-pixel-twin-fx-wind-f18daf721400",
+          "commit": "835994c40f6e277d878788beba668b83c9c67093",
+          "exit_code": 0,
+          "pixel_twin_assets_absent": true
+        },
+        {
+          "stage": "candidate",
+          "job_id": "20261126-195221-43019-pixel-twin-fx-wind-f18daf721400",
+          "commit": "b1a97b561badb3aada758492a2e83a9c80c60e36",
+          "exit_code": 0,
+          "pixel_twin_assets_absent": true
+        }
+      ],
+      "host": "leehowpc (Windows 11, native)",
+      "backend": "dx12 (native Windows, WGPU_BACKEND override)",
+      "base_commit": "835994c40f6e277d878788beba668b83c9c67093",
+      "commit": "b1a97b561badb3aada758492a2e83a9c80c60e36",
+      "cameras": {
+        "castle_road": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0,
+          "png_sha256": {
+            "base": "5f6819f0341d5c2ac052adf33f210bdd67161b171db5d40f97f429f9a4d55eca",
+            "candidate": "5f6819f0341d5c2ac052adf33f210bdd67161b171db5d40f97f429f9a4d55eca"
+          }
+        },
+        "dragon_orbit": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0,
+          "png_sha256": {
+            "base": "833a35feaa9f9de0f37dd1b382487d8b0cddc2c1adbeeea53cd1d4965ad257dd",
+            "candidate": "833a35feaa9f9de0f37dd1b382487d8b0cddc2c1adbeeea53cd1d4965ad257dd"
+          }
+        },
+        "dragon_chase": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0,
+          "png_sha256": {
+            "base": "4472cb7eea54436c26a1e0a129a7d489b875d43adc01e314fec3994663112ec0",
+            "candidate": "4472cb7eea54436c26a1e0a129a7d489b875d43adc01e314fec3994663112ec0"
+          }
+        },
+        "road_lookup": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0,
+          "png_sha256": {
+            "base": "f55d5933f029804e10e7b2d4ae3e91c6ccb9db7c174560f1aa2e35d7dec0d2a4",
+            "candidate": "f55d5933f029804e10e7b2d4ae3e91c6ccb9db7c174560f1aa2e35d7dec0d2a4"
+          }
+        }
+      },
+      "encoding": "decoded PNG"
+    },
+    "011": {
+      "world": "examples/worlds/rivervale.world.json",
+      "cameras_file": "examples/scene-gate/showcase-sky-review.cameras.json",
+      "reported_asset_fallbacks_match": true,
+      "jobs": [
+        {
+          "stage": "base",
+          "job_id": "20261126-195902-23445-pixel-twin-fx-wind-f18daf721400",
+          "commit": "835994c40f6e277d878788beba668b83c9c67093",
+          "exit_code": 0,
+          "pixel_twin_assets_absent": true
+        },
+        {
+          "stage": "candidate",
+          "job_id": "20261126-200710-23110-pixel-twin-fx-wind-f18daf721400",
+          "commit": "b1a97b561badb3aada758492a2e83a9c80c60e36",
+          "exit_code": 0,
+          "pixel_twin_assets_absent": true
+        }
+      ],
+      "host": "leehowpc (Windows 11, native)",
+      "backend": "dx12 (native Windows, WGPU_BACKEND override)",
+      "base_commit": "835994c40f6e277d878788beba668b83c9c67093",
+      "commit": "b1a97b561badb3aada758492a2e83a9c80c60e36",
+      "cameras": {
+        "concept_castle": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0,
+          "png_sha256": {
+            "base": "44c48f94b4f93ae455b35dcf9844f0b87b6f736b6c6afcca4d23719833f7073b",
+            "candidate": "44c48f94b4f93ae455b35dcf9844f0b87b6f736b6c6afcca4d23719833f7073b"
+          }
+        },
+        "road_approach": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0,
+          "png_sha256": {
+            "base": "38cb759f274f5ff62b6f01aa064988e6f53d3e03f5dc13281adba387b61f1781",
+            "candidate": "38cb759f274f5ff62b6f01aa064988e6f53d3e03f5dc13281adba387b61f1781"
+          }
+        },
+        "aerial_three_quarter": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0,
+          "png_sha256": {
+            "base": "f33b8bb6ebbf0c1698265038a2476c3002af50ef554b1e45cbdc8a078461a8a5",
+            "candidate": "f33b8bb6ebbf0c1698265038a2476c3002af50ef554b1e45cbdc8a078461a8a5"
+          }
+        },
+        "dragon_orbit": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 1,
+          "max_abs": 1,
+          "mean_abs": 0.0,
+          "png_sha256": {
+            "base": "d323252d4d78ad5638c069bd393e1546c4bb0039ecd8b42e23343bbb9d2e274f",
+            "candidate": "e3944d42da85f1726c02e5b689ab858a4125ffa435e9a8ae6550d7cf5a43bb32"
+          }
+        }
+      },
+      "encoding": "decoded PNG"
+    }
+  }
+}

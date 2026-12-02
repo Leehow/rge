@@ -1,0 +1,50 @@
+{
+ "rivervale/concept_castle": {
+  "size": "640x480",
+  "changed_pixels": 0,
+  "max_abs": 0,
+  "mean_abs": 0.0
+ },
+ "rivervale/road_approach": {
+  "size": "640x480",
+  "changed_pixels": 0,
+  "max_abs": 0,
+  "mean_abs": 0.0
+ },
+ "rivervale/aerial_three_quarter": {
+  "size": "640x480",
+  "changed_pixels": 0,
+  "max_abs": 0,
+  "mean_abs": 0.0
+ },
+ "rivervale/dragon_orbit": {
+  "size": "640x480",
+  "changed_pixels": 0,
+  "max_abs": 0,
+  "mean_abs": 0.0
+ },
+ "castle-dragon/castle_road": {
+  "size": "640x480",
+  "changed_pixels": 0,
+  "max_abs": 0,
+  "mean_abs": 0.0
+ },
+ "castle-dragon/dragon_orbit": {
+  "size": "640x480",
+  "changed_pixels": 0,
+  "max_abs": 0,
+  "mean_abs": 0.0
+ },
+ "castle-dragon/dragon_chase": {
+  "size": "640x480",
+  "changed_pixels": 0,
+  "max_abs": 0,
+  "mean_abs": 0.0
+ },
+ "castle-dragon/road_lookup": {
+  "size": "640x480",
+  "changed_pixels": 0,
+  "max_abs": 0,
+  "mean_abs": 0.0
+ }
+}

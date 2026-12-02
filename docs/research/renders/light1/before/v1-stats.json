@@ -1,0 +1,22 @@
+{
+ "image": "docs/research/renders/p9-castle/concept-v1-amax/hero_castle.jpg",
+ "size": [
+  2560,
+  1440
+ ],
+ "frame_median": 0.03563883124176264,
+ "frame_mean": 0.10297189387812411,
+ "frame_p5": 0.0,
+ "black_share": 0.2172943793402778,
+ "below_0p003_share": 0.2874384223090278,
+ "castle_median": 0.022368980203437767,
+ "castle_p95": 0.09459987175453402,
+ "castle_p25": 0.005772611870170592,
+ "castle_spread": 16.38770696560592,
+ "sky_p99": 0.48737017823034323,
+ "sky_median": 0.31854677812509186,
+ "sky_saturation": 0.034722222222222224,
+ "ground_median": 0.05356611016022286,
+ "ground_saturation": 0.8431372549019608,
+ "foliage_median": 0.001211163691978271
+}

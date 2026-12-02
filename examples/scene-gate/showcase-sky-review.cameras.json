@@ -1,0 +1,76 @@
+[
+  {
+    "name": "concept_castle",
+    "eye": [-16.626, 22.557, 138.35],
+    "target": [30.207, 40.5, 27.868],
+    "fov_deg": 32.0,
+    "time_of_day": "day",
+    "hero": true,
+    "lut": "../luts/neutral_day.cube",
+    "composition": {
+      "subject": ["rivervale-castle"]
+    }
+  },
+  {
+    "name": "road_approach",
+    "eye": [17.94, null, 84.92],
+    "eye_height_m": 1.7,
+    "target": [50.0, 50.0, -22.0],
+    "fov_deg": 38.0,
+    "time_of_day": "day",
+    "hero": true,
+    "lut": "../luts/neutral_day.cube",
+    "composition": {
+      "subject": ["rivervale-castle"]
+    }
+  },
+  {
+    "name": "aerial_three_quarter",
+    "eye": [182.0, 128.0, 82.0],
+    "target": [50.0, 52.0, -24.0],
+    "fov_deg": 40.0,
+    "time_of_day": "day",
+    "hero": true,
+    "lut": "../luts/neutral_day.cube",
+    "composition": {
+      "subject": ["rivervale-castle"]
+    }
+  },
+  {
+    "name": "dragon_orbit",
+    "eye": [-58.0, 96.0, 62.0],
+    "target": [50.0, 56.0, -24.0],
+    "fov_deg": 40.0,
+    "time_of_day": "day",
+    "hero": true,
+    "lut": "../luts/neutral_day.cube",
+    "composition": {
+      "subject": ["rivervale-castle"]
+    }
+  },
+  {
+    "name": "concept_castle_v2",
+    "eye": [-16.626, 22.557, 138.35],
+    "target": [30.207, 23.219, 27.868],
+    "fov_deg": 24.9771,
+    "time_of_day": "day",
+    "hero": true,
+    "lut": "../luts/neutral_day.cube",
+    "composition": {
+      "subject": ["rivervale-castle"]
+    }
+  },
+  {
+    "name": "hero_castle",
+    "eye": [50.0, null, 42.0],
+    "eye_height_m": 1.7,
+    "target": [32.0, 22.0, -14.0],
+    "fov_deg": 58.0,
+    "time_of_day": "day",
+    "hero": true,
+    "lut": "../luts/neutral_day.cube",
+    "composition": {
+      "subject": ["rivervale-castle"]
+    }
+  }
+]

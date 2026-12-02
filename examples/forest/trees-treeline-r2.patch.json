@@ -1,0 +1,88 @@
+{
+  "trees": {
+    "lod": {
+      "impostor": {
+        "frame_px": 192
+      }
+    }
+  },
+  "forest": {
+    "seed": 42,
+    "biomes": [
+      {
+        "id": "valley-broadleaf",
+        "species": {"summer-oak": 4.0, "birch": 3.0, "shore-pine": 1.8},
+        "edge_species": {"birch": 3.0, "shore-pine": 1.0},
+        "edge_below": 0.49,
+        "height_m": [1.0, 38.0],
+        "height_blend_m": 14.0,
+        "slope_deg": [15.0, 29.0],
+        "density": 0.85,
+        "spacing_m": 7.0,
+        "scale": [0.70, 1.18]
+      },
+      {
+        "id": "hillside-mixed",
+        "species": {"shore-pine": 5.0, "birch": 2.0, "summer-oak": 1.0},
+        "edge_species": {"shore-pine": 2.2, "birch": 1.5},
+        "edge_below": 0.48,
+        "height_m": [33.0, 565.0],
+        "height_blend_m": 33.0,
+        "slope_deg": [21.0, 35.0],
+        "density": 1.0,
+        "spacing_m": 6.7,
+        "scale": [0.72, 1.27]
+      },
+      {
+        "id": "subalpine-treeline",
+        "species": {"shore-pine": 5.0, "birch": 0.7},
+        "height_m": [510.0, 815.0],
+        "height_blend_m": 95.0,
+        "slope_deg": [18.0, 33.0],
+        "density": 0.64,
+        "spacing_m": 9.2,
+        "scale": [0.48, 0.82]
+      }
+    ],
+    "coverage": {
+      "frequency_per_km": 2.8,
+      "octaves": 5,
+      "threshold": 0.41,
+      "softness": 0.08,
+      "edge_frequency_per_km": 14.0,
+      "edge_strength": 0.23,
+      "clearing_frequency_per_km": 6.0,
+      "clearing_threshold": 0.60,
+      "clearing_softness": 0.05,
+      "tone_frequency_per_km": 4.0
+    },
+    "exclude": {
+      "roads_m": 6.0,
+      "fields_m": 24.0,
+      "water_m": 6.0,
+      "meadow_m": 26.0,
+      "patch_margin_m": 5.0,
+      "patch_ramp_m": 44.0,
+      "rects": [
+        [18.0, -81.0, 92.0, 51.0],
+        [-29.0, 72.0, 39.0, 155.0]
+      ],
+      "rect_ramp_m": 38.0,
+      "ragged_m": 22.0,
+      "moisture_range_m": 220.0
+    },
+    "tiers": {
+      "tile_m": 64.0,
+      "near_m": 90.0,
+      "impostor_m": 1050.0,
+      "fade_m": 200.0,
+      "impostor_shadows": true
+    },
+    "canopy": {
+      "height_m": 8.0,
+      "tile_m": 160.0,
+      "texel_m": 0.25,
+      "parallax": 1.0
+    }
+  }
+}

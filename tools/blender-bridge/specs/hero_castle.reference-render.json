@@ -1,0 +1,24 @@
+{
+  "schema": "agf-blender-job/0.1",
+  "job": "reference-render",
+  "engine": {
+    "world": "examples/worlds/rivervale.world.json",
+    "camera": "hero_castle",
+    "size": [1280, 720],
+    "scene_gate_args": ["--skip", "8", "--clouds", "tools/blender-bridge/specs/clouds-off.json", "--composition", "off"]
+  },
+  "params": {
+    "device": "GPU",
+    "samples": 1024,
+    "adaptive_threshold": 0.01,
+    "denoise": true,
+    "max_bounces": 8,
+    "diffuse_bounces": 4,
+    "glossy_bounces": 4,
+    "sun_angle_deg": 0.545,
+    "sun_samples": 64,
+    "calib_samples": 256,
+    "seed": 1,
+    "sky": {"model": "nishita"}
+  }
+}

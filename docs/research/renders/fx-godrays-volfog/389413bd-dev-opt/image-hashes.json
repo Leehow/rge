@@ -1,0 +1,218 @@
+{
+  "source_commit": "389413bd7de410b4fec24d20ff1055edefec8e2c",
+  "host": "leehowpc",
+  "os": "Windows 11",
+  "adapter": "NVIDIA GeForce RTX 5080",
+  "backend": "DX12",
+  "profile": "dev-opt",
+  "comparison_sheet": {
+    "file": "same-camera-comparison.jpg",
+    "sha256": "d077f30b4e7d06ee04c8e78f5c3677327c4750d9bb2a02616cde6c8c7a9cbb80"
+  },
+  "images": {
+    "screen_space_debug_mask": {
+      "request": "033",
+      "job": "20261129-003700-40036-fx-godrays-volfog-3b6667",
+      "raw_name": "screen_space_debug_mask.png",
+      "raw_size": [
+        128,
+        96
+      ],
+      "raw_sha256": "311fd92165306a61ed59e314982e8dcaba0bdf2538ca70f803b9d339cf6682e2",
+      "jpeg": "screen_space_debug_mask.jpg",
+      "jpeg_sha256": "524d40cce79941a0235b033bdd2cb27342e21bd468131f6740f1a409e7e07ec5"
+    },
+    "canopy_debug_cascade": {
+      "request": "034",
+      "job": "20261129-003700-40108-fx-godrays-volfog-3b6667",
+      "raw_name": "canopy_debug_cascade.png",
+      "raw_size": [
+        256,
+        160
+      ],
+      "raw_sha256": "8df84cf295775845ab5d065374c67aeaa74430cbaa572c5808f57ecac2192497",
+      "jpeg": "canopy_debug_cascade.jpg",
+      "jpeg_sha256": "748c920bc0a58fa7b8f6fa02095c3dd6b44e338dae9494268c276d0b79010562"
+    },
+    "canopy_debug_inscatter": {
+      "request": "034",
+      "job": "20261129-003700-40108-fx-godrays-volfog-3b6667",
+      "raw_name": "canopy_debug_inscatter.png",
+      "raw_size": [
+        256,
+        160
+      ],
+      "raw_sha256": "6db0f61a03d3d9e3a5c1572d22037dc63b7da750a84e513039068f15b618ff1c",
+      "jpeg": "canopy_debug_inscatter.jpg",
+      "jpeg_sha256": "b2c0bf9fb5e56d769f5bc51a6e3b0fbfc60d0a401cd2cc5853f1ba3c5c18d506"
+    },
+    "canopy_debug_occlusion_mask": {
+      "request": "034",
+      "job": "20261129-003700-40108-fx-godrays-volfog-3b6667",
+      "raw_name": "canopy_debug_occlusion_mask.png",
+      "raw_size": [
+        256,
+        160
+      ],
+      "raw_sha256": "41195fbed09f27fbca38f33009dae60fe5083aeb53e4efcc8c4b9be79468dcf7",
+      "jpeg": "canopy_debug_occlusion_mask.jpg",
+      "jpeg_sha256": "05fcc86d0220b510788341f6eee0813f6408b8283bdb0e60152240d082d2dd3d"
+    },
+    "canopy_debug_visibility": {
+      "request": "034",
+      "job": "20261129-003700-40108-fx-godrays-volfog-3b6667",
+      "raw_name": "canopy_debug_visibility.png",
+      "raw_size": [
+        256,
+        160
+      ],
+      "raw_sha256": "75ab677e0ccfc506eb0a01bf476ed637a8d72e11cfe2c7309496d86a7d104340",
+      "jpeg": "canopy_debug_visibility.jpg",
+      "jpeg_sha256": "e503bb13d03b34963b7e34a1285f561addbb27cd2da0a4b507ce074870755682"
+    },
+    "canopy_off": {
+      "request": "034",
+      "job": "20261129-003700-40108-fx-godrays-volfog-3b6667",
+      "raw_name": "canopy_off.png",
+      "raw_size": [
+        256,
+        160
+      ],
+      "raw_sha256": "a2ab02316354b50506a916c11ae253463a0222396f494c6a7d82d3fc2591785d",
+      "jpeg": "canopy_off.jpg",
+      "jpeg_sha256": "92200965e56e1f7f7d58d17117fabccce80afff6ce0a06f2f67ed72052a545ae"
+    },
+    "canopy_on": {
+      "request": "034",
+      "job": "20261129-003700-40108-fx-godrays-volfog-3b6667",
+      "raw_name": "canopy_on.png",
+      "raw_size": [
+        256,
+        160
+      ],
+      "raw_sha256": "08f3668e358f65e3d62c7835e611115486bef5d9649f89689b9903cb1ff59ac9",
+      "jpeg": "canopy_on.jpg",
+      "jpeg_sha256": "3b8e3a7b3e2abc95b29d7c3e7baee5637dff8b748adda662ed3d6cf4a919b37c"
+    },
+    "cell8_after_halfres_bilateral": {
+      "request": "034",
+      "job": "20261129-003700-40108-fx-godrays-volfog-3b6667",
+      "raw_name": "cell8_after_halfres_bilateral.png",
+      "raw_size": [
+        256,
+        160
+      ],
+      "raw_sha256": "f88247f56e327177e2a45e9002b75c53b2639cea81a5ff8ae6407d2eb9aaea5c",
+      "jpeg": "cell8_after_halfres_bilateral.jpg",
+      "jpeg_sha256": "fd6d4c654b07bb10a16123863b4159ca5c012a4f4462073914c5e5649d3effe4"
+    },
+    "cell8_before_fullres": {
+      "request": "034",
+      "job": "20261129-003700-40108-fx-godrays-volfog-3b6667",
+      "raw_name": "cell8_before_fullres.png",
+      "raw_size": [
+        256,
+        160
+      ],
+      "raw_sha256": "fc9b5fe041f1e25a97f83008be4048af9b3814c6273bd742e235abb9b730ae5d",
+      "jpeg": "cell8_before_fullres.jpg",
+      "jpeg_sha256": "88cd22f9c537ff5e32d9a3efae7624ac7447ee8e37be376386223d8ec15551c4"
+    },
+    "cell8_cold_moved": {
+      "request": "034",
+      "job": "20261129-003700-40108-fx-godrays-volfog-3b6667",
+      "raw_name": "cell8_cold_moved.png",
+      "raw_size": [
+        256,
+        160
+      ],
+      "raw_sha256": "45c4d285638534ecb226b62d8097f0909ad6108a1bccef7d072d8a16ffaa170a",
+      "jpeg": "cell8_cold_moved.jpg",
+      "jpeg_sha256": "50f1ae4f6c342badcccb65bc6f3ba9bb8d62546974d280cbd31dfdd448eaa247"
+    },
+    "cell8_temporal_on_moved": {
+      "request": "034",
+      "job": "20261129-003700-40108-fx-godrays-volfog-3b6667",
+      "raw_name": "cell8_temporal_on_moved.png",
+      "raw_size": [
+        256,
+        160
+      ],
+      "raw_sha256": "a74ddb5771a7abda76e2944e41aee67599bd0e76568fdbec9d8a2d10b9a0b64c",
+      "jpeg": "cell8_temporal_on_moved.jpg",
+      "jpeg_sha256": "f9ff79c62ccf70c69709ababeead7246f0be803ee1f2121c338e34e0ee54dbc9"
+    },
+    "cloud_debug_cascade": {
+      "request": "034",
+      "job": "20261129-003700-40108-fx-godrays-volfog-3b6667",
+      "raw_name": "cloud_debug_cascade.png",
+      "raw_size": [
+        256,
+        160
+      ],
+      "raw_sha256": "e3e7472fa20b7227992838c17d653a699ea4714f5b78b070a9e464d3fb9ff425",
+      "jpeg": "cloud_debug_cascade.jpg",
+      "jpeg_sha256": "f3bd9674f080d7611359da1b4916383f9d3f89fcde1a8307bf4965a891a17ee7"
+    },
+    "cloud_debug_inscatter": {
+      "request": "034",
+      "job": "20261129-003700-40108-fx-godrays-volfog-3b6667",
+      "raw_name": "cloud_debug_inscatter.png",
+      "raw_size": [
+        256,
+        160
+      ],
+      "raw_sha256": "5783d85b4f3b4b89cbef998fc42a1a6300b6084572022b9570926588e9af39de",
+      "jpeg": "cloud_debug_inscatter.jpg",
+      "jpeg_sha256": "bdbce1183b9b0a8c65325e1587b2b41f3e99627fc4c3bedd13413364fe915259"
+    },
+    "cloud_debug_visibility": {
+      "request": "034",
+      "job": "20261129-003700-40108-fx-godrays-volfog-3b6667",
+      "raw_name": "cloud_debug_visibility.png",
+      "raw_size": [
+        256,
+        160
+      ],
+      "raw_sha256": "5be788935829895095745a6ad3bd6d23dd2a187df53892c86b37a1c032428cba",
+      "jpeg": "cloud_debug_visibility.jpg",
+      "jpeg_sha256": "bc40babb0253ce51b332469ea77dfabe9cd2cd29a02ff4b97cd7a9502590f84a"
+    },
+    "cloud_shafts_on": {
+      "request": "034",
+      "job": "20261129-003700-40108-fx-godrays-volfog-3b6667",
+      "raw_name": "cloud_shafts_on.png",
+      "raw_size": [
+        256,
+        160
+      ],
+      "raw_sha256": "f88247f56e327177e2a45e9002b75c53b2639cea81a5ff8ae6407d2eb9aaea5c",
+      "jpeg": "cloud_shafts_on.jpg",
+      "jpeg_sha256": "fd6d4c654b07bb10a16123863b4159ca5c012a4f4462073914c5e5649d3effe4"
+    },
+    "volfog_bilateral_16steps": {
+      "request": "034",
+      "job": "20261129-003700-40108-fx-godrays-volfog-3b6667",
+      "raw_name": "volfog_bilateral_16steps.png",
+      "raw_size": [
+        256,
+        160
+      ],
+      "raw_sha256": "a701e5ef264ff64bd86c856de56fbdd5bec968edc12dc7a9786b0198f69b234d",
+      "jpeg": "volfog_bilateral_16steps.jpg",
+      "jpeg_sha256": "acc1a95bdd0a54eee1b2cd4f6e8cd2ce2d675fb19b73cca6756fa5fd26f646b1"
+    },
+    "volfog_raw_16steps": {
+      "request": "034",
+      "job": "20261129-003700-40108-fx-godrays-volfog-3b6667",
+      "raw_name": "volfog_raw_16steps.png",
+      "raw_size": [
+        256,
+        160
+      ],
+      "raw_sha256": "3c5eae5c5ed82a475064ea8112858642e0e0f994b8154863c8bc069bf9dee46d",
+      "jpeg": "volfog_raw_16steps.jpg",
+      "jpeg_sha256": "fec66e88bbb9e282ac5abe5c22226a749515f5f5cabedad357680111374bc31b"
+    }
+  }
+}

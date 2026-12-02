@@ -1,0 +1,53 @@
+{
+  "note": "WEATHER (docs/08 §8.3w, synced with weather 6916e718) material-family weathering layers for the exterior showcase world: agf_core::weather::WeatherFamilies. castle_stone uses the caused-weathering + per-block variation profile tuned on the weather sheet; castle_slate, cliff_rock, and thatch use WEATHER lane starting values.",
+  "families": {
+    "castle_stone": {
+      "macro_value": 0.24, "macro_hue": 0.04, "macro_roughness": 0.08, "macro_scale_m": 4.5,
+      "block_value": 0.18, "block_scale_m": 0.40,
+      "top_wash": 0.62, "top_wash_height_m": 3.4,
+      "lichen": 0.66, "lichen_coverage": 0.42, "lichen_scale_m": 2.0, "lichen_srgb": [0.66, 0.66, 0.64],
+      "cavity_dirt": 0.44, "dirt_srgb": [0.35, 0.35, 0.33], "edge_wear": 0.90,
+      "base_height_m": 2.8, "base_damp": 0.92,
+      "moss": 0.88, "moss_up": 1.0, "moss_shade": 0.78, "moss_coverage": 0.48, "moss_scale_m": 0.65, "moss_srgb": [0.20, 0.29, 0.13],
+      "streaks": 0.50, "streak_length_m": 4.0, "streak_scale_m": 0.24,
+      "instance_value": 0.05, "instance_hue": 0.02
+    },
+    "castle_slate": {
+      "macro_value": 0.15, "macro_hue": 0.04, "macro_roughness": 0.1, "macro_scale_m": 5.0,
+      "lichen": 0.3, "lichen_coverage": 0.22, "lichen_scale_m": 1.2, "lichen_srgb": [0.66, 0.64, 0.52],
+      "cavity_dirt": 0.3, "edge_wear": 0.2,
+      "moss": 0.5, "moss_up": 1.0, "moss_shade": 0.6, "moss_coverage": 0.3, "moss_scale_m": 0.6,
+      "streaks": 0.4, "streak_length_m": 2.0, "streak_scale_m": 0.4,
+      "instance_value": 0.04, "instance_hue": 0.02
+    },
+    "cliff_rock": {
+      "macro_value": 0.25, "macro_hue": 0.08, "macro_roughness": 0.1, "macro_scale_m": 6.0,
+      "lichen": 0.4, "lichen_coverage": 0.3, "lichen_scale_m": 2.5,
+      "cavity_dirt": 0.5, "edge_wear": 0.4,
+      "base_height_m": 2.0, "base_damp": 0.3,
+      "moss": 0.5, "moss_up": 1.0, "moss_shade": 0.6, "moss_coverage": 0.35, "moss_scale_m": 1.2,
+      "streaks": 0.6, "streak_length_m": 6.0, "streak_scale_m": 0.9,
+      "instance_value": 0.06, "instance_hue": 0.04
+    },
+    "thatch": {
+      "macro_value": 0.15, "macro_hue": 0.05, "macro_scale_m": 3.0,
+      "cavity_dirt": 0.2, "moss": 0.4, "moss_up": 1.0, "moss_shade": 0.5, "moss_coverage": 0.25, "moss_scale_m": 0.8,
+      "instance_value": 0.05
+    }
+  },
+  "roles": {
+    "mat:fieldstone_wall": "castle_stone",
+    "mat:slate_roof": "castle_slate",
+    "mat:thatch_roof": "thatch"
+  },
+  "models": {
+    "tripo_castle_aged_keep": "castle_stone",
+    "tripo_castle_aged_round_tower": "castle_stone",
+    "tripo_castle_aged_far_castle": "castle_stone"
+  },
+  "model_prefixes": {
+    "arch_rivervale-castle_": "castle_stone",
+    "fabcliff_": "cliff_rock",
+    "tripo_rock_": "cliff_rock"
+  }
+}

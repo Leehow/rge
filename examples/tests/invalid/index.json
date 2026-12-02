@@ -1,0 +1,49 @@
+{
+  "schema_version": "agf-test-fixtures/0.1",
+  "negative_cases": [
+    {
+      "file": "bad-json-pointer.json",
+      "expected_code": "SCHEMA_INVALID"
+    },
+    {
+      "file": "unknown-step-op.json",
+      "expected_code": "SCHEMA_INVALID"
+    },
+    {
+      "file": "capture-without-barrier.json",
+      "expected_code": "CAPTURE_BARRIER_REQUIRED"
+    },
+    {
+      "file": "fixture-hash-mismatch.json",
+      "expected_code": "FIXTURE_HASH_MISMATCH"
+    },
+    {
+      "file": "gpu-capability-missing.json",
+      "expected_code": "GPU_CAPABILITY_REQUIRED"
+    },
+    {
+      "file": "false-green-report.json",
+      "expected_code": "REPORT_FALSE_PASS"
+    },
+    {
+      "file": "approved-without-image.json",
+      "expected_code": "BASELINE_APPROVAL_INCOMPLETE"
+    },
+    {
+      "file": "duplicate-case-id.json",
+      "expected_code": "DUPLICATE_CASE_ID"
+    },
+    {
+      "file": "passed-planned-provider.json",
+      "expected_code": "PLANNED_FIXTURE_CANNOT_PASS"
+    },
+    {
+      "file": "under-counted-assertions.json",
+      "expected_code": "REPORT_ASSERTION_COUNT_MISMATCH"
+    },
+    {
+      "file": "fractional-counter-token.json",
+      "expected_code": "SCHEMA_INVALID"
+    }
+  ]
+}

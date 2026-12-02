@@ -1,0 +1,71 @@
+{
+  "desk_request": "025",
+  "job_id": "20261128-090418-98469-shadow-soft-8bb51e",
+  "commit": "0ad669680c1b8776ad1625970fe623f2cd87987f",
+  "host": "leehowpc",
+  "backend": "dx12",
+  "profile": "dev-opt",
+  "size_px": [
+    640,
+    360
+  ],
+  "raw_remote_dir": "runs/shadow-soft-025-test-1",
+  "metrics": {
+    "adapter": "NVIDIA GeForce RTX 5080",
+    "base_sha256": "70042863a9b901384fd17e75eb301c14efc592f4dcf804007a67d30b092abfc7",
+    "cold_shadows_sha256": "8ea523f814d4dea8535d04b3c5ecdba8d2d0f0b916ad58d1a299b333a17a3948",
+    "dx12_shader_compiler": "dxc (Windows SDK 10.0.26100.0, x64)",
+    "hot_changed_from_base": true,
+    "hot_equals_cold": true,
+    "hot_shadows_sha256": "8ea523f814d4dea8535d04b3c5ecdba8d2d0f0b916ad58d1a299b333a17a3948",
+    "restored_equals_base": true,
+    "restored_sha256": "70042863a9b901384fd17e75eb301c14efc592f4dcf804007a67d30b092abfc7"
+  },
+  "pairs": {
+    "base_vs_hot": {
+      "changed_pixels": 47802,
+      "total_pixels": 230400,
+      "max_abs_channel": 49,
+      "mean_abs_rgba_channel": 0.5799576822916667
+    },
+    "base_vs_restored": {
+      "changed_pixels": 0,
+      "total_pixels": 230400,
+      "max_abs_channel": 0,
+      "mean_abs_rgba_channel": 0.0
+    },
+    "hot_vs_cold": {
+      "changed_pixels": 0,
+      "total_pixels": 230400,
+      "max_abs_channel": 0,
+      "mean_abs_rgba_channel": 0.0
+    }
+  },
+  "images": {
+    "01_base.png": {
+      "source_sha256": "b3cd160664f60400b3502c46aa5bfda62d8d11f0ec7ba68de328ef4fa99d2187",
+      "rgba_sha256": "70042863a9b901384fd17e75eb301c14efc592f4dcf804007a67d30b092abfc7",
+      "review_jpeg": "01_base.jpg",
+      "review_sha256": "513eee02007ce5ee990fbe4712195f3eb0fea1d9effe42c7d183baca7dafa47d"
+    },
+    "02_hot_shadows.png": {
+      "source_sha256": "6334d9a758eebc4087aad1732b3e97b416348ab0d0d31d2e3d9634a2fdbe3264",
+      "rgba_sha256": "8ea523f814d4dea8535d04b3c5ecdba8d2d0f0b916ad58d1a299b333a17a3948",
+      "review_jpeg": "02_hot_shadows.jpg",
+      "review_sha256": "12ec6fd7fc547cb07e08b84298b827dcdb7fdb82041d1af6b7db084aace11c42"
+    },
+    "03_restored.png": {
+      "source_sha256": "b3cd160664f60400b3502c46aa5bfda62d8d11f0ec7ba68de328ef4fa99d2187",
+      "rgba_sha256": "70042863a9b901384fd17e75eb301c14efc592f4dcf804007a67d30b092abfc7",
+      "review_jpeg": "03_restored.jpg",
+      "review_sha256": "513eee02007ce5ee990fbe4712195f3eb0fea1d9effe42c7d183baca7dafa47d"
+    },
+    "04_cold_shadows.png": {
+      "source_sha256": "6334d9a758eebc4087aad1732b3e97b416348ab0d0d31d2e3d9634a2fdbe3264",
+      "rgba_sha256": "8ea523f814d4dea8535d04b3c5ecdba8d2d0f0b916ad58d1a299b333a17a3948",
+      "review_jpeg": "04_cold_shadows.jpg",
+      "review_sha256": "12ec6fd7fc547cb07e08b84298b827dcdb7fdb82041d1af6b7db084aace11c42"
+    }
+  },
+  "comparison_sha256": "1d175726f9eaf6dea32dafc3914186fe81d809378474a46d70c103ef5977a42e"
+}

@@ -1,0 +1,7 @@
+[
+  { "name": "forest_return_leg", "time_of_day": "day", "eye": [-20, 150, 230], "target": [60, 20, -250], "fov_deg": 55 },
+  { "name": "forest_overview_day", "time_of_day": "day", "eye": [-6, 260, 420], "target": [0, 20, -300], "fov_deg": 60 },
+  { "name": "forest_plate_edge", "time_of_day": "day", "eye": [120, 32, 150], "target": [320, 18, -60], "fov_deg": 60 },
+  { "name": "forest_horizon", "time_of_day": "day", "eye": [4, 14, 40], "target": [400, 60, -1500], "fov_deg": 60 },
+  { "name": "forest_high_gap", "time_of_day": "day", "eye": [-600, 2050, 600], "target": [0, 0, -100], "fov_deg": 55 }
+]

@@ -1,0 +1,72 @@
+{
+ "note": "2560x1440 release, 120 frames x 5 rounds x 3 interleaved runs per config; best and median of the 15 throughput samples. GPU shared with the user agf-client window (PID 714) and other processes: ioreg Device Utilization was 92-100 % before most runs.",
+ "configs": {
+  "noaa": "4x MSAA, no temporal",
+  "taa100": "4x MSAA + WGSL TAA 100%",
+  "taau67": "4x MSAA + WGSL TAAU 67% (1715x965)",
+  "m1taau": "1x + hashed alpha + TAAU 67%",
+  "m1noaa": "1x, no temporal"
+ },
+ "frame_ms": {
+  "noaa": {
+   "hero_alley": {
+    "best": 21.79,
+    "median": 32.07,
+    "n": 15
+   },
+   "hero_lakeside": {
+    "best": 28.76,
+    "median": 39.87,
+    "n": 15
+   }
+  },
+  "taa100": {
+   "hero_alley": {
+    "best": 21.41,
+    "median": 35.91,
+    "n": 15
+   },
+   "hero_lakeside": {
+    "best": 33.48,
+    "median": 43.59,
+    "n": 15
+   }
+  },
+  "taau67": {
+   "hero_alley": {
+    "best": 13.34,
+    "median": 26.05,
+    "n": 15
+   },
+   "hero_lakeside": {
+    "best": 21.62,
+    "median": 31.58,
+    "n": 15
+   }
+  },
+  "m1taau": {
+   "hero_alley": {
+    "best": 11.58,
+    "median": 26.14,
+    "n": 15
+   },
+   "hero_lakeside": {
+    "best": 19.51,
+    "median": 30.36,
+    "n": 15
+   }
+  },
+  "m1noaa": {
+   "hero_alley": {
+    "best": 20.58,
+    "median": 26.21,
+    "n": 15
+   },
+   "hero_lakeside": {
+    "best": 32.91,
+    "median": 35.54,
+    "n": 15
+   }
+  }
+ }
+}

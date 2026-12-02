@@ -1,0 +1,7 @@
+{
+  "languageMode": "strict",
+  "aliases": {
+    "rge": "../../scripts/types/rge.d",
+    "rge_gen": "../../scripts/types/rge_gen.d"
+  }
+}

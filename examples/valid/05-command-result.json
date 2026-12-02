@@ -1,0 +1,15 @@
+{
+  "protocol": "agf/0.1",
+  "session_id": "session-demo-001",
+  "epoch": "2b65442c-2d8d-4d16-9916-2bbac7f10001",
+  "seq": 4,
+  "delivery": "live",
+  "type": "command.result",
+  "payload": {
+    "command_id": "cmd-open-001",
+    "status": "succeeded",
+    "code": "OK",
+    "message": "门已经打开",
+    "applied_revision": 1
+  }
+}

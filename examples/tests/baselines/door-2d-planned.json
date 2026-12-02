@@ -1,0 +1,36 @@
+{
+  "schema_version": "agf-test/0.1",
+  "kind": "capture_baseline",
+  "baseline_id": "BL-DOOR-2D-REF-METAL",
+  "key": {
+    "case_id": "TC-DOOR-2D",
+    "profile": "2d",
+    "render_profile": "reference_v1",
+    "platform_class": "macos-arm64-metal",
+    "viewport": {
+      "width": 640,
+      "height": 480,
+      "scale_factor": 1
+    }
+  },
+  "produced_by_execution_path": "reference",
+  "approval_status": "planned",
+  "review_record_path": null,
+  "image": {
+    "path": null,
+    "sha256": null
+  },
+  "source_hashes": {
+    "content": null,
+    "shader": null,
+    "fixture": "sha256:34aa20b2b6e0aed3692f1b3b5fe671d790bc018f6c8c716739e0df08185e6497",
+    "engine_commit": null
+  },
+  "comparison": {
+    "color_space": "srgb8",
+    "rmse_max": 0.01,
+    "outlier_channel_delta": 8,
+    "outlier_fraction_max": 0.005,
+    "masks": []
+  }
+}

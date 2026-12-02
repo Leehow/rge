@@ -1,0 +1,70 @@
+{
+  "schema_version": "agf-test/0.1",
+  "kind": "suite",
+  "suite_id": "TS-PICK-2D",
+  "execution": {
+    "mode": "offscreen_gpu",
+    "profile": "2d",
+    "render_profile": "reference_v1",
+    "execution_path": "reference",
+    "viewport": {
+      "width": 640,
+      "height": 480,
+      "scale_factor": 1
+    },
+    "seed": 42,
+    "tick_hz": 60
+  },
+  "requires": [
+    "cpu_core",
+    "gpu_render"
+  ],
+  "cases": [
+    {
+      "id": "TC-PICK-2D",
+      "required": true,
+      "fixture": {
+        "id": "fx.overlap",
+        "path": "examples/tests/fixtures/fx.overlap.json",
+        "sha256": "sha256:5f67e2b7682b4b32476e21d42b63899e054e49413370d658e316835de373cad5"
+      },
+      "requires": [
+        "input_router"
+      ],
+      "purpose": "2D遮挡层级和稳定排序决定拾取。",
+      "automation": "automatic",
+      "steps": [
+        {
+          "op": "await",
+          "barrier": {
+            "kind": "scene_ready"
+          },
+          "deadline_ms": 10000
+        },
+        {
+          "op": "input",
+          "event": {
+            "kind": "pointer_click",
+            "button": "left",
+            "position": {
+              "kind": "pixel",
+              "x": 320,
+              "y": 240
+            },
+            "shift": false
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/semantic/selection",
+            "expected": [
+              "obj-front"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

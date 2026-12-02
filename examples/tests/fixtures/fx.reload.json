@@ -1,0 +1,35 @@
+{
+  "schema_version": "agf-test/0.1",
+  "kind": "fixture",
+  "fixture_id": "fx.reload",
+  "provider": "asset_reload_invalid",
+  "provider_version": 1,
+  "implementation_status": "planned",
+  "supported_modes": [
+    "offscreen_gpu",
+    "window"
+  ],
+  "supported_profiles": [
+    "2d",
+    "3d"
+  ],
+  "description": "以现有 builtin 资产形成 active generation=1；候选图中一个资源解码失败，事务拒绝，active generation保持1；下一帧仍显示上一份有效资产。",
+  "sources": [
+    {
+      "path": "examples/content/project.agf.json",
+      "sha256": "sha256:6b74510d01735ffb59785fdbc7c374308a6c18a6ee155133041e3705bde9eb64"
+    },
+    {
+      "path": "examples/content/assets.json",
+      "sha256": "sha256:ad0e819cb99c704c89641402727ef02bd9bd420e79ac94888322e8434148ef89"
+    },
+    {
+      "path": "examples/content/prefabs.json",
+      "sha256": "sha256:2f2d6d01da5ca8bb1a97e2140c80157bf0326769f7ecef9158a86b8bf479e4d1"
+    },
+    {
+      "path": "examples/content/hall.scene.json",
+      "sha256": "sha256:8ae265bc07202d371798045d02d5218de0b4c32be130eaa6afcf8971af0441e0"
+    }
+  ]
+}

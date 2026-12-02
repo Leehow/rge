@@ -1,0 +1,647 @@
+{
+  "adapter": {
+    "backend": "Metal",
+    "driver": "",
+    "name": "Apple M1 Max"
+  },
+  "auto_exposure": {
+    "enabled": false,
+    "instant": true,
+    "key": 0.18000000715255737,
+    "max_ev": 4.0,
+    "min_ev": -4.0
+  },
+  "build_profile": "release",
+  "capture_skip_mask": 0,
+  "clip_planes_m": [
+    0.20000000298023224,
+    30000.0
+  ],
+  "execution_path": "optimized",
+  "gi": null,
+  "grass_instances": 14000,
+  "msaa_samples": 4,
+  "render_profile": "standard_v1 (4x MSAA, no temporal AA)",
+  "scene": "rivervale",
+  "shape_count": 4928,
+  "shots": [
+    {
+      "auto_exposure": null,
+      "eye": [
+        -13.0,
+        3.962733745574951,
+        6.5
+      ],
+      "fov_y_rad": 1.0821040868759155,
+      "gi_bake": null,
+      "grade": {
+        "exposure_bias_ev": -0.6000000238418579,
+        "lut": "examples/worlds/../luts/dusk_alley.cube",
+        "lut_strength": 1.0
+      },
+      "hero": true,
+      "image": "hero_alley.jpg",
+      "name": "hero_alley",
+      "sequence": [],
+      "target": [
+        -19.0,
+        2.799999952316284,
+        0.5
+      ],
+      "time_of_day": "GoldenHour"
+    },
+    {
+      "auto_exposure": null,
+      "eye": [
+        6.0,
+        16.0,
+        46.0
+      ],
+      "fov_y_rad": 0.6981316804885864,
+      "gi_bake": null,
+      "grade": {
+        "exposure_bias_ev": 0.0,
+        "lut": "examples/worlds/../luts/neutral_day.cube",
+        "lut_strength": 1.0
+      },
+      "hero": true,
+      "image": "hero_castle.jpg",
+      "name": "hero_castle",
+      "sequence": [],
+      "target": [
+        30.0,
+        7.0,
+        -14.0
+      ],
+      "time_of_day": "Daylight"
+    },
+    {
+      "auto_exposure": null,
+      "eye": [
+        9.0,
+        0.699999988079071,
+        36.0
+      ],
+      "fov_y_rad": 0.6981316804885864,
+      "gi_bake": null,
+      "grade": {
+        "exposure_bias_ev": 0.0,
+        "lut": "examples/worlds/../luts/neutral_day.cube",
+        "lut_strength": 1.0
+      },
+      "hero": true,
+      "image": "hero_lakeside.jpg",
+      "name": "hero_lakeside",
+      "sequence": [],
+      "target": [
+        -8.0,
+        1.7999999523162842,
+        18.0
+      ],
+      "time_of_day": "Daylight"
+    }
+  ],
+  "size": [
+    2560,
+    1440
+  ],
+  "temporal": {
+    "enabled": false,
+    "history_blend": 0.10000000149011612,
+    "render_scale": 1.0,
+    "requested_backend": "wgsl",
+    "sharpness": 0.3499999940395355,
+    "status": null,
+    "warmup_frames": 32
+  },
+  "terrain_triangles": 73728,
+  "timing_note": "frame_ms = steady-state throughput of back-to-back scene frames (shadow..post, no UI; temporal resolve included when enabled), median (and best) of 5 interleaved rounds of N frames; marginal cost = best full frame minus best frame with that component skipped. Pass timestamps are not used for attribution because Apple TBDR overlaps passes and per-frame waits down-clock the GPU. Ablation noise is roughly +-0.3 ms.",
+  "timings": {},
+  "tool": "agf scene-gate",
+  "world": {
+    "aerial_perspective": true,
+    "decal_anchor_lines": 1990,
+    "diagnostics": [],
+    "far_ring": {
+      "generate_ms": 1108.9,
+      "max_height_m": 2239.98974609375,
+      "resolution": 1025,
+      "seam_error_m": 3.814697265625e-6,
+      "size_m": 32768.0
+    },
+    "gi": null,
+    "kit_buildings": 7,
+    "near_field": {
+      "generate_or_cache_ms": 2.4,
+      "resolution": 1025,
+      "size_m": 2048.0
+    },
+    "patch": "builtin:rivervale-village",
+    "scatter": {
+      "build_ms": 11048.4,
+      "instances": 7508,
+      "rules": {
+        "benches": {
+          "instances": 8,
+          "ms": 185.1,
+          "rejected": {
+            "building": 1,
+            "obstacle": 3,
+            "spacing": 5
+          },
+          "variants": [
+            8
+          ]
+        },
+        "castle-cliff-faces": {
+          "instances": 23,
+          "ms": 1027.9,
+          "rejected": {
+            "height_slope_layer": 80,
+            "occupied": 46,
+            "spacing": 13
+          },
+          "variants": [
+            6,
+            5,
+            12
+          ]
+        },
+        "castle-cliff-rubble": {
+          "instances": 43,
+          "ms": 0.4,
+          "rejected": {
+            "height_slope_layer": 68,
+            "occupied": 120
+          },
+          "variants": [
+            3,
+            3,
+            0,
+            5,
+            2,
+            1,
+            1,
+            6,
+            3,
+            6,
+            1,
+            4,
+            5,
+            3
+          ]
+        },
+        "castle-face-rocks": {
+          "instances": 10,
+          "ms": 0.3,
+          "rejected": {
+            "height_slope_layer": 140,
+            "occupied": 65,
+            "spacing": 41
+          },
+          "variants": [
+            7,
+            0,
+            1,
+            2
+          ]
+        },
+        "deadwood": {
+          "instances": 7,
+          "ms": 772.7,
+          "rejected": {
+            "height_slope_layer": 13,
+            "obstacle": 1,
+            "occupied": 3,
+            "spacing": 2
+          },
+          "variants": [
+            3,
+            4
+          ]
+        },
+        "door-clutter": {
+          "instances": 19,
+          "ms": 1498.7,
+          "rejected": {
+            "obstacle": 11,
+            "occupied": 15
+          },
+          "variants": [
+            6,
+            0,
+            1,
+            5,
+            3,
+            4
+          ]
+        },
+        "eave-cloth": {
+          "instances": 4,
+          "ms": 5.3,
+          "rejected": {
+            "spacing": 7
+          },
+          "variants": [
+            1,
+            1,
+            2
+          ]
+        },
+        "lane-fences": {
+          "instances": 17,
+          "ms": 1.0,
+          "rejected": {
+            "obstacle": 1,
+            "occupied": 1
+          },
+          "variants": [
+            17
+          ]
+        },
+        "meadow-grass": {
+          "instances": 6278,
+          "ms": 979.9,
+          "rejected": {
+            "building": 91,
+            "height_slope_layer": 3851,
+            "obstacle": 768,
+            "occupied": 1515
+          },
+          "variants": [
+            2119,
+            2169,
+            1990
+          ]
+        },
+        "meadow-undergrowth": {
+          "instances": 639,
+          "ms": 3176.4,
+          "rejected": {
+            "building": 21,
+            "height_slope_layer": 478,
+            "obstacle": 99,
+            "occupied": 185
+          },
+          "variants": [
+            46,
+            38,
+            58,
+            40,
+            30,
+            30,
+            22,
+            25,
+            29,
+            20,
+            35,
+            39,
+            25,
+            36,
+            40,
+            31,
+            34,
+            31,
+            30
+          ]
+        },
+        "shore-reeds": {
+          "instances": 404,
+          "ms": 1281.5,
+          "rejected": {
+            "height_slope_layer": 109556,
+            "obstacle": 267,
+            "occupied": 315
+          },
+          "variants": [
+            217,
+            187
+          ]
+        },
+        "wall-base-stones": {
+          "instances": 8,
+          "ms": 165.0,
+          "rejected": {
+            "occupied": 6
+          },
+          "variants": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            3,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "wall-carts": {
+          "instances": 2,
+          "ms": 113.7,
+          "rejected": {
+            "building": 1
+          },
+          "variants": [
+            2
+          ]
+        },
+        "wall-clutter": {
+          "instances": 24,
+          "ms": 1667.2,
+          "rejected": {
+            "building": 1,
+            "obstacle": 2,
+            "occupied": 23
+          },
+          "variants": [
+            3,
+            4,
+            1,
+            3,
+            4,
+            2,
+            6,
+            1,
+            0
+          ]
+        },
+        "wall-ladders": {
+          "instances": 2,
+          "ms": 172.6,
+          "rejected": {
+            "occupied": 2,
+            "spacing": 5
+          },
+          "variants": [
+            2
+          ]
+        },
+        "wall-undergrowth": {
+          "instances": 20,
+          "ms": 0.3,
+          "rejected": {
+            "obstacle": 2,
+            "occupied": 14
+          },
+          "variants": [
+            3,
+            2,
+            1,
+            4,
+            2,
+            0,
+            1,
+            3,
+            2,
+            2
+          ]
+        }
+      }
+    },
+    "settlements": null,
+    "trees": [
+      {
+        "build_ms": 1715.0,
+        "id": "autumn-maple",
+        "impostor_bake_ms": 324.1,
+        "variants": [
+          {
+            "cards_per_lod": [
+              3955,
+              643,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 3075,
+            "seed": 15720052618696173319,
+            "tips": 1045,
+            "triangles_per_lod": [
+              31322,
+              4432,
+              1558,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              3903,
+              614,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 2914,
+            "seed": 15720052618696181238,
+            "tips": 1065,
+            "triangles_per_lod": [
+              29970,
+              4276,
+              1452,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              3891,
+              661,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 3197,
+            "seed": 15720052618696189157,
+            "tips": 999,
+            "triangles_per_lod": [
+              32816,
+              4852,
+              1496,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "build_ms": 1660.2,
+        "id": "birch",
+        "impostor_bake_ms": 350.2,
+        "variants": [
+          {
+            "cards_per_lod": [
+              2281,
+              356,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 1806,
+            "seed": 11865217844726754913,
+            "tips": 585,
+            "triangles_per_lod": [
+              18080,
+              2252,
+              1250,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              2293,
+              412,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 1744,
+            "seed": 11865217844726762832,
+            "tips": 597,
+            "triangles_per_lod": [
+              17580,
+              2420,
+              1192,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              2199,
+              356,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 1869,
+            "seed": 11865217844726770751,
+            "tips": 550,
+            "triangles_per_lod": [
+              18250,
+              2598,
+              1168,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "build_ms": 832.3,
+        "id": "shore-pine",
+        "impostor_bake_ms": 642.5,
+        "variants": [
+          {
+            "cards_per_lod": [
+              1735,
+              304,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 1255,
+            "seed": 5513939564237450987,
+            "tips": 518,
+            "triangles_per_lod": [
+              15226,
+              1594,
+              1152,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              1295,
+              215,
+              6
+            ],
+            "impostor_cached": true,
+            "nodes": 932,
+            "seed": 5513939564237458906,
+            "tips": 398,
+            "triangles_per_lod": [
+              11626,
+              1012,
+              894,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              1780,
+              294,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 1307,
+            "seed": 5513939564237466825,
+            "tips": 515,
+            "triangles_per_lod": [
+              15990,
+              1764,
+              1172,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "build_ms": 1947.5,
+        "id": "summer-oak",
+        "impostor_bake_ms": 551.5,
+        "variants": [
+          {
+            "cards_per_lod": [
+              5351,
+              887,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 4248,
+            "seed": 9167412889607795876,
+            "tips": 1408,
+            "triangles_per_lod": [
+              43746,
+              6250,
+              1500,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              5433,
+              902,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 4099,
+            "seed": 9167412889607803795,
+            "tips": 1484,
+            "triangles_per_lod": [
+              42890,
+              6190,
+              1600,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              5395,
+              906,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 4434,
+            "seed": 9167412889607811714,
+            "tips": 1409,
+            "triangles_per_lod": [
+              46022,
+              6976,
+              1762,
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "water_triangles": 37888,
+    "world": "rivervale"
+  },
+  "world_build_ms": 32405.7,
+  "world_file": "examples/worlds/rivervale.world.json"
+}

@@ -1,0 +1,79 @@
+{
+ "schema": "rge-ground-sources/0.1",
+ "note": "Downloads by GROUND (2026-11-25/26), files under code2-support/rge/records/ground/dl (not in git). All CC0.",
+ "items": [
+  {
+   "id": "ambientcg_Grass001",
+   "source": "ambientCG",
+   "source_url": "https://ambientcg.com/view?id=Grass001",
+   "download": "https://ambientcg.com/get?file=Grass001_1K-JPG.zip",
+   "licence": "CC0-1.0",
+   "bytes": 10710313,
+   "sha256": "902f447a64171c8099589642d5bf2d1d6e52c40e94d957eb78eae722084b0cfb",
+   "use": "candidate green meadow layer (measured, not used)"
+  },
+  {
+   "id": "ambientcg_Grass004",
+   "source": "ambientCG",
+   "source_url": "https://ambientcg.com/view?id=Grass004",
+   "download": "https://ambientcg.com/get?file=Grass004_1K-JPG.zip",
+   "licence": "CC0-1.0",
+   "bytes": 11003149,
+   "sha256": "4b63495f459db8481f4d5144e4e9069345c81cf898cc71f2216f5dd3bb344469",
+   "use": "previous rivervale meadow layer (GROUND v2 initial checkpoint)"
+  },
+  {
+   "id": "ambientcg_Grass005",
+   "source": "ambientCG",
+   "source_url": "https://ambientcg.com/view?id=Grass005",
+   "download": "https://ambientcg.com/get?file=Grass005_1K-JPG.zip",
+   "licence": "CC0-1.0",
+   "bytes": 10442657,
+   "sha256": "58a7fb7f32c44a86879483325b62781d04e0ab8f70b0f70ede36c8f1726f8a22",
+   "use": "rivervale meadow layer; local PBR staging manifest: meadow-pack.manifest.json"
+  },
+  {
+   "id": "polyhaven_sparse_grass_diff_1k",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/sparse_grass",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sparse_grass/sparse_grass_diff_1k.jpg",
+   "licence": "CC0-1.0",
+   "bytes": 955945,
+   "sha256": "ae94f2b34597b9108eefd88217f55eccaec6d6b382e858a478ee92df90e66617",
+   "use": "candidate meadow layer (measured hue 40 deg, rejected: not green)"
+  },
+  {
+   "id": "polyhaven_nettle_plant_alpha_2k",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/nettle_plant",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/nettle_plant/nettle_plant_alpha_2k.png",
+   "md5": "e41081a23ef3480364649e152b0a09b3",
+   "licence": "CC0-1.0",
+   "bytes": 421402,
+   "sha256": "0efece04fcc2780e7a13cd92ad3acd8eb7ad5f84fc4b66beb4402af06b229434",
+   "use": "cut-out alpha for the FREE-ASSETS 2k glTF (jpg base colour has none)"
+  },
+  {
+   "id": "polyhaven_fern_02_alpha_2k",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/fern_02",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/fern_02/fern_02_alpha_2k.png",
+   "md5": "ff18f7e8e869c58eac8f9c7d7c519f4a",
+   "licence": "CC0-1.0",
+   "bytes": 230089,
+   "sha256": "f51eb9b8f9f4b25a882f8fe12d1ef53ba69448bac7e71396ec1f05b684e9ea75",
+   "use": "cut-out alpha for the FREE-ASSETS 2k glTF (jpg base colour has none)"
+  },
+  {
+   "id": "polyhaven_shrub_02_alpha_2k",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/shrub_02",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/shrub_02/shrub_02_alpha_2k.png",
+   "md5": "315b0231f87e4f3aad07f1493a79bcb9",
+   "licence": "CC0-1.0",
+   "bytes": 198771,
+   "sha256": "e4b3970611262ab4869794bba127067774d0cdc4b7b6beb3293153f9eeeff72c",
+   "use": "cut-out alpha for the FREE-ASSETS 2k glTF (jpg base colour has none)"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+rge / AGF render engine
+Copyright 2026 Leehow
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Exceptions:
+- tools/blender-bridge/ is licensed under the GNU GPL v3 (see tools/blender-bridge/LICENSE),
+  because its scripts run inside Blender. It is an external tool and is not linked into the engine.
+- Third-party crates are listed in THIRD_PARTY.md.
+
+This repository contains source code only. Art assets (models, textures, images, fonts, audio,
+colour LUTs) are not included and are not covered by this licence. Manifests and recipes that
+refer to such files describe what a project must supply; place your own assets at those paths.

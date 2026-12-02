@@ -1,0 +1,66 @@
+{
+  "host": "leehowpc (Windows 11, native)",
+  "backend": "dx12",
+  "adapter": "NVIDIA GeForce RTX 5080",
+  "build_profile": "release (both sides)",
+  "asset_set": "pack-free (pixel_twin_assets_absent=true on both sides)",
+  "encoding": "decoded PNG",
+  "base_commit": "7480e123c321c0b3ff937c2c5f8d1af9da5ff4f9",
+  "rivervale_commit": "0794604af4cb8f62bc45c23454461cb78075d40d",
+  "castle_dragon_commit": "617fcafec248e677384ddf0116c2dc338b65bbf9",
+  "rivervale_base_job": "20261127-075416-31784-pixel-twin-arch-m1-packfp-b56c7c5d4baf",
+  "rivervale_candidate_job": "20261127-082745-72306-pixel-twin-arch-m1-packfp-b56c7c5d4baf",
+  "castle_dragon_base_job": "20261127-131829-11298-pixel-twin-arch-m1-packfp-b56c7c5d4baf",
+  "castle_dragon_candidate_job": "20261127-140101-54370-pixel-twin-arch-m1-packfp-b56c7c5d4baf",
+  "summary": "8/8 cameras 0 px (changed_pixels=0, max_abs=0, mean_abs=0.0)",
+  "cameras": {
+    "rivervale/concept_castle": {
+      "size": "640x480",
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0
+    },
+    "rivervale/road_approach": {
+      "size": "640x480",
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0
+    },
+    "rivervale/aerial_three_quarter": {
+      "size": "640x480",
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0
+    },
+    "rivervale/dragon_orbit": {
+      "size": "640x480",
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0
+    },
+    "castle-dragon/castle_road": {
+      "size": "640x480",
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0
+    },
+    "castle-dragon/dragon_orbit": {
+      "size": "640x480",
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0
+    },
+    "castle-dragon/dragon_chase": {
+      "size": "640x480",
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0
+    },
+    "castle-dragon/road_lookup": {
+      "size": "640x480",
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0
+    }
+  }
+}

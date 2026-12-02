@@ -1,0 +1,12 @@
+{
+  "schema": "rge-asset-policy/0.1",
+  "note": "Ablation baseline for A-LIB evidence: every tree role from the growth-rule generator, ground cover and props as before the project imports existed (bundled scans, then recipes). Use with AGF_ASSET_POLICY=<this file>.",
+  "allow_licenses": ["CC0-1.0"],
+  "roles": {
+    "tree:oak": { "order": ["procedural"] },
+    "tree:birch": { "order": ["procedural"] },
+    "tree:pine": { "order": ["procedural"] },
+    "tree:autumn_broadleaf": { "order": ["procedural"] },
+    "tree:willow": { "order": ["procedural"] }
+  }
+}

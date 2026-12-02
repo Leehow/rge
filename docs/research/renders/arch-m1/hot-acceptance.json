@@ -1,0 +1,156 @@
+{
+  "acceptance": {
+    "baseline_parity_exact": true,
+    "broken_wgsl_old_pipeline_exact": true,
+    "broken_wgsl_rejected": true,
+    "cold_baseline_sha256": "78d57cb2aa40ec887d0bf5146b0b29ea9c9b7f665f3a1f044c2d2804b4ff8db0",
+    "cold_uniform_sha256": "10e3c63fafd6399c9ac040c11de33acd75ce54c9ef2e6e9ceffb4b9497a3ed44",
+    "cold_wgsl_sha256": "a46f5e5b09b46b0d1e47276f978b315f7658d4dc144026c8963825568cd252e2",
+    "hot_material_sha256": "5f06b5e07e58633992c4af2b070ba4d0b3d313c66b3cc6592d7adb654ca71e15",
+    "hot_uniform_sha256": "10e3c63fafd6399c9ac040c11de33acd75ce54c9ef2e6e9ceffb4b9497a3ed44",
+    "hot_wgsl_sha256": "a46f5e5b09b46b0d1e47276f978b315f7658d4dc144026c8963825568cd252e2",
+    "material_changed_pixels": true,
+    "material_hot_edit_budget_s": 1.0,
+    "material_hot_edit_s": 0.009,
+    "materials_updated": 16,
+    "ok": true,
+    "resident_shot0_sha256": "78d57cb2aa40ec887d0bf5146b0b29ea9c9b7f665f3a1f044c2d2804b4ff8db0",
+    "size": [
+      640,
+      360
+    ],
+    "ten_captures_count": 10,
+    "ten_captures_ms": [
+      27886.8,
+      14.5,
+      13.0,
+      21.5,
+      13.0,
+      18.8,
+      16.8,
+      16.1,
+      13.0,
+      15.0
+    ],
+    "uniform_cold_parity_exact": true,
+    "uniform_hot_edit_budget_s": 1.0,
+    "uniform_hot_edit_s": 0.2966,
+    "wgsl_cold_parity_exact": true,
+    "wgsl_hot_reload_budget_s": 5.0,
+    "wgsl_hot_reload_s": 0.1102,
+    "wgsl_pipeline_generation": 3
+  },
+  "pixel_comparisons": {
+    "baseline_shot0_vs_cold": {
+      "size": [
+        640,
+        360
+      ],
+      "sha256_a": "e9125c4229a2d78d6cd2570987ffc0c296e628cbc318c8c25e11f2e2604069bc",
+      "sha256_b": "e9125c4229a2d78d6cd2570987ffc0c296e628cbc318c8c25e11f2e2604069bc",
+      "raw_rgb_sha256_a": "f319ab0a829ef06ef4ecfacae2f3f9149bba45b13d265cc10b4574117b449766",
+      "raw_rgb_sha256_b": "f319ab0a829ef06ef4ecfacae2f3f9149bba45b13d265cc10b4574117b449766",
+      "pixel_identical": true,
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "rmse": 0.0,
+      "nonzero_pixels": 0,
+      "total_pixels": 230400,
+      "nonzero_pct": 0.0,
+      "psnr_db": null
+    },
+    "uniform_hot_vs_cold": {
+      "size": [
+        640,
+        360
+      ],
+      "sha256_a": "ee1ac14a77435c5602aaecde34fb9c2256e75eb25a5bbbed5869e4d9c466f03d",
+      "sha256_b": "ee1ac14a77435c5602aaecde34fb9c2256e75eb25a5bbbed5869e4d9c466f03d",
+      "raw_rgb_sha256_a": "0d2577951a0b3d90f0b6e8be8e16f8debed9ae809dbbbdf3a15a377144dd2135",
+      "raw_rgb_sha256_b": "0d2577951a0b3d90f0b6e8be8e16f8debed9ae809dbbbdf3a15a377144dd2135",
+      "pixel_identical": true,
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "rmse": 0.0,
+      "nonzero_pixels": 0,
+      "total_pixels": 230400,
+      "nonzero_pct": 0.0,
+      "psnr_db": null
+    },
+    "wgsl_hot_vs_cold": {
+      "size": [
+        640,
+        360
+      ],
+      "sha256_a": "4eaef256639425501c81de332e97dfcdd39e77b2ebc3cc0f2e7468351c803ef6",
+      "sha256_b": "4eaef256639425501c81de332e97dfcdd39e77b2ebc3cc0f2e7468351c803ef6",
+      "raw_rgb_sha256_a": "080a4c3d3928ec40139c725dfdc4fffbca1925de216356cd383f844d5a855a4f",
+      "raw_rgb_sha256_b": "080a4c3d3928ec40139c725dfdc4fffbca1925de216356cd383f844d5a855a4f",
+      "pixel_identical": true,
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "rmse": 0.0,
+      "nonzero_pixels": 0,
+      "total_pixels": 230400,
+      "nonzero_pct": 0.0,
+      "psnr_db": null
+    },
+    "material_hot_vs_prev": {
+      "size": [
+        640,
+        360
+      ],
+      "sha256_a": "4eaef256639425501c81de332e97dfcdd39e77b2ebc3cc0f2e7468351c803ef6",
+      "sha256_b": "d243cd0dba1a2fd1a126b69d0e938c52139f06f5caac3c51b31237b4815d3624",
+      "raw_rgb_sha256_a": "080a4c3d3928ec40139c725dfdc4fffbca1925de216356cd383f844d5a855a4f",
+      "raw_rgb_sha256_b": "cb3b0430c72397d6f6eea99b71d0a8f672225a2383f52002e85bc5756b3b019b",
+      "pixel_identical": false,
+      "max_abs_diff": 118,
+      "mean_abs_diff": 2.370388,
+      "rmse": 9.202784,
+      "nonzero_pixels": 24435,
+      "total_pixels": 230400,
+      "nonzero_pct": 10.605469,
+      "psnr_db": 28.852
+    }
+  },
+  "job_meta": {
+    "job": "20261126-095429-64864-arch-m1-fb483d",
+    "name": "arch-m1-fb483d",
+    "prio": 0,
+    "mode": "cargo",
+    "host": "leehowpc (Windows 11, native)",
+    "backend": "dx12 (native Windows, agf-render default)",
+    "adapter": "NVIDIA GeForce RTX 5080 driver  621.40",
+    "gpu_name": "NVIDIA GeForce RTX 5080",
+    "gpu_driver": "621.40",
+    "gpu_lock": true,
+    "gpu_sharing": {
+      "shared_with": [
+        "20261126-095220-59169-castle-roofs-b9c4d7"
+      ],
+      "alone": false,
+      "exclusive": false
+    },
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "source": {
+      "engine_tree": "fe74bf2f7af57d4b77545daa2609a034b4c4d5c46d482cf85dfb652ad976415e",
+      "rust_engine_tree": "3ce05c4a600edd82e36e1da32a3b0a693521442c758705c9a5d53a0ce670144a",
+      "wgsl_tree": "89d5d2d02712615e123ac6d94dc146264c3fb336999e10fdb7207b714f77a992",
+      "integ_commit": "15486f47d4f3a192c22e4293f2267262f6026ffc",
+      "rust_rs_sha": "04e815c259412df0de70580757dc7acd6c22b92bc1fd8ba19be3c8488f7bacda",
+      "shader_hot_capable": true,
+      "tree": "51bef3c8e1e1b887f58fa6aee3bf1d151a62fb36",
+      "commit": "aab769a5f6fbca97b7b2327c67f25a8566ec14b8",
+      "engine_dirty": false,
+      "is_integ_commit": false,
+      "dirty": "0"
+    },
+    "evidence": "unknown",
+    "stamp_check": null,
+    "exit": 0,
+    "build_seconds": 7,
+    "run_seconds": 106,
+    "total_seconds": 154
+  }
+}

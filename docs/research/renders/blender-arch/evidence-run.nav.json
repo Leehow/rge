@@ -1,0 +1,89 @@
+{
+  "schema": "rge-arch-nav/0.1",
+  "plan": "evidence-run",
+  "surfaces": [
+    {
+      "id": "run#0",
+      "kind": "walk",
+      "element": "run#0",
+      "polygon_m": [
+        [
+          65.382,
+          26.75,
+          15.644
+        ],
+        [
+          77.895,
+          26.75,
+          13.409
+        ],
+        [
+          77.578,
+          26.75,
+          11.637
+        ],
+        [
+          65.065,
+          26.75,
+          13.872
+        ]
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "run#0/door-flanker",
+      "kind": "door",
+      "from": "run#0",
+      "to": "tower:flanker",
+      "a_m": [
+        65.224,
+        26.75,
+        14.758
+      ],
+      "b_m": [
+        64.0,
+        26.75,
+        16.5
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "run#0/stair@0.7",
+      "kind": "stair",
+      "from": "outside:run",
+      "to": "run#0",
+      "a_m": [
+        66.167,
+        18.23,
+        12.456
+      ],
+      "b_m": [
+        73.378,
+        26.75,
+        12.387
+      ],
+      "width_m": 1.2,
+      "toggle": false
+    },
+    {
+      "id": "flanker/ward-door",
+      "kind": "door",
+      "from": "tower:flanker",
+      "to": "outside",
+      "a_m": [
+        64.0,
+        18.332,
+        16.5
+      ],
+      "b_m": [
+        63.473,
+        18.332,
+        13.547
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    }
+  ]
+}

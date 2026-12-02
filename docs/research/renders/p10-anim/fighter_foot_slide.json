@@ -1,0 +1,27 @@
+{
+  "duration_s": 2.366666555404663,
+  "left": {
+    "planted_fraction": 0.5749558806419373,
+    "planted_mean_m_s": 0.3485006093978882,
+    "planted_peak_m_s": 4.2288031578063965
+  },
+  "left_baked_clip": {
+    "planted_mean_m_s": 2.4449706077575684,
+    "planted_peak_m_s": 170.8836212158203
+  },
+  "right": {
+    "planted_fraction": 0.523809552192688,
+    "planted_mean_m_s": 0.09523392468690872,
+    "planted_peak_m_s": 0.7759910821914673
+  },
+  "right_baked_clip": {
+    "planted_mean_m_s": 0.09523392468690872,
+    "planted_peak_m_s": 0.7760051488876343
+  },
+  "walk_displacement_m": [
+    2.8477835655212402,
+    0.0,
+    0.000010959804058074951
+  ],
+  "walk_speed_m_s": 1.2032889127731323
+}

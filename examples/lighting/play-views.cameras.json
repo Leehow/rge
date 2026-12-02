@@ -1,0 +1,5 @@
+[
+ {"name": "play_road", "time_of_day": "day", "hero": true, "eye": [44.0, null, 30.0], "eye_height_m": 1.7, "target": [38.5, 5.0, 3.9], "fov_deg": 55, "_note": "player on the castle road walking to the timber gate (approach of sky.light_rig)"},
+ {"name": "castle_road", "time_of_day": "day", "hero": true, "eye": [4.0, 14.0, 40.0], "target": [33.0, 22.0, -17.0], "fov_deg": 33.4, "_note": "castle-dragon cinematic camera castle_road (40 mm on 24 mm gate)"},
+ {"name": "hero_castle", "time_of_day": "day", "hero": true, "eye": [50.0, null, 42.0], "eye_height_m": 1.7, "target": [32.0, 22.0, -14.0], "fov_deg": 58.0, "lut": "../luts/neutral_day.cube"}
+]

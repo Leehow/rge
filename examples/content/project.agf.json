@@ -1,0 +1,24 @@
+{
+  "schema_version": "agf-content/0.1",
+  "kind": "project",
+  "project_id": "agf-demo",
+  "title": "AGF 双模式宅邸示例",
+  "locale": "zh-CN",
+  "asset_manifest": "assets.json",
+  "prefab_catalog": "prefabs.json",
+  "scene_files": [
+    "hall.scene.json"
+  ],
+  "default_scene_id": "haunted-house-hall",
+  "default_profile": "2d",
+  "backend": {
+    "transport": "http_sse",
+    "url": "http://127.0.0.1:4317",
+    "token_env": "AGF_BACKEND_TOKEN"
+  },
+  "ui": {
+    "font_asset_ids": [],
+    "scale": 1.0,
+    "theme": "dark"
+  }
+}

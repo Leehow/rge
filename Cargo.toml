@@ -1,0 +1,54 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+default-members = ["crates/agf-client"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+agf-protocol = { path = "crates/agf-protocol" }
+agf-assets = { path = "crates/agf-assets" }
+agf-core = { path = "crates/agf-core" }
+agf-geom = { path = "crates/agf-geom" }
+agf-wb-ground = { path = "crates/agf-wb-ground" }
+agf-wb-impostor = { path = "crates/agf-wb-impostor" }
+agf-wb-river = { path = "crates/agf-wb-river" }
+agf-wb-terrain = { path = "crates/agf-wb-terrain" }
+agf-wb-kit = { path = "crates/agf-wb-kit" }
+agf-wb-scatter = { path = "crates/agf-wb-scatter" }
+agf-render = { path = "crates/agf-render" }
+rge-ui = { path = "crates/rge-ui" }
+anyhow = "1"
+bytemuck = { version = "1", features = ["derive"] }
+cosmic-text = "0.13.2"
+egui = "=0.37.0"
+egui-wgpu = "=0.37.0"
+egui-winit = { version = "=0.37.0", default-features = false, features = ["wayland", "x11"] }
+glam = "0.29.3"
+png = "0.18.1"
+pollster = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+taffy = "0.9.0"
+wgpu = "=30.0.2"
+winit = { version = "0.30.13", default-features = false, features = ["rwh_06", "x11", "wayland", "wayland-dlopen"] }
+
+[profile.dev]
+debug = 0
+
+# Daily iteration profile (ARCH-M0): dependencies compiled at opt-level=3 for fast world builds
+# and scene-gate/capture verification, while workspace crates stay at opt-level=1 with incremental
+# compilation and 256 codegen units for fast rebuilds. Keep `--release` for final showcase renders
+# and performance benchmarks.
+[profile.dev-opt]
+inherits = "dev"
+opt-level = 1
+incremental = true
+codegen-units = 256
+debug = 0
+
+[profile.dev-opt.package."*"]
+opt-level = 3

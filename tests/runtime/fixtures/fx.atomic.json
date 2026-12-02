@@ -1,0 +1,30 @@
+{
+  "schema_version": "agf-test/0.1",
+  "kind": "fixture",
+  "fixture_id": "fx.atomic",
+  "provider": "atomic_bad_patch",
+  "provider_version": 1,
+  "implementation_status": "implemented",
+  "supported_modes": [
+    "cpu_replay"
+  ],
+  "supported_profiles": [
+    "2d",
+    "3d"
+  ],
+  "description": "初始 seq=2 revision=0 Ready；故障注入提交先开门后删除不存在对象的一批 patch；整批拒绝，revision=0门closed，进入Synchronizing。",
+  "sources": [
+    {
+      "path": "examples/valid/01-snapshot.json",
+      "sha256": "sha256:19e0ba9c0b894f77040efaa06353c51deaebf9cb0de53cba1b717c0bcc5effbf"
+    },
+    {
+      "path": "examples/valid/01b-sync-complete.json",
+      "sha256": "sha256:a6b93074d1bd0c22de609172f3155077678937847fd530e597304cbea591c84b"
+    },
+    {
+      "path": "examples/invalid/atomic-invalid-remove.json",
+      "sha256": "sha256:63e3e26643c3405584ab70497a36c187910d8e22f9729702a7f20826ed9facea"
+    }
+  ]
+}

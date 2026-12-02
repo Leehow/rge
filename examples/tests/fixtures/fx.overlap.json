@@ -1,0 +1,17 @@
+{
+  "schema_version": "agf-test/0.1",
+  "kind": "fixture",
+  "fixture_id": "fx.overlap",
+  "provider": "overlap_pick",
+  "provider_version": 1,
+  "implementation_status": "planned",
+  "supported_modes": [
+    "offscreen_gpu",
+    "window"
+  ],
+  "supported_profiles": [
+    "2d"
+  ],
+  "description": "屏幕中心重叠两块不透明同尺寸 token；back layer=0、front layer=1；两者均 target，中心点击命中 obj-front；同层按稳定 view_id 排序。",
+  "sources": []
+}

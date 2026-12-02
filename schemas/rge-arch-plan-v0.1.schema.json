@@ -1,0 +1,1323 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agf.local/schemas/rge-arch-plan-v0.1.schema.json",
+  "title": "rge-arch-plan/0.1: agent-authored architecture plan in real dimensions",
+  "description": "Wards, curtain-wall polylines, towers, gates, buildings, roads and openings in world metres (engine axes: [x, z] plan, y up). `agf arch resolve` fills the ground fields (`ground_m`, `edge_ground_min_m`, `walk_m`, `resolved`); `agf arch lint` checks structure; `agf arch assemble` lists kit pieces and places them. Nothing in the format is castle-specific: town walls, palisades and houses use the same fields (docs/04 §11.3d).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "materials",
+    "masonry",
+    "openings",
+    "profiles"
+  ],
+  "$defs": {
+    "roof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "cone",
+            "pyramid",
+            "gable",
+            "hip",
+            "crenellated",
+            "hoarding"
+          ]
+        },
+        "height_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "overhang_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "material": {
+          "type": "string"
+        }
+      }
+    },
+    "roofFlag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["at_xz_m", "pole_height_m", "cloth_size_m", "yaw_deg", "pole_material", "cloth_material"],
+      "properties": {
+        "at_xz_m": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+        "pole_height_m": {"type": "number", "exclusiveMinimum": 0.15},
+        "cloth_size_m": {"type": "array", "items": {"type": "number", "exclusiveMinimum": 0}, "minItems": 2, "maxItems": 2},
+        "yaw_deg": {"type": "number"},
+        "pole_material": {"type": "string"},
+        "cloth_material": {"type": "string"}
+      }
+    }
+  },
+  "properties": {
+    "schema": {
+      "const": "rge-arch-plan/0.1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "source": {
+      "description": "Free-form provenance: concept image, camera solve, notes."
+    },
+    "materials": {
+      "type": "object",
+      "maxProperties": 6,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "pbr",
+          "world_size_m"
+        ],
+        "properties": {
+          "pbr": {
+            "type": "string",
+            "minLength": 1
+          },
+          "world_size_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "tint": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "note": {
+            "type": "string"
+          },
+          "target_srgb_median": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "normal_strength": {
+            "type": "number",
+            "minimum": 0
+          },
+          "roughness_floor": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "material_def": {
+            "type": "string",
+            "minLength": 1
+          },
+          "macro": {
+            "type": "object",
+            "properties": {
+              "tiles": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "value_jitter": {
+                "type": "number",
+                "minimum": 0
+              },
+              "lichen": {
+                "type": "number",
+                "minimum": 0
+              },
+              "streaks": {
+                "type": "number",
+                "minimum": 0
+              },
+              "normal_strength": {
+                "type": "number",
+                "minimum": 0
+              },
+              "source_px": {
+                "type": "integer",
+                "minimum": 16
+              }
+            }
+          }
+        }
+      }
+    },
+    "masonry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "course_height_m",
+        "quoin_m",
+        "joint_width_m",
+        "joint_depth_m"
+      ],
+      "properties": {
+        "course_height_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "quoin_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "joint_width_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "joint_depth_m": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "openings": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "width_m",
+          "height_m",
+          "kind"
+        ],
+        "properties": {
+          "width_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "height_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "sill_m": {
+            "type": "number",
+            "minimum": 0
+          },
+          "head": {
+            "enum": [
+              "flat",
+              "round",
+              "pointed"
+            ]
+          },
+          "surround_m": {
+            "type": "number",
+            "minimum": 0
+          },
+          "kind": {
+            "enum": [
+              "door",
+              "gate",
+              "window",
+              "slit"
+            ]
+          },
+          "shutters": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "profiles": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "height_m",
+          "thickness_m",
+          "material"
+        ],
+        "properties": {
+          "construction": {
+            "enum": [
+              "masonry",
+              "palisade"
+            ]
+          },
+          "height_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "thickness_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "parapet": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "height_m",
+              "thickness_m",
+              "merlon_width_m",
+              "crenel_width_m",
+              "crenel_height_m"
+            ],
+            "properties": {
+              "height_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "thickness_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "merlon_width_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "crenel_width_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "crenel_height_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "cap_m": {
+                "type": "number",
+                "minimum": 0
+              },
+              "machicolated": {
+                "type": "boolean"
+              }
+            }
+          },
+          "batter_m": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "base_course_m": {
+            "type": "number",
+            "minimum": 0
+          },
+          "corbels_m": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "material": {
+            "type": "string"
+          },
+          "trim": {
+            "type": "string"
+          },
+          "footing_m": {
+            "type": "number",
+            "minimum": 0
+          },
+          "palisade": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "post_diameter_m",
+              "spacing_m",
+              "point_m"
+            ],
+            "properties": {
+              "post_diameter_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "spacing_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "point_m": {
+                "type": "number",
+                "minimum": 0
+              },
+              "rails_m": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "rail_section_m": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "height_jitter_m": {
+                "type": "number",
+                "minimum": 0
+              },
+              "lean_jitter_deg": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          },
+          "putlogs_m": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "loops_every": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "wear_m": {
+            "type": "number",
+            "minimum": 0
+          },
+          "string_course_m": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "[height above ground, band height] of a dressed string course"
+          },
+          "walk_width_m": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Clear wall-walk width behind the parapet, excluding any inner rail (m)."
+          },
+          "inner_rail": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["height_m", "post_spacing_m", "material"],
+            "properties": {
+              "height_m": {"type": "number", "minimum": 0.5},
+              "post_spacing_m": {"type": "number", "minimum": 0.14},
+              "material": {"type": "string"}
+            }
+          },
+          "spouts_every_m": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Drain spouts through the parapet foot, one every this many metres (0 = none)."
+          },
+          "skyline_jitter_m": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Seeded height variation of merlon tops (m)."
+          },
+          "hoarding": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "projection_m": { "type": "number", "exclusiveMinimum": 0 },
+              "height_m": { "type": "number", "exclusiveMinimum": 0 },
+              "roof_height_m": { "type": "number", "minimum": 0 },
+              "bracket_spacing_m": { "type": "number", "exclusiveMinimum": 0 },
+              "material": { "type": "string" },
+              "roof_material": { "type": "string" }
+            }
+          },
+          "gallery": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "height_m": { "type": "number", "exclusiveMinimum": 0 },
+              "post_spacing_m": { "type": "number", "exclusiveMinimum": 0 },
+              "roof_height_m": { "type": "number", "minimum": 0 },
+              "material": { "type": "string" },
+              "roof_material": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "wards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "wall"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "wall": {
+            "type": "string"
+          },
+          "level_m": {
+            "type": "number"
+          },
+          "inside": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "walls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "profile",
+          "points_m",
+          "inside"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "string"
+          },
+          "closed": {
+            "type": "boolean"
+          },
+          "points_m": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 2
+          },
+          "inside": {
+            "enum": [
+              "left",
+              "right"
+            ]
+          },
+          "walk_m": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "stairs": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "access": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "ground_m": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "edge_ground_min_m": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "open_edges": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "hoarding_edges": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "Edge indices carrying cantilevered timber hoarding (requires profile.hoarding). When omitted, every edge inherits profile.hoarding; when present, only listed edges carry hoarding and all others keep open stone crenellations."
+          },
+          "gallery_edges": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "Edge indices carrying an inner covered timber wall-walk gallery (requires profile.gallery). When omitted, every edge inherits profile.gallery; when present, only listed edges carry the gallery."
+          }
+        }
+      }
+    },
+    "towers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "shape",
+          "radius_m",
+          "rise_m",
+          "roof",
+          "profile"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "shape": {
+            "enum": [
+              "round",
+              "square",
+              "d"
+            ]
+          },
+          "wall": {
+            "type": "string"
+          },
+          "at_vertex": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "at_edge": {
+            "type": "number",
+            "minimum": 0
+          },
+          "at_m": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "radius_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "projection_m": {
+            "type": "number"
+          },
+          "rise_m": {
+            "type": "number",
+            "minimum": 0
+          },
+          "roof": {"$ref": "#/$defs/roof"},
+          "profile": {
+            "type": "string"
+          },
+          "slits": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "ground_m": {
+            "type": "number"
+          },
+          "ward_door": {
+            "type": "boolean"
+          },
+          "hoarding": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "wall",
+          "at_edge",
+          "opening",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "wall": {
+            "type": "string"
+          },
+          "at_edge": {
+            "type": "number",
+            "minimum": 0
+          },
+          "opening": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "gatehouse",
+              "gateway",
+              "postern"
+            ]
+          },
+          "block_m": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "rise_m": {
+            "type": "number",
+            "minimum": 0
+          },
+          "flankers": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "shape",
+              "radius_m",
+              "projection_m",
+              "rise_m",
+              "roof"
+            ],
+            "properties": {
+              "shape": {
+                "enum": [
+                  "round",
+                  "square",
+                  "d"
+                ]
+              },
+              "radius_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "projection_m": {
+                "type": "number"
+              },
+              "rise_m": {
+                "type": "number",
+                "minimum": 0
+              },
+              "roof": {"$ref": "#/$defs/roof"}
+            }
+          },
+          "road": {
+            "type": "string"
+          },
+          "roof": {"$ref": "#/$defs/roof"},
+          "portcullis": {
+            "type": "boolean"
+          },
+          "flag": {"$ref": "#/$defs/roofFlag"},
+          "drawbridge_pit_m": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    },
+    "buildings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "role",
+          "ward",
+          "at_m",
+          "yaw_deg",
+          "footprint_m",
+          "height_m",
+          "roof"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ward": {
+            "type": "string"
+          },
+          "at_m": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "yaw_deg": {
+            "type": "number"
+          },
+          "footprint_m": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "height_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "roof": {"$ref": "#/$defs/roof"},
+          "parapet": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "height_m",
+              "thickness_m",
+              "merlon_width_m",
+              "crenel_width_m",
+              "crenel_height_m"
+            ],
+            "properties": {
+              "height_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "thickness_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "merlon_width_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "crenel_width_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "crenel_height_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "cap_m": {
+                "type": "number",
+                "minimum": 0
+              },
+              "machicolated": {
+                "type": "boolean"
+              }
+            }
+          },
+          "against": {
+            "type": "string"
+          },
+          "high_point": {
+            "type": "boolean"
+          },
+          "openings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "opening",
+                "face",
+                "count"
+              ],
+              "properties": {
+                "opening": {
+                  "type": "string"
+                },
+                "face": {
+                  "enum": [
+                    "front",
+                    "back",
+                    "left",
+                    "right"
+                  ]
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "storey": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "storey_m": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "shutters": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "buttress_spacing_m": {
+            "type": "number",
+            "minimum": 0
+          },
+          "material": {
+            "type": "string"
+          },
+          "ground_m": {
+            "type": "number"
+          },
+          "bartizans": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "stair_turret": {
+            "type": "boolean"
+          },
+          "chimneys": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "spire": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "height_m"
+            ],
+            "properties": {
+              "height_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "radius_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "belfry_height_m": {
+                "type": "number",
+                "minimum": 0
+              },
+              "offset_x_m": {
+                "type": "number"
+              },
+              "material": {
+                "type": "string"
+              }
+            }
+          },
+          "shape": {
+            "enum": [
+              "rect",
+              "round"
+            ]
+          },
+          "flag": {"$ref": "#/$defs/roofFlag"},
+          "gallery": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "face"
+            ],
+            "properties": {
+              "face": {
+                "enum": [
+                  "front",
+                  "back",
+                  "left",
+                  "right"
+                ]
+              },
+              "storey": { "type": "integer", "minimum": 0 },
+              "storey_m": { "type": "number", "exclusiveMinimum": 0 },
+              "depth_m": { "type": "number", "exclusiveMinimum": 0 },
+              "height_m": { "type": "number", "exclusiveMinimum": 0 },
+              "post_spacing_m": { "type": "number", "exclusiveMinimum": 0 },
+              "balustrade_m": { "type": "number", "minimum": 0 },
+              "roof_height_m": { "type": "number", "minimum": 0 },
+              "material": { "type": "string" },
+              "roof_material": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "roads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "points_m",
+          "width_m"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "points_m": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 2
+          },
+          "width_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "max_grade_deg": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "profile_m": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "max_run_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "corner_deg": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "tower_line_share": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_gap_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_embed_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "texel_spread": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_float_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "fortress": {
+          "type": "boolean"
+        },
+        "silhouette": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cameras": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "min_tiers": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_front_wall_height_share": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "min_behind_visible_share": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "max_flat_skyline_share": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "min_skyline_std": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max_single_wall_area_share": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "keep_off_centre": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "resolved": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "world",
+        "sampler"
+      ],
+      "properties": {
+        "world": {
+          "type": "string"
+        },
+        "sampler": {
+          "type": "string"
+        }
+      }
+    },
+    "windmills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "at_m",
+          "facing_deg",
+          "radius_m",
+          "height_m",
+          "cap",
+          "sails"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "at_m": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "facing_deg": {
+            "type": "number"
+          },
+          "radius_m": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "height_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "cap": {"$ref": "#/$defs/roof"},
+          "sails": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "count",
+              "length_m",
+              "width_m",
+              "bars",
+              "angle_deg"
+            ],
+            "properties": {
+              "count": {
+                "type": "integer",
+                "minimum": 2
+              },
+              "length_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "width_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "bars": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "angle_deg": {
+                "type": "number"
+              },
+              "material": {
+                "type": "string"
+              }
+            }
+          },
+          "material": {
+            "type": "string"
+          },
+          "ground_m": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "ditches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "points_m",
+          "width_m",
+          "depth_m"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "points_m": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 2
+          },
+          "width_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "depth_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
+    "anchors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "usable_size_m"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "on": {
+            "type": "string",
+            "minLength": 1
+          },
+          "local_offset_m": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "position_m": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "up": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "yaw_deg": {
+            "type": "number"
+          },
+          "usable_size_m": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "min_usable_size_m": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "surface": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "kit_map": {
+      "type": "string"
+    },
+    "template": {
+      "description": "What the plan is modelled on: template castles, sources, reasons."
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": "agf-test/0.1",
+  "kind": "suite",
+  "suite_id": "TS-CPU-REPLAY",
+  "execution": {
+    "mode": "cpu_replay",
+    "profile": "2d",
+    "render_profile": "reference_v1",
+    "execution_path": "reference",
+    "viewport": {
+      "width": 640,
+      "height": 480,
+      "scale_factor": 1
+    },
+    "seed": 42,
+    "tick_hz": 60
+  },
+  "requires": [
+    "cpu_core"
+  ],
+  "cases": [
+    {
+      "id": "TC-REPLAY-01",
+      "required": true,
+      "fixture": {
+        "id": "fx.replay",
+        "path": "examples/tests/fixtures/fx.replay.json",
+        "sha256": "sha256:9c30291e5f26f4febdae7bd39b72f835277515e6b93e8797717f1477427d91c5"
+      },
+      "requires": [],
+      "purpose": "确定性协议回放，GPU能力不参与。",
+      "automation": "automatic",
+      "steps": [
+        {
+          "op": "load_trace",
+          "path": "examples/happy-path.trace.jsonl"
+        },
+        {
+          "op": "await",
+          "barrier": {
+            "kind": "stream_seq",
+            "at_least": 7
+          },
+          "deadline_ms": 10000
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/semantic/revision",
+            "expected": 2
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/semantic/entities_by_object/door-study/state",
+            "expected": "open"
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/semantic/ready",
+            "expected": true
+          }
+        },
+        {
+          "op": "shell",
+          "command": "echo fake success"
+        }
+      ]
+    }
+  ]
+}

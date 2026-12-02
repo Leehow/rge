@@ -1,0 +1,365 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rge:project-assets:0.2",
+  "title": "rge-project-assets/0.2: per-project hash-locked asset and pack lockfile (ADR-023, docs/05, docs/12)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "assets"],
+  "$defs": {
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "Role": {
+      "type": "string",
+      "pattern": "^[a-z_]+:[A-Za-z0-9_-]+$"
+    },
+    "PackRefKey": {
+      "type": "string",
+      "pattern": "^pack:[A-Za-z0-9._-]+@[A-Za-z0-9._+-]+$"
+    },
+    "Vec3": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "Frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "translation": { "$ref": "#/$defs/Vec3" },
+        "rotation_deg": {
+          "$ref": "#/$defs/Vec3",
+          "description": "XYZ Euler degrees."
+        },
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 1.0
+        }
+      }
+    },
+    "SocketDesc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bone"],
+      "properties": {
+        "bone": { "type": "string", "minLength": 1 },
+        "translation": { "$ref": "#/$defs/Vec3" },
+        "rotation_deg": {
+          "$ref": "#/$defs/Vec3",
+          "description": "XYZ Euler degrees."
+        },
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 1.0
+        }
+      }
+    },
+    "Anchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "position"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "position": { "$ref": "#/$defs/Vec3" },
+        "normal": { "$ref": "#/$defs/Vec3" }
+      }
+    },
+    "InputFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "sha256", "bytes"],
+      "properties": {
+        "from": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Download URL or local path from which the importer fetched the input file."
+        },
+        "sha256": { "$ref": "#/$defs/Sha256" },
+        "bytes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "ImportInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entry", "files"],
+      "properties": {
+        "entry": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Entry glTF/GLB file, relative to the staged input."
+        },
+        "files": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/InputFile" }
+        },
+        "alpha": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "minLength": 1 },
+          "description": "Cut-out base-colour texture -> separate opacity mask (both input-relative)."
+        }
+      }
+    },
+    "ModelFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256", "bytes"],
+      "properties": {
+        "sha256": { "$ref": "#/$defs/Sha256" },
+        "bytes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "LodLevel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["node", "triangles"],
+      "properties": {
+        "node": { "type": "string", "minLength": 1 },
+        "triangles": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "StoredImpostor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "albedo",
+        "normal_depth",
+        "frames",
+        "frame_px",
+        "bake_version",
+        "center",
+        "radius"
+      ],
+      "properties": {
+        "albedo": { "type": "string", "minLength": 1 },
+        "normal_depth": { "type": "string", "minLength": 1 },
+        "frames": { "type": "integer", "minimum": 2 },
+        "frame_px": { "type": "integer", "minimum": 16 },
+        "bake_version": { "type": "integer", "minimum": 0 },
+        "center": { "$ref": "#/$defs/Vec3" },
+        "radius": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "LodVariant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "lods"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "lods": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/LodLevel" }
+        },
+        "impostor": {
+          "oneOf": [
+            { "$ref": "#/$defs/StoredImpostor" },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "WeatherMasks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["carrier"],
+      "properties": {
+        "carrier": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Vertex attribute carrying weathering masks (`COLOR_0` in agf-weather-masks/0.1)."
+        },
+        "height_ref_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 2.5
+        }
+      }
+    },
+    "ModelEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "source_url", "license", "author", "gltf", "files"],
+      "properties": {
+        "source": { "type": "string", "minLength": 1 },
+        "source_url": { "type": "string" },
+        "license": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "author": { "type": "string" },
+        "name": { "type": "string" },
+        "dimensions_m": {
+          "type": "array",
+          "items": { "type": "number" }
+        },
+        "polycount": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "resolution": { "type": "string" },
+        "gltf": { "type": "string", "minLength": 1 },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "extensions_used": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "alpha_mask": {
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "generated_from": {},
+        "max_texture_px": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "sockets": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/SocketDesc" }
+        },
+        "grip": {
+          "oneOf": [
+            { "$ref": "#/$defs/Frame" },
+            { "type": "null" }
+          ]
+        },
+        "anchors": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Anchor" }
+        },
+        "files": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/ModelFile" }
+        },
+        "roles": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Role" }
+        },
+        "variants": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/LodVariant" }
+        },
+        "wind": {
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "weather_masks": {
+          "oneOf": [
+            { "$ref": "#/$defs/WeatherMasks" },
+            { "type": "null" }
+          ]
+        },
+        "weather_protect": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "processed": {}
+      }
+    },
+    "LockedAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "license",
+        "source",
+        "imported",
+        "input",
+        "processing",
+        "library"
+      ],
+      "properties": {
+        "role": { "$ref": "#/$defs/Role" },
+        "also_roles": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Role" }
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Licence id declared by the importer (never inferred)."
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Source page declared by the importer."
+        },
+        "author": { "type": "string" },
+        "imported": {
+          "type": "string",
+          "minLength": 1,
+          "description": "UTC timestamp when the asset was imported."
+        },
+        "input": { "$ref": "#/$defs/ImportInput" },
+        "processing": {
+          "description": "Tool, version and settings that produced the processed files."
+        },
+        "validation": {
+          "description": "Validation results against the role requirements at import time."
+        },
+        "library": { "$ref": "#/$defs/ModelEntry" },
+        "generated_from": {
+          "description": "Generator provenance for generated assets (`generator`, model, prompt, seed, terms)."
+        }
+      }
+    },
+    "PackRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "path", "pack_sha256", "bytes"],
+      "properties": {
+        "from": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Source of the pack (asset-root-relative path, URL, or legacy local path)."
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Installed directory relative to the asset root, or an exact machine-local path."
+        },
+        "pack_sha256": {
+          "$ref": "#/$defs/Sha256",
+          "description": "SHA-256 of the pack's `pack.json` at install time."
+        },
+        "bytes": { "type": "integer", "minimum": 0 }
+      }
+    }
+  },
+  "properties": {
+    "schema": { "const": "rge-project-assets/0.2" },
+    "asset_dir": {
+      "type": "string",
+      "minLength": 1,
+      "default": ".assets",
+      "description": "Project-relative directory holding installed files (overridden by `AGF_PROJECT_ASSETS`)."
+    },
+    "note": { "type": "string" },
+    "assets": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/LockedAsset" },
+      "description": "Project-owned imported assets, keyed by asset id."
+    },
+    "packs": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/PackRefKey" },
+      "additionalProperties": { "$ref": "#/$defs/PackRef" },
+      "description": "Explicitly installed packs (`agf pack add`), keyed by `pack:<id>@<version>`."
+    },
+    "sets": {
+      "type": "object",
+      "additionalProperties": {},
+      "description": "Provenance of fetched file sets (e.g. textures and HDRIs), keyed by source and id."
+    },
+    "tool_runs": {
+      "type": "object",
+      "additionalProperties": { "type": "object" },
+      "description": "Recorded tool-run provenance entries (e.g. `agf blender --project`)."
+    }
+  }
+}

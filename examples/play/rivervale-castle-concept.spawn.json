@@ -1,0 +1,10 @@
+{
+ "_note": "P-9b handoff to P-13: player spawn on the castle road at the concept viewpoint (hero_castle camera eye 58.5, 56; the road runs at x ~60 here), facing the castle keep at (38, -16). Merge into the play file's hero block (HeroDesc: spawn [x, z], height from the ground; yaw_deg). yaw_deg assumes the kit convention used by the world builder: local +Z faces (sin yaw, cos yaw); P-13 confirms against its controller.",
+ "world": "examples/worlds/rivervale.world.json",
+ "camera": "hero_castle",
+ "hero": {
+  "spawn": [60.0, 57.0],
+  "yaw_deg": -163.2
+ },
+ "look_at_m": [38.0, -16.0]
+}

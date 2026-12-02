@@ -1,0 +1,132 @@
+{
+  "frame_s": 4.0,
+  "shots": {
+    "off": {
+      "job": "20261126-235923-2112-fx-smoke-c1-c35c2c",
+      "host": "amax",
+      "backend": "vulkan",
+      "gpu": 1,
+      "gpu_uuid": "GPU-33941e64-0e3e-4c36-15c1-c9c4b2b87463",
+      "exit": 0,
+      "run_seconds": 30,
+      "total_seconds": 88,
+      "module_library": {
+        "manifest_sha256": "93f26fa0ec7b9c016dc4491eb93afc5c2ad176d2a20cc8f39087f8b5604ad0f6",
+        "path": "target/showcase-kit/library"
+      },
+      "world_input": {
+        "path": "examples/worlds/smoke-chimney-close.world.json",
+        "sha256": "d352e65a6bcaa42fc915c93244aa7ee27117a78ce4f71fddb4ce1eb9c050599e"
+      },
+      "world_assets_fallback": [],
+      "source": {
+        "commit": "829a46234e4c67f6d665a8df1be63b7dafa8a754",
+        "dirty": true,
+        "tree": "5185333213c5972a1e9e170516670efbace68f6f"
+      },
+      "eye": [
+        20.0,
+        50.0,
+        12.0
+      ],
+      "target": [
+        33.29999923706055,
+        41.29999923706055,
+        -4.800000190734863
+      ],
+      "fov_y_rad": 0.767944872379303,
+      "light": {
+        "atmosphere": null,
+        "hdri": null,
+        "key_azimuth_deg": 60.0,
+        "rig": null,
+        "sun_azimuth_deg": 81.6,
+        "sun_cct_k": 5171.0,
+        "sun_color": [
+          1.1878570318222046,
+          0.9646737575531006,
+          0.7967721819877625
+        ],
+        "sun_elevation_deg": 35.0,
+        "sun_illuminance": 48000.0
+      },
+      "exposure_bias_ev": -1.2999999523162842
+    },
+    "on": {
+      "job": "20261127-000122-30241-fx-smoke-c1-c35c2c",
+      "host": "amax",
+      "backend": "vulkan",
+      "gpu": 0,
+      "gpu_uuid": "GPU-ab46d8c9-81e2-d3c8-d250-4db008ebb98d",
+      "exit": 0,
+      "run_seconds": 28,
+      "total_seconds": 130,
+      "module_library": {
+        "manifest_sha256": "93f26fa0ec7b9c016dc4491eb93afc5c2ad176d2a20cc8f39087f8b5604ad0f6",
+        "path": "target/showcase-kit/library"
+      },
+      "world_input": {
+        "path": "examples/worlds/smoke-chimney-close-on.world.json",
+        "sha256": "389cea9a10e93d43e17b7b1eed656b96db88a0297c0e592dbad3d2d393fd53d2"
+      },
+      "world_assets_fallback": [],
+      "source": {
+        "commit": "829a46234e4c67f6d665a8df1be63b7dafa8a754",
+        "dirty": true,
+        "tree": "5185333213c5972a1e9e170516670efbace68f6f"
+      },
+      "eye": [
+        20.0,
+        50.0,
+        12.0
+      ],
+      "target": [
+        33.29999923706055,
+        41.29999923706055,
+        -4.800000190734863
+      ],
+      "fov_y_rad": 0.767944872379303,
+      "light": {
+        "atmosphere": null,
+        "hdri": null,
+        "key_azimuth_deg": 60.0,
+        "rig": null,
+        "sun_azimuth_deg": 81.6,
+        "sun_cct_k": 5171.0,
+        "sun_color": [
+          1.1878570318222046,
+          0.9646737575531006,
+          0.7967721819877625
+        ],
+        "sun_elevation_deg": 35.0,
+        "sun_illuminance": 48000.0
+      },
+      "exposure_bias_ev": -1.2999999523162842
+    }
+  },
+  "rgb_diff": {
+    "size_px": [
+      854,
+      480
+    ],
+    "total_pixels": 409920,
+    "changed_pixels": 23509,
+    "ge_8": 17703,
+    "ge_16": 15643,
+    "max_abs": 97,
+    "mean_abs": 1.4662511384335155,
+    "bbox_xyxy_exclusive": [
+      370,
+      71,
+      645,
+      275
+    ]
+  },
+  "sha256": {
+    "comparison.jpg": "edaa93ac6f509ddba2b7c1b8936fdd77b15b80bc1d3705012530916bf2ee20cf",
+    "smoke-off.jpg": "44460d5800c886a5d4c70508bdc0855672920b422d7c9f8565f5f7d83ca3e3b7",
+    "smoke-off.png": "81da6123134f5314ebf60d2ef3872c59b96293f7404ecfb209a00fc35b561c43",
+    "smoke-on.jpg": "249163c178d5c3031b594f3410d1b7dd3c9ed7802a49d95d4c8c439ec031a74b",
+    "smoke-on.png": "3e982a1f6b65961d0cc3b8c8a7ee9cbef058c20d7c57e601d246335c74904405"
+  }
+}

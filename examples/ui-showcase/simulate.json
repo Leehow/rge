@@ -1,0 +1,14 @@
+[
+  { "op": "hover", "id": "btn_sword" },
+  { "op": "wait_ms", "ms": 200 },
+  { "op": "capture", "name": "01_hud_hover" },
+  { "op": "click", "id": "btn_system" },
+  { "op": "wait_ms", "ms": 100 },
+  { "op": "capture", "name": "02_pause_parchment_modal" },
+  { "op": "click", "id": "btn_resume" },
+  { "op": "click", "id": "btn_drawer" },
+  { "op": "type", "id": "free_input", "text": "我沿着石柱阴影悄悄接近侧门" },
+  { "op": "wait_ms", "ms": 100 },
+  { "op": "capture", "name": "03_narrative_chinese_input" },
+  { "op": "submit", "id": "free_input" }
+]

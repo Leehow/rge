@@ -1,0 +1,171 @@
+{
+  "schema": "agf-world/0.1",
+  "id": "snow-monastery",
+  "terrain": {
+    "size_m": 4000,
+    "resolution": 2049,
+    "seed": 20261124,
+    "base_height_m": 1800,
+    "noise": [
+      { "kind": "fbm", "frequency_per_km": 0.3, "amplitude_m": 220, "octaves": 6 },
+      { "kind": "ridged", "frequency_per_km": 0.5, "amplitude_m": 380, "octaves": 6, "gain": 0.4 },
+      { "kind": "fbm", "frequency_per_km": 9, "amplitude_m": 4, "octaves": 3 }
+    ],
+    "erosion": { "droplets": 400000, "inertia": 0.05, "capacity": 4, "deposition": 0.3, "erosion": 0.3, "evaporation": 0.01, "radius": 3 },
+    "water_level_m": 1700,
+    "far_ring": {
+      "size_m": 24000,
+      "resolution": 1025,
+      "mountains": [
+        { "kind": "ridged", "frequency_per_km": 0.3, "amplitude_m": 2200, "octaves": 7, "gain": 0.5 },
+        { "kind": "fbm", "frequency_per_km": 0.7, "amplitude_m": 400, "octaves": 5 }
+      ],
+      "mountain_rise_m": [3000, 9000]
+    }
+  },
+  "layers": [
+    { "id": "meadow", "role": "terrain:grass", "rules": { "height_m": [1500, 2050], "slope_deg": [0, 22], "blend_m": 40 } },
+    { "id": "scree", "role": "terrain:gravel", "rules": { "slope_deg": [22, 45], "noise": { "frequency_per_km": 14, "threshold": 0.1 }, "blend_m": 12 } },
+    { "id": "cliff", "role": "terrain:rock", "rules": { "slope_deg": [38, 90], "blend_m": 8 } },
+    { "id": "snow", "role": "terrain:snow", "rules": { "height_m": [2250, 4000], "slope_deg": [0, 48], "blend_m": 60 } }
+  ],
+  "scatter": [
+    {
+      "id": "boulders",
+      "tags": ["boulder", "rubble"],
+      "density_per_ha": 3,
+      "on_layers": ["scree", "meadow"],
+      "constraints": { "slope_deg": [0, 55], "min_distance_m": 5 },
+      "scale": [0.5, 2.5],
+      "lod_distances_m": [80, 300]
+    }
+  ],
+  "roads": [
+    {
+      "id": "pilgrim-path",
+      "points": [[-1700, -1200], [-900, -700], [-200, -250], [350, 120], [700, 520], [900, 900]],
+      "width_m": 4
+    }
+  ],
+  "settlements": [
+    {
+      "id": "monastery",
+      "along_road": "pilgrim-path",
+      "count": 9,
+      "spacing_m": 28,
+      "assets": ["monastery-hall", "monastery-tower", "prayer-house"],
+      "clear_scatter": [],
+      "center_m": [700, 520],
+      "setback_m": 5,
+      "seed": 41
+    }
+  ],
+  "buildings": [
+    { "id": "monastery-hall", "kit": "monastery", "form": { "footprint_m": [12, 7.5], "floors": 2, "storey_height_m": 3.4 }, "style": { "sag_m": 0.06, "moss": 0.25, "seed": 7 } },
+    { "id": "monastery-tower", "kit": "monastery", "form": { "footprint_m": [5, 5], "floors": 4, "storey_height_m": 3.2, "roof": "pyramid", "roof_pitch_deg": 42, "eave_overhang_m": 0.7 }, "style": { "moss": 0.2, "seed": 19 } },
+    { "id": "prayer-house", "kit": "monastery", "form": { "footprint_m": [5.6, 4.4], "floors": 1, "storey_height_m": 3.0, "roof_pitch_deg": 34 }, "style": { "sag_m": 0.08, "moss": 0.3, "seed": 31 } }
+  ],
+  "trees": {
+    "species": {
+      "alpine-pine": {
+        "preset": "pine",
+        "height_m": 14.5,
+        "crown_base": 0.14,
+        "crown_radius": 0.21,
+        "crown_irregularity": 0.24,
+        "gravitropism": -0.42,
+        "whorl_branches": [6, 9],
+        "whorl_spacing": 0.046,
+        "branch_angle_deg": -16.0,
+        "foliage": {
+          "cluster_m": 0.72,
+          "palette": [
+            { "color": [0.26, 0.38, 0.32], "weight": 2.5 },
+            { "color": [0.20, 0.31, 0.28], "weight": 1.5 },
+            { "color": [0.34, 0.44, 0.38], "weight": 1.0 }
+          ],
+          "hue_jitter": 0.24,
+          "lod1_ratio": 4.5
+        }
+      },
+      "timberline-pine": {
+        "preset": "pine",
+        "height_m": 7.5,
+        "crown_base": 0.12,
+        "crown_radius": 0.29,
+        "crown_irregularity": 0.42,
+        "gravitropism": -0.28,
+        "phototropism": 0.22,
+        "trunk_wander": 0.28,
+        "trunk_radius_m": 0.20,
+        "whorl_branches": [4, 7],
+        "whorl_spacing": 0.06,
+        "branch_angle_deg": -12.0,
+        "foliage": {
+          "cluster_m": 0.64,
+          "palette": [
+            { "color": [0.24, 0.35, 0.30], "weight": 2.0 },
+            { "color": [0.30, 0.40, 0.33], "weight": 1.5 },
+            { "color": [0.38, 0.46, 0.38], "weight": 1.0 }
+          ],
+          "hue_jitter": 0.28,
+          "lod1_ratio": 4.5
+        }
+      }
+    },
+    "variants": 3,
+    "lod": { "distances_m": [30, 70, 120], "cull_m": 2500, "impostor": { "frames": 8, "frame_px": 128, "fade_m": 12 } }
+  },
+  "sky": { "preset": "alpine-clear" },
+  "atmosphere": { "aerial_perspective": { "enabled": true, "rayleigh_scale": 2.0, "mie_per_km": 0.03, "mie_scale_height_m": 1500, "start_m": 100 } },
+  "gi": {"enabled": false},
+  "weathering": {
+    "grime": {"strength": 0.42, "height_m": 1.1, "color": [0.56, 0.51, 0.44], "desaturate": 0.3, "cavity": 0.85, "occlusion": 0.6, "noise_scale_m": 1.2, "noise": 0.85, "receivers": ["models"]},
+    "moss": {"strength": 0.6, "max_slope_deg": 45, "color": [0.075, 0.105, 0.035], "roughness": 0.92, "noise_scale_m": 0.7, "coverage": 0.32, "receivers": ["models"]},
+    "wetness": {"amount": 0.0, "puddle_coverage": 0.1, "puddle_scale_m": 3.5, "puddle_max_slope_deg": 3, "puddle_receivers": ["terrain"]},
+    "parallax": {"scale_m": 0.045, "fade_m": [10.0, 24.0], "steps": 6}
+  },
+  "decals": {
+    "rules": [
+      {"id": "wall-damp", "anchor": "building_wall", "atlas": ["damp_rise"], "size_m": [2.8, 1.9, 2.8], "offset_m": -0.7, "step_m": 2.2, "scale": [0.85, 1.2], "lift_m": 0.0, "blend": "multiply", "opacity": [0.48, 0.7], "tint": [2.8, 2.6, 2.3], "tint_jitter": 0.1, "distance_fade_m": [22.0, 38.0], "edge_fade": 0.24, "roughness_weight": 0.0, "normal_weight": 0.0, "wetness": 0.3},
+      {"id": "wall-stains", "anchor": "building_wall", "atlas": ["damp_band", "damp_green"], "size_m": [2.6, 1.8, 2.8], "offset_m": -0.7, "density_per_100m2": 24, "min_spacing_m": 2.2, "lift_m": 0.3, "blend": "multiply", "opacity": [0.65, 0.85], "tint": [2.2, 2.0, 1.8], "tint_jitter": 0.12, "distance_fade_m": [20.0, 36.0], "edge_fade": 0.22, "normal_weight": 0.3, "wetness": 0.2},
+      {"id": "eave-drips", "anchor": "under_eave", "atlas": ["drip_a", "drip_b"], "size_m": [2.0, 2.4, 2.8], "offset_m": -0.7, "density_per_100m2": 52, "mount_height_m": 4.4, "scale": [0.8, 1.15], "blend": "multiply", "opacity": [0.78, 0.95], "tint": [1.8, 1.55, 1.3], "tint_jitter": 0.12, "min_spacing_m": 1.5, "distance_fade_m": [24.0, 42.0], "edge_fade": 0.18, "normal_weight": 0.25, "wetness": 0.18},
+      {"id": "cottage-eave-drips", "anchor": "under_eave", "atlas": ["drip_a", "drip_b"], "size_m": [2.0, 2.0, 2.8], "offset_m": -0.7, "density_per_100m2": 42, "mount_height_m": 3.0, "scale": [0.8, 1.15], "blend": "multiply", "opacity": [0.72, 0.9], "tint": [1.9, 1.65, 1.35], "tint_jitter": 0.12, "min_spacing_m": 1.6, "distance_fade_m": [24.0, 42.0], "edge_fade": 0.18, "normal_weight": 0.22, "wetness": 0.16},
+      {"id": "door-wear", "anchor": "building_door", "atlas": ["wear"], "size_m": [2.0, 1.6, 1.0], "step_m": 1.6, "offset_m": 0.55, "opacity": [0.5, 0.72], "tint": [0.92, 0.86, 0.78], "distance_fade_m": [18.0, 32.0], "edge_fade": 0.3, "receivers": ["terrain"]},
+      {"id": "road-mud", "anchor": "road_edge", "atlas": ["mud"], "size_m": [2.4, 1.5, 1.0], "density_per_100m2": 24, "min_spacing_m": 1.6, "scale": [0.7, 1.3], "offset_m": -0.35, "yaw_jitter_deg": 12, "opacity": [0.55, 0.82], "tint": [0.55, 0.46, 0.36], "tint_jitter": 0.15, "distance_fade_m": [20.0, 36.0], "edge_fade": 0.28, "wetness": 0.42, "receivers": ["terrain"]}
+    ]
+  },
+  "cameras": [
+    { "name": "valley-wide", "eye": [-1100, null, -1000], "target": [800, 2350, 900], "fov_deg": 55, "time_of_day": 16.5, "eye_height_m": 40, "hero": true },
+    { "name": "path-walk", "eye": [-600, null, -500], "target": [0, 2147, -50], "fov_deg": 60, "time_of_day": 9.5 },
+    { "name": "monastery-close", "eye": [550, null, 250], "target": [700, 1980, 520], "fov_deg": 50, "time_of_day": 17.5 },
+    { "name": "monastery-kit", "eye": [628, null, 455], "target": [705, 1985, 525], "fov_deg": 42, "time_of_day": 15.5, "eye_height_m": 9 }
+  ],
+  "forest": {
+    "biomes": [
+      {
+        "id": "subalpine-pine",
+        "species": { "alpine-pine": 1.0 },
+        "edge_species": { "timberline-pine": 1.0 },
+        "height_m": [1705, 2120],
+        "height_blend_m": 50,
+        "slope_deg": [36, 48],
+        "spacing_m": 4.5,
+        "scale": [0.7, 1.4]
+      },
+      {
+        "id": "timberline",
+        "species": { "timberline-pine": 1.0 },
+        "height_m": [2060, 2250],
+        "height_blend_m": 40,
+        "slope_deg": [38, 50],
+        "density": 0.7,
+        "spacing_m": 10,
+        "scale": [0.65, 1.15]
+      }
+    ],
+    "coverage": { "frequency_per_km": 1.4, "threshold": 0.28 },
+    "exclude": { "roads_m": 6, "fields_m": 20, "water_m": 8, "meadow_m": 30 },
+    "tiers": { "near_m": 120, "impostor_m": 700, "fade_m": 200 }
+  }
+}

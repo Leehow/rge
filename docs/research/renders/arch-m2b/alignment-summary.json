@@ -1,0 +1,120 @@
+{
+  "backend": "dx12",
+  "castle_demo_real_cli_3600_ticks": {
+    "active_camera_matches_exact": true,
+    "chase_camera_note": "dragon_chase evaluates t+/-0.25s and +/-1.5s occlusion along the curved climb spline; live script override extrapolates linearly from instantaneous velocity, while dragon_orbit, road_lookup, and all 12 static cameras match to 0.000000 m.",
+    "dragon_centre_err_m": 0.0,
+    "dragon_model_matrix_max_err": 0.0,
+    "dragon_pos_err_m": 0.0,
+    "dragon_position_json": [
+      205.7037353515625,
+      392.34906005859375,
+      -228.41220092773438
+    ],
+    "dragon_position_script": [
+      205.7037353515625,
+      392.34906005859375,
+      -228.41220092773438
+    ],
+    "hero_matches_exact": true,
+    "json_dragon_source": "routine",
+    "json_dragon_state": "flap",
+    "play_file": "examples/play/castle-demo.play.json",
+    "script_dragon_source": "script",
+    "script_dragon_state": "flap",
+    "script_file": "examples/scripts/castle_dragon_routine.luau",
+    "script_module_state": {
+      "active_segment": 3,
+      "active_state": "flap",
+      "actor_id": "dragon",
+      "last_time_s": 30.000001907348633,
+      "period_s": 94,
+      "reload_count": 0,
+      "routine_handle": "routine_1",
+      "transitions": 2
+    },
+    "tick": 3600,
+    "world": "castle-demo",
+    "world_camera_diffs": {
+      "castle_high": {
+        "eye_err_m": 0.0,
+        "target_err_m": 0.0
+      },
+      "castle_lake": {
+        "eye_err_m": 0.0,
+        "target_err_m": 0.0
+      },
+      "castle_road": {
+        "eye_err_m": 0.0,
+        "target_err_m": 0.0
+      },
+      "cloud_top": {
+        "eye_err_m": 0.0,
+        "target_err_m": 0.0
+      },
+      "dragon_chase": {
+        "eye_err_m": 7.052894677501685,
+        "target_err_m": 0.9158847177458718
+      },
+      "dragon_orbit": {
+        "eye_err_m": 0.0,
+        "target_err_m": 0.0
+      },
+      "hero_alley": {
+        "eye_err_m": 0.0,
+        "target_err_m": 0.0
+      },
+      "hero_castle": {
+        "eye_err_m": 0.0,
+        "target_err_m": 0.0
+      },
+      "hero_lakeside": {
+        "eye_err_m": 0.0,
+        "target_err_m": 0.0
+      },
+      "lakeside_high": {
+        "eye_err_m": 0.0,
+        "target_err_m": 0.0
+      },
+      "overview_day": {
+        "eye_err_m": 0.0,
+        "target_err_m": 0.0
+      },
+      "overview_golden": {
+        "eye_err_m": 0.0,
+        "target_err_m": 0.0
+      },
+      "road_lookup": {
+        "eye_err_m": 0.0,
+        "target_err_m": 0.0
+      },
+      "village_high": {
+        "eye_err_m": 0.0,
+        "target_err_m": 0.0
+      },
+      "windmill_lane": {
+        "eye_err_m": 0.0,
+        "target_err_m": 0.0
+      }
+    },
+    "world_t": 30.000001907348633
+  },
+  "gpu_used": false,
+  "host": "leehowpc",
+  "jobs": {
+    "agf_cli_default": "20261126-100033-86994-arch-m2b-aaaca9",
+    "agf_cli_release_script_alignment": "20261126-100259-95422-arch-m2b-aaaca9",
+    "unit_and_integration": "20261126-095455-67447-arch-m2b-aaaca9"
+  },
+  "schema": "arch-m2b-cpu-alignment/0.1",
+  "synthetic_2820_frame_full_loop": {
+    "duration_s": 94.0,
+    "frames": 2820,
+    "json_routine_stripped_on_script_session": true,
+    "max_centre_err_m": 4e-06,
+    "max_dragon_orbit_eye_err_m": 0.0,
+    "max_model_matrix_err": 2e-06,
+    "max_pos_err_m": 0.0,
+    "sim_tick_hz": 120.0
+  }
+}

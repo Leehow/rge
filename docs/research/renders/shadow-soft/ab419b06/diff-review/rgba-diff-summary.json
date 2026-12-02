@@ -1,0 +1,756 @@
+{
+  "008": {
+    "concept_castle": {
+      "changed": 7283,
+      "rgb_changed": 7283,
+      "alpha_changed": 0,
+      "max_abs": 86,
+      "mean_rgb_abs": 1.0704459635416668,
+      "brighter": 7283,
+      "darker": 0,
+      "same_luma_rgb_changed": 0,
+      "pixels_with_any_rgb_decrease": 0,
+      "max_rgb_decrease": 0,
+      "peak_ge_5": 7018,
+      "peak_ge_16": 6843,
+      "bbox_xyxy_exclusive": [
+        299,
+        423,
+        640,
+        480
+      ],
+      "darker_samples": [],
+      "samples_at_max_abs": [
+        {
+          "xy": [
+            488,
+            468
+          ],
+          "before_rgba": [
+            58,
+            48,
+            46,
+            255
+          ],
+          "after_rgba": [
+            144,
+            118,
+            97,
+            255
+          ]
+        }
+      ],
+      "peak_ge_5_components_8_connected": {
+        "total": 4,
+        "top": [
+          {
+            "pixels": 6993,
+            "bbox_xyxy_exclusive": [
+              421,
+              425,
+              640,
+              480
+            ]
+          },
+          {
+            "pixels": 17,
+            "bbox_xyxy_exclusive": [
+              321,
+              472,
+              328,
+              477
+            ]
+          },
+          {
+            "pixels": 7,
+            "bbox_xyxy_exclusive": [
+              397,
+              478,
+              401,
+              480
+            ]
+          },
+          {
+            "pixels": 1,
+            "bbox_xyxy_exclusive": [
+              319,
+              477,
+              320,
+              478
+            ]
+          }
+        ]
+      },
+      "peak_ge_16_components_8_connected": {
+        "total": 2,
+        "top": [
+          {
+            "pixels": 6838,
+            "bbox_xyxy_exclusive": [
+              422,
+              425,
+              640,
+              480
+            ]
+          },
+          {
+            "pixels": 5,
+            "bbox_xyxy_exclusive": [
+              398,
+              478,
+              401,
+              480
+            ]
+          }
+        ]
+      },
+      "sheet": "008-concept_castle-heatmap.jpg",
+      "regions": {
+        "foreground-slope": {
+          "changed": 7283,
+          "rgb_changed": 7283,
+          "alpha_changed": 0,
+          "max_abs": 86,
+          "mean_rgb_abs": 12.086187885915907,
+          "brighter": 7283,
+          "darker": 0,
+          "same_luma_rgb_changed": 0,
+          "pixels_with_any_rgb_decrease": 0,
+          "max_rgb_decrease": 0,
+          "peak_ge_5": 7018,
+          "peak_ge_16": 6843,
+          "xyxy_exclusive": [
+            282,
+            404,
+            640,
+            480
+          ],
+          "sheet": "008-concept_castle-foreground-slope.jpg"
+        }
+      }
+    },
+    "road_approach": {
+      "changed": 81463,
+      "rgb_changed": 81463,
+      "alpha_changed": 0,
+      "max_abs": 117,
+      "mean_rgb_abs": 13.145450303819445,
+      "brighter": 81461,
+      "darker": 2,
+      "same_luma_rgb_changed": 0,
+      "pixels_with_any_rgb_decrease": 255,
+      "max_rgb_decrease": 2,
+      "peak_ge_5": 78572,
+      "peak_ge_16": 73762,
+      "bbox_xyxy_exclusive": [
+        119,
+        125,
+        640,
+        480
+      ],
+      "darker_samples": [
+        {
+          "xy": [
+            175,
+            431
+          ],
+          "before_rgba": [
+            23,
+            30,
+            12,
+            255
+          ],
+          "after_rgba": [
+            23,
+            30,
+            11,
+            255
+          ]
+        },
+        {
+          "xy": [
+            307,
+            441
+          ],
+          "before_rgba": [
+            13,
+            31,
+            1,
+            255
+          ],
+          "after_rgba": [
+            13,
+            31,
+            0,
+            255
+          ]
+        }
+      ],
+      "samples_at_max_abs": [
+        {
+          "xy": [
+            381,
+            449
+          ],
+          "before_rgba": [
+            44,
+            24,
+            7,
+            255
+          ],
+          "after_rgba": [
+            161,
+            111,
+            55,
+            255
+          ]
+        }
+      ],
+      "peak_ge_5_components_8_connected": {
+        "total": 108,
+        "top": [
+          {
+            "pixels": 78114,
+            "bbox_xyxy_exclusive": [
+              121,
+              126,
+              640,
+              480
+            ]
+          },
+          {
+            "pixels": 63,
+            "bbox_xyxy_exclusive": [
+              221,
+              456,
+              232,
+              469
+            ]
+          },
+          {
+            "pixels": 29,
+            "bbox_xyxy_exclusive": [
+              268,
+              352,
+              275,
+              358
+            ]
+          },
+          {
+            "pixels": 25,
+            "bbox_xyxy_exclusive": [
+              136,
+              411,
+              144,
+              421
+            ]
+          },
+          {
+            "pixels": 21,
+            "bbox_xyxy_exclusive": [
+              280,
+              343,
+              288,
+              348
+            ]
+          }
+        ]
+      },
+      "peak_ge_16_components_8_connected": {
+        "total": 159,
+        "top": [
+          {
+            "pixels": 71987,
+            "bbox_xyxy_exclusive": [
+              162,
+              126,
+              640,
+              480
+            ]
+          },
+          {
+            "pixels": 413,
+            "bbox_xyxy_exclusive": [
+              145,
+              423,
+              168,
+              475
+            ]
+          },
+          {
+            "pixels": 300,
+            "bbox_xyxy_exclusive": [
+              121,
+              431,
+              144,
+              460
+            ]
+          },
+          {
+            "pixels": 217,
+            "bbox_xyxy_exclusive": [
+              258,
+              444,
+              277,
+              473
+            ]
+          },
+          {
+            "pixels": 92,
+            "bbox_xyxy_exclusive": [
+              193,
+              461,
+              209,
+              474
+            ]
+          }
+        ]
+      },
+      "sheet": "008-road_approach-heatmap.jpg",
+      "regions": {
+        "upper-slope": {
+          "changed": 24247,
+          "rgb_changed": 24247,
+          "alpha_changed": 0,
+          "max_abs": 101,
+          "mean_rgb_abs": 27.02059033733562,
+          "brighter": 24247,
+          "darker": 0,
+          "same_luma_rgb_changed": 0,
+          "pixels_with_any_rgb_decrease": 0,
+          "max_rgb_decrease": 0,
+          "peak_ge_5": 24056,
+          "peak_ge_16": 23659,
+          "xyxy_exclusive": [
+            420,
+            108,
+            640,
+            320
+          ],
+          "sheet": "008-road_approach-upper-slope.jpg"
+        },
+        "foreground-foliage": {
+          "changed": 17395,
+          "rgb_changed": 17395,
+          "alpha_changed": 0,
+          "max_abs": 116,
+          "mean_rgb_abs": 13.404418402777777,
+          "brighter": 17393,
+          "darker": 2,
+          "same_luma_rgb_changed": 0,
+          "pixels_with_any_rgb_decrease": 255,
+          "max_rgb_decrease": 2,
+          "peak_ge_5": 15671,
+          "peak_ge_16": 12565,
+          "xyxy_exclusive": [
+            100,
+            320,
+            340,
+            480
+          ],
+          "sheet": "008-road_approach-foreground-foliage.jpg"
+        },
+        "lower-slope": {
+          "changed": 39821,
+          "rgb_changed": 39821,
+          "alpha_changed": 0,
+          "max_abs": 117,
+          "mean_rgb_abs": 47.152340277777775,
+          "brighter": 39821,
+          "darker": 0,
+          "same_luma_rgb_changed": 0,
+          "pixels_with_any_rgb_decrease": 0,
+          "max_rgb_decrease": 0,
+          "peak_ge_5": 38845,
+          "peak_ge_16": 37538,
+          "xyxy_exclusive": [
+            340,
+            320,
+            640,
+            480
+          ],
+          "sheet": "008-road_approach-lower-slope.jpg"
+        }
+      }
+    },
+    "aerial_three_quarter": {
+      "changed": 0,
+      "rgb_changed": 0,
+      "alpha_changed": 0,
+      "max_abs": 0,
+      "mean_rgb_abs": 0.0,
+      "brighter": 0,
+      "darker": 0,
+      "same_luma_rgb_changed": 0,
+      "pixels_with_any_rgb_decrease": 0,
+      "max_rgb_decrease": 0,
+      "peak_ge_5": 0,
+      "peak_ge_16": 0,
+      "bbox_xyxy_exclusive": null,
+      "darker_samples": [],
+      "peak_ge_5_components_8_connected": {
+        "total": 0,
+        "top": []
+      },
+      "peak_ge_16_components_8_connected": {
+        "total": 0,
+        "top": []
+      },
+      "sheet": "008-aerial_three_quarter-heatmap.jpg",
+      "regions": {}
+    },
+    "dragon_orbit": {
+      "changed": 2092,
+      "rgb_changed": 2092,
+      "alpha_changed": 0,
+      "max_abs": 27,
+      "mean_rgb_abs": 0.020814887152777777,
+      "brighter": 2087,
+      "darker": 5,
+      "same_luma_rgb_changed": 0,
+      "pixels_with_any_rgb_decrease": 5,
+      "max_rgb_decrease": 1,
+      "peak_ge_5": 504,
+      "peak_ge_16": 145,
+      "bbox_xyxy_exclusive": [
+        408,
+        440,
+        616,
+        480
+      ],
+      "darker_samples": [
+        {
+          "xy": [
+            564,
+            440
+          ],
+          "before_rgba": [
+            121,
+            89,
+            50,
+            255
+          ],
+          "after_rgba": [
+            121,
+            88,
+            50,
+            255
+          ]
+        },
+        {
+          "xy": [
+            560,
+            442
+          ],
+          "before_rgba": [
+            128,
+            96,
+            58,
+            255
+          ],
+          "after_rgba": [
+            128,
+            96,
+            57,
+            255
+          ]
+        },
+        {
+          "xy": [
+            523,
+            443
+          ],
+          "before_rgba": [
+            126,
+            97,
+            72,
+            255
+          ],
+          "after_rgba": [
+            126,
+            96,
+            72,
+            255
+          ]
+        },
+        {
+          "xy": [
+            504,
+            455
+          ],
+          "before_rgba": [
+            125,
+            93,
+            58,
+            255
+          ],
+          "after_rgba": [
+            125,
+            92,
+            58,
+            255
+          ]
+        },
+        {
+          "xy": [
+            421,
+            469
+          ],
+          "before_rgba": [
+            93,
+            75,
+            63,
+            255
+          ],
+          "after_rgba": [
+            93,
+            74,
+            63,
+            255
+          ]
+        }
+      ],
+      "samples_at_max_abs": [
+        {
+          "xy": [
+            611,
+            479
+          ],
+          "before_rgba": [
+            97,
+            64,
+            39,
+            255
+          ],
+          "after_rgba": [
+            124,
+            82,
+            49,
+            255
+          ]
+        },
+        {
+          "xy": [
+            612,
+            479
+          ],
+          "before_rgba": [
+            103,
+            67,
+            41,
+            255
+          ],
+          "after_rgba": [
+            130,
+            86,
+            52,
+            255
+          ]
+        },
+        {
+          "xy": [
+            613,
+            479
+          ],
+          "before_rgba": [
+            95,
+            62,
+            38,
+            255
+          ],
+          "after_rgba": [
+            122,
+            81,
+            48,
+            255
+          ]
+        }
+      ],
+      "peak_ge_5_components_8_connected": {
+        "total": 4,
+        "top": [
+          {
+            "pixels": 277,
+            "bbox_xyxy_exclusive": [
+              590,
+              460,
+              616,
+              480
+            ]
+          },
+          {
+            "pixels": 224,
+            "bbox_xyxy_exclusive": [
+              496,
+              460,
+              534,
+              480
+            ]
+          },
+          {
+            "pixels": 2,
+            "bbox_xyxy_exclusive": [
+              535,
+              459,
+              537,
+              460
+            ]
+          },
+          {
+            "pixels": 1,
+            "bbox_xyxy_exclusive": [
+              494,
+              479,
+              495,
+              480
+            ]
+          }
+        ]
+      },
+      "peak_ge_16_components_8_connected": {
+        "total": 1,
+        "top": [
+          {
+            "pixels": 145,
+            "bbox_xyxy_exclusive": [
+              595,
+              469,
+              615,
+              480
+            ]
+          }
+        ]
+      },
+      "sheet": "008-dragon_orbit-heatmap.jpg",
+      "regions": {
+        "castle-foot-slope": {
+          "changed": 2092,
+          "rgb_changed": 2092,
+          "alpha_changed": 0,
+          "max_abs": 27,
+          "mean_rgb_abs": 0.42697204415954415,
+          "brighter": 2087,
+          "darker": 5,
+          "same_luma_rgb_changed": 0,
+          "pixels_with_any_rgb_decrease": 5,
+          "max_rgb_decrease": 1,
+          "peak_ge_5": 504,
+          "peak_ge_16": 145,
+          "xyxy_exclusive": [
+            394,
+            416,
+            628,
+            480
+          ],
+          "sheet": "008-dragon_orbit-castle-foot-slope.jpg"
+        }
+      }
+    }
+  },
+  "009": {
+    "castle_road": {
+      "changed": 0,
+      "rgb_changed": 0,
+      "alpha_changed": 0,
+      "max_abs": 0,
+      "mean_rgb_abs": 0.0,
+      "brighter": 0,
+      "darker": 0,
+      "same_luma_rgb_changed": 0,
+      "pixels_with_any_rgb_decrease": 0,
+      "max_rgb_decrease": 0,
+      "peak_ge_5": 0,
+      "peak_ge_16": 0,
+      "bbox_xyxy_exclusive": null,
+      "darker_samples": [],
+      "peak_ge_5_components_8_connected": {
+        "total": 0,
+        "top": []
+      },
+      "peak_ge_16_components_8_connected": {
+        "total": 0,
+        "top": []
+      },
+      "sheet": "009-castle_road-heatmap.jpg",
+      "regions": {}
+    },
+    "dragon_orbit": {
+      "changed": 0,
+      "rgb_changed": 0,
+      "alpha_changed": 0,
+      "max_abs": 0,
+      "mean_rgb_abs": 0.0,
+      "brighter": 0,
+      "darker": 0,
+      "same_luma_rgb_changed": 0,
+      "pixels_with_any_rgb_decrease": 0,
+      "max_rgb_decrease": 0,
+      "peak_ge_5": 0,
+      "peak_ge_16": 0,
+      "bbox_xyxy_exclusive": null,
+      "darker_samples": [],
+      "peak_ge_5_components_8_connected": {
+        "total": 0,
+        "top": []
+      },
+      "peak_ge_16_components_8_connected": {
+        "total": 0,
+        "top": []
+      },
+      "sheet": "009-dragon_orbit-heatmap.jpg",
+      "regions": {}
+    },
+    "dragon_chase": {
+      "changed": 0,
+      "rgb_changed": 0,
+      "alpha_changed": 0,
+      "max_abs": 0,
+      "mean_rgb_abs": 0.0,
+      "brighter": 0,
+      "darker": 0,
+      "same_luma_rgb_changed": 0,
+      "pixels_with_any_rgb_decrease": 0,
+      "max_rgb_decrease": 0,
+      "peak_ge_5": 0,
+      "peak_ge_16": 0,
+      "bbox_xyxy_exclusive": null,
+      "darker_samples": [],
+      "peak_ge_5_components_8_connected": {
+        "total": 0,
+        "top": []
+      },
+      "peak_ge_16_components_8_connected": {
+        "total": 0,
+        "top": []
+      },
+      "sheet": "009-dragon_chase-heatmap.jpg",
+      "regions": {}
+    },
+    "road_lookup": {
+      "changed": 0,
+      "rgb_changed": 0,
+      "alpha_changed": 0,
+      "max_abs": 0,
+      "mean_rgb_abs": 0.0,
+      "brighter": 0,
+      "darker": 0,
+      "same_luma_rgb_changed": 0,
+      "pixels_with_any_rgb_decrease": 0,
+      "max_rgb_decrease": 0,
+      "peak_ge_5": 0,
+      "peak_ge_16": 0,
+      "bbox_xyxy_exclusive": null,
+      "darker_samples": [],
+      "peak_ge_5_components_8_connected": {
+        "total": 0,
+        "top": []
+      },
+      "peak_ge_16_components_8_connected": {
+        "total": 0,
+        "top": []
+      },
+      "sheet": "009-road_lookup-heatmap.jpg",
+      "regions": {}
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "request": "011",
+  "host": "amax",
+  "backend": "vulkan",
+  "gpu": 1,
+  "gpu_uuid": "GPU-33941e64-0e3e-4c36-15c1-c9c4b2b87463",
+  "pack_free": true,
+  "base_commit": "bc524ac6f0095025846194c0174f86c17666aa75",
+  "commit": "fc8f8fdcb0d90a959c30057b8a8ffc63f26e3484",
+  "jobs": {
+    "base": "20261127-035340-65149-pixel-twin-eng-rock-ec0952bcd7eb",
+    "candidate": "20261127-040039-72020-pixel-twin-eng-rock-ec0952bcd7eb"
+  },
+  "decoded_rgb": {
+    "concept_castle": {
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "size": [
+        640,
+        480
+      ]
+    },
+    "road_approach": {
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "size": [
+        640,
+        480
+      ]
+    },
+    "aerial_three_quarter": {
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "size": [
+        640,
+        480
+      ]
+    },
+    "dragon_orbit": {
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "size": [
+        640,
+        480
+      ]
+    }
+  },
+  "source_sha256": {
+    "base/concept_castle.png": "20ee786e67c752faf0cbc8937a6c722b9536a9a0acae5bc354782f8195a8b667",
+    "candidate/concept_castle.png": "f2842f0c71361ca66108f9f64514498f3a2a0d8ff852382f1dad911cb93fac8d",
+    "base/road_approach.png": "c388eed3bd16130d9aae7dbf770dcf8b555266fb52a2f027f380c73685a5daee",
+    "candidate/road_approach.png": "a33aaf226a8fe9789cc59b26a606da83c9b392c49c1939f7eced015f5ce2e959",
+    "base/aerial_three_quarter.png": "0540ded4d420320cdbd7d93b024f1e7b4c407742dfe124425875c31286d5304d",
+    "candidate/aerial_three_quarter.png": "f957de9489187585eb29630dd81f43740ba93c1886e135f3497e7cfa782bab10",
+    "base/dragon_orbit.png": "d9683994e799a29ef63e31376f149e9d2a5432d942a2fc4c1a53f42c31bf18fe",
+    "candidate/dragon_orbit.png": "e9ae8848cf3afbe8c2c73f8698f3e051ef2d6afec6a01d4a0fe89dd7578cb5c0"
+  },
+  "review_sha256": {
+    "011-concept_castle-base.jpg": "73ba3046803d04ff2cbcb63e7cc90fb20140ccd37632957598474dd72522df86",
+    "011-concept_castle-candidate.jpg": "73ba3046803d04ff2cbcb63e7cc90fb20140ccd37632957598474dd72522df86",
+    "011-road_approach-base.jpg": "92d3253c19112933d7ffd4aad67cbe5f10384f610fe6d8d40c71bbcf693a09f6",
+    "011-road_approach-candidate.jpg": "92d3253c19112933d7ffd4aad67cbe5f10384f610fe6d8d40c71bbcf693a09f6",
+    "011-aerial_three_quarter-base.jpg": "17003710116396f074fe86bdc43e8b6491bb637b91b0a530430143d3d01cce91",
+    "011-aerial_three_quarter-candidate.jpg": "17003710116396f074fe86bdc43e8b6491bb637b91b0a530430143d3d01cce91",
+    "011-dragon_orbit-base.jpg": "2325e691bc4236adad2037cbf46675d0fa771e3c86133cb68f69aeb7b26e5324",
+    "011-dragon_orbit-candidate.jpg": "2325e691bc4236adad2037cbf46675d0fa771e3c86133cb68f69aeb7b26e5324",
+    "011-comparison.jpg": "8878a478e380e789cfcc80c75eef8e923d5b271010869074dcda565bd9a1815b"
+  }
+}

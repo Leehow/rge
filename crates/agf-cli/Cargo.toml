@@ -1,0 +1,45 @@
+[package]
+name = "agf-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+agf-wb-scatter.workspace = true
+sha2="0.10.9"
+agf-client = {path="../agf-client", optional=true, default-features=false}
+tempfile="3.27.0"
+anyhow.workspace = true
+agf-assets.workspace = true
+agf-core.workspace = true
+agf-protocol.workspace = true
+rge-ui.workspace = true
+serde_json.workspace = true
+
+[[bin]]
+name = "agf"
+path = "src/main.rs"
+
+[features]
+default=["graphics"]
+graphics=["dep:agf-client"]
+shader-hot = ["agf-client?/shader-hot"]
+script=["graphics", "agf-client/script"]
+bench-alloc = []
+perf-trace = []
+test-tools = ["dep:agf-testkit"]
+gpu-tests = ["test-tools", "agf-testkit/gpu"]
+
+[dependencies.agf-testkit]
+path = "../agf-testkit"
+optional = true
+
+[dev-dependencies]
+axum = { version="=0.8.9", default-features=false, features=["http1","json","query","tokio"] }
+futures-util = "0.3"
+tokio = {version="1",features=["rt","net","macros","sync","time"]}
+uuid = {version="1",features=["v4"]}
+
+[[example]]
+name="agf-hall-server"
+path="examples/hall.rs"

@@ -1,0 +1,18 @@
+{
+  "altitude_m": [1400, 2600],
+  "coverage": 0.38,
+  "density_per_km": 35,
+  "cloud_type": "cumulus",
+  "type_variation": 0.5,
+  "weather": { "scale_m": 30000, "cells": 14 },
+  "shape_scale_m": 2200,
+  "detail_scale_m": 320,
+  "detail_strength": 0.45,
+  "dome_relief": 0.6,
+  "domain_warp": 0.15,
+  "wind_m_s": [4, 1],
+  "seed": 5,
+  "lighting": { "phase_g": [0.8, -0.2], "phase_back_weight": 0.25, "multi_scatter": [0.8, 0.35, 0.45], "powder": 0.6, "ambient": 1.2 },
+  "quality": { "march_steps": 64, "light_steps": 6, "max_distance_m": 60000, "march_scale": 0.5, "temporal_blend": 0.1 },
+  "shadows": { "strength": 0.7, "extent_m": 20000 }
+}

@@ -1,0 +1,216 @@
+{
+  "windmill_review": {
+    "request": "002",
+    "job": "20261126-155433-5306-fx-wind-c1-4dbe15",
+    "report_sha256": "74c6cc919daf25bd9ef50c423dcdd8b7e2c3b2e3238786663aff418892d86ce3",
+    "status": "review-only",
+    "blender": "5.3.0",
+    "model": "arch_rivervale-castle_windmill-mill",
+    "source_license": "geometry project-owned; DEMO-ONLY textures (roof: Fab Standard License, owner's account) - do not redistribute or pack publicly",
+    "lods": [
+      {
+        "body": {
+          "file": "body_lod0.glb",
+          "sha256": "dfbf7a4400193ffebfc0d3a6538e8a074b45b4e090051cb2056bd65592e5dcc5",
+          "triangles_source": 10512,
+          "materials": [
+            "roof",
+            "stone",
+            "timber",
+            "trim"
+          ]
+        },
+        "rotor": {
+          "file": "rotor_lod0.glb",
+          "sha256": "9f7f2a36a93e8f7d0189ef897704b93f81cf45642965a1e655401b0d18edd4c1",
+          "triangles_source": 5008,
+          "materials": [
+            "timber"
+          ]
+        }
+      },
+      {
+        "body": {
+          "file": "body_lod1.glb",
+          "sha256": "ad9a47cbc03c083928244b0b33f79a0513ecf77e5412bf5141c67094a6f7e87c",
+          "triangles_source": 2896,
+          "materials": [
+            "roof",
+            "stone",
+            "timber",
+            "trim"
+          ]
+        },
+        "rotor": {
+          "file": "rotor_lod1.glb",
+          "sha256": "58ea5fbc54141cfa607645a37def3cc3a78517d317921ed44a30dd687cc4668d",
+          "triangles_source": 3312,
+          "materials": [
+            "timber"
+          ]
+        }
+      },
+      {
+        "body": {
+          "file": "body_lod2.glb",
+          "sha256": "ad85b9a559ba3bb31f724ee3a09341440d2f992f322869207066a9e56f0d7dba",
+          "triangles_source": 66,
+          "materials": [
+            "roof",
+            "stone",
+            "timber"
+          ]
+        },
+        "rotor": {
+          "file": "rotor_lod2.glb",
+          "sha256": "3625d1725298e6e8f0691bd2d4854fc25dab9b57aeda21dd9582e8f6f40c1f54",
+          "triangles_source": 96,
+          "materials": [
+            "timber"
+          ]
+        }
+      }
+    ],
+    "pivot_m": [
+      0.0,
+      12.0,
+      -3.8
+    ],
+    "axis": [
+      0,
+      0,
+      1
+    ]
+  },
+  "fixed_pixel_baseline": {
+    "request": "005",
+    "job": "20261126-155433-5202-fx-wind-c1-4dbe15",
+    "gate": "failed_nonzero_and_nonmatching_asset_diagnostics",
+    "candidate_missing_roles": [
+      "ground:meadow",
+      "ground:reed",
+      "prop:cloth",
+      "prop:fence",
+      "prop:firewood",
+      "prop:leaning",
+      "prop:plank",
+      "tree:birch",
+      "tree:oak",
+      "tree:willow"
+    ],
+    "baseline_missing_roles": {
+      "rivervale": [
+        "ground:meadow",
+        "ground:reed",
+        "prop:cloth",
+        "prop:fence",
+        "prop:firewood",
+        "prop:leaning",
+        "prop:plank",
+        "tree:autumn_broadleaf",
+        "tree:birch",
+        "tree:willow"
+      ],
+      "castle-dragon": [
+        "ground:meadow",
+        "ground:reed",
+        "prop:cloth",
+        "prop:fence",
+        "prop:firewood",
+        "prop:leaning",
+        "prop:plank",
+        "tree:autumn_broadleaf",
+        "tree:birch",
+        "tree:oak",
+        "tree:willow"
+      ]
+    },
+    "candidate_manifest_sha256": {
+      "rivervale": "1d1c2a3ba2960fba0e9507d8e7e2a87f5140097a4df2364f25d2853d3ca74646",
+      "castle-dragon": "de3d1b41ec7a6bbe9b94e168f4174ddecf99def6305fd78128aa05422ba25b68"
+    },
+    "baseline_manifest_sha256": {
+      "rivervale": "6505089b516061cad2f1dedec12113e2df11f1542d36b362e84b5a573b90a2b4",
+      "castle-dragon": "f9f639be2efa306b9000634c5281b11f86a52eafaed0281b6caa439eb362550f"
+    },
+    "host": "leehowpc (Windows 11, native)",
+    "backend": "dx12 (native Windows, WGPU_BACKEND override)",
+    "base_commit": "15486f47d4f3a192c22e4293f2267262f6026ffc",
+    "commit": "1a96946afaca937119c3f80f87c98a4ccb129490",
+    "encoding": "decoded PNG",
+    "cameras": {
+      "rivervale/concept_castle": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 840296,
+        "max_abs": 183,
+        "mean_abs": 10.41687
+      },
+      "rivervale/road_approach": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 740133,
+        "max_abs": 201,
+        "mean_abs": 14.67773
+      },
+      "rivervale/aerial_three_quarter": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 737910,
+        "max_abs": 140,
+        "mean_abs": 8.81326
+      },
+      "rivervale/dragon_orbit": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 744641,
+        "max_abs": 182,
+        "mean_abs": 10.79259
+      },
+      "castle-dragon/castle_road": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 916795,
+        "max_abs": 197,
+        "mean_abs": 41.38501
+      },
+      "castle-dragon/dragon_orbit": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 881312,
+        "max_abs": 196,
+        "mean_abs": 34.71525
+      },
+      "castle-dragon/dragon_chase": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 878459,
+        "max_abs": 238,
+        "mean_abs": 28.87751
+      },
+      "castle-dragon/road_lookup": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 908772,
+        "max_abs": 197,
+        "mean_abs": 37.35146
+      }
+    }
+  }
+}

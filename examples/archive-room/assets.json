@@ -1,0 +1,135 @@
+{
+  "schema_version": "agf-content/0.1",
+  "kind": "asset_manifest",
+  "assets": [
+    {
+      "asset_id": "builtin-token",
+      "asset_type": "builtin",
+      "source": {
+        "kind": "builtin",
+        "name": "token"
+      },
+      "provenance": {
+        "origin": "original",
+        "source_url": "",
+        "license": "LicenseRef-Project-Original",
+        "author": "AGF example",
+        "attribution": ""
+      },
+      "tags": [
+        "2d"
+      ]
+    },
+    {
+      "asset_id": "builtin-cube",
+      "asset_type": "builtin",
+      "source": {
+        "kind": "builtin",
+        "name": "cube"
+      },
+      "provenance": {
+        "origin": "original",
+        "source_url": "",
+        "license": "LicenseRef-Project-Original",
+        "author": "AGF example",
+        "attribution": ""
+      },
+      "tags": [
+        "3d"
+      ]
+    },
+    {
+      "asset_id": "builtin-plane",
+      "asset_type": "builtin",
+      "source": {
+        "kind": "builtin",
+        "name": "plane"
+      },
+      "provenance": {
+        "origin": "original",
+        "source_url": "",
+        "license": "LicenseRef-Project-Original",
+        "author": "AGF example",
+        "attribution": ""
+      },
+      "tags": [
+        "3d"
+      ]
+    },
+    {
+      "asset_id": "pine-sapling",
+      "asset_type": "gltf",
+      "source": {
+        "kind": "file",
+        "path": "models/pine_sapling_small.glb",
+        "sha256": "sha256:b30a1d0428d484e06a0420089fc3d158562f3df083d7f051c9a7f5c6ba2146f8"
+      },
+      "provenance": {
+        "origin": "public",
+        "source_url": "https://polyhaven.com/a/pine_sapling_small",
+        "license": "CC0-1.0",
+        "author": "Poly Haven",
+        "attribution": "Local GLB conversion of Pine Sapling Small, from the Border Town flora collection."
+      },
+      "tags": [
+        "3d",
+        "flora"
+      ],
+      "gltf": {
+        "scene_index": 0,
+        "clips": {}
+      }
+    },
+    {
+      "asset_id": "archive-guard",
+      "asset_type": "gltf",
+      "source": {
+        "kind": "file",
+        "path": "models/Knight.glb",
+        "sha256": "sha256:58148fd4de3c52acbfe703b1ee571eab4f8fc45d87e4c607332f52d130f8f21a"
+      },
+      "provenance": {
+        "origin": "public",
+        "source_url": "https://kaylousberg.itch.io/kaykit-adventurers",
+        "license": "CC0-1.0",
+        "author": "Kay Lousberg",
+        "attribution": "KayKit Adventurers. Local conversion preserves the original rig and a selection of clips."
+      },
+      "tags": [
+        "3d",
+        "character"
+      ],
+      "gltf": {
+        "scene_index": 0,
+        "clips": {
+          "idle": {
+            "animation_index": 3
+          },
+          "walk": {
+            "animation_index": 5
+          }
+        }
+      }
+    },
+    {
+      "asset_id": "public-courtyard",
+      "asset_type": "tilemap",
+      "source": {
+        "kind": "file",
+        "path": "courtyard/courtyard.tmj",
+        "sha256": "sha256:95fdab1346cff1a533377940bcddaa49899addf5ab5dc3bf9d342fd2b22ed721"
+      },
+      "provenance": {
+        "origin": "public",
+        "source_url": "https://github.com/mozdevs/gamedev-js-tiles/tree/6e25f5a891641cbe4d60bfbbaa11df01ff594add",
+        "license": "MPL-2.0 AND CC0-1.0",
+        "author": "Mozilla developer examples and Kenney",
+        "attribution": "Layout converted from mozdevs/gamedev-js-tiles square/no-scroll.js, MPL-2.0. Tiles by Kenney, CC0-1.0."
+      },
+      "tags": [
+        "2d",
+        "map"
+      ]
+    }
+  ]
+}

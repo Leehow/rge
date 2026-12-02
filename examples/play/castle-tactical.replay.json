@@ -1,0 +1,452 @@
+{
+ "schema": "agf-tactical-replay/0.1",
+ "tick_hz": 120.0,
+ "viewport": [
+  1920,
+  1080
+ ],
+ "events": [
+  [
+   2,
+   {
+    "kind": "aim",
+    "target": "companion"
+   }
+  ],
+  [
+   45,
+   {
+    "kind": "raw",
+    "event": {
+     "kind": "key",
+     "code": "ShiftLeft",
+     "down": true
+    }
+   }
+  ],
+  [
+   46,
+   {
+    "kind": "raw",
+    "event": {
+     "kind": "mouse_button",
+     "button": "Left",
+     "down": true
+    }
+   }
+  ],
+  [
+   47,
+   {
+    "kind": "raw",
+    "event": {
+     "kind": "mouse_button",
+     "button": "Left",
+     "down": false
+    }
+   }
+  ],
+  [
+   48,
+   {
+    "kind": "raw",
+    "event": {
+     "kind": "key",
+     "code": "ShiftLeft",
+     "down": false
+    }
+   }
+  ],
+  [
+   70,
+   {
+    "kind": "aim",
+    "ground": [
+     46.5,
+     -53.5
+    ]
+   }
+  ],
+  [
+   100,
+   {
+    "kind": "aim",
+    "ground": [
+     40.0,
+     -44.0
+    ]
+   }
+  ],
+  [
+   125,
+   {
+    "kind": "raw",
+    "event": {
+     "kind": "mouse_button",
+     "button": "Left",
+     "down": true
+    }
+   }
+  ],
+  [
+   126,
+   {
+    "kind": "raw",
+    "event": {
+     "kind": "mouse_button",
+     "button": "Left",
+     "down": false
+    }
+   }
+  ],
+  [
+   530,
+   {
+    "kind": "raw",
+    "event": {
+     "kind": "key",
+     "code": "KeyZ",
+     "down": true
+    }
+   }
+  ],
+  [
+   531,
+   {
+    "kind": "raw",
+    "event": {
+     "kind": "key",
+     "code": "KeyZ",
+     "down": false
+    }
+   }
+  ],
+  [
+   540,
+   {
+    "kind": "aim",
+    "ground": [
+     42.0,
+     -47.5
+    ]
+   }
+  ],
+  [
+   545,
+   {
+    "kind": "raw",
+    "event": {
+     "kind": "mouse_button",
+     "button": "Left",
+     "down": true
+    }
+   }
+  ],
+  [
+   546,
+   {
+    "kind": "raw",
+    "event": {
+     "kind": "mouse_button",
+     "button": "Left",
+     "down": false
+    }
+   }
+  ],
+  [
+   700,
+   {
+    "kind": "ui",
+    "request": {
+     "request": "select",
+     "actor": "hero",
+     "add": false
+    }
+   }
+  ],
+  [
+   705,
+   {
+    "kind": "ui",
+    "request": {
+     "request": "begin_targeting",
+     "action": "jump"
+    }
+   }
+  ],
+  [
+   706,
+   {
+    "kind": "aim",
+    "ground": [
+     43.0,
+     -50.0
+    ]
+   }
+  ],
+  [
+   740,
+   {
+    "kind": "raw",
+    "event": {
+     "kind": "mouse_button",
+     "button": "Left",
+     "down": true
+    }
+   }
+  ],
+  [
+   741,
+   {
+    "kind": "raw",
+    "event": {
+     "kind": "mouse_button",
+     "button": "Left",
+     "down": false
+    }
+   }
+  ],
+  [
+   860,
+   {
+    "kind": "ui",
+    "request": {
+     "request": "begin_targeting",
+     "action": "swing"
+    }
+   }
+  ],
+  [
+   861,
+   {
+    "kind": "aim",
+    "target": "dragon"
+   }
+  ],
+  [
+   900,
+   {
+    "kind": "raw",
+    "event": {
+     "kind": "key",
+     "code": "Escape",
+     "down": true
+    }
+   }
+  ],
+  [
+   901,
+   {
+    "kind": "raw",
+    "event": {
+     "kind": "key",
+     "code": "Escape",
+     "down": false
+    }
+   }
+  ],
+  [
+   920,
+   {
+    "kind": "aim",
+    "target": "dragon"
+   }
+  ],
+  [
+   990,
+   {
+    "kind": "raw",
+    "event": {
+     "kind": "mouse_button",
+     "button": "Right",
+     "down": true
+    }
+   }
+  ],
+  [
+   991,
+   {
+    "kind": "raw",
+    "event": {
+     "kind": "mouse_button",
+     "button": "Right",
+     "down": false
+    }
+   }
+  ],
+  [
+   1000,
+   {
+    "kind": "ui",
+    "request": {
+     "request": "choose_action",
+     "action": "examine",
+     "target": "dragon"
+    }
+   }
+  ],
+  [
+   1710,
+   {
+    "kind": "raw",
+    "event": {
+     "kind": "wheel",
+     "lines": -12.0
+    }
+   }
+  ],
+  [
+   1712,
+   {
+    "kind": "raw",
+    "event": {
+     "kind": "key",
+     "code": "KeyQ",
+     "down": true
+    }
+   }
+  ],
+  [
+   1800,
+   {
+    "kind": "raw",
+    "event": {
+     "kind": "key",
+     "code": "KeyQ",
+     "down": false
+    }
+   }
+  ],
+  [
+   1840,
+   {
+    "kind": "raw",
+    "event": {
+     "kind": "wheel",
+     "lines": 8.0
+    }
+   }
+  ],
+  [
+   1850,
+   {
+    "kind": "aim",
+    "ground": [
+     36.0,
+     -28.0
+    ]
+   }
+  ],
+  [
+   1855,
+   {
+    "kind": "raw",
+    "event": {
+     "kind": "mouse_button",
+     "button": "Left",
+     "down": true
+    }
+   }
+  ],
+  [
+   1856,
+   {
+    "kind": "raw",
+    "event": {
+     "kind": "mouse_button",
+     "button": "Left",
+     "down": false
+    }
+   }
+  ],
+  [
+   2110,
+   {
+    "kind": "raw",
+    "event": {
+     "kind": "key",
+     "code": "AltLeft",
+     "down": true
+    }
+   }
+  ],
+  [
+   2140,
+   {
+    "kind": "raw",
+    "event": {
+     "kind": "key",
+     "code": "AltLeft",
+     "down": false
+    }
+   }
+  ]
+ ],
+ "tail_ticks": 10,
+ "captures": [
+  [
+   40,
+   "hover-companion"
+  ],
+  [
+   60,
+   "party-selected"
+  ],
+  [
+   90,
+   "path-preview-walk"
+  ],
+  [
+   120,
+   "path-preview-run"
+  ],
+  [
+   190,
+   "running-formation"
+  ],
+  [
+   520,
+   "arrived-formation"
+  ],
+  [
+   600,
+   "walking"
+  ],
+  [
+   730,
+   "target-jump-arc"
+  ],
+  [
+   770,
+   "leap"
+  ],
+  [
+   890,
+   "target-swing"
+  ],
+  [
+   980,
+   "hover-dragon-tooltip"
+  ],
+  [
+   1080,
+   "approach-then-act"
+  ],
+  [
+   1700,
+   "acted"
+  ],
+  [
+   1830,
+   "tactical-zoom"
+  ],
+  [
+   2100,
+   "occluder-fade"
+  ],
+  [
+   2130,
+   "highlight-all"
+  ]
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "rge-ui/0.2",
+  "title": "设置",
+  "theme": "kit:clean-light",
+  "root": {
+    "use": "Settings",
+    "title": "设置",
+    "sections": [
+      { "id": "gfx", "label": "画面", "children": [
+        { "use": "Select", "label": "画质预设", "value": "均衡", "help": "高画质需要独立显卡" },
+        { "use": "Slider", "label": "渲染分辨率", "value": 85, "min": 50, "max": 100, "unit": "%" },
+        { "use": "Switch", "label": "垂直同步", "checked": true },
+        { "use": "Switch", "label": "动态模糊", "checked": false }
+      ]},
+      { "id": "audio", "label": "声音", "children": [
+        { "use": "Slider", "label": "主音量", "value": 70, "min": 0, "max": 100, "unit": "%" },
+        { "use": "Slider", "label": "音乐", "value": 40, "min": 0, "max": 100, "unit": "%" }
+      ]},
+      { "id": "ctl", "label": "操作", "children": [
+        { "use": "Switch", "label": "反转镜头 Y 轴", "checked": false },
+        { "use": "TextField", "label": "玩家名称", "placeholder": "输入名称" }
+      ]}
+    ]
+  }
+}

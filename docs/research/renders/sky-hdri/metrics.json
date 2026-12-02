@@ -1,0 +1,1381 @@
+{
+  "commit": "3804749b",
+  "host": "amax",
+  "concept_v2": {
+    "image": "docs/research/renders/p9-castle/concept-v2.jpg",
+    "size": [
+      1664,
+      936
+    ],
+    "frame_median": 0.11103606177143759,
+    "frame_mean": 0.19314795803110166,
+    "frame_p5": 0.009041260077928904,
+    "black_share": 0.0004089877136752137,
+    "below_0p003_share": 0.007974939390203814,
+    "frame_saturation": 0.2254335260115607,
+    "castle_median": 0.10295361876351854,
+    "castle_p95": 0.5582402754032535,
+    "castle_p25": 0.06560790199268532,
+    "castle_spread": 8.508735357297239,
+    "castle_saturation": 0.15306122448979592,
+    "wall_saturation": 0.16304347826086957,
+    "roof_saturation": 0.14124040920716113,
+    "sky_p99": 0.8189563327749042,
+    "sky_median": 0.4264817342923752,
+    "sky_saturation": 0.12935323383084577,
+    "sky_hue_deg": 214.00384808178237,
+    "sky_hue_concentration": 0.8287725185428728,
+    "ground_median": 0.07125174553430574,
+    "ground_saturation": 0.37058823529411766,
+    "foliage_median": 0.015835503105682432,
+    "top_sky_median": 0.2953922711447064,
+    "top_sky_p99": 0.7747579344207159,
+    "top_sky_saturation": 0.1794871794871795
+  },
+  "variants": {
+    "baseline": {
+      "label": "Baseline (Analytic+Atmos+Clouds)",
+      "stats": {
+        "image": "docs/research/renders/sky-hdri/concept_castle-baseline.jpg",
+        "size": [
+          1664,
+          936
+        ],
+        "frame_median": 0.1137725091981192,
+        "frame_mean": 0.141245273049714,
+        "frame_p5": 0.01903528956929116,
+        "black_share": 0.0,
+        "below_0p003_share": 0.0,
+        "frame_saturation": 0.21153846153846154,
+        "castle_median": 0.1669261614057351,
+        "castle_p95": 0.3916156361844312,
+        "castle_p25": 0.09951646078335623,
+        "castle_spread": 3.9351845222567188,
+        "castle_saturation": 0.2018348623853211,
+        "wall_saturation": 0.203125,
+        "roof_saturation": 0.24561403508771928,
+        "sky_p99": 0.42234782360097817,
+        "sky_median": 0.19211083545741925,
+        "sky_saturation": 0.1509433962264151,
+        "sky_hue_deg": 211.42307635127736,
+        "sky_hue_concentration": 0.4972701541094476,
+        "ground_median": 0.029201090120635743,
+        "ground_saturation": 0.24285714285714285,
+        "foliage_median": 0.05006336720877667,
+        "top_sky_median": 0.24092161611269908,
+        "top_sky_p99": 0.4116400639136092,
+        "top_sky_saturation": 0.09090909090909091
+      },
+      "light": {
+        "atmosphere": {
+          "sun_cct_k": 5353.0,
+          "sun_color": [
+            1.123944640159607,
+            0.9839165210723877,
+            0.7943528294563293
+          ],
+          "sun_ground_lux": 48000.0,
+          "sun_illuminance_at": "Ground",
+          "sun_top_of_atmosphere_lux": 64191.02734375,
+          "transmittance": [
+            0.8404499888420105,
+            0.735741376876831,
+            0.5939916968345642
+          ]
+        },
+        "hdri": null,
+        "key_azimuth_deg": 9.2,
+        "rig": null,
+        "sun_azimuth_deg": 147.9,
+        "sun_cct_k": 5353.0,
+        "sun_color": [
+          1.123944640159607,
+          0.9839165210723877,
+          0.7943528294563293
+        ],
+        "sun_elevation_deg": 37.0,
+        "sun_illuminance": 48000.0
+      },
+      "lighting": {
+        "ball": {
+          "centre": [
+            28.028709411621094,
+            23.188209533691406,
+            33.00672149658203
+          ],
+          "grey_albedo": 0.18000000715255737,
+          "radius_m": 1.7739427089691162,
+          "white_albedo": 0.8999999761581421
+        },
+        "checks": [
+          {
+            "limit": [
+              0.10000000149011612,
+              0.12999999523162842
+            ],
+            "name": "frame_median",
+            "pass": true,
+            "value": 0.11349695175886154
+          },
+          {
+            "limit": ">= 0.004",
+            "name": "frame_p5",
+            "pass": true,
+            "value": 0.019072918221354485
+          },
+          {
+            "limit": "<= 0.01 below 0.0005",
+            "name": "black_share",
+            "pass": true,
+            "value": 0.0
+          }
+        ],
+        "cloud_sun_visibility": {
+          "balls": 1.0,
+          "field_offset_m": [
+            1176.0,
+            392.0
+          ],
+          "target": 1.0
+        },
+        "frame": {
+          "black_share": 0.0,
+          "median": 0.11349695175886154,
+          "p5": 0.019072918221354485
+        },
+        "grey": {
+          "exposure_ev_vs_target": 0.17128600180149078,
+          "key_to_fill": 6.198067665100098,
+          "lit": 0.20269113779067993,
+          "lit_px": 1297,
+          "shadow": 0.032702311873435974,
+          "shadow_px": 10
+        },
+        "image": "concept_castle-calib.jpg",
+        "key_to_fill_band": [
+          6.0,
+          8.0
+        ],
+        "pass": false,
+        "path": "post_probe_linear (tonemapper input) + grey/white/chrome balls",
+        "status": "not_measured",
+        "white": {
+          "fill_cct_k": 5739.0,
+          "key_cct_k": 5696.0,
+          "lit_px": 1290,
+          "lit_rgb": [
+            0.9661214351654053,
+            0.878809928894043,
+            0.7713983654975891
+          ],
+          "shadow_px": 13,
+          "shadow_rgb": [
+            0.11483507603406906,
+            0.10777931660413742,
+            0.09251846373081207
+          ]
+        }
+      },
+      "auto_exposure": {
+        "average_luminance": 0.1672273427248001,
+        "factor": 0.47546061873435974,
+        "key": 0.07951001822948456
+      }
+    },
+    "kloofendal38": {
+      "label": "HDRI 1: kloofendal_38d_partly_cloudy_puresky",
+      "stats": {
+        "image": "docs/research/renders/sky-hdri/concept_castle-kloofendal38.jpg",
+        "size": [
+          1664,
+          936
+        ],
+        "frame_median": 0.11007279385777541,
+        "frame_mean": 0.1556751045094918,
+        "frame_p5": 0.015951172035181236,
+        "black_share": 0.0,
+        "below_0p003_share": 4.494370479947403e-06,
+        "frame_saturation": 0.2463768115942029,
+        "castle_median": 0.15044225010996629,
+        "castle_p95": 0.44862687113667643,
+        "castle_p25": 0.09318516303426648,
+        "castle_spread": 4.814359459474308,
+        "castle_saturation": 0.20175438596491227,
+        "wall_saturation": 0.24193548387096775,
+        "roof_saturation": 0.10309278350515463,
+        "sky_p99": 0.48152520952457994,
+        "sky_median": 0.1814451082635901,
+        "sky_saturation": 0.10743801652892562,
+        "sky_hue_deg": 208.45601517409153,
+        "sky_hue_concentration": 0.556215492702176,
+        "ground_median": 0.02480521837459712,
+        "ground_saturation": 0.32558139534883723,
+        "foliage_median": 0.04484068150413352,
+        "top_sky_median": 0.4515759321108909,
+        "top_sky_p99": 0.502489404975019,
+        "top_sky_saturation": 0.05913978494623656
+      },
+      "light": {
+        "atmosphere": {
+          "sun_cct_k": 5373.0,
+          "sun_color": [
+            1.121224284172058,
+            0.9843229651451111,
+            0.7983371615409851
+          ],
+          "sun_ground_lux": 48000.0,
+          "sun_illuminance_at": "Ground",
+          "sun_top_of_atmosphere_lux": 63797.77734375,
+          "transmittance": [
+            0.8435837030410767,
+            0.7405822277069092,
+            0.6006507277488708
+          ]
+        },
+        "hdri": {
+          "align_sun": true,
+          "ambient_tint_enabled": true,
+          "hdri_sun_azimuth_deg": 324.1,
+          "hdri_sun_elevation_deg": 38.0,
+          "path": "kloofendal_38d_partly_cloudy_puresky_8k.hdr",
+          "radiance_scale": 2.914903163909912,
+          "size": [
+            8192,
+            4096
+          ],
+          "sky_ambient_cct_k": 7661.0,
+          "sky_ambient_tint": [
+            0.9122722148895264,
+            1.0098485946655273,
+            1.160765290260315
+          ],
+          "upper_hemi_mean_luminance": 0.42883071303367615,
+          "upper_hemi_mean_rgb": [
+            0.3912103474140167,
+            0.4330540895462036,
+            0.4977717995643616
+          ],
+          "upper_hemi_median_luminance": 0.1990925669670105,
+          "world_yaw_deg": -176.2
+        },
+        "key_azimuth_deg": 9.2,
+        "rig": null,
+        "sun_azimuth_deg": 147.9,
+        "sun_cct_k": 5373.0,
+        "sun_color": [
+          1.121224284172058,
+          0.9843229651451111,
+          0.7983371615409851
+        ],
+        "sun_elevation_deg": 38.0,
+        "sun_illuminance": 48000.0
+      },
+      "lighting": {
+        "ball": {
+          "centre": [
+            28.028709411621094,
+            23.188209533691406,
+            33.00672149658203
+          ],
+          "grey_albedo": 0.18000000715255737,
+          "radius_m": 1.7739427089691162,
+          "white_albedo": 0.8999999761581421
+        },
+        "checks": [
+          {
+            "limit": [
+              0.10000000149011612,
+              0.12999999523162842
+            ],
+            "name": "frame_median",
+            "pass": true,
+            "value": 0.10982867330312729
+          },
+          {
+            "limit": ">= 0.004",
+            "name": "frame_p5",
+            "pass": true,
+            "value": 0.015931488946080208
+          },
+          {
+            "limit": "<= 0.01 below 0.0005",
+            "name": "black_share",
+            "pass": true,
+            "value": 0.0
+          }
+        ],
+        "cloud_sun_visibility": {
+          "balls": 1.0,
+          "field_offset_m": [
+            0.0,
+            0.0
+          ],
+          "target": 1.0
+        },
+        "frame": {
+          "black_share": 0.0,
+          "median": 0.10982867330312729,
+          "p5": 0.015931488946080208
+        },
+        "grey": {
+          "exposure_ev_vs_target": -0.0020935151260346174,
+          "key_to_fill": 6.241625785827637,
+          "lit": 0.17973899841308594,
+          "lit_px": 1273,
+          "shadow": 0.02879682369530201,
+          "shadow_px": 13
+        },
+        "image": "concept_castle-calib.jpg",
+        "key_to_fill_band": [
+          6.0,
+          8.0
+        ],
+        "pass": false,
+        "path": "post_probe_linear (tonemapper input) + grey/white/chrome balls",
+        "status": "not_measured",
+        "white": {
+          "fill_cct_k": 5725.0,
+          "key_cct_k": 5723.0,
+          "lit_px": 1263,
+          "lit_rgb": [
+            0.8517404794692993,
+            0.7804854512214661,
+            0.6846003532409668
+          ],
+          "shadow_px": 16,
+          "shadow_rgb": [
+            0.10270007699728012,
+            0.09656709432601929,
+            0.0823163315653801
+          ]
+        }
+      },
+      "auto_exposure": {
+        "average_luminance": 0.18878650665283203,
+        "factor": 0.4211636781692505,
+        "key": 0.07951001822948456
+      }
+    },
+    "sunflowers": {
+      "label": "HDRI 2: sunflowers_puresky",
+      "stats": {
+        "image": "docs/research/renders/sky-hdri/concept_castle-sunflowers.jpg",
+        "size": [
+          1664,
+          936
+        ],
+        "frame_median": 0.11249759220147897,
+        "frame_mean": 0.16337773470766578,
+        "frame_p5": 0.016090163011726697,
+        "black_share": 0.0,
+        "below_0p003_share": 1.9261587771203157e-06,
+        "frame_saturation": 0.2604166666666667,
+        "castle_median": 0.1484812856307859,
+        "castle_p95": 0.5115146000156344,
+        "castle_p25": 0.0944513115634198,
+        "castle_spread": 5.415643166290765,
+        "castle_saturation": 0.2127659574468085,
+        "wall_saturation": 0.2366412213740458,
+        "roof_saturation": 0.18947368421052632,
+        "sky_p99": 0.5766619087498751,
+        "sky_median": 0.18011298174325266,
+        "sky_saturation": 0.08629441624365482,
+        "sky_hue_deg": 185.06772591475132,
+        "sky_hue_concentration": 0.3829721797300571,
+        "ground_median": 0.024819415907378826,
+        "ground_saturation": 0.3877551020408163,
+        "foliage_median": 0.047368396751801704,
+        "top_sky_median": 0.502163883784654,
+        "top_sky_p99": 0.5972872533148555,
+        "top_sky_saturation": 0.05102040816326531
+      },
+      "light": {
+        "atmosphere": {
+          "sun_cct_k": 5465.0,
+          "sun_color": [
+            1.1090933084487915,
+            0.9861091375350952,
+            0.8163644075393677
+          ],
+          "sun_ground_lux": 48000.0,
+          "sun_illuminance_at": "Ground",
+          "sun_top_of_atmosphere_lux": 62066.09765625,
+          "transmittance": [
+            0.8577384948730469,
+            0.7626263499259949,
+            0.6313509941101074
+          ]
+        },
+        "hdri": {
+          "align_sun": true,
+          "ambient_tint_enabled": true,
+          "hdri_sun_azimuth_deg": 323.8,
+          "hdri_sun_elevation_deg": 43.0,
+          "path": "sunflowers_puresky_8k.hdr",
+          "radiance_scale": 2.7045888900756836,
+          "size": [
+            8192,
+            4096
+          ],
+          "sky_ambient_cct_k": 6815.0,
+          "sky_ambient_tint": [
+            0.9277810454368591,
+            1.0204236507415771,
+            1.0103435516357422
+          ],
+          "upper_hemi_mean_luminance": 0.46217745542526245,
+          "upper_hemi_mean_rgb": [
+            0.42879948019981384,
+            0.47161680459976196,
+            0.46695801615715027
+          ],
+          "upper_hemi_median_luminance": 0.2720894515514374,
+          "world_yaw_deg": -176.0
+        },
+        "key_azimuth_deg": 9.2,
+        "rig": null,
+        "sun_azimuth_deg": 147.9,
+        "sun_cct_k": 5465.0,
+        "sun_color": [
+          1.1090933084487915,
+          0.9861091375350952,
+          0.8163644075393677
+        ],
+        "sun_elevation_deg": 43.0,
+        "sun_illuminance": 48000.0
+      },
+      "lighting": {
+        "ball": {
+          "centre": [
+            28.028709411621094,
+            23.188209533691406,
+            33.00672149658203
+          ],
+          "grey_albedo": 0.18000000715255737,
+          "radius_m": 1.7739427089691162,
+          "white_albedo": 0.8999999761581421
+        },
+        "checks": [
+          {
+            "limit": "|ev| <= 0.33 about 0.18",
+            "name": "grey_exposure_ev",
+            "pass": true,
+            "value": -0.020426876842975616
+          },
+          {
+            "limit": [
+              6.0,
+              8.0
+            ],
+            "name": "key_to_fill",
+            "pass": true,
+            "value": 6.045044422149658
+          },
+          {
+            "limit": ">= 0.018",
+            "name": "shadow_floor",
+            "pass": true,
+            "value": 0.029357828199863434
+          },
+          {
+            "limit": [
+              0.10000000149011612,
+              0.12999999523162842
+            ],
+            "name": "frame_median",
+            "pass": true,
+            "value": 0.11218820512294769
+          },
+          {
+            "limit": ">= 0.004",
+            "name": "frame_p5",
+            "pass": true,
+            "value": 0.015981797128915787
+          },
+          {
+            "limit": "<= 0.01 below 0.0005",
+            "name": "black_share",
+            "pass": true,
+            "value": 0.0
+          }
+        ],
+        "cloud_sun_visibility": {
+          "balls": 1.0,
+          "field_offset_m": [
+            0.0,
+            0.0
+          ],
+          "target": 1.0
+        },
+        "frame": {
+          "black_share": 0.0,
+          "median": 0.11218820512294769,
+          "p5": 0.015981797128915787
+        },
+        "grey": {
+          "exposure_ev_vs_target": -0.020426876842975616,
+          "key_to_fill": 6.045044422149658,
+          "lit": 0.1774693727493286,
+          "lit_px": 1158,
+          "shadow": 0.029357828199863434,
+          "shadow_px": 50
+        },
+        "image": "concept_castle-calib.jpg",
+        "key_to_fill_band": [
+          6.0,
+          8.0
+        ],
+        "pass": true,
+        "path": "post_probe_linear (tonemapper input) + grey/white/chrome balls",
+        "status": "measured",
+        "white": {
+          "fill_cct_k": 5655.0,
+          "key_cct_k": 5708.0,
+          "lit_px": 1151,
+          "lit_rgb": [
+            0.8340930938720703,
+            0.7717684507369995,
+            0.6644607186317444
+          ],
+          "shadow_px": 54,
+          "shadow_rgb": [
+            0.10564503818750381,
+            0.09862580895423889,
+            0.08270037919282913
+          ]
+        }
+      },
+      "auto_exposure": {
+        "average_luminance": 0.19116665422916412,
+        "factor": 0.4159199297428131,
+        "key": 0.07951001822948456
+      }
+    },
+    "kloofendal48": {
+      "label": "HDRI 3: kloofendal_48d_partly_cloudy_puresky",
+      "stats": {
+        "image": "docs/research/renders/sky-hdri/concept_castle-kloofendal48.jpg",
+        "size": [
+          1664,
+          936
+        ],
+        "frame_median": 0.11492666496903053,
+        "frame_mean": 0.1483464613844437,
+        "frame_p5": 0.016056642607714226,
+        "black_share": 0.0,
+        "below_0p003_share": 4.494370479947403e-06,
+        "frame_saturation": 0.21428571428571427,
+        "castle_median": 0.14712228653834128,
+        "castle_p95": 0.41572422044121393,
+        "castle_p25": 0.09562339227149802,
+        "castle_spread": 4.34751592226379,
+        "castle_saturation": 0.18571428571428572,
+        "wall_saturation": 0.19480519480519481,
+        "roof_saturation": 0.1919191919191919,
+        "sky_p99": 0.5368647942241832,
+        "sky_median": 0.17993920516183992,
+        "sky_saturation": 0.16,
+        "sky_hue_deg": 216.2664237505815,
+        "sky_hue_concentration": 0.7044907123257783,
+        "ground_median": 0.024661561757158227,
+        "ground_saturation": 0.21568627450980393,
+        "foliage_median": 0.04981331180113541,
+        "top_sky_median": 0.37562237842376306,
+        "top_sky_p99": 0.5373278361996512,
+        "top_sky_saturation": 0.22797927461139897
+      },
+      "light": {
+        "atmosphere": {
+          "sun_cct_k": 5535.0,
+          "sun_color": [
+            1.100158929824829,
+            0.9873965382575989,
+            0.8299195766448975
+          ],
+          "sun_ground_lux": 48000.0,
+          "sun_illuminance_at": "Ground",
+          "sun_top_of_atmosphere_lux": 60813.3203125,
+          "transmittance": [
+            0.8683562278747559,
+            0.7793528437614441,
+            0.6550561189651489
+          ]
+        },
+        "hdri": {
+          "align_sun": true,
+          "ambient_tint_enabled": true,
+          "hdri_sun_azimuth_deg": 325.7,
+          "hdri_sun_elevation_deg": 47.9,
+          "path": "kloofendal_48d_partly_cloudy_puresky_8k.hdr",
+          "radiance_scale": 3.0683023929595947,
+          "size": [
+            8192,
+            4096
+          ],
+          "sky_ambient_cct_k": 10681.0,
+          "sky_ambient_tint": [
+            0.836122453212738,
+            0.9992746114730835,
+            1.489738941192627
+          ],
+          "upper_hemi_mean_luminance": 0.40739139914512634,
+          "upper_hemi_mean_rgb": [
+            0.34062910079956055,
+            0.40709587931632996,
+            0.6069068312644958
+          ],
+          "upper_hemi_median_luminance": 0.33917227387428284,
+          "world_yaw_deg": -177.9
+        },
+        "key_azimuth_deg": 9.2,
+        "rig": null,
+        "sun_azimuth_deg": 147.9,
+        "sun_cct_k": 5535.0,
+        "sun_color": [
+          1.100158929824829,
+          0.9873965382575989,
+          0.8299195766448975
+        ],
+        "sun_elevation_deg": 47.9,
+        "sun_illuminance": 48000.0
+      },
+      "lighting": {
+        "ball": {
+          "centre": [
+            28.028709411621094,
+            23.188209533691406,
+            33.00672149658203
+          ],
+          "grey_albedo": 0.18000000715255737,
+          "radius_m": 1.7739427089691162,
+          "white_albedo": 0.8999999761581421
+        },
+        "checks": [
+          {
+            "limit": "|ev| <= 0.33 about 0.18",
+            "name": "grey_exposure_ev",
+            "pass": true,
+            "value": -0.017938004806637764
+          },
+          {
+            "limit": [
+              6.0,
+              8.0
+            ],
+            "name": "key_to_fill",
+            "pass": false,
+            "value": 5.892414569854736
+          },
+          {
+            "limit": ">= 0.018",
+            "name": "shadow_floor",
+            "pass": true,
+            "value": 0.03017028048634529
+          },
+          {
+            "limit": [
+              0.10000000149011612,
+              0.12999999523162842
+            ],
+            "name": "frame_median",
+            "pass": true,
+            "value": 0.1146412119269371
+          },
+          {
+            "limit": ">= 0.004",
+            "name": "frame_p5",
+            "pass": true,
+            "value": 0.015917334705591202
+          },
+          {
+            "limit": "<= 0.01 below 0.0005",
+            "name": "black_share",
+            "pass": true,
+            "value": 0.0
+          }
+        ],
+        "cloud_sun_visibility": {
+          "balls": 1.0,
+          "field_offset_m": [
+            0.0,
+            0.0
+          ],
+          "target": 1.0
+        },
+        "frame": {
+          "black_share": 0.0,
+          "median": 0.1146412119269371,
+          "p5": 0.015917334705591202
+        },
+        "grey": {
+          "exposure_ev_vs_target": -0.017938004806637764,
+          "key_to_fill": 5.892414569854736,
+          "lit": 0.1777758002281189,
+          "lit_px": 1038,
+          "shadow": 0.03017028048634529,
+          "shadow_px": 106
+        },
+        "image": "concept_castle-calib.jpg",
+        "key_to_fill_band": [
+          6.0,
+          8.0
+        ],
+        "pass": false,
+        "path": "post_probe_linear (tonemapper input) + grey/white/chrome balls",
+        "status": "measured",
+        "white": {
+          "fill_cct_k": 6176.0,
+          "key_cct_k": 6137.0,
+          "lit_px": 1034,
+          "lit_rgb": [
+            0.8158802390098572,
+            0.7697333693504333,
+            0.7424203157424927
+          ],
+          "shadow_px": 114,
+          "shadow_rgb": [
+            0.10592012107372284,
+            0.10129332542419434,
+            0.09728394448757172
+          ]
+        }
+      },
+      "auto_exposure": {
+        "average_luminance": 0.19116665422916412,
+        "factor": 0.4159199297428131,
+        "key": 0.07951001822948456
+      }
+    },
+    "kloofendal48_half_tint": {
+      "label": "HDRI 3: kloofendal_48d_partly_cloudy_puresky (ambient_tint_strength=0.5)",
+      "commit": "d4b2eb77",
+      "host": "leehowpc",
+      "stats": {
+        "image": "docs/research/renders/sky-hdri/concept_castle-kloofendal48-half-tint.jpg",
+        "size": [
+          1664,
+          936
+        ],
+        "frame_median": 0.11570333136353836,
+        "frame_mean": 0.14819374931040674,
+        "frame_p5": 0.015856328042719837,
+        "black_share": 0.0,
+        "below_0p003_share": 4.815396942800789e-05,
+        "frame_saturation": 0.22702702702702704,
+        "castle_median": 0.142303970114688,
+        "castle_p95": 0.41572422044121393,
+        "castle_p25": 0.09042171313074787,
+        "castle_spread": 4.597614953833993,
+        "castle_saturation": 0.18269230769230768,
+        "wall_saturation": 0.2169811320754717,
+        "roof_saturation": 0.15920398009950248,
+        "sky_p99": 0.5373278361996512,
+        "sky_median": 0.1803679330349059,
+        "sky_saturation": 0.12755102040816327,
+        "sky_hue_deg": 226.52804410944182,
+        "sky_hue_concentration": 0.7185095962235368,
+        "ground_median": 0.02539194296725785,
+        "ground_saturation": 0.28,
+        "foliage_median": 0.04370300498454616,
+        "top_sky_median": 0.37562237842376306,
+        "top_sky_p99": 0.5373278361996512,
+        "top_sky_saturation": 0.22959183673469388
+      },
+      "light": {
+        "atmosphere": {
+          "sun_cct_k": 5535.0,
+          "sun_color": [
+            1.100158929824829,
+            0.9873965382575989,
+            0.8299195766448975
+          ],
+          "sun_ground_lux": 48000.0,
+          "sun_illuminance_at": "Ground",
+          "sun_top_of_atmosphere_lux": 60813.3203125,
+          "transmittance": [
+            0.8683562278747559,
+            0.7793528437614441,
+            0.6550561189651489
+          ]
+        },
+        "hdri": {
+          "align_sun": true,
+          "ambient_tint_enabled": true,
+          "ambient_tint_strength": 0.5,
+          "hdri_sun_azimuth_deg": 325.7,
+          "hdri_sun_elevation_deg": 47.9,
+          "path": "kloofendal_48d_partly_cloudy_puresky_8k.hdr",
+          "preset": "kloofendal_48d_partly_cloudy_puresky",
+          "radiance_scale": 3.0683023929595947,
+          "raw_sky_ambient_cct_k": 10681.0,
+          "raw_sky_ambient_tint": [
+            0.836122453212738,
+            0.9992746114730835,
+            1.489738941192627
+          ],
+          "replace_clouds": true,
+          "size": [
+            8192,
+            4096
+          ],
+          "sky_ambient_cct_k": 8162.0,
+          "sky_ambient_tint": [
+            0.9180612564086914,
+            0.9996373057365417,
+            1.2448694705963135
+          ],
+          "upper_hemi_mean_luminance": 0.40739139914512634,
+          "upper_hemi_mean_rgb": [
+            0.34062910079956055,
+            0.40709587931632996,
+            0.6069068312644958
+          ],
+          "upper_hemi_median_luminance": 0.33917227387428284,
+          "world_yaw_deg": -177.9
+        },
+        "key_azimuth_deg": 9.2,
+        "rig": null,
+        "sun_azimuth_deg": 147.9,
+        "sun_cct_k": 5535.0,
+        "sun_color": [
+          1.100158929824829,
+          0.9873965382575989,
+          0.8299195766448975
+        ],
+        "sun_elevation_deg": 47.9,
+        "sun_illuminance": 48000.0
+      },
+      "lighting": {
+        "ball": {
+          "centre": [
+            28.028709411621094,
+            23.188209533691406,
+            33.00672149658203
+          ],
+          "grey_albedo": 0.18000000715255737,
+          "radius_m": 1.7739427089691162,
+          "white_albedo": 0.8999999761581421
+        },
+        "checks": [
+          {
+            "limit": "|ev| <= 0.33 about 0.18",
+            "name": "grey_exposure_ev",
+            "pass": true,
+            "value": -0.01790848933160305
+          },
+          {
+            "limit": [
+              6.0,
+              8.0
+            ],
+            "name": "key_to_fill",
+            "pass": false,
+            "value": 5.897253513336182
+          },
+          {
+            "limit": ">= 0.018",
+            "name": "shadow_floor",
+            "pass": true,
+            "value": 0.030146140605211258
+          },
+          {
+            "limit": [
+              0.10000000149011612,
+              0.12999999523162842
+            ],
+            "name": "frame_median",
+            "pass": true,
+            "value": 0.11575102061033249
+          },
+          {
+            "limit": ">= 0.004",
+            "name": "frame_p5",
+            "pass": true,
+            "value": 0.0160385649651289
+          },
+          {
+            "limit": "<= 0.01 below 0.0005",
+            "name": "black_share",
+            "pass": true,
+            "value": 0.0
+          }
+        ],
+        "cloud_sun_visibility": {
+          "balls": 1.0,
+          "field_offset_m": [
+            0.0,
+            0.0
+          ],
+          "target": 1.0
+        },
+        "frame": {
+          "black_share": 0.0,
+          "median": 0.11575102061033249,
+          "p5": 0.0160385649651289
+        },
+        "grey": {
+          "exposure_ev_vs_target": -0.01790848933160305,
+          "key_to_fill": 5.897253513336182,
+          "lit": 0.1777794361114502,
+          "lit_px": 1038,
+          "shadow": 0.030146140605211258,
+          "shadow_px": 106
+        },
+        "image": "concept_castle_v2-calib.jpg",
+        "key_to_fill_band": [
+          6.0,
+          8.0
+        ],
+        "pass": false,
+        "path": "post_probe_linear (tonemapper input) + grey/white/chrome balls",
+        "status": "measured",
+        "white": {
+          "fill_cct_k": 5893.0,
+          "key_cct_k": 5925.0,
+          "lit_px": 1034,
+          "lit_rgb": [
+            0.8273100852966309,
+            0.7698095440864563,
+            0.7071155905723572
+          ],
+          "shadow_px": 114,
+          "shadow_rgb": [
+            0.1079636812210083,
+            0.10136911273002625,
+            0.09145042300224304
+          ]
+        }
+      },
+      "auto_exposure": {
+        "average_luminance": 0.19116665422916412,
+        "factor": 0.4159198999404907,
+        "key": 0.07951001822948456
+      }
+    }
+  },
+  "review_002": {
+    "commit": "d4b2eb77",
+    "host": "leehowpc",
+    "showcase_default_preset": "kloofendal_48d_partly_cloudy_puresky",
+    "soft_light_alternative_preset": "kloofendal_38d_partly_cloudy_puresky",
+    "light2_closed_reference": {
+      "source": "origin/claude/realism-2-light2 (commit 331f1414, hero-sky-v2-amax)",
+      "wall_saturation": 0.1714,
+      "roof_saturation": 0.1538,
+      "ground_saturation": 0.36,
+      "castle_saturation": 0.1495
+    },
+    "saturation_deviations_vs_light2": {
+      "concept_castle_baseline_no_hdri": {
+        "wall_saturation": {
+          "value": 0.2031,
+          "light2_closed": 0.1714,
+          "delta": 0.0317,
+          "within_0p03": false
+        },
+        "roof_saturation": {
+          "value": 0.2456,
+          "light2_closed": 0.1538,
+          "delta": 0.0918,
+          "within_0p03": false
+        },
+        "ground_saturation": {
+          "value": 0.2429,
+          "light2_closed": 0.36,
+          "delta": -0.1171,
+          "within_0p03": false
+        },
+        "castle_saturation": {
+          "value": 0.2018,
+          "light2_closed": 0.1495,
+          "delta": 0.0523,
+          "within_0p03": false
+        }
+      },
+      "concept_castle_kloofendal48_tint_1p0": {
+        "wall_saturation": {
+          "value": 0.1948,
+          "light2_closed": 0.1714,
+          "delta": 0.0234,
+          "within_0p03": true
+        },
+        "roof_saturation": {
+          "value": 0.1919,
+          "light2_closed": 0.1538,
+          "delta": 0.0381,
+          "within_0p03": false
+        },
+        "ground_saturation": {
+          "value": 0.2157,
+          "light2_closed": 0.36,
+          "delta": -0.1443,
+          "within_0p03": false
+        },
+        "castle_saturation": {
+          "value": 0.1857,
+          "light2_closed": 0.1495,
+          "delta": 0.0362,
+          "within_0p03": false
+        }
+      },
+      "concept_castle_kloofendal48_tint_0p5": {
+        "wall_saturation": {
+          "value": 0.217,
+          "light2_closed": 0.1714,
+          "delta": 0.0456,
+          "within_0p03": false
+        },
+        "roof_saturation": {
+          "value": 0.1592,
+          "light2_closed": 0.1538,
+          "delta": 0.0054,
+          "within_0p03": true
+        },
+        "ground_saturation": {
+          "value": 0.28,
+          "light2_closed": 0.36,
+          "delta": -0.08,
+          "within_0p03": false
+        },
+        "castle_saturation": {
+          "value": 0.1827,
+          "light2_closed": 0.1495,
+          "delta": 0.0332,
+          "within_0p03": false
+        }
+      },
+      "hero_castle_kloofendal48_tint_0p5": {
+        "wall_saturation": {
+          "value": 0.1887,
+          "light2_closed": 0.1714,
+          "delta": 0.0173,
+          "within_0p03": true
+        },
+        "roof_saturation": {
+          "value": 0.0833,
+          "light2_closed": 0.1538,
+          "delta": -0.0705,
+          "within_0p03": false
+        },
+        "ground_saturation": {
+          "value": 0.6127,
+          "light2_closed": 0.36,
+          "delta": 0.2527,
+          "within_0p03": false
+        },
+        "castle_saturation": {
+          "value": 0.1681,
+          "light2_closed": 0.1495,
+          "delta": 0.0186,
+          "within_0p03": true
+        }
+      }
+    },
+    "hero_castle_half_tint": {
+      "stats": {
+        "image": "docs/research/renders/sky-hdri/hero_castle-kloofendal48-half-tint.jpg",
+        "size": [
+          1664,
+          936
+        ],
+        "frame_median": 0.11303074682658329,
+        "frame_mean": 0.1516929793747553,
+        "frame_p5": 0.0029918717308073774,
+        "black_share": 0.007153111645299145,
+        "below_0p003_share": 0.050461507642998026,
+        "frame_saturation": 0.375,
+        "castle_median": 0.11706510908510068,
+        "castle_p95": 0.3081591690486811,
+        "castle_p25": 0.04330846190035663,
+        "castle_spread": 7.1154493954943145,
+        "castle_saturation": 0.16806722689075632,
+        "wall_saturation": 0.18867924528301888,
+        "roof_saturation": 0.08333333333333333,
+        "sky_p99": 0.6836711424419043,
+        "sky_median": 0.30793885873223803,
+        "sky_saturation": 0.324468085106383,
+        "sky_hue_deg": 220.06563027481909,
+        "sky_hue_concentration": 0.9786684801719415,
+        "ground_median": 0.12836384484837052,
+        "ground_saturation": 0.6126760563380281,
+        "foliage_median": 0.02295233450506106,
+        "top_sky_median": 0.22386350780399536,
+        "top_sky_p99": 0.669465967498246,
+        "top_sky_saturation": 0.3879781420765027
+      },
+      "light": {
+        "atmosphere": {
+          "sun_cct_k": 5534.0,
+          "sun_color": [
+            1.1002172231674194,
+            0.9873918294906616,
+            0.8297946453094482
+          ],
+          "sun_ground_lux": 48000.0,
+          "sun_illuminance_at": "Ground",
+          "sun_top_of_atmosphere_lux": 60834.00390625,
+          "transmittance": [
+            0.8681070804595947,
+            0.7790841460227966,
+            0.6547349095344543
+          ]
+        },
+        "hdri": {
+          "align_sun": true,
+          "ambient_tint_enabled": true,
+          "ambient_tint_strength": 0.5,
+          "hdri_sun_azimuth_deg": 325.7,
+          "hdri_sun_elevation_deg": 47.9,
+          "path": "kloofendal_48d_partly_cloudy_puresky_8k.hdr",
+          "preset": "kloofendal_48d_partly_cloudy_puresky",
+          "radiance_scale": 3.0683023929595947,
+          "raw_sky_ambient_cct_k": 10681.0,
+          "raw_sky_ambient_tint": [
+            0.836122453212738,
+            0.9992746114730835,
+            1.489738941192627
+          ],
+          "replace_clouds": true,
+          "size": [
+            8192,
+            4096
+          ],
+          "sky_ambient_cct_k": 8162.0,
+          "sky_ambient_tint": [
+            0.9180612564086914,
+            0.9996373057365417,
+            1.2448694705963135
+          ],
+          "upper_hemi_mean_luminance": 0.40739139914512634,
+          "upper_hemi_mean_rgb": [
+            0.34062910079956055,
+            0.40709587931632996,
+            0.6069068312644958
+          ],
+          "upper_hemi_median_luminance": 0.33917227387428284,
+          "world_yaw_deg": -177.9
+        },
+        "key_azimuth_deg": 50.0,
+        "rig": null,
+        "sun_azimuth_deg": 147.9,
+        "sun_cct_k": 5534.0,
+        "sun_color": [
+          1.1002172231674194,
+          0.9873918294906616,
+          0.8297946453094482
+        ],
+        "sun_elevation_deg": 47.9,
+        "sun_illuminance": 48000.0
+      },
+      "lighting": {
+        "ball": {
+          "centre": [
+            36.538490295410156,
+            20.7406005859375,
+            0.1197509765625
+          ],
+          "grey_albedo": 0.18000000715255737,
+          "radius_m": 1.7130478620529175,
+          "white_albedo": 0.8999999761581421
+        },
+        "checks": [
+          {
+            "limit": "|ev| <= 0.33 about 0.18",
+            "name": "grey_exposure_ev",
+            "pass": true,
+            "value": -0.01349849533289671
+          },
+          {
+            "limit": [
+              6.0,
+              8.0
+            ],
+            "name": "key_to_fill",
+            "pass": true,
+            "value": 6.931851863861084
+          },
+          {
+            "limit": ">= 0.018",
+            "name": "shadow_floor",
+            "pass": true,
+            "value": 0.025725262239575386
+          },
+          {
+            "limit": [
+              0.10000000149011612,
+              0.12999999523162842
+            ],
+            "name": "frame_median",
+            "pass": true,
+            "value": 0.11414505541324615
+          },
+          {
+            "limit": ">= 0.004",
+            "name": "frame_p5",
+            "pass": false,
+            "value": 0.0030825696885585785
+          },
+          {
+            "limit": "<= 0.01 below 0.0005",
+            "name": "black_share",
+            "pass": true,
+            "value": 0.0047017536126077175
+          }
+        ],
+        "cloud_sun_visibility": {
+          "balls": 1.0,
+          "field_offset_m": [
+            0.0,
+            0.0
+          ],
+          "target": 1.0
+        },
+        "frame": {
+          "black_share": 0.0047017536126077175,
+          "median": 0.11414505541324615,
+          "p5": 0.0030825696885585785
+        },
+        "grey": {
+          "exposure_ev_vs_target": -0.01349849533289671,
+          "key_to_fill": 6.931851863861084,
+          "lit": 0.17832370102405548,
+          "lit_px": 591,
+          "shadow": 0.025725262239575386,
+          "shadow_px": 433
+        },
+        "image": "hero_castle-calib.jpg",
+        "key_to_fill_band": [
+          6.0,
+          8.0
+        ],
+        "pass": false,
+        "path": "post_probe_linear (tonemapper input) + grey/white/chrome balls",
+        "status": "measured",
+        "white": {
+          "fill_cct_k": 6151.0,
+          "key_cct_k": 5895.0,
+          "lit_px": 524,
+          "lit_rgb": [
+            0.8777822256088257,
+            0.8171371817588806,
+            0.7520816922187805
+          ],
+          "shadow_px": 495,
+          "shadow_rgb": [
+            0.11606994271278381,
+            0.11169012635946274,
+            0.10590335726737976
+          ]
+        }
+      }
+    },
+    "showcase_4cam_horizon_check": {
+      "concept_castle": {
+        "analysis_size": [
+          416,
+          234
+        ],
+        "sky_px": 46050,
+        "sky_share": 0.4730645956607495,
+        "min_sky_el_deg": 6.460835811166233,
+        "p01_sky_el_deg": 8.251759958031958,
+        "max_sky_el_deg": 24.4393472506951,
+        "below_horizon_sky_px": 0,
+        "below_horizon_strict_px": 0,
+        "below_horizon_sky_pct": 0.0,
+        "exposed_hdri_ground": false,
+        "image": "docs/research/renders/sky-hdri/showcase-concept_castle.jpg",
+        "eye": [
+          -16.625999450683594,
+          22.55699920654297,
+          138.35000610351562
+        ],
+        "target": [
+          30.207000732421875,
+          40.5,
+          27.868000030517578
+        ],
+        "fov_deg": 32.0
+      },
+      "road_approach": {
+        "analysis_size": [
+          416,
+          234
+        ],
+        "sky_px": 45472,
+        "sky_share": 0.46712689020381326,
+        "min_sky_el_deg": 9.168884342898492,
+        "p01_sky_el_deg": 10.447305309234554,
+        "max_sky_el_deg": 40.102731860872844,
+        "below_horizon_sky_px": 0,
+        "below_horizon_strict_px": 0,
+        "below_horizon_sky_pct": 0.0,
+        "exposed_hdri_ground": false,
+        "image": "docs/research/renders/sky-hdri/showcase-road_approach.jpg",
+        "eye": [
+          17.940000534057617,
+          6.753113746643066,
+          84.91999816894531
+        ],
+        "target": [
+          50.0,
+          50.0,
+          -22.0
+        ],
+        "fov_deg": 38.0
+      },
+      "aerial_three_quarter": {
+        "analysis_size": [
+          416,
+          234
+        ],
+        "sky_px": 0,
+        "sky_share": 0.0,
+        "min_sky_el_deg": null,
+        "p01_sky_el_deg": null,
+        "max_sky_el_deg": null,
+        "below_horizon_sky_px": 0,
+        "below_horizon_sky_pct": 0.0,
+        "exposed_hdri_ground": false,
+        "image": "docs/research/renders/sky-hdri/showcase-aerial_three_quarter.jpg",
+        "eye": [
+          182.0,
+          128.0,
+          82.0
+        ],
+        "target": [
+          50.0,
+          52.0,
+          -24.0
+        ],
+        "fov_deg": 40.0
+      },
+      "dragon_orbit": {
+        "analysis_size": [
+          416,
+          234
+        ],
+        "sky_px": 0,
+        "sky_share": 0.0,
+        "min_sky_el_deg": null,
+        "p01_sky_el_deg": null,
+        "max_sky_el_deg": null,
+        "below_horizon_sky_px": 0,
+        "below_horizon_sky_pct": 0.0,
+        "exposed_hdri_ground": false,
+        "image": "docs/research/renders/sky-hdri/showcase-dragon_orbit.jpg",
+        "eye": [
+          -58.0,
+          96.0,
+          62.0
+        ],
+        "target": [
+          50.0,
+          56.0,
+          -24.0
+        ],
+        "fov_deg": 40.0
+      }
+    }
+  }
+}

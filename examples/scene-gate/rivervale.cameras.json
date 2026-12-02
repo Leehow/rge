@@ -1,0 +1,138 @@
+[
+ {
+  "name": "overview_day",
+  "time_of_day": "day",
+  "eye": [
+   -6.2,
+   12.25,
+   52.8
+  ],
+  "eye_height_m": 0,
+  "target": [
+   2,
+   5,
+   2
+  ],
+  "fov_deg": 38.9611301,
+  "hero": false
+ },
+ {
+  "name": "overview_golden",
+  "time_of_day": "golden",
+  "eye": [
+   -6.2,
+   12.25,
+   52.8
+  ],
+  "eye_height_m": 0,
+  "target": [
+   2,
+   5,
+   2
+  ],
+  "fov_deg": 38.9611301,
+  "hero": false
+ },
+ {
+  "name": "lakeside_high",
+  "time_of_day": "day",
+  "eye": [
+   6,
+   9,
+   34
+  ],
+  "eye_height_m": 0,
+  "target": [
+   -11,
+   2,
+   16
+  ],
+  "fov_deg": 38.9611301,
+  "hero": false
+ },
+ {
+  "name": "village_high",
+  "time_of_day": "day",
+  "eye": [
+   -4,
+   13,
+   24
+  ],
+  "eye_height_m": 0,
+  "target": [
+   -19,
+   2.5,
+   10
+  ],
+  "fov_deg": 38.9611301,
+  "hero": false
+ },
+ {
+  "name": "castle_high",
+  "time_of_day": "day",
+  "eye": [
+   6,
+   16,
+   14
+  ],
+  "eye_height_m": 0,
+  "target": [
+   33,
+   9,
+   -17
+  ],
+  "fov_deg": 38.9611301,
+  "hero": false
+ },
+ {
+  "name": "hero_alley",
+  "time_of_day": "golden",
+  "eye": [
+   -13,
+   null,
+   6.5
+  ],
+  "eye_height_m": 1.6,
+  "target": [
+   -19,
+   2.8,
+   0.5
+  ],
+  "fov_deg": 62.0,
+  "hero": true
+ },
+ {
+  "name": "hero_castle",
+  "time_of_day": "day",
+  "eye": [
+   6,
+   16,
+   46
+  ],
+  "eye_height_m": 1.6,
+  "target": [
+   30,
+   7,
+   -14
+  ],
+  "fov_deg": 40.0,
+  "hero": true
+ },
+ {
+  "name": "hero_lakeside",
+  "time_of_day": "day",
+  "eye": [
+   9,
+   0.7,
+   36
+  ],
+  "eye_height_m": 1.6,
+  "target": [
+   -8,
+   1.8,
+   18
+  ],
+  "fov_deg": 40.0,
+  "hero": true
+ }
+]

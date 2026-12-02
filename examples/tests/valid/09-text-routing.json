@@ -1,0 +1,126 @@
+{
+  "schema_version": "agf-test/0.1",
+  "kind": "suite",
+  "suite_id": "TS-TEXT-ROUTING",
+  "execution": {
+    "mode": "window",
+    "profile": "2d",
+    "render_profile": "reference_v1",
+    "execution_path": "reference",
+    "viewport": {
+      "width": 640,
+      "height": 480,
+      "scale_factor": 1
+    },
+    "seed": 42,
+    "tick_hz": 60
+  },
+  "requires": [
+    "cpu_core",
+    "gpu_render",
+    "window"
+  ],
+  "cases": [
+    {
+      "id": "TC-TEXT-ROUTING-01",
+      "required": true,
+      "fixture": {
+        "id": "fx.door",
+        "path": "examples/tests/fixtures/fx.door.json",
+        "sha256": "sha256:34aa20b2b6e0aed3692f1b3b5fe671d790bc018f6c8c716739e0df08185e6497"
+      },
+      "requires": [
+        "input_router"
+      ],
+      "purpose": "提交未枚举自由文本应字节内容原样保留；焦点在输入框时W不得穿透到地图。",
+      "automation": "automatic",
+      "steps": [
+        {
+          "op": "await",
+          "barrier": {
+            "kind": "scene_ready"
+          },
+          "deadline_ms": 10000
+        },
+        {
+          "op": "input",
+          "event": {
+            "kind": "focus_control",
+            "control_id": "intent_input"
+          }
+        },
+        {
+          "op": "input",
+          "event": {
+            "kind": "text_commit",
+            "text": "用外套裹住雕像，然后把它搬到门边。"
+          }
+        },
+        {
+          "op": "input",
+          "event": {
+            "kind": "key",
+            "key": "W",
+            "shift": false
+          }
+        },
+        {
+          "op": "advance_ticks",
+          "count": 3
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/input/map_key_count",
+            "expected": 0
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/input/map_camera_focus",
+            "expected": [
+              6,
+              4,
+              0
+            ]
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/input/map_click_count",
+            "expected": 0
+          }
+        },
+        {
+          "op": "input",
+          "event": {
+            "kind": "key",
+            "key": "Enter",
+            "shift": false
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/input/last_intent_text",
+            "expected": "用外套裹住雕像，然后把它搬到门边。"
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/input/focus_control",
+            "expected": "intent_input"
+          }
+        }
+      ]
+    }
+  ]
+}

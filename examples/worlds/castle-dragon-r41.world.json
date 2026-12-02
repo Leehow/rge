@@ -1,0 +1,3230 @@
+{
+  "extends": "rivervale.world.json",
+  "id": "castle-dragon-r41",
+  "terrain": {
+    "far_ring": {
+      "mountains": [
+        {
+          "kind": "ridged",
+          "frequency_per_km": 0.12,
+          "amplitude_m": 3000,
+          "octaves": 7,
+          "gain": 0.5,
+          "warp_km": 1.5,
+          "power": 1.4
+        },
+        {
+          "kind": "fbm",
+          "frequency_per_km": 0.7,
+          "amplitude_m": 400,
+          "octaves": 5
+        }
+      ],
+      "massif_frequency_per_km": 0.06,
+      "massif_floor": 0.2,
+      "resolution": 2049
+    }
+  },
+  "clouds": {
+    "altitude_m": [
+      1100,
+      1800
+    ],
+    "coverage": 0.5,
+    "density_per_km": 40,
+    "cloud_type": 0.8,
+    "type_variation": 0.5,
+    "weather": {
+      "scale_m": 20000,
+      "cells": 12
+    },
+    "shape_scale_m": 1600,
+    "detail_scale_m": 220,
+    "detail_strength": 0.55,
+    "dome_relief": 0.6,
+    "domain_warp": 0.15,
+    "wind_m_s": [
+      6,
+      2
+    ],
+    "seed": 3,
+    "actor_shadow": 2.0,
+    "lighting": {
+      "phase_g": [
+        0.8,
+        -0.3
+      ],
+      "phase_back_weight": 0.3,
+      "multi_scatter": [
+        0.75,
+        0.45,
+        0.35
+      ],
+      "powder": 0.6,
+      "ambient": 0.4,
+      "ms_octaves": 6
+    },
+    "quality": {
+      "march_steps": 64,
+      "light_steps": 6,
+      "max_distance_m": 60000,
+      "march_scale": 0.5,
+      "temporal_blend": 0.1,
+      "near_fade_m": 80
+    },
+    "shadows": {
+      "strength": 0.75,
+      "extent_m": 20000
+    }
+  },
+  "append": {
+    "actors": [
+      {
+        "id": "dragon",
+        "model": "wyvern_rig_4k.glb",
+        "position": [
+          34.5,
+          20.6,
+          -18.5
+        ],
+        "size_m": 16,
+        "pivot": "base",
+        "routine": "castle-dragon.routine.json",
+        "motion": {
+          "skeleton_map": "../../assets/rigs/wyvern_rig.skeleton.json",
+          "flight": {
+            "flap_hz": 0.9,
+            "flap_amplitude_deg": 30.0,
+            "dihedral_deg": 12.0,
+            "downstroke_fraction": 0.42,
+            "wave_lag": 0.07,
+            "wave_gain": 0.25,
+            "fold": 0.7,
+            "wrist_sweep_deg": 28.0,
+            "wrist_flex_deg": 26.0,
+            "finger_fold": 0.45,
+            "glide": 0.0,
+            "bank_deg": 0.0,
+            "body_bob": 0.025,
+            "body_pitch_deg": 3.0,
+            "head_stabilize": 0.85,
+            "tail_stiffness": 55.0,
+            "tail_damping": 7.0,
+            "tail_coupling": 0.8,
+            "tail_sway_deg": 4.0,
+            "tail_sway_hz": 0.35,
+            "legs_tuck_deg": 10.0,
+            "tick_hz": 120.0,
+            "seed": 7
+          },
+          "states": [
+            {
+              "state": "glide",
+              "at_s": 0.0
+            }
+          ]
+        },
+        "materials": {
+          "*": {
+            "metallic_scale": 0.15,
+            "specular_occlusion": true,
+            "transmission": 0.6,
+            "transmission_color": [
+              1.0,
+              0.45,
+              0.3
+            ],
+            "thickness": 0.1,
+            "gloss": 0.3,
+            "gloss_roughness": 0.2,
+            "gloss_variation": 0.7,
+            "gloss_noise_tiling": 40
+          }
+        }
+      }
+    ],
+    "cameras": [
+      {
+        "name": "castle_road",
+        "eye": [
+          4,
+          14,
+          40
+        ],
+        "target": [
+          33,
+          22,
+          -17
+        ],
+        "focal_length_mm": 40,
+        "time_of_day": 12.0,
+        "hero": true
+      },
+      {
+        "name": "dragon_orbit",
+        "eye": [
+          0,
+          60,
+          80
+        ],
+        "target": [
+          34.5,
+          20,
+          -18.5
+        ],
+        "fov_deg": 40,
+        "time_of_day": 12.0,
+        "rig": {
+          "kind": "orbit",
+          "actor": "dragon",
+          "distance_m": 45,
+          "height_m": 8,
+          "orbit_deg_s": 6
+        }
+      },
+      {
+        "name": "dragon_chase",
+        "eye": [
+          0,
+          60,
+          80
+        ],
+        "target": [
+          34.5,
+          20,
+          -18.5
+        ],
+        "fov_deg": 40,
+        "time_of_day": 12.0,
+        "rig": {
+          "kind": "chase",
+          "actor": "dragon",
+          "height_m": 7,
+          "look_ahead_s": 0.5
+        }
+      },
+      {
+        "name": "cloud_top",
+        "eye": [
+          -600,
+          2050,
+          600
+        ],
+        "target": [
+          0,
+          1900,
+          -100
+        ],
+        "focal_length_mm": 50,
+        "time_of_day": 12.0
+      },
+      {
+        "name": "road_lookup",
+        "eye": [
+          4,
+          14,
+          40
+        ],
+        "target": [
+          60,
+          120,
+          -60
+        ],
+        "focal_length_mm": 35,
+        "time_of_day": 12.0,
+        "rig": {
+          "kind": "track",
+          "actor": "dragon",
+          "eye_m": [
+            4,
+            14,
+            40
+          ]
+        }
+      }
+    ],
+    "relief": [
+      {
+        "id": "east-terrace-scree-fan-west",
+        "center_m": [
+          47.5,
+          8.5
+        ],
+        "radii_m": [
+          8.5,
+          6.2
+        ],
+        "lift_m": 2.5,
+        "edge": [
+          0.05,
+          1.0
+        ],
+        "above_m": [
+          1.8,
+          4.5
+        ]
+      },
+      {
+        "id": "east-terrace-scree-fan-mid",
+        "center_m": [
+          52.5,
+          13.5
+        ],
+        "radii_m": [
+          7.5,
+          6.0
+        ],
+        "lift_m": 1.9,
+        "edge": [
+          0.08,
+          1.0
+        ],
+        "above_m": [
+          3.5,
+          7.0
+        ]
+      },
+      {
+        "id": "east-terrace-eroded-swale",
+        "center_m": [
+          46.5,
+          21.5
+        ],
+        "radii_m": [
+          10.0,
+          7.5
+        ],
+        "lift_m": -2.1,
+        "edge": [
+          0.05,
+          1.0
+        ],
+        "above_m": [
+          3.0,
+          6.5
+        ]
+      },
+      {
+        "id": "east-terrace-south-knoll",
+        "center_m": [
+          53.5,
+          31.0
+        ],
+        "radii_m": [
+          7.5,
+          7.5
+        ],
+        "lift_m": 1.7,
+        "edge": [
+          0.1,
+          1.0
+        ],
+        "above_m": [
+          6.0,
+          11.0
+        ]
+      },
+      {
+        "id": "east-riverbank-erosion",
+        "center_m": [
+          38.5,
+          21.0
+        ],
+        "radii_m": [
+          6.5,
+          9.0
+        ],
+        "lift_m": -1.4,
+        "edge": [
+          0.05,
+          1.0
+        ],
+        "above_m": [
+          1.2,
+          4.2
+        ]
+      }
+    ]
+  },
+  "layers": [
+    {
+      "id": "meadow",
+      "role": "terrain:grass"
+    },
+    {
+      "id": "shore",
+      "role": "terrain:sand",
+      "rules": {
+        "height_m": [
+          -2,
+          1.2
+        ],
+        "blend_m": 0.8
+      }
+    },
+    {
+      "id": "cliff",
+      "role": "terrain:bedrock",
+      "rules": {
+        "slope_deg": [
+          34,
+          90
+        ],
+        "blend_m": 16
+      }
+    },
+    {
+      "id": "snow",
+      "role": "terrain:snow",
+      "rules": {
+        "height_m": [
+          1000,
+          6000
+        ],
+        "slope_deg": [
+          0,
+          42
+        ],
+        "blend_m": 220
+      }
+    },
+    {
+      "id": "alpine-rock",
+      "role": "terrain:rock",
+      "rules": {
+        "height_m": [
+          1500,
+          9000
+        ],
+        "blend_m": 150
+      }
+    }
+  ],
+  "weathering": {
+    "moss": {
+      "receivers": [
+        "models",
+        "terrain"
+      ]
+    }
+  },
+  "scatter": [
+    {
+      "id": "door-clutter",
+      "tags": [
+        "pot",
+        "bucket",
+        "sack"
+      ],
+      "anchor": "building_door",
+      "density_per_100m2": 45,
+      "cluster": {
+        "count": 3,
+        "radius_m": 0.7,
+        "jitter": 0.6
+      },
+      "offset_m": 0.04,
+      "band_m": 0.3,
+      "scale": [
+        0.9,
+        1.1
+      ],
+      "seed": 11
+    },
+    {
+      "id": "wall-carts",
+      "tags": [
+        "cart"
+      ],
+      "anchor": "building_wall",
+      "density_per_100m2": 2,
+      "offset_m": 0.15,
+      "band_m": 0.3,
+      "min_spacing_m": 10,
+      "max_instances": 3,
+      "yaw_jitter_deg": 14,
+      "seed": 12
+    },
+    {
+      "id": "wall-clutter",
+      "tags": [
+        "barrel",
+        "crate",
+        "firewood",
+        "hay",
+        "plank",
+        "leaning"
+      ],
+      "anchor": "building_wall",
+      "density_per_100m2": 16,
+      "cluster": {
+        "count": 2,
+        "radius_m": 1.1,
+        "jitter": 0.7
+      },
+      "offset_m": 0.04,
+      "band_m": 0.2,
+      "scale": [
+        0.9,
+        1.1
+      ],
+      "seed": 13
+    },
+    {
+      "id": "benches",
+      "tags": [
+        "bench"
+      ],
+      "anchor": "building_wall",
+      "density_per_100m2": 4,
+      "offset_m": 0.1,
+      "band_m": 2.2,
+      "min_spacing_m": 5,
+      "seed": 14
+    },
+    {
+      "id": "eave-cloth",
+      "tags": [
+        "cloth"
+      ],
+      "anchor": "under_eave",
+      "density_per_100m2": 9,
+      "mount_height_m": 2.8,
+      "offset_m": 0.02,
+      "min_spacing_m": 7.0,
+      "seed": 15
+    },
+    {
+      "id": "lane-fences",
+      "tags": [
+        "fence"
+      ],
+      "anchor": "road_edge",
+      "density_per_100m2": 1,
+      "step_m": 2.04,
+      "offset_m": 0.35,
+      "region_m": [
+        -40,
+        -20,
+        -21,
+        3
+      ],
+      "seed": 16
+    },
+    {
+      "id": "castle-apron-outcrops",
+      "tags": [
+        "rubble",
+        "boulder"
+      ],
+      "density_per_100m2": 18,
+      "region_m": [
+        8,
+        -18,
+        58,
+        12
+      ],
+      "constraints": {
+        "slope_deg": [
+          14,
+          90
+        ],
+        "height_m": [
+          0.6,
+          13.6
+        ],
+        "avoid_roads_m": 1.4,
+        "avoid_water_m": 1.0
+      },
+      "cluster": {
+        "count": 2,
+        "radius_m": 2.2,
+        "jitter": 0.8
+      },
+      "min_spacing_m": 2.0,
+      "max_instances": 34,
+      "scale": [
+        1.0,
+        2.0
+      ],
+      "lod_distances_m": [
+        55,
+        160,
+        500
+      ],
+      "tilt_to_slope": true,
+      "overlap_obstacles": true,
+      "seed": 220
+    },
+    {
+      "id": "east-scree-talus-rubble",
+      "tags": [
+        "rubble",
+        "boulder"
+      ],
+      "density_per_100m2": 38,
+      "region_m": [
+        34,
+        0,
+        66,
+        14
+      ],
+      "constraints": {
+        "slope_deg": [
+          12,
+          85
+        ],
+        "height_m": [
+          2.0,
+          14.5
+        ],
+        "avoid_roads_m": 1.2,
+        "avoid_water_m": 0.8
+      },
+      "cluster": {
+        "count": 4,
+        "radius_m": 2.0,
+        "jitter": 0.8
+      },
+      "min_spacing_m": 1.0,
+      "max_instances": 66,
+      "scale": [
+        0.45,
+        1.25
+      ],
+      "lod_distances_m": [
+        50,
+        150,
+        450
+      ],
+      "tilt_to_slope": true,
+      "overlap_obstacles": true,
+      "seed": 225
+    },
+    {
+      "id": "castle-cliff-crack-shrubs",
+      "tags": [
+        "shrub",
+        "fern"
+      ],
+      "density_per_100m2": 34,
+      "region_m": [
+        6,
+        -18,
+        56,
+        10
+      ],
+      "constraints": {
+        "slope_deg": [
+          10,
+          90
+        ],
+        "height_m": [
+          1.2,
+          15.0
+        ],
+        "avoid_water_m": 0.8
+      },
+      "cluster": {
+        "count": 3,
+        "radius_m": 1.8,
+        "jitter": 0.85
+      },
+      "min_spacing_m": 1.0,
+      "max_instances": 185,
+      "scale": [
+        0.95,
+        1.95
+      ],
+      "lod_distances_m": [
+        55,
+        160,
+        400
+      ],
+      "overlap_obstacles": true,
+      "seed": 218
+    },
+    {
+      "id": "castle-chute-cover-shrubs",
+      "tags": [
+        "shrub",
+        "fern"
+      ],
+      "density_per_100m2": 45,
+      "region_m": [
+        27,
+        -7,
+        32,
+        -1
+      ],
+      "constraints": {
+        "slope_deg": [
+          12,
+          90
+        ],
+        "height_m": [
+          3.5,
+          14.2
+        ],
+        "avoid_water_m": 0.8
+      },
+      "cluster": {
+        "count": 2,
+        "radius_m": 1.1,
+        "jitter": 0.8
+      },
+      "min_spacing_m": 1.0,
+      "max_instances": 18,
+      "scale": [
+        0.75,
+        1.35
+      ],
+      "lod_distances_m": [
+        55,
+        160,
+        400
+      ],
+      "overlap_obstacles": true,
+      "seed": 227
+    },
+    {
+      "id": "castle-apron-verge-growth",
+      "tags": [
+        "shrub",
+        "fern"
+      ],
+      "density_per_100m2": 20,
+      "region_m": [
+        24,
+        -6,
+        76,
+        36
+      ],
+      "constraints": {
+        "slope_deg": [
+          6,
+          68
+        ],
+        "height_m": [
+          1.0,
+          22.0
+        ],
+        "avoid_roads_m": 1.4,
+        "avoid_water_m": 1.0
+      },
+      "cluster": {
+        "count": 3,
+        "radius_m": 1.6,
+        "jitter": 0.85
+      },
+      "min_spacing_m": 1.2,
+      "max_instances": 210,
+      "scale": [
+        0.85,
+        1.65
+      ],
+      "lod_distances_m": [
+        55,
+        160,
+        400
+      ],
+      "overlap_obstacles": true,
+      "seed": 219
+    },
+    {
+      "id": "castle-cliff-faces",
+      "tags": [
+        "rubble",
+        "boulder"
+      ],
+      "density_per_100m2": 6,
+      "region_m": [
+        8,
+        -44,
+        62,
+        6
+      ],
+      "constraints": {
+        "slope_deg": [
+          20,
+          90
+        ],
+        "height_m": [
+          0.8,
+          13.6
+        ]
+      },
+      "min_spacing_m": 3.0,
+      "scale": [
+        1.6,
+        2.8
+      ],
+      "lod_distances_m": [
+        45,
+        140,
+        700
+      ],
+      "seed": 211,
+      "tilt_to_slope": true,
+      "overlap_obstacles": true
+    },
+    {
+      "id": "castle-face-rocks",
+      "tags": [
+        "rubble",
+        "boulder"
+      ],
+      "density_per_100m2": 40,
+      "region_m": [
+        14,
+        -16,
+        46,
+        4
+      ],
+      "constraints": {
+        "slope_deg": [
+          18,
+          90
+        ],
+        "height_m": [
+          0.8,
+          13.6
+        ]
+      },
+      "min_spacing_m": 2.8,
+      "scale": [
+        1.6,
+        2.8
+      ],
+      "lod_distances_m": [
+        45,
+        140,
+        700
+      ],
+      "seed": 281,
+      "tilt_to_slope": true,
+      "overlap_obstacles": true
+    },
+    {
+      "id": "castle-cliff-rubble",
+      "tags": [
+        "rubble",
+        "boulder"
+      ],
+      "density_per_100m2": 3,
+      "region_m": [
+        8,
+        -44,
+        62,
+        6
+      ],
+      "constraints": {
+        "slope_deg": [
+          8,
+          90
+        ],
+        "height_m": [
+          0.5,
+          13.6
+        ]
+      },
+      "cluster": {
+        "count": 3,
+        "radius_m": 1.8,
+        "jitter": 0.7
+      },
+      "scale": [
+        0.7,
+        1.5
+      ],
+      "lod_distances_m": [
+        35,
+        110,
+        500
+      ],
+      "seed": 22,
+      "overlap_obstacles": true
+    },
+    {
+      "id": "meadow-undergrowth",
+      "tags": [
+        "shrub",
+        "fern",
+        "weed"
+      ],
+      "density_per_100m2": 1.6,
+      "region_m": [
+        -76,
+        -76,
+        76,
+        76
+      ],
+      "constraints": {
+        "slope_deg": [
+          0,
+          32
+        ],
+        "height_m": [
+          0.5,
+          40
+        ],
+        "avoid_roads_m": 0.8
+      },
+      "cluster": {
+        "count": 4,
+        "radius_m": 1.4,
+        "jitter": 0.8
+      },
+      "scale": [
+        0.8,
+        1.25
+      ],
+      "lod_distances_m": [
+        25,
+        60,
+        140
+      ],
+      "seed": 23
+    },
+    {
+      "id": "deadwood",
+      "tags": [
+        "stump",
+        "log"
+      ],
+      "density_per_100m2": 0.12,
+      "region_m": [
+        -76,
+        -76,
+        76,
+        76
+      ],
+      "constraints": {
+        "slope_deg": [
+          0,
+          22
+        ],
+        "height_m": [
+          0.6,
+          40
+        ],
+        "avoid_roads_m": 2.0
+      },
+      "min_spacing_m": 6,
+      "scale": [
+        0.8,
+        1.15
+      ],
+      "lod_distances_m": [
+        40,
+        110,
+        300
+      ],
+      "seed": 24
+    },
+    {
+      "id": "wall-base-stones",
+      "tags": [
+        "rubble",
+        "stone"
+      ],
+      "anchor": "building_wall",
+      "density_per_100m2": 9,
+      "offset_m": 0.0,
+      "band_m": 0.25,
+      "scale": [
+        0.25,
+        0.5
+      ],
+      "lod_distances_m": [
+        30,
+        80,
+        200
+      ],
+      "seed": 25
+    },
+    {
+      "id": "wall-ladders",
+      "tags": [
+        "ladder"
+      ],
+      "anchor": "building_wall",
+      "density_per_100m2": 5,
+      "offset_m": 0.1,
+      "band_m": 0.3,
+      "min_spacing_m": 12,
+      "max_instances": 3,
+      "seed": 26
+    },
+    {
+      "id": "wall-undergrowth",
+      "tags": [
+        "weed",
+        "fern"
+      ],
+      "anchor": "building_wall",
+      "density_per_100m2": 10,
+      "offset_m": 0.0,
+      "band_m": 0.35,
+      "cluster": {
+        "count": 2,
+        "radius_m": 0.8,
+        "jitter": 0.8
+      },
+      "scale": [
+        0.6,
+        1.0
+      ],
+      "lod_distances_m": [
+        25,
+        60,
+        140
+      ],
+      "seed": 27
+    },
+    {
+      "id": "shore-reeds",
+      "source": {
+        "generator": "grass",
+        "params": {
+          "species": "reed"
+        }
+      },
+      "density_per_100m2": 160,
+      "region_m": [
+        -76,
+        -76,
+        76,
+        76
+      ],
+      "constraints": {
+        "height_m": [
+          0.06,
+          1.1
+        ],
+        "slope_deg": [
+          0,
+          40
+        ]
+      },
+      "cluster": {
+        "count": 3,
+        "radius_m": 0.6,
+        "jitter": 0.8
+      },
+      "scale": [
+        0.8,
+        1.3
+      ],
+      "lod_distances_m": [
+        90
+      ],
+      "seed": 31
+    },
+    {
+      "id": "castle-front-ledge-turf",
+      "source": {
+        "generator": "grass",
+        "params": {
+          "species": "meadow"
+        }
+      },
+      "density_per_100m2": 950,
+      "region_m": [
+        6,
+        -18,
+        46,
+        6
+      ],
+      "constraints": {
+        "height_m": [
+          1.2,
+          15.0
+        ],
+        "slope_deg": [
+          0,
+          44
+        ],
+        "avoid_water_m": 0.8
+      },
+      "cluster": {
+        "count": 3,
+        "radius_m": 1.0,
+        "jitter": 0.85
+      },
+      "scale": [
+        1.0,
+        1.85
+      ],
+      "lod_distances_m": [
+        50,
+        130,
+        260
+      ],
+      "overlap_obstacles": true,
+      "seed": 226
+    },
+    {
+      "id": "castle-apron-turf",
+      "source": {
+        "generator": "grass",
+        "params": {
+          "species": "meadow"
+        }
+      },
+      "density_per_100m2": 520,
+      "region_m": [
+        22,
+        0,
+        78,
+        44
+      ],
+      "constraints": {
+        "height_m": [
+          1.0,
+          24.0
+        ],
+        "slope_deg": [
+          0,
+          32
+        ],
+        "avoid_roads_m": 0.85,
+        "avoid_water_m": 1.0
+      },
+      "scale": [
+        1.0,
+        1.9
+      ],
+      "lod_distances_m": [
+        55,
+        140,
+        280
+      ],
+      "overlap_obstacles": true,
+      "seed": 221,
+      "cluster": {
+        "count": 4,
+        "radius_m": 1.3,
+        "jitter": 0.85
+      }
+    },
+    {
+      "id": "castle-apron-flowers",
+      "tags": [
+        "weed",
+        "fern"
+      ],
+      "density_per_100m2": 110,
+      "region_m": [
+        28,
+        0,
+        76,
+        40
+      ],
+      "constraints": {
+        "height_m": [
+          1.2,
+          22.0
+        ],
+        "slope_deg": [
+          0,
+          32
+        ],
+        "avoid_roads_m": 0.9,
+        "avoid_water_m": 1.0
+      },
+      "scale": [
+        0.8,
+        1.4
+      ],
+      "lod_distances_m": [
+        50,
+        130,
+        260
+      ],
+      "overlap_obstacles": true,
+      "seed": 222,
+      "cluster": {
+        "count": 4,
+        "radius_m": 1.5,
+        "jitter": 0.85
+      }
+    },
+    {
+      "id": "meadow-grass",
+      "source": {
+        "generator": "grass",
+        "params": {
+          "species": "meadow"
+        }
+      },
+      "density_per_100m2": 55,
+      "region_m": [
+        -76,
+        -76,
+        76,
+        76
+      ],
+      "constraints": {
+        "height_m": [
+          0.6,
+          40
+        ],
+        "slope_deg": [
+          0,
+          34
+        ],
+        "avoid_roads_m": 0.2
+      },
+      "scale": [
+        0.8,
+        1.35
+      ],
+      "lod_distances_m": [
+        75
+      ],
+      "seed": 32
+    },
+    {
+      "id": "lakeside-willows",
+      "source": {
+        "generator": "tree",
+        "params": {
+          "species": "lakeside-willow"
+        }
+      },
+      "density_per_100m2": 1.5,
+      "region_m": [
+        -58,
+        -58,
+        58,
+        58
+      ],
+      "constraints": {
+        "height_m": [
+          0.25,
+          2.2
+        ],
+        "slope_deg": [
+          0,
+          26
+        ],
+        "min_distance_m": 18,
+        "avoid_roads_m": 5.0
+      },
+      "max_instances": 4,
+      "scale": [
+        0.85,
+        1.12
+      ],
+      "seed": 41
+    },
+    {
+      "id": "castle-hillside-amber",
+      "source": {
+        "generator": "tree",
+        "params": {
+          "species": "summer-oak"
+        }
+      },
+      "density_per_100m2": 1.4,
+      "region_m": [
+        10,
+        -28,
+        58,
+        16
+      ],
+      "constraints": {
+        "height_m": [
+          0.8,
+          10.5
+        ],
+        "slope_deg": [
+          0,
+          32
+        ],
+        "min_distance_m": 7.5,
+        "avoid_roads_m": 3.5
+      },
+      "max_instances": 6,
+      "scale": [
+        0.85,
+        1.15
+      ],
+      "seed": 42
+    },
+    {
+      "id": "castle-hillside-late-green",
+      "source": {
+        "generator": "tree",
+        "params": {
+          "species": "summer-oak"
+        }
+      },
+      "density_per_100m2": 1.0,
+      "region_m": [
+        10,
+        -28,
+        58,
+        16
+      ],
+      "constraints": {
+        "height_m": [
+          0.8,
+          10.5
+        ],
+        "slope_deg": [
+          0,
+          32
+        ],
+        "min_distance_m": 9.0,
+        "avoid_roads_m": 3.5
+      },
+      "max_instances": 4,
+      "scale": [
+        0.82,
+        1.08
+      ],
+      "seed": 43
+    },
+    {
+      "id": "crag-ledge-shrubs",
+      "tags": [
+        "shrub",
+        "fern"
+      ],
+      "density_per_100m2": 5.0,
+      "region_m": [
+        8,
+        -44,
+        62,
+        8
+      ],
+      "constraints": {
+        "slope_deg": [
+          12,
+          55
+        ],
+        "height_m": [
+          2.0,
+          40
+        ]
+      },
+      "cluster": {
+        "count": 3,
+        "radius_m": 1.2,
+        "jitter": 0.8
+      },
+      "scale": [
+        0.9,
+        1.4
+      ],
+      "lod_distances_m": [
+        45,
+        120,
+        300
+      ],
+      "seed": 29,
+      "overlap_obstacles": true
+    }
+  ],
+  "decals": {
+    "atlas": "castle-dragon.decals.json",
+    "rules": [
+      {
+        "id": "east-meadow-grass-base",
+        "anchor": "terrain",
+        "atlas": [
+          "meadow_turf_a",
+          "meadow_turf_b"
+        ],
+        "size_m": [
+          17.0,
+          17.0,
+          10.0
+        ],
+        "density_per_100m2": 4.2,
+        "scale": [
+          0.85,
+          1.35
+        ],
+        "min_spacing_m": 4.8,
+        "region_m": [
+          16.0,
+          -2.0,
+          80.0,
+          48.0
+        ],
+        "max_instances": 62,
+        "seed": 3101,
+        "tint": [
+          0.68,
+          0.92,
+          0.44
+        ],
+        "tint_jitter": 0.16,
+        "opacity": [
+          0.62,
+          0.76
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          22.0,
+          40.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.85,
+        "normal_weight": 0.65,
+        "edge_fade": 0.34,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "id": "east-meadow-sunlit-crests",
+        "anchor": "terrain",
+        "atlas": [
+          "meadow_turf_b"
+        ],
+        "size_m": [
+          14.0,
+          14.0,
+          9.0
+        ],
+        "density_per_100m2": 2.2,
+        "scale": [
+          0.8,
+          1.25
+        ],
+        "min_spacing_m": 6.0,
+        "region_m": [
+          38.0,
+          6.0,
+          78.0,
+          44.0
+        ],
+        "max_instances": 24,
+        "seed": 3102,
+        "tint": [
+          0.78,
+          0.94,
+          0.46
+        ],
+        "tint_jitter": 0.15,
+        "opacity": [
+          0.36,
+          0.52
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          30.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.75,
+        "normal_weight": 0.55,
+        "edge_fade": 0.34,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "id": "east-moist-hollow-turf",
+        "anchor": "terrain",
+        "atlas": [
+          "moist_turf"
+        ],
+        "size_m": [
+          13.0,
+          13.0,
+          9.0
+        ],
+        "density_per_100m2": 2.6,
+        "scale": [
+          0.8,
+          1.3
+        ],
+        "min_spacing_m": 5.4,
+        "region_m": [
+          14.0,
+          -4.0,
+          62.0,
+          34.0
+        ],
+        "max_instances": 28,
+        "seed": 3103,
+        "tint": [
+          0.48,
+          0.68,
+          0.34
+        ],
+        "tint_jitter": 0.15,
+        "opacity": [
+          0.44,
+          0.6
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          16.0,
+          38.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.8,
+        "normal_weight": 0.6,
+        "wetness": 0.3,
+        "edge_fade": 0.34,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "id": "east-moist-soil-blend",
+        "anchor": "terrain",
+        "atlas": [
+          "damp_soil"
+        ],
+        "size_m": [
+          10.0,
+          10.0,
+          8.0
+        ],
+        "density_per_100m2": 1.8,
+        "scale": [
+          0.75,
+          1.25
+        ],
+        "min_spacing_m": 6.0,
+        "region_m": [
+          26.0,
+          0.0,
+          72.0,
+          38.0
+        ],
+        "max_instances": 20,
+        "seed": 3104,
+        "tint": [
+          0.48,
+          0.54,
+          0.58
+        ],
+        "tint_jitter": 0.14,
+        "opacity": [
+          0.3,
+          0.44
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          10.0,
+          36.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.85,
+        "normal_weight": 0.65,
+        "wetness": 0.38,
+        "edge_fade": 0.34,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "id": "castle-front-apron-moss",
+        "anchor": "terrain",
+        "atlas": [
+          "moist_turf",
+          "meadow_turf_a"
+        ],
+        "size_m": [
+          12.0,
+          12.0,
+          9.0
+        ],
+        "density_per_100m2": 2.6,
+        "scale": [
+          0.8,
+          1.25
+        ],
+        "min_spacing_m": 5.6,
+        "region_m": [
+          6.0,
+          -20.0,
+          44.0,
+          6.0
+        ],
+        "max_instances": 16,
+        "seed": 3105,
+        "tint": [
+          0.34,
+          0.78,
+          0.27
+        ],
+        "tint_jitter": 0.14,
+        "opacity": [
+          0.6,
+          0.76
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          18.0,
+          44.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.85,
+        "normal_weight": 0.65,
+        "wetness": 0.26,
+        "edge_fade": 0.28,
+        "receivers": [
+          "terrain"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "atlas": "gravel_scree_b",
+        "position": [
+          42.0,
+          null,
+          3.5
+        ],
+        "normal": [
+          -0.3,
+          0.62,
+          0.72
+        ],
+        "rotation_deg": 18,
+        "size_m": [
+          11.0,
+          10.0,
+          9.5
+        ],
+        "tint": [
+          0.56,
+          0.6,
+          0.64
+        ],
+        "opacity": [
+          0.74,
+          0.74
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          42.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.8,
+        "wetness": 0.14,
+        "edge_fade": 0.36,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "gravel_scree_a",
+        "position": [
+          48.0,
+          null,
+          6.2
+        ],
+        "normal": [
+          -0.24,
+          0.68,
+          0.69
+        ],
+        "rotation_deg": 52,
+        "size_m": [
+          12.5,
+          10.5,
+          9.5
+        ],
+        "tint": [
+          0.54,
+          0.78,
+          1.1
+        ],
+        "opacity": [
+          0.72,
+          0.72
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          42.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.8,
+        "wetness": 0.12,
+        "edge_fade": 0.36,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "gravel_scree_b",
+        "position": [
+          53.5,
+          null,
+          9.0
+        ],
+        "normal": [
+          -0.22,
+          0.72,
+          0.66
+        ],
+        "rotation_deg": 115,
+        "size_m": [
+          12.0,
+          10.5,
+          9.0
+        ],
+        "tint": [
+          0.56,
+          0.6,
+          0.64
+        ],
+        "opacity": [
+          0.7,
+          0.7
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          42.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.8,
+        "wetness": 0.12,
+        "edge_fade": 0.36,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "gravel_scree_a",
+        "position": [
+          57.5,
+          null,
+          11.5
+        ],
+        "normal": [
+          -0.26,
+          0.76,
+          0.6
+        ],
+        "rotation_deg": 162,
+        "size_m": [
+          11.5,
+          10.5,
+          8.5
+        ],
+        "tint": [
+          0.54,
+          0.78,
+          1.1
+        ],
+        "opacity": [
+          0.64,
+          0.64
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          42.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.8,
+        "wetness": 0.1,
+        "edge_fade": 0.36,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "cliff_rock_a",
+        "position": [
+          59.0,
+          null,
+          6.5
+        ],
+        "normal": [
+          -0.25,
+          0.3,
+          0.92
+        ],
+        "rotation_deg": 25,
+        "size_m": [
+          11.5,
+          11.5,
+          10.5
+        ],
+        "tint": [
+          0.58,
+          0.98,
+          1.62
+        ],
+        "opacity": [
+          0.8,
+          0.8
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          42.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.8,
+        "wetness": 0.16,
+        "edge_fade": 0.36,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "cliff_stone_b",
+        "position": [
+          64.5,
+          null,
+          8.5
+        ],
+        "normal": [
+          -0.2,
+          0.35,
+          0.92
+        ],
+        "rotation_deg": 78,
+        "size_m": [
+          12.0,
+          11.5,
+          10.5
+        ],
+        "tint": [
+          0.56,
+          0.56,
+          0.54
+        ],
+        "opacity": [
+          0.78,
+          0.78
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          42.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.8,
+        "wetness": 0.14,
+        "edge_fade": 0.36,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "cliff_rock_a",
+        "position": [
+          68.5,
+          null,
+          11.0
+        ],
+        "normal": [
+          -0.18,
+          0.45,
+          0.87
+        ],
+        "rotation_deg": 132,
+        "size_m": [
+          11.5,
+          10.5,
+          9.5
+        ],
+        "tint": [
+          0.58,
+          0.98,
+          1.62
+        ],
+        "opacity": [
+          0.74,
+          0.74
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          42.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.8,
+        "wetness": 0.12,
+        "edge_fade": 0.36,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "gravel_scree_a",
+        "position": [
+          35.5,
+          null,
+          9.5
+        ],
+        "normal": [
+          -0.55,
+          0.72,
+          0.42
+        ],
+        "rotation_deg": 40,
+        "size_m": [
+          10.5,
+          10.5,
+          8.5
+        ],
+        "tint": [
+          0.54,
+          0.78,
+          1.1
+        ],
+        "opacity": [
+          0.64,
+          0.64
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          42.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.8,
+        "wetness": 0.22,
+        "edge_fade": 0.38,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "damp_soil",
+        "position": [
+          63.5,
+          null,
+          24.5
+        ],
+        "normal": [
+          -0.25,
+          0.92,
+          0.28
+        ],
+        "rotation_deg": 195,
+        "size_m": [
+          10.5,
+          11.0,
+          8.0
+        ],
+        "tint": [
+          0.48,
+          0.54,
+          0.58
+        ],
+        "opacity": [
+          0.44,
+          0.44
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          40.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.75,
+        "wetness": 0.26,
+        "edge_fade": 0.36,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "damp_soil",
+        "position": [
+          46.5,
+          null,
+          21.5
+        ],
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "rotation_deg": 35,
+        "size_m": [
+          13.0,
+          11.5,
+          8.0
+        ],
+        "tint": [
+          0.48,
+          0.54,
+          0.58
+        ],
+        "opacity": [
+          0.46,
+          0.46
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          40.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.75,
+        "wetness": 0.38,
+        "edge_fade": 0.36,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "crevice_shadow",
+        "position": [
+          45.5,
+          null,
+          20.5
+        ],
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "rotation_deg": 145,
+        "size_m": [
+          12.0,
+          10.5,
+          8.0
+        ],
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "opacity": [
+          0.28,
+          0.28
+        ],
+        "blend": "multiply",
+        "angle_fade_deg": [
+          0.0,
+          40.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.7,
+        "wetness": 0.32,
+        "edge_fade": 0.36,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "cliff_rock_a",
+        "position": [
+          2.2,
+          11.2,
+          -20.5
+        ],
+        "normal": [
+          -0.7,
+          0.24,
+          0.67
+        ],
+        "rotation_deg": 18,
+        "size_m": [
+          10.5,
+          11.0,
+          10.5
+        ],
+        "tint": [
+          0.54,
+          0.98,
+          1.76
+        ],
+        "opacity": [
+          0.44,
+          0.44
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          56.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.14,
+        "edge_fade": 0.44,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "cliff_rock_a",
+        "position": [
+          5.8,
+          11.5,
+          -18.8
+        ],
+        "normal": [
+          -0.55,
+          0.22,
+          0.81
+        ],
+        "rotation_deg": 10,
+        "size_m": [
+          12.0,
+          12.0,
+          12.0
+        ],
+        "tint": [
+          0.5,
+          1.0,
+          2.0
+        ],
+        "opacity": [
+          0.84,
+          0.84
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          56.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.15,
+        "edge_fade": 0.32,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "cliff_stone_b",
+        "position": [
+          8.8,
+          12.0,
+          -16.4
+        ],
+        "normal": [
+          -0.52,
+          0.22,
+          0.83
+        ],
+        "rotation_deg": -12,
+        "size_m": [
+          12.0,
+          12.0,
+          12.0
+        ],
+        "tint": [
+          0.5,
+          0.55,
+          0.62
+        ],
+        "opacity": [
+          0.84,
+          0.84
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          56.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.14,
+        "edge_fade": 0.28,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "cliff_rock_a",
+        "position": [
+          9.2,
+          7.5,
+          -15.4
+        ],
+        "normal": [
+          -0.5,
+          0.26,
+          0.83
+        ],
+        "rotation_deg": 28,
+        "size_m": [
+          11.5,
+          9.5,
+          10.5
+        ],
+        "tint": [
+          0.5,
+          1.0,
+          1.98
+        ],
+        "opacity": [
+          0.82,
+          0.82
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          56.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.16,
+        "edge_fade": 0.3,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "cliff_rock_a",
+        "position": [
+          13.5,
+          11.8,
+          -13.5
+        ],
+        "normal": [
+          -0.48,
+          0.2,
+          0.85
+        ],
+        "rotation_deg": 16,
+        "size_m": [
+          13.0,
+          12.5,
+          12.0
+        ],
+        "tint": [
+          0.5,
+          1.0,
+          1.98
+        ],
+        "opacity": [
+          0.86,
+          0.86
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          56.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.15,
+        "edge_fade": 0.28,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "cliff_stone_b",
+        "position": [
+          18.5,
+          11.8,
+          -10.5
+        ],
+        "normal": [
+          -0.47,
+          0.2,
+          0.86
+        ],
+        "rotation_deg": -10,
+        "size_m": [
+          13.0,
+          12.5,
+          12.0
+        ],
+        "tint": [
+          0.5,
+          0.55,
+          0.62
+        ],
+        "opacity": [
+          0.84,
+          0.84
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          56.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.14,
+        "edge_fade": 0.28,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "cliff_rock_a",
+        "position": [
+          23.5,
+          11.8,
+          -7.8
+        ],
+        "normal": [
+          -0.45,
+          0.2,
+          0.87
+        ],
+        "rotation_deg": 14,
+        "size_m": [
+          13.0,
+          12.5,
+          12.0
+        ],
+        "tint": [
+          0.5,
+          1.0,
+          1.96
+        ],
+        "opacity": [
+          0.86,
+          0.86
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          56.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.15,
+        "edge_fade": 0.28,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "cliff_stone_b",
+        "position": [
+          28.5,
+          11.2,
+          -5.2
+        ],
+        "normal": [
+          -0.4,
+          0.2,
+          0.89
+        ],
+        "rotation_deg": -8,
+        "size_m": [
+          13.0,
+          12.5,
+          12.0
+        ],
+        "tint": [
+          0.52,
+          0.56,
+          0.64
+        ],
+        "opacity": [
+          0.84,
+          0.84
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          56.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.14,
+        "edge_fade": 0.28,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "gravel_scree_b",
+        "position": [
+          34.5,
+          11.2,
+          -2.5
+        ],
+        "normal": [
+          -0.36,
+          0.22,
+          0.91
+        ],
+        "rotation_deg": 20,
+        "size_m": [
+          12.0,
+          12.0,
+          12.0
+        ],
+        "tint": [
+          0.54,
+          0.64,
+          0.86
+        ],
+        "opacity": [
+          0.82,
+          0.82
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          56.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.14,
+        "edge_fade": 0.28,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "cliff_stone_b",
+        "position": [
+          41.0,
+          15.2,
+          -3.5
+        ],
+        "normal": [
+          -0.28,
+          0.42,
+          0.86
+        ],
+        "rotation_deg": -14,
+        "size_m": [
+          12.0,
+          10.0,
+          11.0
+        ],
+        "tint": [
+          0.52,
+          0.56,
+          0.64
+        ],
+        "opacity": [
+          0.84,
+          0.84
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          56.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.14,
+        "edge_fade": 0.28,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "cliff_rock_a",
+        "position": [
+          45.0,
+          13.5,
+          -0.5
+        ],
+        "normal": [
+          -0.32,
+          0.3,
+          0.9
+        ],
+        "rotation_deg": 18,
+        "size_m": [
+          12.0,
+          11.0,
+          11.0
+        ],
+        "tint": [
+          0.5,
+          1.0,
+          1.95
+        ],
+        "opacity": [
+          0.82,
+          0.82
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          56.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.14,
+        "edge_fade": 0.28,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "gravel_scree_a",
+        "position": [
+          16.0,
+          7.5,
+          -10.8
+        ],
+        "normal": [
+          -0.47,
+          0.28,
+          0.84
+        ],
+        "rotation_deg": -22,
+        "size_m": [
+          12.0,
+          9.5,
+          11.0
+        ],
+        "tint": [
+          0.48,
+          0.8,
+          1.36
+        ],
+        "opacity": [
+          0.74,
+          0.74
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          56.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.16,
+        "edge_fade": 0.28,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "gravel_scree_b",
+        "position": [
+          24.0,
+          7.2,
+          -6.5
+        ],
+        "normal": [
+          -0.44,
+          0.26,
+          0.86
+        ],
+        "rotation_deg": 38,
+        "size_m": [
+          12.0,
+          9.5,
+          11.0
+        ],
+        "tint": [
+          0.52,
+          0.64,
+          0.88
+        ],
+        "opacity": [
+          0.76,
+          0.76
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          56.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.16,
+        "edge_fade": 0.28,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "cliff_rock_a",
+        "position": [
+          30.5,
+          11.6,
+          -4.6
+        ],
+        "normal": [
+          -0.08,
+          0.82,
+          0.57
+        ],
+        "rotation_deg": 4,
+        "size_m": [
+          7.0,
+          6.4,
+          5.6
+        ],
+        "tint": [
+          0.5,
+          1.0,
+          1.96
+        ],
+        "opacity": [
+          0.99,
+          0.99
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          36.0,
+          54.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.16,
+        "edge_fade": 0.08,
+        "receivers": [
+          "terrain",
+          "models"
+        ]
+      },
+      {
+        "atlas": "gravel_scree_a",
+        "position": [
+          30.6,
+          7.0,
+          -3.6
+        ],
+        "normal": [
+          -0.08,
+          0.82,
+          0.57
+        ],
+        "rotation_deg": -8,
+        "size_m": [
+          7.2,
+          6.4,
+          5.6
+        ],
+        "tint": [
+          0.48,
+          0.8,
+          1.36
+        ],
+        "opacity": [
+          0.99,
+          0.99
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          36.0,
+          54.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.18,
+        "edge_fade": 0.08,
+        "receivers": [
+          "terrain",
+          "models"
+        ]
+      },
+      {
+        "atlas": "cliff_stone_b",
+        "position": [
+          30.6,
+          9.4,
+          -4.1
+        ],
+        "normal": [
+          -0.06,
+          0.83,
+          0.55
+        ],
+        "rotation_deg": 12,
+        "size_m": [
+          6.8,
+          6.4,
+          5.6
+        ],
+        "tint": [
+          0.52,
+          0.56,
+          0.64
+        ],
+        "opacity": [
+          0.96,
+          0.96
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          36.0,
+          54.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.14,
+        "edge_fade": 0.1,
+        "receivers": [
+          "terrain",
+          "models"
+        ]
+      },
+      {
+        "atlas": "moist_turf",
+        "position": [
+          30.2,
+          13.5,
+          -5.1
+        ],
+        "normal": [
+          -0.08,
+          0.84,
+          0.54
+        ],
+        "rotation_deg": -10,
+        "size_m": [
+          6.6,
+          3.8,
+          3.8
+        ],
+        "tint": [
+          0.34,
+          0.78,
+          0.27
+        ],
+        "opacity": [
+          0.92,
+          0.92
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          36.0,
+          54.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.24,
+        "edge_fade": 0.12,
+        "receivers": [
+          "terrain",
+          "models"
+        ]
+      },
+      {
+        "atlas": "gravel_scree_a",
+        "position": [
+          30.8,
+          5.8,
+          -3.2
+        ],
+        "normal": [
+          -0.08,
+          -0.86,
+          0.5
+        ],
+        "rotation_deg": 8,
+        "size_m": [
+          5.6,
+          5.2,
+          5.0
+        ],
+        "tint": [
+          0.48,
+          0.8,
+          1.36
+        ],
+        "opacity": [
+          0.99,
+          0.99
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          32.0,
+          50.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.18,
+        "edge_fade": 0.08,
+        "receivers": [
+          "models"
+        ]
+      },
+      {
+        "atlas": "moist_turf",
+        "position": [
+          9.5,
+          15.0,
+          -16.0
+        ],
+        "normal": [
+          -0.28,
+          0.78,
+          0.56
+        ],
+        "rotation_deg": 15,
+        "size_m": [
+          10.0,
+          7.5,
+          8.5
+        ],
+        "tint": [
+          0.32,
+          0.76,
+          0.26
+        ],
+        "opacity": [
+          0.78,
+          0.78
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          56.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.24,
+        "edge_fade": 0.28,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "moist_turf",
+        "position": [
+          17.5,
+          14.8,
+          -11.5
+        ],
+        "normal": [
+          -0.28,
+          0.76,
+          0.58
+        ],
+        "rotation_deg": -18,
+        "size_m": [
+          10.0,
+          7.5,
+          8.5
+        ],
+        "tint": [
+          0.34,
+          0.78,
+          0.27
+        ],
+        "opacity": [
+          0.76,
+          0.76
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          56.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.24,
+        "edge_fade": 0.28,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "moist_turf",
+        "position": [
+          25.5,
+          14.6,
+          -7.2
+        ],
+        "normal": [
+          -0.26,
+          0.76,
+          0.59
+        ],
+        "rotation_deg": 26,
+        "size_m": [
+          10.0,
+          7.5,
+          8.5
+        ],
+        "tint": [
+          0.32,
+          0.76,
+          0.26
+        ],
+        "opacity": [
+          0.76,
+          0.76
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          56.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.24,
+        "edge_fade": 0.28,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "moist_turf",
+        "position": [
+          34.0,
+          14.5,
+          -3.5
+        ],
+        "normal": [
+          -0.24,
+          0.78,
+          0.58
+        ],
+        "rotation_deg": -12,
+        "size_m": [
+          10.0,
+          7.5,
+          8.5
+        ],
+        "tint": [
+          0.34,
+          0.78,
+          0.27
+        ],
+        "opacity": [
+          0.76,
+          0.76
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          56.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.22,
+        "edge_fade": 0.28,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "moist_turf",
+        "position": [
+          42.0,
+          15.2,
+          -1.8
+        ],
+        "normal": [
+          -0.18,
+          0.82,
+          0.54
+        ],
+        "rotation_deg": 35,
+        "size_m": [
+          9.5,
+          7.5,
+          8.5
+        ],
+        "tint": [
+          0.34,
+          0.78,
+          0.27
+        ],
+        "opacity": [
+          0.74,
+          0.74
+        ],
+        "blend": "alpha",
+        "angle_fade_deg": [
+          0.0,
+          56.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.22,
+        "edge_fade": 0.28,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "crevice_shadow",
+        "position": [
+          11.0,
+          13.2,
+          -14.8
+        ],
+        "normal": [
+          -0.48,
+          0.22,
+          0.85
+        ],
+        "rotation_deg": 6,
+        "size_m": [
+          12.0,
+          7.0,
+          10.0
+        ],
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "opacity": [
+          0.46,
+          0.46
+        ],
+        "blend": "multiply",
+        "angle_fade_deg": [
+          0.0,
+          56.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.22,
+        "edge_fade": 0.28,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "crevice_shadow",
+        "position": [
+          21.5,
+          13.0,
+          -8.8
+        ],
+        "normal": [
+          -0.45,
+          0.22,
+          0.86
+        ],
+        "rotation_deg": -6,
+        "size_m": [
+          13.0,
+          7.0,
+          10.0
+        ],
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "opacity": [
+          0.46,
+          0.46
+        ],
+        "blend": "multiply",
+        "angle_fade_deg": [
+          0.0,
+          56.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.22,
+        "edge_fade": 0.28,
+        "receivers": [
+          "terrain"
+        ]
+      },
+      {
+        "atlas": "crevice_shadow",
+        "position": [
+          32.0,
+          12.6,
+          -3.8
+        ],
+        "normal": [
+          -0.38,
+          0.24,
+          0.89
+        ],
+        "rotation_deg": 8,
+        "size_m": [
+          12.0,
+          7.0,
+          10.0
+        ],
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "opacity": [
+          0.44,
+          0.44
+        ],
+        "blend": "multiply",
+        "angle_fade_deg": [
+          0.0,
+          56.0
+        ],
+        "distance_fade_m": [
+          200.0,
+          280.0
+        ],
+        "roughness_weight": 0.9,
+        "normal_weight": 0.85,
+        "wetness": 0.22,
+        "edge_fade": 0.28,
+        "receivers": [
+          "terrain"
+        ]
+      }
+    ]
+  }
+}

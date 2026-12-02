@@ -1,0 +1,149 @@
+{
+  "schema_version": "agf-content/0.1",
+  "kind": "scene",
+  "scene_id": "east-archive",
+  "title": "东塔档案室",
+  "meters_per_map_unit": 1.0,
+  "pixels_per_map_unit": 64.0,
+  "bounds": {
+    "min_u": 10,
+    "min_v": 20,
+    "max_u": 26,
+    "max_v": 30
+  },
+  "grid": {
+    "origin": {
+      "u": 10,
+      "v": 20
+    },
+    "cell_size": 2
+  },
+  "map_asset_id": null,
+  "decorations": [
+    {
+      "id": "shelf-0",
+      "prefab": "prop.shelf",
+      "pose": {
+        "u": 13,
+        "v": 23,
+        "h": 0,
+        "yaw_rad": 0.16
+      }
+    },
+    {
+      "id": "shelf-1",
+      "prefab": "prop.shelf",
+      "pose": {
+        "u": 17,
+        "v": 23,
+        "h": 0,
+        "yaw_rad": 0.16
+      }
+    },
+    {
+      "id": "shelf-2",
+      "prefab": "prop.shelf",
+      "pose": {
+        "u": 21,
+        "v": 23,
+        "h": 0,
+        "yaw_rad": 0.16
+      }
+    },
+    {
+      "id": "shelf-3",
+      "prefab": "prop.shelf",
+      "pose": {
+        "u": 13,
+        "v": 28,
+        "h": 0,
+        "yaw_rad": 0.16
+      }
+    },
+    {
+      "id": "shelf-4",
+      "prefab": "prop.shelf",
+      "pose": {
+        "u": 17,
+        "v": 28,
+        "h": 0,
+        "yaw_rad": 0.16
+      }
+    },
+    {
+      "id": "entrance-sapling",
+      "prefab": "prop.sapling",
+      "pose": {
+        "u": 23.5,
+        "v": 22.3,
+        "h": 0,
+        "yaw_rad": 0.3
+      }
+    }
+  ],
+  "cameras": [
+    {
+      "id": "overview-2d",
+      "profile": "2d",
+      "projection": "orthographic",
+      "focus": {
+        "u": 18,
+        "v": 25,
+        "h": 0
+      },
+      "distance": 10,
+      "yaw_rad": 0,
+      "pitch_rad": -1.57079632679,
+      "ortho_height": 20,
+      "fov_y_rad": 1.0471975512,
+      "near": 0.1,
+      "far": 1000,
+      "controls": {
+        "min_distance": 2,
+        "max_distance": 200,
+        "min_ortho_height": 2,
+        "max_ortho_height": 128,
+        "min_pitch_rad": -1.57079632679,
+        "max_pitch_rad": -1.57079632679
+      }
+    },
+    {
+      "id": "overview-3d",
+      "profile": "3d",
+      "projection": "orthographic",
+      "focus": {
+        "u": 18,
+        "v": 25,
+        "h": 0
+      },
+      "distance": 15,
+      "yaw_rad": 0.785398163,
+      "pitch_rad": -0.785398163,
+      "ortho_height": 18,
+      "fov_y_rad": 1.0471975512,
+      "near": 0.1,
+      "far": 1000,
+      "controls": {
+        "min_distance": 2,
+        "max_distance": 200,
+        "min_ortho_height": 2,
+        "max_ortho_height": 128,
+        "min_pitch_rad": -1.4835298642,
+        "max_pitch_rad": -0.2617993878
+      }
+    }
+  ],
+  "environment": {
+    "clear_rgba": [
+      0.12,
+      0.13,
+      0.15,
+      1
+    ],
+    "ambient_brightness": 100,
+    "sun_illuminance_lux": 15000,
+    "sun_yaw_rad": 0.7,
+    "sun_pitch_rad": -0.8,
+    "shadows_enabled": true
+  }
+}

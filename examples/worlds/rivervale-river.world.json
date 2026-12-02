@@ -1,0 +1,21 @@
+{
+  "schema": "agf-world/0.1",
+  "extends": "rivervale-river-no-stones.world.json",
+  "terrain": {
+    "river": {
+      "stones": {
+        "bank_spacing_m": 2.6,
+        "bank_height_m": [
+          0.72,
+          1.55
+        ],
+        "pebble_density_per_100m2": 52.0,
+        "pebble_height_m": [
+          0.08,
+          0.44
+        ],
+        "seed": 106
+      }
+    }
+  }
+}

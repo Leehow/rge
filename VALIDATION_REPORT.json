@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "scope": "Design package schema, fixtures, reference semantics and content references only",
+  "engine_implemented": false,
+  "gpu_tests_run": false,
+  "real_trpg_backend_connected": false,
+  "schema_count": 2,
+  "positive_examples": 23,
+  "negative_cases": 10,
+  "trace_messages": 7,
+  "content_hash": "sha256:00607242974a96c9c67ac5a90ee9bb91bae55e9a388a9201fe0c5804ab83050f",
+  "checks": [
+    "local_schema_resolution",
+    "wire_and_content_shapes",
+    "integer_lexemes",
+    "atomic_patch_failure",
+    "sequence_and_revision_gaps",
+    "state_only_replay",
+    "replayed_sync_barrier_ignored",
+    "duplicate_snapshot_ignored",
+    "business_counter_names_allowed",
+    "resync_snapshot",
+    "stale_snapshot_rejected",
+    "narration_commit",
+    "content_references",
+    "nonzero_grid_origin",
+    "content_hash",
+    "sse_jsonl_equivalence"
+  ],
+  "python_version": "3.13.5",
+  "jsonschema_version": "4.25.1",
+  "negative_results": [
+    {
+      "file": "invalid/empty-intent.json",
+      "observed_code": "SCHEMA_INVALID",
+      "passed": true
+    },
+    {
+      "file": "invalid/unsafe-counter.json",
+      "observed_code": "SCHEMA_INVALID",
+      "passed": true
+    },
+    {
+      "file": "invalid/counter-float-lexeme.json",
+      "observed_code": "COUNTER_INTEGER_ENCODING",
+      "passed": true
+    },
+    {
+      "file": "invalid/after-revision-float.json",
+      "observed_code": "COUNTER_INTEGER_ENCODING",
+      "passed": true
+    },
+    {
+      "file": "invalid/unknown-pose-field.json",
+      "observed_code": "SCHEMA_INVALID",
+      "passed": true
+    },
+    {
+      "file": "invalid/revision-jump.json",
+      "observed_code": "REVISION_MISMATCH",
+      "passed": true
+    },
+    {
+      "file": "invalid/stream-gap.json",
+      "observed_code": "STREAM_GAP",
+      "passed": true
+    },
+    {
+      "file": "invalid/atomic-invalid-remove.json",
+      "observed_code": "UNKNOWN_VIEW_ENTITY",
+      "passed": true
+    },
+    {
+      "file": "invalid/duplicate-view-id.json",
+      "observed_code": "DUPLICATE_VIEW_ENTITY",
+      "passed": true
+    },
+    {
+      "file": "invalid/invalid-fog-subset.json",
+      "observed_code": "VISIBILITY_INVALID",
+      "passed": true
+    }
+  ]
+}

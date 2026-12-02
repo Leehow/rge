@@ -1,0 +1,322 @@
+{
+  "schema": "rge-arch-plan/0.1",
+  "id": "s02-roof-and-landing",
+  "description": "CPU fixture for roof dressing, walking width and a clear landing deck; not a production world.",
+  "materials": {
+    "stone": {
+      "pbr": "castle_stone",
+      "world_size_m": 4.0,
+      "material_def": "assets/materials/castle_stone.json"
+    },
+    "trim": {
+      "pbr": "castle_stone",
+      "world_size_m": 4.0
+    },
+    "roof": {
+      "pbr": "roof_slate",
+      "world_size_m": 4.0
+    },
+    "timber": {
+      "pbr": "timber",
+      "world_size_m": 3.0
+    }
+  },
+  "masonry": {
+    "course_height_m": 0.3,
+    "quoin_m": [
+      0.36,
+      0.9
+    ],
+    "joint_width_m": 0.015,
+    "joint_depth_m": 0.035
+  },
+  "openings": {
+    "gate": {
+      "kind": "gate",
+      "width_m": 3.2,
+      "height_m": 4.2,
+      "head": "pointed",
+      "surround_m": 0.3
+    },
+    "door": {
+      "kind": "door",
+      "width_m": 1.1,
+      "height_m": 2.2,
+      "head": "round",
+      "surround_m": 0.2
+    },
+    "window": {
+      "kind": "window",
+      "width_m": 0.9,
+      "height_m": 1.8,
+      "sill_m": 1.0,
+      "head": "pointed",
+      "surround_m": 0.2
+    }
+  },
+  "profiles": {
+    "outer": {
+      "height_m": 8.0,
+      "thickness_m": 2.2,
+      "parapet": {
+        "height_m": 2.0,
+        "thickness_m": 0.5,
+        "merlon_width_m": 2.0,
+        "crenel_width_m": 0.9,
+        "crenel_height_m": 1.2,
+        "cap_m": 0.08
+      },
+      "batter_m": [
+        1.6,
+        0.5
+      ],
+      "base_course_m": 0.4,
+      "footing_m": 1.5,
+      "material": "stone",
+      "trim": "trim",
+      "corbels_m": [
+        0.9,
+        0.45,
+        0.25
+      ],
+      "putlogs_m": [
+        0.16,
+        1.3,
+        1.6
+      ],
+      "loops_every": 1,
+      "wear_m": 0.09,
+      "string_course_m": [
+        5.58,
+        0.22
+      ],
+      "skyline_jitter_m": 0.12,
+      "walk_width_m": 1.95,
+      "spouts_every_m": 6.0
+    },
+    "tower": {
+      "height_m": 8.0,
+      "thickness_m": 2.4,
+      "parapet": {
+        "height_m": 2.0,
+        "thickness_m": 0.5,
+        "merlon_width_m": 2.0,
+        "crenel_width_m": 0.9,
+        "crenel_height_m": 1.2,
+        "cap_m": 0.08
+      },
+      "batter_m": [
+        1.6,
+        0.6
+      ],
+      "base_course_m": 0.4,
+      "corbels_m": [
+        0.7,
+        0.6,
+        0.35
+      ],
+      "footing_m": 1.5,
+      "material": "stone",
+      "trim": "trim",
+      "wear_m": 0.09,
+      "skyline_jitter_m": 0.12,
+      "loops_every": 1
+    }
+  },
+  "wards": [
+    {
+      "id": "outer",
+      "wall": "outer-curtain"
+    }
+  ],
+  "walls": [
+    {
+      "id": "outer-curtain",
+      "profile": "outer",
+      "closed": true,
+      "inside": "left",
+      "points_m": [
+        [22.0, -29.0],
+        [22.0, 9.0],
+        [60.0, 9.0],
+        [60.0, -29.0]
+      ],
+      "access": [
+        0.5,
+        2.5
+      ]
+    }
+  ],
+  "towers": [
+    {
+      "id": "outer-s2",
+      "shape": "square",
+      "wall": "outer-curtain",
+      "at_vertex": 2,
+      "radius_m": 2.5,
+      "projection_m": 0.5,
+      "rise_m": 6.0,
+      "roof": {
+        "kind": "gable",
+        "height_m": 4.5,
+        "overhang_m": 0.35,
+        "material": "roof"
+      },
+      "profile": "tower",
+      "slits": 2,
+      "ward_door": false
+    },
+    {
+      "id": "flanker-nw",
+      "shape": "square",
+      "wall": "outer-curtain",
+      "at_vertex": 0,
+      "radius_m": 2.5,
+      "projection_m": 1.5,
+      "rise_m": 4.0,
+      "roof": {"kind": "crenellated"},
+      "profile": "tower"
+    },
+    {
+      "id": "flanker-sw",
+      "shape": "square",
+      "wall": "outer-curtain",
+      "at_vertex": 1,
+      "radius_m": 2.5,
+      "projection_m": 1.5,
+      "rise_m": 4.0,
+      "roof": {"kind": "crenellated"},
+      "profile": "tower"
+    },
+    {
+      "id": "flanker-ne",
+      "shape": "square",
+      "wall": "outer-curtain",
+      "at_vertex": 3,
+      "radius_m": 2.5,
+      "projection_m": 1.5,
+      "rise_m": 4.0,
+      "roof": {"kind": "crenellated"},
+      "profile": "tower"
+    }
+  ],
+  "gates": [
+    {
+      "id": "main-gate",
+      "wall": "outer-curtain",
+      "at_edge": 0.5,
+      "road": "fixture-approach",
+      "opening": "gate",
+      "kind": "gatehouse",
+      "block_m": [
+        11.0,
+        10.4
+      ],
+      "rise_m": 4.0,
+      "flankers": {
+        "shape": "round",
+        "radius_m": 2.0,
+        "projection_m": 2.0,
+        "rise_m": 6.0,
+        "roof": {
+          "kind": "cone",
+          "height_m": 4.5,
+          "overhang_m": 0.35,
+          "material": "roof"
+        }
+      },
+      "portcullis": true,
+      "drawbridge_pit_m": [
+        4.5,
+        3.5
+      ]
+    }
+  ],
+  "buildings": [
+    {
+      "id": "keep",
+      "role": "keep",
+      "ward": "outer",
+      "at_m": [
+        41.0,
+        -10.0
+      ],
+      "yaw_deg": -51.03,
+      "footprint_m": [
+        15.5,
+        16.0
+      ],
+      "height_m": 29.0,
+      "roof": {
+        "kind": "crenellated"
+      },
+      "high_point": true,
+      "parapet": {
+        "height_m": 2.0,
+        "thickness_m": 0.55,
+        "merlon_width_m": 2.0,
+        "crenel_width_m": 0.9,
+        "crenel_height_m": 1.2,
+        "cap_m": 0.08,
+        "machicolated": true
+      },
+      "bartizans": 0,
+      "stair_turret": true,
+      "openings": [
+        {
+          "opening": "window",
+          "face": "front",
+          "count": 2,
+          "storey": 4
+        },
+        {
+          "opening": "window",
+          "face": "left",
+          "count": 2,
+          "storey": 5
+        },
+        {
+          "opening": "door",
+          "face": "front",
+          "count": 1,
+          "storey": 1
+        }
+      ],
+      "buttress_spacing_m": 0.0,
+      "material": "stone"
+    }
+  ],
+  "roads": [
+    {
+      "id": "fixture-approach",
+      "width_m": 3.2,
+      "points_m": [[5.0, -10.0], [22.0, -10.0]]
+    }
+  ],
+  "anchors": [
+    {
+      "id": "dragon_landing",
+      "on": "keep",
+      "local_offset_m": [
+        -0.6,
+        0.0,
+        0.6
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "yaw_deg": -51.03,
+      "usable_size_m": [
+        11.0,
+        12.0
+      ],
+      "min_usable_size_m": [
+        8.0,
+        10.0
+      ],
+      "surface": "flat_stone_platform"
+    }
+  ]
+}

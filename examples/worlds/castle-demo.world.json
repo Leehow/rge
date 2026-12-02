@@ -1,0 +1,80 @@
+{
+  "extends": "castle-dragon.world.json",
+  "id": "castle-demo",
+  "append": {
+    "actors": [
+      {
+        "id": "hero",
+        "model": "fighter_hero_rig_4k.glb",
+        "position": [
+          20.0,
+          0.0,
+          -6.0
+        ],
+        "size_m": 1.8,
+        "pivot": "base",
+        "motion": {
+          "skeleton_map": "../../assets/rigs/fighter_hero_rig.skeleton.json",
+          "sockets": "../../assets/rigs/fighter_hero_rig.sockets.json",
+          "extra_clips": [
+            {
+              "name": "idle",
+              "model": "fighter_hero_anim_idle_4k.glb"
+            },
+            {
+              "name": "walk",
+              "model": "fighter_hero_anim_walk_4k.glb"
+            },
+            {
+              "name": "run",
+              "model": "fighter_hero_anim_run_4k.glb"
+            }
+          ],
+          "locomotion": {
+            "idle": "idle",
+            "walk": "walk",
+            "run": "run"
+          },
+          "look_at": {},
+          "soft": {}
+        },
+        "attach": [
+          {
+            "socket": "hip_l_sheath",
+            "model": "prop_sword.glb",
+            "grip": {
+              "translation": [
+                -0.005,
+                0.06,
+                0.4
+              ],
+              "rotation_deg": [
+                -62.784,
+                0.0,
+                -4.648
+              ],
+              "scale": 1.9
+            }
+          },
+          {
+            "socket": "back_shield",
+            "model": "prop_shield.glb",
+            "grip": {
+              "translation": [
+                -0.03,
+                0.42,
+                0.0
+              ],
+              "rotation_deg": [
+                -0.0,
+                90.0,
+                -0.0
+              ],
+              "scale": 2.4
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

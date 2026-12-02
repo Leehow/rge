@@ -1,0 +1,205 @@
+{
+  "schema": "rge-arch-plan/0.1",
+  "id": "evidence-run",
+  "description": "First evidence for the plan-driven kit: one curtain run (14.2 m) with one round flanking tower, in real dimensions, standing on the approach saddle just outside the current castle's north curtain (outer-w3/w4), so the new and the current wall read side by side under the same LIGHT-1 rig.",
+  "source": {
+    "dimensions": "Curtain and tower sizes follow surviving 13th-century curtains (walk 7-10 m above ground, 2-3 m thick, merlons ~1.3 m wide, crenels ~0.7 m, crenel sill ~1 m above the walk); course height 0.3 m.",
+    "materials": "stone = Poly Haven medieval_wall_02 (CC0, the stone BLENDER-A re-projects onto the hero modules) at a 4.0 m tile = 512 px/m on the 2k map, graded to the concept wall median sRGB 108/101/89 (WORLD-RESEARCH survey); trim = clay_plaster (CC0) as dressed limestone until CC0-FIRST picks a dressed stone; roof = grey_roof_tiles_02 (CC0).",
+    "revision": "Revised after the first kit QA (coordinator): coursed stone at real block size, corbelled parapet, merlons 1.5 m wide x 1.0 m tall with 0.5 m embrasures and arrow loops in every second merlon, all in the wall stone; putlog holes; worn merlon tops."
+  },
+  "materials": {
+    "stone": {
+      "pbr": "fab_roman_limestone_wall",
+      "world_size_m": 1.5,
+      "target_srgb_median": [
+        150,
+        146,
+        138
+      ],
+      "normal_strength": 0.7,
+      "note": "DEMO-ONLY: Quixel 'Roman Limestone Wall' (Fab Standard License, owner's account; never in the repo or a public pack), scanned 2x2 m with 0.5 m courses, used at 1.5 m per tile so courses read ~0.38 m; pale coursed limestone with light mortar like the concept. One stone for walls, towers, gate, keep and hall. CC0 fallback: medieval_blocks_06 at 3 m."
+    },
+    "trim": {
+      "pbr": "ph_medieval_wall_01",
+      "world_size_m": 4.0,
+      "target_srgb_median": [
+        176,
+        170,
+        158
+      ],
+      "note": "Paler dressed limestone (Poly Haven medieval_wall_01) for quoins, copings, string course, base course and opening surrounds."
+    },
+    "roof": {
+      "pbr": "fab_slate_roof",
+      "world_size_m": 2.0,
+      "target_srgb_median": [
+        86,
+        80,
+        74
+      ],
+      "macro": {
+        "tiles": 2,
+        "source_px": 2048,
+        "value_jitter": 0.12,
+        "lichen": 0.08,
+        "streaks": 0.2,
+        "normal_strength": 1.4
+      },
+      "note": "DEMO-ONLY: Quixel 'Slate Roof' (Fab Standard License), 2x2 m, per-slate variation and lichen; shrunk to 2k and tiled 2x2 with value jitter and streaks (4 m macro tile), graded slightly warmer as in the concept. CC0 fallback: roof_slate."
+    },
+    "timber": {
+      "pbr": "timber",
+      "world_size_m": 3.0
+    }
+  },
+  "masonry": {
+    "course_height_m": 0.3,
+    "quoin_m": [
+      0.36,
+      0.9
+    ],
+    "joint_width_m": 0.015,
+    "joint_depth_m": 0.035
+  },
+  "openings": {
+    "slit": {
+      "kind": "slit",
+      "width_m": 0.12,
+      "height_m": 1.4,
+      "sill_m": 0.9,
+      "surround_m": 0.14
+    },
+    "door": {
+      "kind": "door",
+      "width_m": 1.1,
+      "height_m": 2.2,
+      "head": "round",
+      "surround_m": 0.2
+    },
+    "gate": {
+      "kind": "gate",
+      "width_m": 3.2,
+      "height_m": 4.2,
+      "head": "pointed",
+      "surround_m": 0.3
+    }
+  },
+  "profiles": {
+    "curtain": {
+      "height_m": 8.0,
+      "thickness_m": 2.4,
+      "parapet": {
+        "height_m": 1.9,
+        "thickness_m": 0.6,
+        "merlon_width_m": 1.5,
+        "crenel_width_m": 0.5,
+        "crenel_height_m": 1.0,
+        "cap_m": 0.08
+      },
+      "batter_m": [
+        1.6,
+        0.5
+      ],
+      "base_course_m": 0.4,
+      "footing_m": 1.5,
+      "material": "stone",
+      "trim": "trim",
+      "corbels_m": [
+        0.9,
+        0.45,
+        0.25
+      ],
+      "putlogs_m": [
+        0.16,
+        1.3,
+        1.6
+      ],
+      "loops_every": 2,
+      "wear_m": 0.09,
+      "string_course_m": [
+        4.96,
+        0.22
+      ]
+    },
+    "tower": {
+      "height_m": 8.0,
+      "thickness_m": 2.4,
+      "parapet": {
+        "height_m": 1.9,
+        "thickness_m": 0.55,
+        "merlon_width_m": 1.5,
+        "crenel_width_m": 0.5,
+        "crenel_height_m": 1.0,
+        "cap_m": 0.08
+      },
+      "batter_m": [
+        1.6,
+        0.6
+      ],
+      "base_course_m": 0.4,
+      "corbels_m": [
+        0.7,
+        0.6,
+        0.35
+      ],
+      "footing_m": 1.5,
+      "material": "stone",
+      "trim": "trim",
+      "wear_m": 0.09
+    }
+  },
+  "walls": [
+    {
+      "id": "run",
+      "profile": "curtain",
+      "points_m": [
+        [
+          64.0,
+          16.5
+        ],
+        [
+          78.0,
+          14.0
+        ]
+      ],
+      "inside": "left",
+      "access": [
+        0.7
+      ]
+    }
+  ],
+  "towers": [
+    {
+      "id": "flanker",
+      "shape": "round",
+      "wall": "run",
+      "at_vertex": 0,
+      "radius_m": 3.0,
+      "projection_m": 3.0,
+      "rise_m": 4.0,
+      "roof": {
+        "kind": "cone",
+        "height_m": 7.5,
+        "overhang_m": 0.4
+      },
+      "profile": "tower",
+      "slits": 2,
+      "ward_door": true
+    },
+    {
+      "id": "flanker-east",
+      "shape": "round",
+      "wall": "run",
+      "at_vertex": 1,
+      "radius_m": 2.5,
+      "projection_m": 1.5,
+      "rise_m": 3.0,
+      "roof": {
+        "kind": "crenellated"
+      },
+      "profile": "tower",
+      "slits": 1,
+      "ward_door": true
+    }
+  ]
+}

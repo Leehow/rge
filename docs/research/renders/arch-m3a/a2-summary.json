@@ -1,0 +1,87 @@
+{
+  "world": "castle-demo",
+  "camera": "follow:dragon_chase",
+  "tick": 3600,
+  "world_t": 30.000001907348633,
+  "fov_deg": 40.0,
+  "eye_error_m": 0.0,
+  "target_error_m": 0.0,
+  "max_error_m": 0.0,
+  "limit_m_exclusive": 0.01,
+  "exact_camera_match": true,
+  "runs": {
+    "rust": {
+      "cpu_sha256": "e0dbce88887cd3b54dbd2ffdcf00b054444e17d38309df2903ac27fb5cc0115d",
+      "dragon_source": "routine",
+      "camera_eye": [
+        173.67929077148438,
+        402.3319396972656,
+        -200.5234832763672
+      ],
+      "camera_target": [
+        207.90476989746094,
+        405.379638671875,
+        -228.7288055419922
+      ],
+      "job": "20261126-114742-86735-arch-m3a-0947bc",
+      "inspect_sha256": "508088da0d33d786a78f532b0f45ffe88cacb381815e905ba77909fc9a9b2487",
+      "review_jpeg": {
+        "file": "a2-rust.jpg",
+        "sha256": "c5899d07f9459d36e28a1fa5e1dc25262faa2a48ea1ea2a4b2acd57625e7bec5"
+      }
+    },
+    "script": {
+      "cpu_sha256": "b9be1f8abf2d17bb3fa97f6511cf217bb254e67cec9c2c788690712fa7ca9ba4",
+      "dragon_source": "script",
+      "camera_eye": [
+        173.67929077148438,
+        402.3319396972656,
+        -200.5234832763672
+      ],
+      "camera_target": [
+        207.90476989746094,
+        405.379638671875,
+        -228.7288055419922
+      ],
+      "job": "20261126-115530-16740-arch-m3a-0947bc",
+      "inspect_sha256": "b0acd3f66cb201859035898317aee555b487ea2e5a40af6b0f0a559dc56d3a9b",
+      "review_jpeg": {
+        "file": "a2-script.jpg",
+        "sha256": "c5899d07f9459d36e28a1fa5e1dc25262faa2a48ea1ea2a4b2acd57625e7bec5"
+      }
+    }
+  },
+  "commit": "265c7feefdc149dd7e998fc9bbfe8afa370a0ae2",
+  "host": "leehowpc",
+  "backend": "dx12",
+  "capture_status": "generated_requires_visual_review",
+  "comparison_sheet": {
+    "file": "a2-comparison.jpg",
+    "sha256": "c222346af33746d1464cb7c92888083eee82e9d0f3b634443386ab5024481833",
+    "render": {
+      "adapter": {
+        "backend": "Dx12",
+        "driver": "",
+        "name": "NVIDIA GeForce RTX 5080"
+      },
+      "quality": "high",
+      "samples": 4,
+      "temporal": "off",
+      "size": [
+        1280,
+        720
+      ],
+      "render_size": [
+        1280,
+        720
+      ]
+    }
+  },
+  "worker_review": {
+    "side_by_side_checked": true,
+    "dragon_and_landscape_visible_in_both": true,
+    "original_jpegs_byte_identical": true,
+    "decoded_rgb_changed_pixels": 0,
+    "independent_review": "not_run"
+  }
+}

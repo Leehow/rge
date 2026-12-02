@@ -1,0 +1,56 @@
+{
+  "request": "035",
+  "branch": "claude/eng-rock",
+  "tested_commit": "8949699830bca576a15518bd12f38713acdf6032",
+  "host": "leehowpc",
+  "os": "windows",
+  "configured_backend": "dx12",
+  "cargo_profile": "dev-opt",
+  "crates": [
+    "agf-render"
+  ],
+  "lib_only": true,
+  "elapsed_seconds": 119.967,
+  "request_file": {
+    "path_relative_to_logs": "desk/lanes/eng-rock/submit-requests/035.json",
+    "sha256": "7eb3e7efdd285d1712f0670fb9d7a1b5c5b8f0621eaed2b534a1e330f6855de2"
+  },
+  "receipt": {
+    "path_relative_to_logs": "desk/lanes/eng-rock/submit-results/035.json",
+    "sha256": "fc6029c050dae0faf6a0bf17bc246a3e9967e66ab4cb2e3e52991eeeeadcf7dd"
+  },
+  "jobs": [
+    {
+      "id": "20261128-121002-98963-eng-rock-c1cfa4",
+      "stage": "test-1",
+      "test": "shader_validation::all_shader_hot_units_match_cold_build_bytes_and_validate",
+      "commands": [
+        "cargo test --no-run --offline --locked -p agf-render --profile dev-opt --lib all_shader_hot_units_match_cold_build_bytes_and_validate",
+        "cargo test --offline --locked -p agf-render --profile dev-opt --lib all_shader_hot_units_match_cold_build_bytes_and_validate"
+      ],
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "filtered_out": 65,
+      "test_harness_seconds": 0.28,
+      "elapsed_seconds": 117.452,
+      "gpu_lock": false,
+      "log": {
+        "path_relative_to_logs": "desk/lanes/eng-rock/submit-results/035-6smkiup4/test-1.log",
+        "sha256": "2d03b4a9edc0101b5a746f560beeebe5f7083e42a3908af5928824b104df2b92"
+      },
+      "lpc_record": {
+        "path_relative_to_logs": "lpc-out/20261128-121002-98963-eng-rock-c1cfa4/lpc-run.json",
+        "sha256": "f637ca8f7f1cdfeadd84c34d956a5ec3c79ecb2c41b0434060515ec926703072"
+      }
+    }
+  ],
+  "render_outputs": [],
+  "gates": {
+    "hot_cold_shader_byte_parity_and_naga": "passed",
+    "workspace_dev_opt": "not_run",
+    "default_off_pack_free_8_camera_pixel_pair": "awaiting_integ",
+    "opt_in_dx12_render": "not_run"
+  }
+}

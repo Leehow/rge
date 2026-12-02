@@ -1,0 +1,86 @@
+{
+  "grimoire_folio.png": {
+    "size": [
+      397,
+      483
+    ],
+    "path": "examples/ui-showcase/assets/parchment/grimoire_folio.png"
+  },
+  "plaque_brass_vellum.png": {
+    "size": [
+      491,
+      358
+    ],
+    "path": "examples/ui-showcase/assets/parchment/plaque_brass_vellum.png"
+  },
+  "leather_dock.png": {
+    "size": [
+      638,
+      445
+    ],
+    "path": "examples/ui-showcase/assets/parchment/leather_dock.png"
+  },
+  "card_parchment.png": {
+    "size": [
+      276,
+      384
+    ],
+    "path": "examples/ui-showcase/assets/parchment/card_parchment.png"
+  },
+  "portrait_astrolabe.png": {
+    "size": [
+      287,
+      320
+    ],
+    "path": "examples/ui-showcase/assets/parchment/portrait_astrolabe.png"
+  },
+  "wax_seal_cta.png": {
+    "size": [
+      259,
+      320
+    ],
+    "path": "examples/ui-showcase/assets/parchment/wax_seal_cta.png"
+  },
+  "card_leather_active.png": {
+    "size": [
+      297,
+      384
+    ],
+    "path": "examples/ui-showcase/assets/parchment/card_leather_active.png"
+  },
+  "flourish_divider.png": {
+    "size": [
+      484,
+      111
+    ],
+    "path": "examples/ui-showcase/assets/parchment/flourish_divider.png"
+  },
+  "oak_rod_bar.png": {
+    "size": [
+      506,
+      84
+    ],
+    "path": "examples/ui-showcase/assets/parchment/oak_rod_bar.png"
+  },
+  "bookmark_tab.png": {
+    "size": [
+      384,
+      260
+    ],
+    "path": "examples/ui-showcase/assets/parchment/bookmark_tab.png"
+  },
+  "compass_medallion.png": {
+    "size": [
+      255,
+      256
+    ],
+    "path": "examples/ui-showcase/assets/parchment/compass_medallion.png"
+  },
+  "vellum_tile.png": {
+    "size": [
+      384,
+      384
+    ],
+    "path": "examples/ui-showcase/assets/parchment/vellum_tile.png"
+  }
+}

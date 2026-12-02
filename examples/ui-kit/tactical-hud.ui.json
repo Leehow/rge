@@ -1,0 +1,22 @@
+{
+  "schema_version": "rge-ui/0.2",
+  "title": "战术",
+  "theme": "kit:hud-sci",
+  "root": {
+    "use": "TacticalHud",
+    "top": [ { "use": "InfoCard", "title": "第 3 回合 · 我方行动", "aside": "剩余 2 行动" } ],
+    "party": [
+      { "use": "Card", "variant": "selected", "title": "艾琳 · 侦察兵", "children": [ { "use": "Progress", "value": 0.72, "tone": "success", "label": "生命", "value_text": "36/50" } ], "width": 220 },
+      { "use": "Card", "title": "布洛克 · 重装", "children": [ { "use": "Progress", "value": 0.35, "tone": "danger", "label": "生命", "value_text": "21/60" } ], "width": 220 }
+    ],
+    "hotbar": [
+      { "icon": "⚔", "label": "攻击" }, { "icon": "🛡", "label": "防御" }, { "icon": "➶", "label": "射击" },
+      { "icon": "✦", "label": "技能" }, { "icon": "⟲", "label": "换位" }, { "icon": "⌛", "label": "结束回合" }
+    ],
+    "log": [ { "use": "Panel", "title": "战斗记录", "width": 320, "children": [
+      { "use": "Text", "text": "艾琳 对 掠夺者 造成 8 点伤害", "size": "sm" },
+      { "use": "Text", "text": "掠夺者 的攻击未命中", "size": "sm", "tone": "muted" },
+      { "use": "Text", "text": "布洛克 受到 12 点伤害", "size": "sm", "tone": "danger" }
+    ] } ]
+  }
+}

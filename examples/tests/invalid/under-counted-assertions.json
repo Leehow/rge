@@ -1,0 +1,48 @@
+{
+  "schema_version": "agf-test/0.1",
+  "kind": "run_report",
+  "run_id": "example-not-run",
+  "suite_id": "TS-DOOR-2D",
+  "execution": {
+    "mode": "offscreen_gpu",
+    "profile": "2d",
+    "render_profile": "reference_v1",
+    "execution_path": "reference",
+    "viewport": {
+      "width": 640,
+      "height": 480,
+      "scale_factor": 1
+    },
+    "seed": 42,
+    "tick_hz": 60
+  },
+  "status": "passed",
+  "engine_executed": true,
+  "environment": {
+    "os": "negative-example-environment",
+    "gpu": "negative-example-device",
+    "driver": null,
+    "driver_unavailable_reason": "Negative fixture; no actual device was queried.",
+    "backend": "metal",
+    "engine_commit": "negative-example-only",
+    "available_capabilities": [
+      "cpu_core",
+      "gpu_render",
+      "input_router",
+      "capture_rgba8"
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "TC-DOOR-2D",
+      "required": true,
+      "status": "passed",
+      "reason": null,
+      "assertions_run": 1,
+      "artifacts": [],
+      "review_record": null
+    }
+  ],
+  "suite_path": "examples/tests/valid/02-door-2d.json",
+  "suite_sha256": "sha256:98da46cba0d5a15c123baca8800cc5754923b4f3046a06db37494c04abd4d2cc"
+}

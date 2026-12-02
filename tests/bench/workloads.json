@@ -1,0 +1,8 @@
+{
+  "seed": 42,
+  "viewport": [1920,1080],
+  "render_profile": "standard_v1",
+  "execution_path": "optimized",
+  "bench_2d_small": {"grid": [100,100], "sprites": 1000, "tile_pixels": 16, "chunk": 32, "token_recipe": "examples/content/token.recipe.json"},
+  "bench_3d_small": {"static": 200, "characters": 20, "house_recipe": "examples/content/house.recipe.json", "character": "examples/archive-room/models/Knight.glb", "sun_yaw": 0.7, "sun_pitch": -0.8, "shadows": true}
+}

@@ -1,0 +1,382 @@
+{
+  "schema": "agf-play-camera-baseline-summary/0.1",
+  "lane": "ARCH-M3A",
+  "ticket": "A1",
+  "host": "leehowpc",
+  "job_id": "20261126-104346-70446-arch-m3a-0947bc",
+  "recording_path": "examples/play/camera-switch-baseline.input.json",
+  "recording_sha256": "263d096efaa060fbb2cd3fa2292f51c3171103d471cabeb118d1f6e4fb9af188",
+  "batch_vs_tick_contract_sample": {
+    "ticks": [
+      44,
+      45
+    ],
+    "fixed1_tick44_mode_after": "follow:dragon_chase",
+    "fixed1_tick45_camera_input_during_batch": false,
+    "fixed1_tick45_orbit_yaw_delta_rad": 0.0,
+    "fixed1_tick45_mode_after": "cinematic:castle_road",
+    "fixed2_batch22_camera_input_during_batch": true,
+    "fixed2_batch22_orbit_yaw_delta_rad": -0.1178097,
+    "fixed2_batch22_tick_edges": [
+      {
+        "tick": 44,
+        "action": "toggle_camera"
+      },
+      {
+        "tick": 45,
+        "action": "cycle_cinematic"
+      }
+    ],
+    "fixed2_batch22_mode_after": "cinematic:castle_road"
+  },
+  "same_tick_dual_key_sample": {
+    "tick": 40,
+    "tick_edges": [
+      {
+        "tick": 40,
+        "action": "cycle_cinematic"
+      },
+      {
+        "tick": 40,
+        "action": "toggle_camera"
+      }
+    ],
+    "mode_before": "player",
+    "mode_after": "player"
+  },
+  "traces": [
+    {
+      "file": "docs/research/renders/arch-m3a/a1-baseline/negative-no-cameras.json",
+      "world_id": "synthetic-camera-baseline",
+      "frame_grouping": "fixed:1",
+      "tick_hz": 120.0,
+      "aspect": 1.7777778,
+      "recording_sha256": "263d096efaa060fbb2cd3fa2292f51c3171103d471cabeb118d1f6e4fb9af188",
+      "recording_length_ticks": 64,
+      "batches": 64,
+      "zero_tick_batches": 0,
+      "multi_tick_batches": 0,
+      "total_tick_edges": 18,
+      "configured_follow": [],
+      "resolved_follow": [],
+      "configured_cinematic": [],
+      "resolved_cinematic": [],
+      "camera_diagnostics": [],
+      "modes_visited": [
+        "player"
+      ],
+      "digest_sha256": "99cfd49799881d2f28232ccbd3929918fc0f76fe71d1ebab0b88c6a0611095f6"
+    },
+    {
+      "file": "docs/research/renders/arch-m3a/a1-baseline/negative-no-cinematic.json",
+      "world_id": "synthetic-camera-baseline",
+      "frame_grouping": "fixed:1",
+      "tick_hz": 120.0,
+      "aspect": 1.7777778,
+      "recording_sha256": "263d096efaa060fbb2cd3fa2292f51c3171103d471cabeb118d1f6e4fb9af188",
+      "recording_length_ticks": 64,
+      "batches": 64,
+      "zero_tick_batches": 0,
+      "multi_tick_batches": 0,
+      "total_tick_edges": 18,
+      "configured_follow": [
+        "dragon_chase"
+      ],
+      "resolved_follow": [
+        "dragon_chase"
+      ],
+      "configured_cinematic": [
+        "ghost_cine"
+      ],
+      "resolved_cinematic": [],
+      "camera_diagnostics": [
+        "camera_modes.cinematic: world has no camera `ghost_cine`"
+      ],
+      "modes_visited": [
+        "follow:dragon_chase",
+        "player"
+      ],
+      "digest_sha256": "95cb81da7c6ffebf30b62e306f4bfa8b3df7cfbb0af0fe57657bc16ba9a8e02c"
+    },
+    {
+      "file": "docs/research/renders/arch-m3a/a1-baseline/negative-no-follow.json",
+      "world_id": "synthetic-camera-baseline",
+      "frame_grouping": "fixed:1",
+      "tick_hz": 120.0,
+      "aspect": 1.7777778,
+      "recording_sha256": "263d096efaa060fbb2cd3fa2292f51c3171103d471cabeb118d1f6e4fb9af188",
+      "recording_length_ticks": 64,
+      "batches": 64,
+      "zero_tick_batches": 0,
+      "multi_tick_batches": 0,
+      "total_tick_edges": 18,
+      "configured_follow": [
+        "ghost_follow"
+      ],
+      "resolved_follow": [],
+      "configured_cinematic": [
+        "castle_road"
+      ],
+      "resolved_cinematic": [
+        "castle_road"
+      ],
+      "camera_diagnostics": [
+        "camera_modes.follow: world has no camera `ghost_follow`"
+      ],
+      "modes_visited": [
+        "cinematic:castle_road",
+        "player"
+      ],
+      "digest_sha256": "8053850a71ec91a4b5522c93368fcb8f0eb63f3c707ae0051ac2be7b49a26c1b"
+    },
+    {
+      "file": "docs/research/renders/arch-m3a/a1-baseline/negative-partial-missing.json",
+      "world_id": "synthetic-camera-baseline",
+      "frame_grouping": "fixed:1",
+      "tick_hz": 120.0,
+      "aspect": 1.7777778,
+      "recording_sha256": "263d096efaa060fbb2cd3fa2292f51c3171103d471cabeb118d1f6e4fb9af188",
+      "recording_length_ticks": 64,
+      "batches": 64,
+      "zero_tick_batches": 0,
+      "multi_tick_batches": 0,
+      "total_tick_edges": 18,
+      "configured_follow": [
+        "missing_follow",
+        "dragon_orbit"
+      ],
+      "resolved_follow": [
+        "dragon_orbit"
+      ],
+      "configured_cinematic": [
+        "missing_cine",
+        "castle_road"
+      ],
+      "resolved_cinematic": [
+        "castle_road"
+      ],
+      "camera_diagnostics": [
+        "camera_modes.follow: world has no camera `missing_follow`",
+        "camera_modes.cinematic: world has no camera `missing_cine`"
+      ],
+      "modes_visited": [
+        "cinematic:castle_road",
+        "follow:dragon_orbit",
+        "player"
+      ],
+      "digest_sha256": "fd02b4b80584e28e94d14128e191bbbb32f41a272acf3ec58ea84fa90f3594fe"
+    },
+    {
+      "file": "docs/research/renders/arch-m3a/a1-baseline/synthetic-fixed1.json",
+      "world_id": "synthetic-camera-baseline",
+      "frame_grouping": "fixed:1",
+      "tick_hz": 120.0,
+      "aspect": 1.7777778,
+      "recording_sha256": "263d096efaa060fbb2cd3fa2292f51c3171103d471cabeb118d1f6e4fb9af188",
+      "recording_length_ticks": 64,
+      "batches": 64,
+      "zero_tick_batches": 0,
+      "multi_tick_batches": 0,
+      "total_tick_edges": 18,
+      "configured_follow": [
+        "dragon_chase",
+        "dragon_orbit"
+      ],
+      "resolved_follow": [
+        "dragon_chase",
+        "dragon_orbit"
+      ],
+      "configured_cinematic": [
+        "castle_road",
+        "cloud_top",
+        "hero_castle"
+      ],
+      "resolved_cinematic": [
+        "castle_road",
+        "cloud_top",
+        "hero_castle"
+      ],
+      "camera_diagnostics": [],
+      "modes_visited": [
+        "cinematic:castle_road",
+        "cinematic:cloud_top",
+        "cinematic:hero_castle",
+        "follow:dragon_chase",
+        "follow:dragon_orbit",
+        "player"
+      ],
+      "digest_sha256": "34dbb50528d226b6d44ed1ee70fff6c609ea848c87da4f4e4333aa4cd3b00cdc"
+    },
+    {
+      "file": "docs/research/renders/arch-m3a/a1-baseline/synthetic-fixed2.json",
+      "world_id": "synthetic-camera-baseline",
+      "frame_grouping": "fixed:2",
+      "tick_hz": 120.0,
+      "aspect": 1.7777778,
+      "recording_sha256": "263d096efaa060fbb2cd3fa2292f51c3171103d471cabeb118d1f6e4fb9af188",
+      "recording_length_ticks": 64,
+      "batches": 32,
+      "zero_tick_batches": 0,
+      "multi_tick_batches": 32,
+      "total_tick_edges": 18,
+      "configured_follow": [
+        "dragon_chase",
+        "dragon_orbit"
+      ],
+      "resolved_follow": [
+        "dragon_chase",
+        "dragon_orbit"
+      ],
+      "configured_cinematic": [
+        "castle_road",
+        "cloud_top",
+        "hero_castle"
+      ],
+      "resolved_cinematic": [
+        "castle_road",
+        "cloud_top",
+        "hero_castle"
+      ],
+      "camera_diagnostics": [],
+      "modes_visited": [
+        "cinematic:castle_road",
+        "cinematic:cloud_top",
+        "cinematic:hero_castle",
+        "follow:dragon_chase",
+        "follow:dragon_orbit",
+        "player"
+      ],
+      "digest_sha256": "bf0ac75d6a85e4fd1984a59296b8f5433c67cd946b11e7a80774f156cfb3cb8d"
+    },
+    {
+      "file": "docs/research/renders/arch-m3a/a1-baseline/synthetic-fixed4.json",
+      "world_id": "synthetic-camera-baseline",
+      "frame_grouping": "fixed:4",
+      "tick_hz": 120.0,
+      "aspect": 1.7777778,
+      "recording_sha256": "263d096efaa060fbb2cd3fa2292f51c3171103d471cabeb118d1f6e4fb9af188",
+      "recording_length_ticks": 64,
+      "batches": 16,
+      "zero_tick_batches": 0,
+      "multi_tick_batches": 16,
+      "total_tick_edges": 18,
+      "configured_follow": [
+        "dragon_chase",
+        "dragon_orbit"
+      ],
+      "resolved_follow": [
+        "dragon_chase",
+        "dragon_orbit"
+      ],
+      "configured_cinematic": [
+        "castle_road",
+        "cloud_top",
+        "hero_castle"
+      ],
+      "resolved_cinematic": [
+        "castle_road",
+        "cloud_top",
+        "hero_castle"
+      ],
+      "camera_diagnostics": [],
+      "modes_visited": [
+        "cinematic:castle_road",
+        "cinematic:cloud_top",
+        "cinematic:hero_castle",
+        "follow:dragon_chase",
+        "follow:dragon_orbit",
+        "player"
+      ],
+      "digest_sha256": "e3ac0ec0bd8dd6004ac46466f277fc6049bf09031bf526e1e5d4b9179eefcb66"
+    },
+    {
+      "file": "docs/research/renders/arch-m3a/a1-baseline/synthetic-live-dt.json",
+      "world_id": "synthetic-camera-baseline",
+      "frame_grouping": "live_dt:subtick_and_multi",
+      "tick_hz": 120.0,
+      "aspect": 1.7777778,
+      "recording_sha256": "ee4e8676a1d962c4431aac62c0b35f366138fe673cee88a2d828387222896a97",
+      "recording_length_ticks": 8,
+      "batches": 7,
+      "zero_tick_batches": 3,
+      "multi_tick_batches": 3,
+      "total_tick_edges": 4,
+      "configured_follow": [
+        "dragon_chase",
+        "dragon_orbit"
+      ],
+      "resolved_follow": [
+        "dragon_chase",
+        "dragon_orbit"
+      ],
+      "configured_cinematic": [
+        "castle_road",
+        "cloud_top",
+        "hero_castle"
+      ],
+      "resolved_cinematic": [
+        "castle_road",
+        "cloud_top",
+        "hero_castle"
+      ],
+      "camera_diagnostics": [],
+      "modes_visited": [
+        "cinematic:castle_road",
+        "follow:dragon_chase",
+        "player"
+      ],
+      "digest_sha256": "848aaf6fd4e4b44ba0c6f40c3e211e0a68d359435002fee78302667774ad5437"
+    },
+    {
+      "file": "docs/research/renders/arch-m3a/a1-baseline/synthetic-mixed-zero-multi.json",
+      "world_id": "synthetic-camera-baseline",
+      "frame_grouping": "mixed:zero_and_multi",
+      "tick_hz": 120.0,
+      "aspect": 1.7777778,
+      "recording_sha256": "263d096efaa060fbb2cd3fa2292f51c3171103d471cabeb118d1f6e4fb9af188",
+      "recording_length_ticks": 64,
+      "batches": 35,
+      "zero_tick_batches": 13,
+      "multi_tick_batches": 18,
+      "total_tick_edges": 18,
+      "configured_follow": [
+        "dragon_chase",
+        "dragon_orbit"
+      ],
+      "resolved_follow": [
+        "dragon_chase",
+        "dragon_orbit"
+      ],
+      "configured_cinematic": [
+        "castle_road",
+        "cloud_top",
+        "hero_castle"
+      ],
+      "resolved_cinematic": [
+        "castle_road",
+        "cloud_top",
+        "hero_castle"
+      ],
+      "camera_diagnostics": [],
+      "modes_visited": [
+        "cinematic:castle_road",
+        "cinematic:cloud_top",
+        "cinematic:hero_castle",
+        "follow:dragon_chase",
+        "follow:dragon_orbit",
+        "player"
+      ],
+      "digest_sha256": "bca04fcc3bd20f429610c7294cdad2fcf151138b5849ac2e16c1877ae56962a6"
+    }
+  ],
+  "refrozen_for_t2_rapier": {
+    "lane": "ARCH-M3T-MERGE",
+    "approved_ruling": "INTEG 0044e (refactor thread TICKETS 22:45Z)",
+    "source": "T2 Rapier landing height (init pos.y≈5.96e-8 -> settling ~1.00e-4 -> batch 1 eye.y +1.001e-5 m; crates/agf-core/src/play/controller.rs:20,171-198,290-296,371-379)",
+    "reason": "T2 (f6cfd6b4) replaced ColumnGrid with Rapier3D CollisionWorld/KinematicCharacterController (crates/agf-core/src/play/controller.rs:20,171-198,290-296,371-379); verified on f6cfd6b4 vs 4f71c728 that T2 Rapier landing height (init pos.y≈6e-8, settling ~1e-4 m) shifts batch 1 player_orbit.eye.y by +1.001e-5 m (max |Δeye.y| = 8.3e-5 m, zero Δx/Δz) while all mode transitions, tick edges, camera_input gates, and Rust vs Luau exact bit-equality are unchanged.",
+    "traces_refrozen_commit": "85ef30cd20795405dd861a5ed3a0d268fc343c25",
+    "t2_probe_job_id": "20261126-154742-55253-arch-m3t-t2-merge-7b758b",
+    "a2_probe_job_id": "20261126-160510-73092-arch-m3t-t2-merge-7b758b",
+    "refreeze_job_id": "20261126-162152-80998-arch-m3t-t2-merge-7b758b"
+  }
+}

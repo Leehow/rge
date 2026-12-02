@@ -1,0 +1,66 @@
+{
+  "host": "amax",
+  "backend": "vulkan",
+  "adapter": "NVIDIA GeForce RTX 3090",
+  "commit": "38366336",
+  "job_id_v1_closeup": "20261127-000916-31771-shadow-soft-8bb51e",
+  "job_id_v2_fullframe": "20261127-002018-71430-shadow-soft-8bb51e",
+  "probe_v1_54m_topdown": {
+    "adapter": "NVIDIA GeForce RTX 3090",
+    "backend": "Vulkan",
+    "mountain_frame_ms": {
+      "legacy_pcf_ms": 0.605,
+      "no_shadows_ms": 0.484,
+      "pcss_plus_far_delta_ms": 0.039,
+      "pcss_plus_far_ms": 0.644
+    },
+    "pillar_frame_ms": {
+      "legacy_pcf_ms": 0.351,
+      "legacy_shadow_marginal_ms": 0.025,
+      "no_shadows_ms": 0.325,
+      "pcss_053_ms": 0.36,
+      "pcss_shadow_marginal_ms": 0.035
+    },
+    "pillar_penumbra_px_10_to_90": {
+      "legacy_mid_px": 1.53,
+      "legacy_root_px": 1.63,
+      "legacy_tip_px": 1.55,
+      "pcss_053_mid_px": 2.53,
+      "pcss_053_root_px": 1.32,
+      "pcss_053_tip_px": 4.08
+    },
+    "size": [
+      854,
+      480
+    ]
+  },
+  "probe_v2_72m_fullframe": {
+    "adapter": "NVIDIA GeForce RTX 3090",
+    "backend": "Vulkan",
+    "mountain_frame_ms": {
+      "legacy_pcf_ms": 1.813,
+      "no_shadows_ms": 0.517,
+      "pcss_plus_far_delta_ms": -1.065,
+      "pcss_plus_far_ms": 0.749
+    },
+    "pillar_frame_ms": {
+      "legacy_pcf_ms": 0.931,
+      "legacy_shadow_marginal_ms": -0.081,
+      "no_shadows_ms": 1.012,
+      "pcss_053_ms": 0.769,
+      "pcss_shadow_marginal_ms": -0.243
+    },
+    "pillar_penumbra_px_10_to_90": {
+      "legacy_mid_px": 1.36,
+      "legacy_root_px": 1.5,
+      "legacy_tip_px": 0.98,
+      "pcss_053_mid_px": 1.81,
+      "pcss_053_root_px": 1.36,
+      "pcss_053_tip_px": 2.81
+    },
+    "size": [
+      854,
+      480
+    ]
+  }
+}

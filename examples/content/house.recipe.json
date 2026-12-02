@@ -1,0 +1,25 @@
+{
+  "schema_version": "agf-content/0.1",
+  "kind": "recipe",
+  "recipe_id": "house-small-01",
+  "generator": "builtin.house",
+  "generator_version": "1",
+  "seed": 42,
+  "parameters": {
+    "width_m": 4,
+    "depth_m": 5,
+    "wall_height_m": 2.5,
+    "roof_height_m": 1.5,
+    "wall_color": "#ad9270",
+    "roof_color": "#785033"
+  },
+  "output_asset_id": "house-small-01",
+  "output_path": "generated/house-small-01.glb",
+  "provenance": {
+    "origin": "original",
+    "source_url": "",
+    "license": "LicenseRef-Project-Original",
+    "author": "AGF example",
+    "attribution": ""
+  }
+}

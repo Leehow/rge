@@ -1,0 +1,22 @@
+[package]
+name = "rge-script"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Sandboxed Luau scripting host for RGE (API v0, hot reload, deterministic RNG, type generation)"
+
+[dependencies]
+agf-assets.workspace = true
+agf-core.workspace = true
+agf-protocol.workspace = true
+anyhow.workspace = true
+glam.workspace = true
+mlua = { version = "0.12.3", features = ["luau", "vendored"] }
+rge-ui.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10.9"
+
+[dev-dependencies]
+agf-wb-kit.workspace = true
+tempfile = "3.27.0"

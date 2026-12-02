@@ -1,0 +1,48 @@
+{
+  "commit": "1146a032cb49d950cb680af4b1a8e6a361223201",
+  "host": "amax",
+  "backend": "vulkan",
+  "requests": {
+    "016": {
+      "status": "failed",
+      "exit_code": 2,
+      "job_id": "20261126-224214-84383-fx-wind-c1-4dbe15",
+      "recorded_seconds": 9,
+      "build_seconds": 0,
+      "remote_snapshot_tree": "8abfb77ba56d0429503dedd4d43ed55d58be5528",
+      "git_dirty_files": 0,
+      "sha256": {
+        "desk/lanes/fx-wind/submit-results/016.json": "602d60706de9ba82befe16170008761826311cdaca3235e0dd9f53864bb48aa4",
+        "desk/lanes/fx-wind/submit-results/016-1obx_21a/render/.lpc/lpc-run.json": "b8b6cd241f87849cbcbb5d76eb53621c50b9a68b8f785bd5f4b54d48f520798f",
+        "desk/lanes/fx-wind/submit-results/016-1obx_21a/render.log": "f8786b2bb340dd52e440d42a53f341f3e9835e5825d7c29c490ccfd35c7eda3a"
+      },
+      "stamped_images": 0,
+      "failure": "Windows PNG command chain rejected before capture"
+    },
+    "017": {
+      "status": "ok",
+      "exit_code": 0,
+      "job_id": "20261126-224514-22421-fx-wind-c1-4dbe15",
+      "recorded_seconds": 427,
+      "build_seconds": 317,
+      "remote_snapshot_tree": "8abfb77ba56d0429503dedd4d43ed55d58be5528",
+      "git_dirty_files": 0,
+      "sha256": {
+        "desk/lanes/fx-wind/submit-results/017.json": "f0aeeabc6c3d9019e56021c358d7637ba4d595407eb08bddecbf26be7f745b1d",
+        "lpc-out/20261126-224514-22421-fx-wind-c1-4dbe15/lpc-run.json": "352c163294f127604d46fc7150d5160bb0bd33105cb6f5802a3735b310df9f63",
+        "desk/lanes/fx-wind/submit-results/017-h7jmi754/test-1.log": "3ca55acad67473dbf4b9c54c56478d627d59e055e7857e6320bb1e8e79c6b020"
+      },
+      "gpu_index": 0,
+      "gpu_name": "NVIDIA GeForce RTX 3090",
+      "test": {
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "filtered_out": 1,
+        "seconds": 35.5
+      }
+    }
+  },
+  "showcase_schema_errors": 12,
+  "feature_off_pixel_gate": "not_run: awaiting ARCH-VK 0002 pack-free Vulkan baseline"
+}

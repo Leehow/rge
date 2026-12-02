@@ -1,0 +1,171 @@
+{
+  "schema": "agf-routine/0.1",
+  "notes": "Castle dragon loop (P-4): perch on the keep >= 15 s, take off, climb into the cloud base, glide circles above the deck, dive, one low pass 10-25 m over the grass slope and trees by the road (downwash on the plants), then a slow flapping flare onto the keep. Segment names are P-10 flight states; the actor's motion states and loop period come from this file.",
+  "anchors": {
+    "keep_roof": {
+      "position": [
+        34.5,
+        20.6,
+        -18.5
+      ],
+      "yaw_deg": -23.8
+    }
+  },
+  "segments": [
+    {
+      "state": "perch",
+      "duration_s": 18,
+      "at": "keep_roof"
+    },
+    {
+      "state": "takeoff",
+      "duration_s": 6,
+      "from": "keep_roof",
+      "points": [
+        [
+          48,
+          34,
+          -34
+        ]
+      ],
+      "ease": "in"
+    },
+    {
+      "state": "flap",
+      "duration_s": 24,
+      "points": [
+        [
+          48,
+          34,
+          -34
+        ],
+        [
+          140,
+          220,
+          -180
+        ],
+        [
+          300,
+          700,
+          -260
+        ],
+        [
+          360,
+          1250,
+          -120
+        ],
+        [
+          300,
+          1650,
+          60
+        ]
+      ]
+    },
+    {
+      "state": "glide",
+      "duration_s": 16,
+      "points": [
+        [
+          300,
+          1650,
+          60
+        ],
+        [
+          120,
+          1900,
+          260
+        ],
+        [
+          -160,
+          1950,
+          120
+        ],
+        [
+          -240,
+          1920,
+          -200
+        ],
+        [
+          0,
+          1880,
+          -420
+        ],
+        [
+          220,
+          1800,
+          -300
+        ]
+      ]
+    },
+    {
+      "state": "dive",
+      "duration_s": 12,
+      "points": [
+        [
+          220,
+          1800,
+          -300
+        ],
+        [
+          180,
+          900,
+          -100
+        ],
+        [
+          80,
+          250,
+          80
+        ],
+        [
+          30,
+          60,
+          90
+        ]
+      ]
+    },
+    {
+      "state": "flap",
+      "duration_s": 8,
+      "points": [
+        [
+          30,
+          60,
+          90
+        ],
+        [
+          12,
+          27,
+          48
+        ],
+        [
+          0,
+          25,
+          20
+        ],
+        [
+          14,
+          30,
+          -8
+        ]
+      ]
+    },
+    {
+      "state": "land",
+      "duration_s": 10,
+      "points": [
+        [
+          14,
+          30,
+          -8
+        ],
+        [
+          26,
+          31,
+          -15
+        ]
+      ],
+      "to": "keep_roof",
+      "ease": "out"
+    }
+  ]
+}

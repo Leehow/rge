@@ -1,0 +1,4 @@
+util before: "Device Utilization %"=100
+../rge-support/build/ag-d2-target/release/agf
+../rge-support/build/tripo-target/debug/agf
+util after: "Device Utilization %"=100

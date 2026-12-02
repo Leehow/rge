@@ -1,0 +1,91 @@
+{
+  "schema": "agf-routine/0.1",
+  "notes": "Castle dragon loop, planned from a flight envelope (no hand timing). Perch on the keep, take off, spiral-climb behind the keep (in view from the road) through the cloud deck, a short sweep above it, a 40 deg spiral dive back down with a pull-out, then a planned turn into a long, low final approach over the south slope and the flare on the keep. Routine::check keeps every segment inside the envelope.",
+  "max_bank_deg": 55,
+  "max_pitch_deg": 45,
+  "anchors": {
+    "keep_roof": {
+      "position": [
+        34.5,
+        20.6,
+        -18.5
+      ],
+      "yaw_deg": -23.8
+    }
+  },
+  "envelope": {
+    "speed_m_s": {
+      "takeoff": 11,
+      "flap": 22,
+      "glide": 22,
+      "dive": 40,
+      "land": 24
+    },
+    "max_climb_deg": 35,
+    "max_dive_deg": 42,
+    "max_load_g": 1.5,
+    "load_g": {
+      "dive": 2.5
+    },
+    "approach_deg": 15,
+    "change_s": 5
+  },
+  "segments": [
+    {
+      "state": "perch",
+      "duration_s": 12,
+      "at": "keep_roof"
+    },
+    {
+      "state": "takeoff",
+      "from": "keep_roof",
+      "points": [
+        [
+          18.5,
+          34,
+          18.1
+        ]
+      ]
+    },
+    {
+      "state": "flap",
+      "spiral": {
+        "center": [
+          155.6,
+          78.6
+        ],
+        "to_y": 640,
+        "clockwise": true
+      }
+    },
+    {
+      "state": "glide",
+      "spiral": {
+        "center": [
+          155.6,
+          78.6
+        ],
+        "to_y": 650,
+        "turns": 0.3,
+        "clockwise": true
+      }
+    },
+    {
+      "state": "dive",
+      "spiral": {
+        "center": [
+          155.6,
+          78.6
+        ],
+        "to_y": 90,
+        "clockwise": true
+      }
+    },
+    {
+      "state": "land",
+      "from": "@prev",
+      "to": "keep_roof",
+      "approach_m": 150
+    }
+  ]
+}

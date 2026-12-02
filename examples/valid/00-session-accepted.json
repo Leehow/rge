@@ -1,0 +1,23 @@
+{
+  "protocol": "agf/0.1",
+  "type": "session.accepted",
+  "session_id": "session-demo-001",
+  "epoch": "2b65442c-2d8d-4d16-9916-2bbac7f10001",
+  "content_hash": "sha256:00607242974a96c9c67ac5a90ee9bb91bae55e9a388a9201fe0c5804ab83050f",
+  "capabilities": [
+    "text_intent",
+    "stream_text",
+    "fog_grid"
+  ],
+  "controlled_actor_ids": [
+    "actor-investigator"
+  ],
+  "heartbeat_ms": 15000,
+  "limits": {
+    "max_snapshot_bytes": 8388608,
+    "max_patch_bytes": 1048576,
+    "max_ops": 512,
+    "max_pending_commands": 32,
+    "dedup_retention_ms": 1800000
+  }
+}

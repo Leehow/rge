@@ -1,0 +1,447 @@
+{
+  "ab_overhead": {
+    "off_p50_median_ms": 12.3575,
+    "on_p50_median_ms": 12.3861,
+    "overhead_pct": 0.26146781494615423,
+    "pairs": [
+      {
+        "delta_pct": -0.5017196034796776,
+        "off_p50_ms": 12.3575,
+        "on_p50_ms": 12.295499999999999,
+        "pair": 1
+      },
+      {
+        "delta_pct": 0.2783216556902196,
+        "off_p50_ms": 12.3598,
+        "on_p50_ms": 12.3942,
+        "pair": 2
+      },
+      {
+        "delta_pct": 0.26146781494615423,
+        "off_p50_ms": 12.2386,
+        "on_p50_ms": 12.2706,
+        "pair": 3
+      },
+      {
+        "delta_pct": -1.013354218446558,
+        "off_p50_ms": 12.5129,
+        "on_p50_ms": 12.3861,
+        "pair": 4
+      },
+      {
+        "delta_pct": 8.866588435236524,
+        "off_p50_ms": 12.356499999999999,
+        "on_p50_ms": 13.4521,
+        "pair": 5
+      }
+    ],
+    "pass_under_1pct": true,
+    "unpaired_median_pct": 0.2314383977341764
+  },
+  "adapter": {
+    "backend": "Dx12",
+    "device": 11266,
+    "device_type": "DiscreteGpu",
+    "driver": "32.0.16.2140",
+    "driver_info": "",
+    "name": "NVIDIA GeForce RTX 5080",
+    "vendor": 4318
+  },
+  "all_cpu_spans": [
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 11.9275,
+      "mean_ms": 8.2705,
+      "n": 60,
+      "name": "ui.layout",
+      "p50_ms": 8.0499,
+      "p95_ms": 9.3642,
+      "p99_ms": 10.524
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 10.7629,
+      "mean_ms": 1.5072,
+      "n": 60,
+      "name": "encode.finish",
+      "p50_ms": 1.3389,
+      "p95_ms": 1.4614,
+      "p99_ms": 1.5594
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 1.575,
+      "mean_ms": 1.0849,
+      "n": 60,
+      "name": "ui.paint",
+      "p50_ms": 1.0504,
+      "p95_ms": 1.2151,
+      "p99_ms": 1.4162
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 1.0992,
+      "mean_ms": 0.9521,
+      "n": 60,
+      "name": "ui.gpu",
+      "p50_ms": 0.9387,
+      "p95_ms": 1.0518,
+      "p99_ms": 1.0709
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 1.347,
+      "mean_ms": 0.4076,
+      "n": 60,
+      "name": "present_wait",
+      "p50_ms": 0.378,
+      "p95_ms": 0.4756,
+      "p99_ms": 0.9629
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 0.152,
+      "mean_ms": 0.0951,
+      "n": 60,
+      "name": "submit",
+      "p50_ms": 0.0907,
+      "p95_ms": 0.1216,
+      "p99_ms": 0.1279
+    }
+  ],
+  "all_gpu_passes": [
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 0.2709,
+      "mean_ms": 0.2659,
+      "n": 10,
+      "name": "ui_pass",
+      "p50_ms": 0.2648,
+      "p95_ms": 0.2709,
+      "p99_ms": 0.2709
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 0.0034,
+      "mean_ms": 0.0007,
+      "n": 10,
+      "name": "ui_blur_h",
+      "p50_ms": 0.0,
+      "p95_ms": 0.0034,
+      "p99_ms": 0.0034
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 0.0,
+      "mean_ms": 0.0,
+      "n": 10,
+      "name": "ui_blur_v",
+      "p50_ms": 0.0,
+      "p95_ms": 0.0,
+      "p99_ms": 0.0
+    }
+  ],
+  "artifacts": [
+    "bench-out/b-ui-t4.trace.json"
+  ],
+  "build": {
+    "host": "windows-x86_64",
+    "hostname": "LEEHOWPC",
+    "release_build": true,
+    "stamp": {
+      "commit": "2c49fa70501e1fec06268cadd1162fcbed32d520",
+      "dirty": false,
+      "tree": "ae1acd5dcab6eebf6d2ece3e8e5fbdb00586c80b"
+    }
+  },
+  "counters": {
+    "created_bind_groups_max": 3,
+    "created_bind_groups_mean": 3.0,
+    "created_buffers_max": 0,
+    "created_buffers_mean": 0.0,
+    "created_pipelines_total": 0,
+    "draw_calls_max": 2225,
+    "draw_calls_mean": 2225.0,
+    "glyph_atlas_clears_total": 0,
+    "glyph_atlas_glyphs_last": 141,
+    "glyph_atlas_occupancy_last": 0.0047,
+    "heap_alloc_bytes_max": 27913974,
+    "heap_alloc_bytes_mean": 27543173.567,
+    "heap_alloc_count_max": 37052,
+    "heap_alloc_count_mean": 35539.5,
+    "heap_alloc_tracked": true,
+    "instances_culled_mean": 0.0,
+    "instances_per_lod_mean": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "instances_submitted_mean": 0.0,
+    "prepass_draw_calls_mean": 0.0,
+    "protocol_bytes_total": 0,
+    "protocol_msgs_total": 0,
+    "protocol_patch_ops_total": 0,
+    "shadow_draw_calls_mean": 0.0,
+    "shadow_triangles_mean": 0.0,
+    "text_cache_hit_rate_mean": 1.0,
+    "text_cache_hits_total": 483372,
+    "text_cache_misses_total": 108,
+    "triangles_max": 29822,
+    "triangles_mean": 29822.0,
+    "ui_draw_calls_mean": 2225.0,
+    "ui_nodes_layout_mean": 2220.0,
+    "ui_nodes_total_mean": 2220.0,
+    "ui_paint_area_px_mean": 13537603.686,
+    "ui_primitives_mean": 2227.0,
+    "upload_buffer_bytes_max": 1292004,
+    "upload_buffer_bytes_mean": 1292004.0,
+    "upload_texture_bytes_mean": 4.2,
+    "view_delta_merges_total": 0,
+    "world_draw_calls_mean": 0.0,
+    "world_triangles_mean": 0.0
+  },
+  "cpu_frame_ms": {
+    "max": 22.0623,
+    "mean": 12.706878333333332,
+    "min": 11.8336,
+    "n": 60,
+    "p50": 12.2417,
+    "p95": 14.8004,
+    "p99": 17.5768
+  },
+  "fps_at_p50": 79.19,
+  "fps_at_p95": 65.8,
+  "fps_at_p99": 55.64,
+  "frame_ms": {
+    "max": 22.5383,
+    "mean": 13.114724999999998,
+    "min": 12.2061,
+    "n": 60,
+    "p50": 12.6275,
+    "p95": 15.1982,
+    "p99": 17.973
+  },
+  "frames": 60,
+  "gpu_frame_span_ms": {
+    "max": 0.298464,
+    "mean": 0.2948416,
+    "min": 0.292896,
+    "n": 10,
+    "p50": 0.294656,
+    "p95": 0.298464,
+    "p99": 0.298464
+  },
+  "gpu_timestamp_supported": true,
+  "hitches_over_16ms": 2,
+  "hitches_over_33ms": 0,
+  "profile_every": 6,
+  "render_size": [
+    1920,
+    1080
+  ],
+  "repeat": 3,
+  "repeats": [
+    {
+      "cpu_frame_ms": {
+        "max": 22.0623,
+        "mean": 12.706878333333332,
+        "min": 11.8336,
+        "n": 60,
+        "p50": 12.2417,
+        "p95": 14.8004,
+        "p99": 17.5768
+      },
+      "fps_at_p50": 79.19223916056227,
+      "frame_ms": {
+        "max": 22.5383,
+        "mean": 13.114724999999998,
+        "min": 12.2061,
+        "n": 60,
+        "p50": 12.6275,
+        "p95": 15.1982,
+        "p99": 17.973
+      },
+      "run": 1
+    },
+    {
+      "cpu_frame_ms": {
+        "max": 16.249,
+        "mean": 12.336961666666673,
+        "min": 11.7561,
+        "n": 60,
+        "p50": 12.075600000000001,
+        "p95": 13.3454,
+        "p99": 13.8671
+      },
+      "fps_at_p50": 80.28066119152557,
+      "frame_ms": {
+        "max": 16.6438,
+        "mean": 12.729838333333335,
+        "min": 12.1194,
+        "n": 60,
+        "p50": 12.4563,
+        "p95": 13.7126,
+        "p99": 14.252
+      },
+      "run": 2
+    },
+    {
+      "cpu_frame_ms": {
+        "max": 36.6972,
+        "mean": 13.154988333333336,
+        "min": 11.8128,
+        "n": 60,
+        "p50": 12.1445,
+        "p95": 17.8593,
+        "p99": 22.8393
+      },
+      "fps_at_p50": 79.92391243536154,
+      "frame_ms": {
+        "max": 37.092800000000004,
+        "mean": 13.55632166666667,
+        "min": 12.186,
+        "n": 60,
+        "p50": 12.511899999999999,
+        "p95": 18.302100000000003,
+        "p99": 23.188899999999997
+      },
+      "run": 3
+    }
+  ],
+  "reproducibility": {
+    "p50_max_ms": 12.6275,
+    "p50_mean_ms": 12.5319,
+    "p50_min_ms": 12.4563,
+    "p50_ms": [
+      12.6275,
+      12.4563,
+      12.511899999999999
+    ],
+    "p50_spread_pct": 1.3661136778940057,
+    "pass_under_5pct": true,
+    "runs": 3
+  },
+  "samples": 4,
+  "scene": "B-UI",
+  "scene_params": {
+    "binding_updates_per_sec": 50,
+    "blur_panels": 3,
+    "list_rows": 500,
+    "rich_log_rows": 200,
+    "ui_nodes_authored": 2220
+  },
+  "schema": "agf-perf-bench/0.1",
+  "seed": 42,
+  "size": [
+    1920,
+    1080
+  ],
+  "telemetry_enabled": true,
+  "tier": "T4",
+  "tier_config": {
+    "gi": "world_default",
+    "samples": 4,
+    "smaa": "off",
+    "target_fps": 60,
+    "tier": "T4",
+    "upscale": "off_native"
+  },
+  "top_10_cpu_spans": [
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 11.9275,
+      "mean_ms": 8.2705,
+      "n": 60,
+      "name": "ui.layout",
+      "p50_ms": 8.0499,
+      "p95_ms": 9.3642,
+      "p99_ms": 10.524
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 10.7629,
+      "mean_ms": 1.5072,
+      "n": 60,
+      "name": "encode.finish",
+      "p50_ms": 1.3389,
+      "p95_ms": 1.4614,
+      "p99_ms": 1.5594
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 1.575,
+      "mean_ms": 1.0849,
+      "n": 60,
+      "name": "ui.paint",
+      "p50_ms": 1.0504,
+      "p95_ms": 1.2151,
+      "p99_ms": 1.4162
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 1.0992,
+      "mean_ms": 0.9521,
+      "n": 60,
+      "name": "ui.gpu",
+      "p50_ms": 0.9387,
+      "p95_ms": 1.0518,
+      "p99_ms": 1.0709
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 1.347,
+      "mean_ms": 0.4076,
+      "n": 60,
+      "name": "present_wait",
+      "p50_ms": 0.378,
+      "p95_ms": 0.4756,
+      "p99_ms": 0.9629
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 0.152,
+      "mean_ms": 0.0951,
+      "n": 60,
+      "name": "submit",
+      "p50_ms": 0.0907,
+      "p95_ms": 0.1216,
+      "p99_ms": 0.1279
+    }
+  ],
+  "top_5_gpu_passes": [
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 0.2709,
+      "mean_ms": 0.2659,
+      "n": 10,
+      "name": "ui_pass",
+      "p50_ms": 0.2648,
+      "p95_ms": 0.2709,
+      "p99_ms": 0.2709
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 0.0034,
+      "mean_ms": 0.0007,
+      "n": 10,
+      "name": "ui_blur_h",
+      "p50_ms": 0.0,
+      "p95_ms": 0.0034,
+      "p99_ms": 0.0034
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 0.0,
+      "mean_ms": 0.0,
+      "n": 10,
+      "name": "ui_blur_v",
+      "p50_ms": 0.0,
+      "p95_ms": 0.0,
+      "p99_ms": 0.0
+    }
+  ],
+  "trace_enabled": true,
+  "trace_events": 400,
+  "warmup": 20
+}

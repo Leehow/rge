@@ -1,0 +1,18 @@
+{
+  "schema": "agf-blender-pin/0.1",
+  "note": "The one place that names the Blender the workshop runs. Change `version` (and the paths below) only after `agf blender install` verified the new build; the runner refuses a Blender whose --version differs unless --any-version.",
+  "version": "4.5.17",
+  "series": "4.5 LTS",
+  "windows": {
+    "install_root": "E:\\rge\\tools",
+    "dir_template": "blender-{version}-windows-x64",
+    "exe": "blender.exe",
+    "zip_template": "blender-{version}-windows-x64.zip",
+    "release_url_template": "https://download.blender.org/release/Blender{major_minor}/"
+  },
+  "candidates": {
+    "next": "5.3.0",
+    "fallback": "5.2.5",
+    "status": "move after the owner approves the download (~400 MB) and install-verify passes"
+  }
+}

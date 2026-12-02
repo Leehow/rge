@@ -1,0 +1,13 @@
+{
+  "extends": "rivervale.world.json",
+  "id": "rivervale-hdri-kloofendal38",
+  "sky": {
+    "preset": "day",
+    "hdri": {
+      "preset": "kloofendal_38d_partly_cloudy_puresky"
+    }
+  },
+  "clouds": {
+    "enabled": false
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "adapter": {
+    "backend": "Metal",
+    "driver": "",
+    "name": "Apple M1 Max"
+  },
+  "build_profile": "release",
+  "capture_skip_mask": 0,
+  "clip_planes_m": [
+    0.20000000298023224,
+    30000.0
+  ],
+  "execution_path": "optimized",
+  "grass_instances": 0,
+  "render_profile": "standard_v1 (4x MSAA)",
+  "scene": "snow-monastery",
+  "shape_count": 0,
+  "shots": [
+    {
+      "eye": [
+        -1100.0,
+        2162.2275390625,
+        -1000.0
+      ],
+      "fov_y_rad": 0.9599310755729675,
+      "hero": true,
+      "image": "valley-wide.jpg",
+      "name": "valley-wide",
+      "target": [
+        800.0,
+        2350.0,
+        900.0
+      ],
+      "time_of_day": "GoldenHour"
+    },
+    {
+      "eye": [
+        -600.0,
+        1849.414306640625,
+        -500.0
+      ],
+      "fov_y_rad": 1.0471975803375244,
+      "hero": false,
+      "image": "path-walk.jpg",
+      "name": "path-walk",
+      "target": [
+        0.0,
+        2147.0,
+        -50.0
+      ],
+      "time_of_day": "Daylight"
+    },
+    {
+      "eye": [
+        550.0,
+        1908.58203125,
+        250.0
+      ],
+      "fov_y_rad": 0.8726646304130554,
+      "hero": false,
+      "image": "monastery-close.jpg",
+      "name": "monastery-close",
+      "target": [
+        700.0,
+        1980.0,
+        520.0
+      ],
+      "time_of_day": "GoldenHour"
+    }
+  ],
+  "size": [
+    2560,
+    1440
+  ],
+  "terrain_triangles": 0,
+  "timing_note": "frame_ms = steady-state throughput of back-to-back scene frames (shadow..post, no UI), median (and best) of 5 interleaved rounds of N frames; marginal cost = best full frame minus best frame with that component skipped. Pass timestamps are not used for attribution because Apple TBDR overlaps passes and per-frame waits down-clock the GPU. Ablation noise is roughly +-0.3 ms.",
+  "timings": {},
+  "tool": "agf scene-gate",
+  "world": {
+    "aerial_perspective": true,
+    "diagnostics": [
+      "far ring texels do not land on the near field's edge (ring/near size ratio 6.000 does not divide 1024 cells); seam error 0.001 m",
+      "layer `scree`: role `terrain:gravel` has no slot in the chunked terrain's surface rule (grass/sand/rock/snow); ignored",
+      "layer `scree`: noise breakup is not applied by the chunked surface rule",
+      "scatter: 2 rule(s) not built (no scatter system yet)",
+      "roads: 1 rule(s) not built (no roads system yet)",
+      "settlements: 1 rule(s) not built (no settlements system yet)"
+    ],
+    "far_ring": {
+      "generate_ms": 251.5,
+      "max_height_m": 4580.0,
+      "resolution": 1025,
+      "seam_error_m": 0.00146484375,
+      "size_m": 24000.0
+    },
+    "near_field": {
+      "generate_or_cache_ms": 4.9,
+      "resolution": 2049,
+      "size_m": 4000.0
+    },
+    "patch": null,
+    "water_triangles": 71376,
+    "world": "snow-monastery"
+  },
+  "world_build_ms": 549.2,
+  "world_file": "examples/worlds/snow-monastery.world.json"
+}

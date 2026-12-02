@@ -1,0 +1,210 @@
+{
+  "request": "009",
+  "world": "examples/worlds/castle-dragon.world.json",
+  "cameras_file": null,
+  "desk_receipt_status": "failed",
+  "desk_receipt_exit": 20,
+  "desk_diff": null,
+  "recovered_pair": true,
+  "encoding": "decoded PNG",
+  "jobs": [
+    {
+      "stage": "base",
+      "commit": "b4eabd2a0ce28e551f73871a5532adb615db6fd5",
+      "job_id": "20261127-021737-32319-pixel-twin-shadow-soft-7ef93858881e",
+      "render_exit": 0,
+      "gpu": 1,
+      "gpu_uuid": "GPU-33941e64-0e3e-4c36-15c1-c9c4b2b87463",
+      "pixel_twin_assets_absent": true,
+      "record": "lanes/shadow-soft/submit-results/009-oj1a32p0/base/.lpc/lpc-run.json",
+      "output": "lanes/shadow-soft/submit-results/009-oj1a32p0/base",
+      "record_sha256": "a8a5ef03739bd736c26d28898dc44041fe3fbd10a0716c757bc699c8a8fd7e14",
+      "gate_sha256": "d3a64fbc215e21922ab7937ad23bec1ee5037d03f5d5ced7728c1b6bccef8e45",
+      "render_run_seconds": 112,
+      "build_seconds": 1,
+      "adapter": "NVIDIA GeForce RTX 3090"
+    },
+    {
+      "stage": "candidate",
+      "commit": "ab419b06dbd891e187d5a9d2b3296ae16e054fba",
+      "job_id": "20261127-021948-64365-pixel-twin-shadow-soft-7ef93858881e",
+      "render_exit": 0,
+      "gpu": 1,
+      "gpu_uuid": "GPU-33941e64-0e3e-4c36-15c1-c9c4b2b87463",
+      "pixel_twin_assets_absent": true,
+      "record": "lanes/shadow-soft/submit-results/009-oj1a32p0/recovered-candidate/.lpc/lpc-run.json",
+      "output": "lanes/shadow-soft/submit-results/009-oj1a32p0/recovered-candidate",
+      "record_sha256": "5111ff8b7ac64971efb468a88e1a8aa9a67770fcb9df9cba56fb796412d2966d",
+      "gate_sha256": "d122ec713e26889ebecdc217a92f3cfc32ff63af943ca7f35cd92a0cc0470471",
+      "render_run_seconds": 186,
+      "build_seconds": 76,
+      "adapter": "NVIDIA GeForce RTX 3090"
+    }
+  ],
+  "platform": "amax/linux/vulkan",
+  "gpu": 1,
+  "gpu_uuid": "GPU-33941e64-0e3e-4c36-15c1-c9c4b2b87463",
+  "cameras": {
+    "castle_road": {
+      "size": [
+        640,
+        480
+      ],
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "bbox_xyxy_exclusive": null,
+      "luma_brighter": 0,
+      "luma_darker": 0,
+      "luma_unchanged": 0,
+      "pixels_abs_delta_ge_5": 0,
+      "png": [
+        {
+          "path": "lanes/shadow-soft/submit-results/009-oj1a32p0/base/castle_road.png",
+          "sha256": "df70bda5ce0458da11951e8b06d75b70614af2e6cd314f9d9aba6fb5248448dc",
+          "rgb_sha256": "77ca78274382ee636c68416da35ab45b23dba9adaf4872996235d591c7ecc694"
+        },
+        {
+          "path": "lanes/shadow-soft/submit-results/009-oj1a32p0/recovered-candidate/castle_road.png",
+          "sha256": "505e5ce8be5ac876262d67b57a1db2402d85ce972e356d906bf74ab71a2f7e2a",
+          "rgb_sha256": "77ca78274382ee636c68416da35ab45b23dba9adaf4872996235d591c7ecc694"
+        }
+      ],
+      "frame_subject_share": [
+        null,
+        null
+      ],
+      "exposure_factor": [
+        0.3935990631580353,
+        0.3935990631580353
+      ],
+      "review": [
+        "009-castle_road-base.jpg",
+        "009-castle_road-candidate.jpg"
+      ],
+      "comparison": "009-castle_road-compare.jpg"
+    },
+    "dragon_orbit": {
+      "size": [
+        640,
+        480
+      ],
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "bbox_xyxy_exclusive": null,
+      "luma_brighter": 0,
+      "luma_darker": 0,
+      "luma_unchanged": 0,
+      "pixels_abs_delta_ge_5": 0,
+      "png": [
+        {
+          "path": "lanes/shadow-soft/submit-results/009-oj1a32p0/base/dragon_orbit.png",
+          "sha256": "0163d9f614e81ffe251ea1ea0da732ed80fb6594f347664eb783aad53ce5368f",
+          "rgb_sha256": "dbf97edd5ff4877715305f301028cfc9da3b4203e346159412475cf1f0f3686a"
+        },
+        {
+          "path": "lanes/shadow-soft/submit-results/009-oj1a32p0/recovered-candidate/dragon_orbit.png",
+          "sha256": "3aba4501b009f7c8e8131164b3dd95d52eb47ed87696fc1d0c13969b3ef85b66",
+          "rgb_sha256": "dbf97edd5ff4877715305f301028cfc9da3b4203e346159412475cf1f0f3686a"
+        }
+      ],
+      "frame_subject_share": [
+        null,
+        null
+      ],
+      "exposure_factor": [
+        0.3868507742881775,
+        0.3868507742881775
+      ],
+      "review": [
+        "009-dragon_orbit-base.jpg",
+        "009-dragon_orbit-candidate.jpg"
+      ],
+      "comparison": "009-dragon_orbit-compare.jpg"
+    },
+    "dragon_chase": {
+      "size": [
+        640,
+        480
+      ],
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "bbox_xyxy_exclusive": null,
+      "luma_brighter": 0,
+      "luma_darker": 0,
+      "luma_unchanged": 0,
+      "pixels_abs_delta_ge_5": 0,
+      "png": [
+        {
+          "path": "lanes/shadow-soft/submit-results/009-oj1a32p0/base/dragon_chase.png",
+          "sha256": "0163d9f614e81ffe251ea1ea0da732ed80fb6594f347664eb783aad53ce5368f",
+          "rgb_sha256": "dbf97edd5ff4877715305f301028cfc9da3b4203e346159412475cf1f0f3686a"
+        },
+        {
+          "path": "lanes/shadow-soft/submit-results/009-oj1a32p0/recovered-candidate/dragon_chase.png",
+          "sha256": "3aba4501b009f7c8e8131164b3dd95d52eb47ed87696fc1d0c13969b3ef85b66",
+          "rgb_sha256": "dbf97edd5ff4877715305f301028cfc9da3b4203e346159412475cf1f0f3686a"
+        }
+      ],
+      "frame_subject_share": [
+        null,
+        null
+      ],
+      "exposure_factor": [
+        0.3868507742881775,
+        0.3868507742881775
+      ],
+      "review": [
+        "009-dragon_chase-base.jpg",
+        "009-dragon_chase-candidate.jpg"
+      ],
+      "comparison": "009-dragon_chase-compare.jpg"
+    },
+    "road_lookup": {
+      "size": [
+        640,
+        480
+      ],
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "bbox_xyxy_exclusive": null,
+      "luma_brighter": 0,
+      "luma_darker": 0,
+      "luma_unchanged": 0,
+      "pixels_abs_delta_ge_5": 0,
+      "png": [
+        {
+          "path": "lanes/shadow-soft/submit-results/009-oj1a32p0/base/road_lookup.png",
+          "sha256": "11dccc0ce654d8f92bc1c6510611b6d8f77e71eab5a69d5b384097a4b1797003",
+          "rgb_sha256": "2bac7a2473cb2aa073bcdd254e9ee2d7fe182101ada506987acb5aee921d3122"
+        },
+        {
+          "path": "lanes/shadow-soft/submit-results/009-oj1a32p0/recovered-candidate/road_lookup.png",
+          "sha256": "f0a8bf3bc18b25e1fa28bfd1a136009c5b85777a86805d23c022a05d82e67a62",
+          "rgb_sha256": "2bac7a2473cb2aa073bcdd254e9ee2d7fe182101ada506987acb5aee921d3122"
+        }
+      ],
+      "frame_subject_share": [
+        null,
+        null
+      ],
+      "exposure_factor": [
+        0.3773934245109558,
+        0.3773934245109558
+      ],
+      "review": [
+        "009-road_lookup-base.jpg",
+        "009-road_lookup-candidate.jpg"
+      ],
+      "comparison": "009-road_lookup-compare.jpg"
+    }
+  },
+  "dimensions": [
+    640,
+    480
+  ],
+  "samples": 1
+}

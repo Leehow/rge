@@ -1,0 +1,38 @@
+{
+  "status": "failed",
+  "revision": "b4e2f9d40576939de2c54bd7d835a8a7930d8d6d",
+  "host": "leehowpc",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "profile": "dev-opt",
+  "job_id": "20261128-042953-72549-arch-vk-67f3e8",
+  "exit_code": 101,
+  "camera": "cam0",
+  "size": [
+    640,
+    360
+  ],
+  "rgb_sha256": {
+    "before_reclaim": "2add464e48bf9ec3cff21bd3bf3ca252190a1f7166ee7d12e8583e384067f69f",
+    "after_reclaim": "0460e0ddfd616d68bd118fd90189e9da61265e0a5ca22e3d27948e5403ce0c26",
+    "cold": "2add464e48bf9ec3cff21bd3bf3ca252190a1f7166ee7d12e8583e384067f69f"
+  },
+  "parity": {
+    "backend": "dx12",
+    "before_vs_after_reclaim_changed_px": 41100,
+    "cold_sha256_rgb": "2add464e48bf9ec3cff21bd3bf3ca252190a1f7166ee7d12e8583e384067f69f",
+    "material_parts_matched": 16,
+    "rebuilt_after_yield": true,
+    "recovered_sha256_rgb": "0460e0ddfd616d68bd118fd90189e9da61265e0a5ca22e3d27948e5403ce0c26",
+    "recovered_vs_cold": {
+      "changed_px": 41100,
+      "max_abs": 192,
+      "mean_abs": 18.46853153935185,
+      "total_px": 230400
+    }
+  },
+  "visual_review": {
+    "before_reclaim": "Pines frame the clearing; the left edge cuts the nearest crown but most trees are unobstructed and retain their green foliage.",
+    "after_reclaim": "Same clearing and silhouettes; visible trunks and foliage turn blue while the ground and sky appear unchanged.",
+    "cold": "Same visible clearing and green pines as before reclaim; the lossless RGB hashes match."
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "extends": "showcase-v6.world.json",
+  "sky": {
+    "hdri": {
+      "replace_clouds": false
+    }
+  },
+  "clouds": {
+    "enabled": true,
+    "altitude_m": [150, 225],
+    "coverage": 0.4,
+    "coverage_softness": 0.055,
+    "density_per_km": 18,
+    "cloud_type": "stratocumulus",
+    "weather": {
+      "scale_m": 1280,
+      "cells": 8
+    },
+    "shape_scale_m": 280,
+    "detail_scale_m": 36,
+    "detail_strength": 0.22,
+    "wind_m_s": [0, 0],
+    "seed": 65,
+    "quality": {
+      "level": "medium",
+      "max_distance_m": 1600
+    },
+    "shadows": {
+      "enabled": true,
+      "strength": 0.85,
+      "extent_m": 1536
+    }
+  },
+  "atmosphere": {
+    "scattering": {
+      "sun_shafts": {
+        "enabled": false,
+        "method": "world_space",
+        "extinction_per_m": 0.0013,
+        "base_height_m": 14,
+        "scale_height_m": 26,
+        "max_distance_m": 145,
+        "anisotropy": 0.43,
+        "albedo": 0.95,
+        "steps": 48
+      }
+    }
+  }
+}

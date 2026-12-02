@@ -1,0 +1,351 @@
+{
+  "commit": "c622244522b2fc68f89ff60ec8b4f4dbdbdeb502",
+  "host": "leehowpc",
+  "os": "Windows 11",
+  "backend": "DX12",
+  "adapter": "NVIDIA GeForce RTX 5080",
+  "profile": "dev-opt",
+  "camera": "cam0",
+  "viewport": [
+    640,
+    360
+  ],
+  "pixel_count": 230400,
+  "raw_output_pc": "runs/shadow-soft-047-test-1/",
+  "desk_paths_relative_to": "logs/desk/",
+  "jobs": {
+    "041": [
+      {
+        "stage": "build",
+        "commit": "c622244522b2fc68f89ff60ec8b4f4dbdbdeb502",
+        "job_id": "20261128-170839-46668-shadow-soft-8bb51e",
+        "exit_code": 0,
+        "host": "leehowpc",
+        "os": "windows",
+        "backend": "dx12",
+        "log": "lanes/shadow-soft/submit-results/041-zc1vekfk/build.log",
+        "record": "../lpc-out/20261128-170839-46668-shadow-soft-8bb51e/lpc-run.json",
+        "elapsed_seconds": 1807.422,
+        "command": "cargo build --locked -p agf-client -p agf-cli --profile dev-opt",
+        "test_results": []
+      }
+    ],
+    "042": [
+      {
+        "stage": "test-1",
+        "commit": "c622244522b2fc68f89ff60ec8b4f4dbdbdeb502",
+        "job_id": "20261128-170839-46666-shadow-soft-8bb51e",
+        "exit_code": 0,
+        "host": "leehowpc",
+        "os": "windows",
+        "backend": "dx12",
+        "log": "lanes/shadow-soft/submit-results/042-voairaaz/test-1.log",
+        "record": "../lpc-out/20261128-170839-46666-shadow-soft-8bb51e/lpc-run.json",
+        "elapsed_seconds": 1700.407,
+        "command": "cargo test --offline --locked -p agf-render --profile dev-opt --features shader-hot --lib --test soft_shadows -- --nocapture",
+        "test_results": [
+          {
+            "passed": 72,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered": 0
+          },
+          {
+            "passed": 2,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered": 0
+          }
+        ]
+      }
+    ],
+    "043": [
+      {
+        "stage": "test-1",
+        "commit": "c622244522b2fc68f89ff60ec8b4f4dbdbdeb502",
+        "job_id": "20261128-170839-46426-shadow-soft-8bb51e",
+        "exit_code": 0,
+        "host": "leehowpc",
+        "os": "windows",
+        "backend": "dx12",
+        "log": "lanes/shadow-soft/submit-results/043-fvqh4b6_/test-1.log",
+        "record": "../lpc-out/20261128-170839-46426-shadow-soft-8bb51e/lpc-run.json",
+        "elapsed_seconds": 640.648,
+        "command": "cargo test --offline --locked -p agf-client --profile dev-opt --features shader-hot --lib --test soft_shadows_hot_reload_gpu world_hot -- --nocapture",
+        "test_results": [
+          {
+            "passed": 18,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered": 125
+          },
+          {
+            "passed": 0,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered": 2
+          }
+        ]
+      },
+      {
+        "stage": "test-2",
+        "commit": "c622244522b2fc68f89ff60ec8b4f4dbdbdeb502",
+        "job_id": "20261128-171920-89653-shadow-soft-8bb51e",
+        "exit_code": 0,
+        "host": "leehowpc",
+        "os": "windows",
+        "backend": "dx12",
+        "log": "lanes/shadow-soft/submit-results/043-fvqh4b6_/test-2.log",
+        "record": "../lpc-out/20261128-171920-89653-shadow-soft-8bb51e/lpc-run.json",
+        "elapsed_seconds": 1244.99,
+        "command": "cargo test --offline --locked -p agf-client --profile dev-opt --features shader-hot --lib --test soft_shadows_hot_reload_gpu render_shadows -- --nocapture",
+        "test_results": [
+          {
+            "passed": 0,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered": 143
+          },
+          {
+            "passed": 1,
+            "failed": 0,
+            "ignored": 1,
+            "measured": 0,
+            "filtered": 0
+          }
+        ]
+      },
+      {
+        "stage": "test-3",
+        "commit": "c622244522b2fc68f89ff60ec8b4f4dbdbdeb502",
+        "job_id": "20261128-174005-45875-shadow-soft-8bb51e",
+        "exit_code": 0,
+        "host": "leehowpc",
+        "os": "windows",
+        "backend": "dx12",
+        "log": "lanes/shadow-soft/submit-results/043-fvqh4b6_/test-3.log",
+        "record": "../lpc-out/20261128-174005-45875-shadow-soft-8bb51e/lpc-run.json",
+        "elapsed_seconds": 71.806,
+        "command": "cargo test --offline --locked -p agf-client --profile dev-opt --features shader-hot --lib --test soft_shadows_hot_reload_gpu s01_build_world_reports_exactly_the_contract_only_fields -- --nocapture",
+        "test_results": [
+          {
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered": 142
+          },
+          {
+            "passed": 0,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered": 2
+          }
+        ]
+      },
+      {
+        "stage": "test-4",
+        "commit": "c622244522b2fc68f89ff60ec8b4f4dbdbdeb502",
+        "job_id": "20261128-174117-73914-shadow-soft-8bb51e",
+        "exit_code": 0,
+        "host": "leehowpc",
+        "os": "windows",
+        "backend": "dx12",
+        "log": "lanes/shadow-soft/submit-results/043-fvqh4b6_/test-4.log",
+        "record": "../lpc-out/20261128-174117-73914-shadow-soft-8bb51e/lpc-run.json",
+        "elapsed_seconds": 261.858,
+        "command": "cargo test --offline --locked -p agf-client --profile dev-opt --features shader-hot --lib --test soft_shadows_hot_reload_gpu s01_default_showcase_worlds_have_no_contract_only_diagnostics -- --nocapture",
+        "test_results": [
+          {
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered": 142
+          },
+          {
+            "passed": 0,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered": 2
+          }
+        ]
+      }
+    ],
+    "044": [
+      {
+        "stage": "test-1",
+        "commit": "c622244522b2fc68f89ff60ec8b4f4dbdbdeb502",
+        "job_id": "20261128-170839-46450-shadow-soft-8bb51e",
+        "exit_code": 0,
+        "host": "leehowpc",
+        "os": "windows",
+        "backend": "dx12",
+        "log": "lanes/shadow-soft/submit-results/044-h2t19p2g/test-1.log",
+        "record": "../lpc-out/20261128-170839-46450-shadow-soft-8bb51e/lpc-run.json",
+        "elapsed_seconds": 945.136,
+        "command": "cargo test --offline --locked -p agf-assets --profile dev-opt --lib world -- --nocapture",
+        "test_results": [
+          {
+            "passed": 26,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered": 181
+          }
+        ]
+      }
+    ],
+    "045": [
+      {
+        "stage": "test-1",
+        "commit": "c622244522b2fc68f89ff60ec8b4f4dbdbdeb502",
+        "job_id": "20261128-170839-46592-shadow-soft-8bb51e",
+        "exit_code": 0,
+        "host": "leehowpc",
+        "os": "windows",
+        "backend": "dx12",
+        "log": "lanes/shadow-soft/submit-results/045-heijx0nj/test-1.log",
+        "record": "../lpc-out/20261128-170839-46592-shadow-soft-8bb51e/lpc-run.json",
+        "elapsed_seconds": 1599.477,
+        "command": "cargo test --offline --locked -p agf-render --profile dev-opt --features gpu-tests,shader-hot --test soft_shadows_gpu -- --nocapture",
+        "test_results": [
+          {
+            "passed": 5,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered": 0
+          }
+        ]
+      }
+    ],
+    "046": [
+      {
+        "stage": "test-1",
+        "commit": "c622244522b2fc68f89ff60ec8b4f4dbdbdeb502",
+        "job_id": "20261128-170839-46479-shadow-soft-8bb51e",
+        "exit_code": 0,
+        "host": "leehowpc",
+        "os": "windows",
+        "backend": "dx12",
+        "log": "lanes/shadow-soft/submit-results/046-7t93163v/test-1.log",
+        "record": "../lpc-out/20261128-170839-46479-shadow-soft-8bb51e/lpc-run.json",
+        "elapsed_seconds": 1302.904,
+        "command": "cargo test --offline --locked -p agf-render --profile dev-opt --features gpu-tests,shader-hot --test terrain_chunks_gpu coarse_far_ring_casts_outside_but_not_inside_near_field_hole -- --nocapture",
+        "test_results": [
+          {
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered": 2
+          }
+        ]
+      }
+    ],
+    "047": [
+      {
+        "stage": "test-1",
+        "commit": "c622244522b2fc68f89ff60ec8b4f4dbdbdeb502",
+        "job_id": "20261128-170839-46491-shadow-soft-8bb51e",
+        "exit_code": 0,
+        "host": "leehowpc",
+        "os": "windows",
+        "backend": "dx12",
+        "log": "lanes/shadow-soft/submit-results/047-uqjcfx4l/test-1.log",
+        "output": "lanes/shadow-soft/submit-results/047-uqjcfx4l/test-1",
+        "record": "lanes/shadow-soft/submit-results/047-uqjcfx4l/test-1/.lpc/lpc-run.json",
+        "elapsed_seconds": 1468.017,
+        "command": "cmd /c \"set AGF_HOT_RELOAD_EVIDENCE_DIR=runs/shadow-soft-047-test-1&& cargo test --offline --locked -p agf-client --profile dev-opt --features shader-hot --test soft_shadows_hot_reload_gpu render_shadows_hot_edit_matches_cold_start_gpu -- --ignored --nocapture\"",
+        "test_results": [
+          {
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered": 1
+          }
+        ]
+      }
+    ]
+  },
+  "files": {
+    "01_base": {
+      "raw_png_sha256": "b3cd160664f60400b3502c46aa5bfda62d8d11f0ec7ba68de328ef4fa99d2187",
+      "rgba_sha256": "70042863a9b901384fd17e75eb301c14efc592f4dcf804007a67d30b092abfc7",
+      "review_jpeg_sha256": "070caba7ae5c09aa640eb6ac582ee425ed49a629f881efe97fcf72ec03efb31c"
+    },
+    "02_hot_shadows": {
+      "raw_png_sha256": "6334d9a758eebc4087aad1732b3e97b416348ab0d0d31d2e3d9634a2fdbe3264",
+      "rgba_sha256": "8ea523f814d4dea8535d04b3c5ecdba8d2d0f0b916ad58d1a299b333a17a3948",
+      "review_jpeg_sha256": "0d40ab2474e519f6c0ec9da95b132403a1d2ef43df4c3f3ec3f0b20974508475"
+    },
+    "03_restored": {
+      "raw_png_sha256": "b3cd160664f60400b3502c46aa5bfda62d8d11f0ec7ba68de328ef4fa99d2187",
+      "rgba_sha256": "70042863a9b901384fd17e75eb301c14efc592f4dcf804007a67d30b092abfc7",
+      "review_jpeg_sha256": "070caba7ae5c09aa640eb6ac582ee425ed49a629f881efe97fcf72ec03efb31c"
+    },
+    "04_cold_shadows": {
+      "raw_png_sha256": "6334d9a758eebc4087aad1732b3e97b416348ab0d0d31d2e3d9634a2fdbe3264",
+      "rgba_sha256": "8ea523f814d4dea8535d04b3c5ecdba8d2d0f0b916ad58d1a299b333a17a3948",
+      "review_jpeg_sha256": "0d40ab2474e519f6c0ec9da95b132403a1d2ef43df4c3f3ec3f0b20974508475"
+    },
+    "05_hot_angle": {
+      "raw_png_sha256": "0a628cfda39697ad8c9144575343fda11ab4ed6855ffd89711ec3d2274739c80",
+      "rgba_sha256": "5316e7b20a0087e3b705391065e853c741337a0dc2cd39db897616532ac8595d",
+      "review_jpeg_sha256": "8711db02b1ad2ed5f00b18c3d9eecbf2d1f1a69be9b22d86d8fac70e1730a7ae"
+    },
+    "06_cold_angle": {
+      "raw_png_sha256": "0a628cfda39697ad8c9144575343fda11ab4ed6855ffd89711ec3d2274739c80",
+      "rgba_sha256": "5316e7b20a0087e3b705391065e853c741337a0dc2cd39db897616532ac8595d",
+      "review_jpeg_sha256": "8711db02b1ad2ed5f00b18c3d9eecbf2d1f1a69be9b22d86d8fac70e1730a7ae"
+    }
+  },
+  "pairwise_rgba": {
+    "01_base__02_hot_shadows": {
+      "changed_pixels": 47802,
+      "max_abs_channel_delta": 49
+    },
+    "01_base__03_restored": {
+      "changed_pixels": 0,
+      "max_abs_channel_delta": 0
+    },
+    "02_hot_shadows__04_cold_shadows": {
+      "changed_pixels": 0,
+      "max_abs_channel_delta": 0
+    },
+    "02_hot_shadows__05_hot_angle": {
+      "changed_pixels": 36141,
+      "max_abs_channel_delta": 54
+    },
+    "05_hot_angle__06_cold_angle": {
+      "changed_pixels": 0,
+      "max_abs_channel_delta": 0
+    }
+  },
+  "comparison_jpeg_sha256": "b813c48663d7bd4898ce2b23506cb702d19da3790797b9f0e2c739f369a677d7",
+  "pc_test": {
+    "adapter": "NVIDIA GeForce RTX 5080",
+    "angle_edit_changed_pixels": true,
+    "angle_only_tier": "uniform_only",
+    "base_sha256": "70042863a9b901384fd17e75eb301c14efc592f4dcf804007a67d30b092abfc7",
+    "cold_angle_sha256": "5316e7b20a0087e3b705391065e853c741337a0dc2cd39db897616532ac8595d",
+    "cold_shadows_sha256": "8ea523f814d4dea8535d04b3c5ecdba8d2d0f0b916ad58d1a299b333a17a3948",
+    "hot_angle_equals_cold": true,
+    "hot_angle_sha256": "5316e7b20a0087e3b705391065e853c741337a0dc2cd39db897616532ac8595d",
+    "hot_changed_from_base": true,
+    "hot_equals_cold": true,
+    "hot_shadows_sha256": "8ea523f814d4dea8535d04b3c5ecdba8d2d0f0b916ad58d1a299b333a17a3948",
+    "restored_equals_base": true,
+    "restored_sha256": "70042863a9b901384fd17e75eb301c14efc592f4dcf804007a67d30b092abfc7"
+  },
+  "dx12_shader_compiler": "dxcompiler.dll"
+}

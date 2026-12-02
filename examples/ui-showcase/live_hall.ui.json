@@ -1,0 +1,226 @@
+{
+  "schema_version": "rge-ui/0.1",
+  "title": "AGF 联机演示 · RGE 原生界面",
+  "design_size": [1280, 720],
+  "theme": "tactical.theme.json",
+  "root": {
+    "id": "root",
+    "kind": "stack",
+    "style": { "width": "100%", "height": "100%" },
+    "children": [
+      {
+        "id": "world_viewport",
+        "kind": "viewport",
+        "viewport_scene": "main",
+        "style": { "width": "100%", "height": "100%" }
+      },
+      {
+        "id": "stage_vignette",
+        "kind": "box",
+        "style": {
+          "width": "100%",
+          "height": "100%",
+          "pointer_events": "none",
+          "shader": "vignette_stage"
+        }
+      },
+      {
+        "id": "top_left_bar",
+        "kind": "row",
+        "class": "hud_pill",
+        "style": {
+          "position": "absolute",
+          "left": 20,
+          "top": 18,
+          "gap": 14,
+          "align_items": "center"
+        },
+        "children": [
+          {
+            "id": "scene_info",
+            "kind": "column",
+            "style": { "gap": 2 },
+            "children": [
+              {
+                "id": "scene_title",
+                "kind": "text",
+                "bind_text": "scene.title",
+                "text": "联机宅邸",
+                "style": { "font_size": 16, "font_weight": 700, "color": "$text_light" }
+              },
+              {
+                "id": "status_badge",
+                "kind": "text",
+                "bind_text": "status.badge",
+                "text": "正在连接 · 视图 —",
+                "style": { "font_size": 12, "color": "$gold_bright" }
+              }
+            ]
+          },
+          {
+            "id": "mode_2d",
+            "kind": "button",
+            "class": "action_btn",
+            "text": "2D",
+            "action": "mode.2d",
+            "style": { "height": 34, "padding": [0, 14], "font_size": 13 }
+          },
+          {
+            "id": "mode_3d",
+            "kind": "button",
+            "class": "action_btn",
+            "text": "3D",
+            "action": "mode.3d",
+            "style": { "height": 34, "padding": [0, 14], "font_size": 13 }
+          }
+        ]
+      },
+      {
+        "id": "world_callout",
+        "kind": "world_anchor",
+        "bind_visible": "selected.visible",
+        "visible": false,
+        "style": {
+          "padding": [6, 14],
+          "radius": 5,
+          "background": "$parchment",
+          "border_width": 1.2,
+          "border_color": "$gold",
+          "shadow": { "color": "$shadow_deep", "offset": [0, 4], "blur": 12 },
+          "pointer_events": "none"
+        },
+        "children": [
+          {
+            "id": "callout_txt",
+            "kind": "text",
+            "bind_text": "callout.text",
+            "text": "对象",
+            "style": { "font_size": 13, "font_weight": 700, "color": "$ink_dark" }
+          }
+        ]
+      },
+      {
+        "id": "selected_card",
+        "kind": "column",
+        "bind_visible": "selected.visible",
+        "visible": false,
+        "style": {
+          "position": "absolute",
+          "left": 20,
+          "bottom": 24,
+          "width": 320,
+          "padding": 16,
+          "gap": 10,
+          "radius": 8,
+          "backdrop_blur": 14,
+          "background": "#171513d8",
+          "border_width": 1.2,
+          "border_color": "$gold",
+          "shadow": { "color": "$shadow_deep", "offset": [0, 8], "blur": 22 },
+          "z_index": 20
+        },
+        "children": [
+          {
+            "id": "selected_title",
+            "kind": "text",
+            "bind_text": "selected.title",
+            "text": "已选中对象",
+            "style": { "font_size": 17, "font_weight": 700, "color": "$gold_bright" }
+          },
+          {
+            "id": "selected_state",
+            "kind": "text",
+            "bind_text": "selected.state",
+            "text": "当前状态",
+            "style": { "font_size": 13, "color": "$text_muted" }
+          },
+          {
+            "id": "selected_actions",
+            "kind": "row",
+            "style": { "gap": 8, "flex_wrap": true }
+          }
+        ]
+      },
+      {
+        "id": "narrative_panel",
+        "kind": "column",
+        "style": {
+          "position": "absolute",
+          "right": 20,
+          "top": 18,
+          "bottom": 24,
+          "width": 340,
+          "padding": 16,
+          "gap": 10,
+          "radius": 8,
+          "backdrop_blur": 16,
+          "background": "#161412cc",
+          "border_width": 1,
+          "border_color": "$gold_dim",
+          "shadow": { "color": "$shadow_deep", "offset": [0, 8], "blur": 24 },
+          "z_index": 15
+        },
+        "children": [
+          {
+            "id": "log_title",
+            "kind": "text",
+            "text": "权威叙事与自由行动",
+            "style": { "font_size": 16, "font_weight": 700, "color": "$gold_bright" }
+          },
+          {
+            "id": "log_hint",
+            "kind": "text",
+            "bind_text": "mode.label",
+            "text": "点击地图物体查看操作 · 滚轮缩放 · WASD 平移",
+            "style": { "font_size": 12, "color": "$text_muted" }
+          },
+          {
+            "id": "log_scroll",
+            "kind": "scroll",
+            "style": {
+              "flex_grow": 1,
+              "gap": 8,
+              "padding": [6, 4],
+              "overflow": "scroll"
+            }
+          },
+          {
+            "id": "free_input_row",
+            "kind": "row",
+            "style": { "gap": 8, "align_items": "center" },
+            "children": [
+              {
+                "id": "free_input",
+                "kind": "input",
+                "placeholder": "输入中文自由行动，回车发送…",
+                "action": "intent.submit_text",
+                "style": {
+                  "flex_grow": 1,
+                  "height": 40,
+                  "padding": [0, 12],
+                  "radius": 6,
+                  "background": "$obsidian_deep",
+                  "border_width": 1,
+                  "border_color": "$gold_dim",
+                  "color": "$text_light",
+                  "font_size": 14
+                },
+                "states": {
+                  "focus": { "border_color": "$gold_bright", "border_width": 1.5 }
+                }
+              },
+              {
+                "id": "btn_send_intent",
+                "kind": "button",
+                "class": "crimson_cta",
+                "text": "发送",
+                "action": "intent.send",
+                "style": { "height": 40, "padding": [0, 14], "font_size": 14 }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

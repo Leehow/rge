@@ -1,0 +1,24 @@
+{
+  "request": "008",
+  "scope": "supplementary external camera only, not the four-camera castle gate",
+  "host": "leehowpc",
+  "backend": "dx12",
+  "world": "examples/worlds/castle-dragon.world.json",
+  "cameras_file": "examples/scene-gate/showcase-sky-review.cameras.json",
+  "camera": "dragon_orbit",
+  "size": [
+    640,
+    480
+  ],
+  "base_commit": "835994c40f6e277d878788beba668b83c9c67093",
+  "commit": "b1a97b561badb3aada758492a2e83a9c80c60e36",
+  "encoding": "decoded PNG",
+  "changed_pixels": 0,
+  "max_abs": 0,
+  "mean_abs": 0,
+  "reported_asset_fallbacks_match": true,
+  "png_sha256": {
+    "base": "73f1e51de2f2640dc8f59d9a83daee8ccca08543643492c2d8d328f145657904",
+    "candidate": "73f1e51de2f2640dc8f59d9a83daee8ccca08543643492c2d8d328f145657904"
+  }
+}

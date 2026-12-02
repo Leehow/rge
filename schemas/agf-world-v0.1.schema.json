@@ -1,0 +1,2137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agf:world:0.1",
+  "title": "AGF world description v0.1 (agf-world/0.1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "terrain"],
+  "properties": {
+    "schema": { "const": "agf-world/0.1" },
+    "extends": { "type": "string", "minLength": 1, "description": "Base world file (relative); objects merge, arrays replace. Resolved before validation" },
+    "append": { "type": "object", "description": "Arrays concatenated onto the base world's (resolved before validation)" },
+    "id": { "$ref": "#/$defs/Id" },
+    "terrain": { "$ref": "#/$defs/Terrain" },
+    "layers": { "type": "array", "items": { "$ref": "#/$defs/Layer" } },
+    "scatter": { "type": "array", "items": { "$ref": "#/$defs/Scatter" } },
+    "gpu_scatter": { "$ref": "#/$defs/GpuScatter" },
+    "season_fx": { "$ref": "#/$defs/SeasonFx" },
+    "roads": { "type": "array", "items": { "$ref": "#/$defs/Road" } },
+    "settlements": { "type": "array", "items": { "$ref": "#/$defs/Settlement" } },
+    "sky": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preset"],
+      "properties": {
+        "preset": { "type": "string", "minLength": 1 },
+        "sun_elevation_deg": { "type": ["number", "null"], "minimum": -10, "maximum": 90, "description": "Sun elevation above the horizon, overriding the preset" },
+        "sun_azimuth_deg": { "type": ["number", "null"], "description": "Sun azimuth (engine Environment.azimuth in degrees: 0 = sun toward -Z, 90 = toward -X)" },
+        "zenith_color": { "$ref": "#/$defs/Rgb", "description": "Analytic sky zenith colour, overriding the preset" },
+        "horizon_color": { "$ref": "#/$defs/Rgb", "description": "Analytic sky horizon colour, overriding the preset" },
+        "sun_disc_deg": { "type": "number", "exclusiveMinimum": 0, "maximum": 5, "description": "Angular radius of a limb-darkened solar disc (real sun ~0.27); absent = preset soft disc" },
+        "light_rig": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "object", "additionalProperties": false, "description": "Light rig (docs/08 8.3c): world sun solved from a key relative to a named camera or the main approach [[x,z],[x,z]]; overrides sun_azimuth_deg/sun_elevation_deg", "properties": { "camera": { "type": "string" }, "approach": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 } }, "key_azimuth_deg": { "type": "number", "minimum": -180, "maximum": 180, "description": "Key around the subject: 0 = from behind the camera, + = camera-left" }, "key_elevation_deg": { "type": "number", "minimum": -10, "maximum": 89 }, "key_cct_k": { "type": "number", "minimum": 1667, "maximum": 25000 }, "key_illuminance_lux": { "type": "number", "exclusiveMinimum": 0, "maximum": 200000 }, "subject_in_sun": { "type": "boolean" }, "subject_radius_m": { "type": "number", "minimum": 0 }, "key_to_fill": { "type": "array", "items": { "type": "number", "minimum": 1 }, "minItems": 2, "maxItems": 2 } } }
+          ]
+        },
+        "hdri": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "anyOf": [
+                { "required": ["path"] },
+                { "required": ["preset"] }
+              ],
+              "description": "Equirectangular Radiance .hdr sky background with analytic sun alignment and upper-hemisphere ambient tint",
+              "properties": {
+                "preset": { "type": "string", "minLength": 1, "description": "Named HDRI preset from assets/hdri/manifest.json (e.g. kloofendal_48d_partly_cloudy_puresky)" },
+                "path": { "type": "string", "minLength": 1 },
+                "rotation_deg": { "type": "number" },
+                "exposure_ev": { "type": "number", "minimum": -12, "maximum": 12 },
+                "target_sky_luminance": { "type": "number", "exclusiveMinimum": 0, "maximum": 20 },
+                "align_sun": { "type": "boolean" },
+                "ambient_tint": { "type": "boolean" },
+                "ambient_tint_strength": { "type": "number", "minimum": 0, "maximum": 1, "description": "Blend factor toward neutral [1,1,1] for sky_ambient_tint (1 = full raw tint, 0.5 = halfway toward neutral, 0 = neutral)" },
+                "replace_clouds": { "type": "boolean", "description": "Suppress volumetric clouds when the HDRI sky is active (default true)" },
+                "vertical_offset_deg": { "type": "number", "minimum": -45, "maximum": 45 }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "day_cycle": { "$ref": "#/$defs/DayCycle" },
+    "atmosphere": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "valley_fog": {
+          "type": "object",
+          "description": "Shared opt-in exponential valley fog, independent of planetary scattering. Lengths in world metres.",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean", "default": false },
+            "base_height_m": { "type": "number", "minimum": -10000, "maximum": 10000, "default": 0 },
+            "scale_height_m": { "type": "number", "minimum": 1, "maximum": 1000, "default": 45 },
+            "extinction_per_m": { "type": "number", "minimum": 0, "maximum": 0.01, "default": 0.001 },
+            "start_m": { "type": "number", "minimum": 0, "maximum": 100000, "default": 0 },
+            "anisotropy": { "type": "number", "minimum": 0, "maximum": 0.85, "default": 0.45 }
+          }
+        },
+        "aerial_perspective": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "rayleigh_scale": { "type": "number", "minimum": 0 },
+            "mie_per_km": { "type": "number", "minimum": 0 },
+            "rayleigh_scale_height_m": { "type": "number", "exclusiveMinimum": 0 },
+            "mie_scale_height_m": { "type": "number", "exclusiveMinimum": 0 },
+            "mie_g": { "type": "number", "exclusiveMinimum": -1, "exclusiveMaximum": 1 },
+            "sun_glow": { "type": "number", "minimum": 0 },
+            "start_m": { "type": "number", "minimum": 0 },
+            "reference_height_m": { "type": "number" }
+          }
+        },
+        "ground_color": { "$ref": "#/$defs/Rgb", "description": "Linear radiance of the lower hemisphere (ambient and sky IBL), e.g. a sunlit cloud sea below the camera" },
+        "scattering": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Physically based sky and aerial perspective (Hillaire 2020 LUTs, docs/08 §8.3o); absent fields take Earth values. When enabled it replaces aerial_perspective, the analytic sky gradient and the fog colours, and sets the sun colour at the camera.",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "sun_shafts": {
+              "type": "object",
+              "description": "Optional near-field volumetric fog / sun shafts (Bevy volumetric_fog port, or GPU Gems 3 ch.13 screen_space). Disabled unless explicitly enabled.",
+              "additionalProperties": false,
+              "properties": {
+                "enabled": { "type": "boolean" },
+                "method": { "enum": ["screen_space", "world_space"] },
+                "extinction_per_m": { "type": "number", "minimum": 0, "maximum": 0.1 },
+                "base_height_m": { "type": "number", "minimum": -10000, "maximum": 10000 },
+                "scale_height_m": { "type": "number", "minimum": 1, "maximum": 1000 },
+                "max_distance_m": { "type": "number", "minimum": 5, "maximum": 4000 },
+                "anisotropy": { "type": "number", "minimum": -0.95, "maximum": 0.95 },
+                "albedo": { "type": "number", "minimum": 0, "maximum": 1 },
+                "steps": { "type": "integer", "minimum": 8, "maximum": 128 },
+                "absorption": { "type": "number", "minimum": 0, "maximum": 1 },
+                "scattering": { "type": "number", "minimum": 0, "maximum": 1 },
+                "density_factor": { "type": "number", "minimum": 0, "maximum": 10 },
+                "fog_color": { "$ref": "#/$defs/Rgb" },
+                "light_tint": { "$ref": "#/$defs/Rgb" },
+                "light_intensity": { "type": "number", "minimum": 0, "maximum": 10 },
+                "ambient_color": { "$ref": "#/$defs/Rgb" },
+                "ambient_intensity": { "type": "number", "minimum": 0, "maximum": 5 },
+                "jitter": { "type": "number", "minimum": 0, "maximum": 1 },
+                "shadow_depth_bias": { "type": "number", "minimum": 0, "maximum": 2 },
+                "near_focus": { "type": "number", "minimum": 0, "maximum": 1 },
+                "volume_min": { "$ref": "#/$defs/Vec3" },
+                "volume_max": { "$ref": "#/$defs/Vec3" },
+                "debug_view": { "enum": ["none", "visibility", "occlusion_mask", "cascade", "inscatter"] },
+                "resolution": { "enum": ["half", "full"] }
+              }
+            },
+            "planet_radius_km": { "type": "number", "exclusiveMinimum": 0 },
+            "atmosphere_height_km": { "type": "number", "exclusiveMinimum": 0 },
+            "sea_level_m": { "type": "number" },
+            "ground_albedo": { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 1 }, "minItems": 3, "maxItems": 3 },
+            "rayleigh_scattering_per_km": { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 3, "maxItems": 3 },
+            "rayleigh_scale_height_km": { "type": "number", "exclusiveMinimum": 0 },
+            "mie_scattering_per_km": { "type": "number", "minimum": 0 },
+            "mie_absorption_per_km": { "type": "number", "minimum": 0 },
+            "mie_scale_height_km": { "type": "number", "exclusiveMinimum": 0 },
+            "mie_g": { "type": "number", "exclusiveMinimum": -1, "exclusiveMaximum": 1 },
+            "ozone_absorption_per_km": { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 3, "maxItems": 3 },
+            "ozone_center_km": { "type": "number", "minimum": 0 },
+            "ozone_width_km": { "type": "number", "exclusiveMinimum": 0 },
+            "aerial_max_distance_km": { "type": "number", "exclusiveMinimum": 0 },
+            "sun_illuminance_at": { "enum": ["ground", "space"] },
+            "sun_disc_radiance_cap": { "type": "number", "exclusiveMinimum": 0 },
+            "sky_exposure_ev": { "type": "number", "minimum": -6, "maximum": 6 }
+          }
+        },
+        "realism": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Optional screen-space AO / realism-core overrides (VBAO + multi-bounce AO default off).",
+          "properties": {
+            "gtao": { "type": "boolean" },
+            "gtao_radius_m": { "type": "number", "exclusiveMinimum": 0 },
+            "gtao_intensity": { "type": "number", "minimum": 0 },
+            "gtao_max_distance_m": { "type": "number", "exclusiveMinimum": 0 },
+            "vbao": { "type": "boolean" },
+            "vbao_thickness_m": { "type": "number", "exclusiveMinimum": 0 },
+            "ao_multibounce": { "type": "boolean", "description": "Effective only while VBAO is active." }
+          }
+        }
+      }
+    },
+    "clouds": { "$ref": "#/$defs/Clouds" },
+    "actors": { "type": "array", "items": { "$ref": "#/$defs/Actor" } },
+    "camera_paths": { "type": "array", "items": { "$ref": "#/$defs/CameraPath" } },
+    "particles": {
+      "description": "Optional ambient agf-particles/0.1 point/disc emitters; absent or empty is off.",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["files", "emitters"],
+      "properties": {
+        "files": { "type": "array", "maxItems": 16, "items": { "type": "string", "minLength": 1 } },
+        "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "emitters": {
+          "type": "array", "maxItems": 32,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "effect", "at"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "effect": { "type": "string", "minLength": 1 },
+              "rate_scale": { "type": "number", "minimum": 0 },
+              "at": {
+                "type": "object", "additionalProperties": false, "required": ["position"],
+                "properties": {
+                  "position": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "patches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "source", "rect_m", "blend_m"],
+        "properties": {
+          "id": { "$ref": "#/$defs/Id" },
+          "source": { "type": "string", "pattern": "^builtin:[A-Za-z0-9][A-Za-z0-9_.-]*$" },
+          "rect_m": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+          "blend_m": { "$ref": "#/$defs/Range" },
+          "relief": { "type": "array", "items": { "$ref": "#/$defs/Relief" } },
+          "trees": {
+            "description": "Tree slots the patch places (summer, autumn, birch, conifer) mapped to trees.species ids or presets; empty keeps the patch's legacy trees.",
+            "type": "object",
+            "propertyNames": { "$ref": "#/$defs/Id" },
+            "additionalProperties": { "$ref": "#/$defs/Id" }
+          }
+        }
+      }
+    },
+    "cameras": { "type": "array", "items": { "$ref": "#/$defs/Camera" } },
+    "buildings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id"],
+        "properties": {
+          "id": { "$ref": "#/$defs/Id" },
+          "style": { "$ref": "#/$defs/BuildingStyle" },
+          "kit": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$", "description": "Building kit id (assets/kits/<kit>.kit.json); the building is assembled from it." },
+          "form": { "$ref": "#/$defs/BuildingForm" }
+        }
+      }
+    },
+    "wind": {
+      "description": "Opt-in global wind for grass, trees, and procedural cloth. Absent or calm preserves legacy rendering.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dir_deg": { "type": "number", "description": "Direction wind blows toward in degrees in XZ (0 = +X, 90 = +Z)." },
+        "speed_m_s": { "type": "number", "minimum": 0, "description": "Base horizontal wind speed in m/s at y = 0 (0 = calm)." },
+        "gust_strength": { "type": "number", "minimum": 0, "maximum": 4, "description": "Gust front amplitude multiplier (0 = steady)." },
+        "gust_period_s": { "type": "number", "exclusiveMinimum": 0, "description": "Seconds per travelling gust tile (default 8)." },
+        "turbulence": { "type": "number", "minimum": 0, "maximum": 4, "description": "Small-scale turbulence intensity (0 = laminar)." },
+        "seed": { "type": "integer", "minimum": 0, "description": "Deterministic noise seed." },
+        "altitude_gradient": { "type": "number", "minimum": 0, "maximum": 1, "description": "Fractional speed increase per metre of altitude above y = 0." },
+        "rotors": {
+          "type": "array",
+          "description": "Optional wind-driven rotors (e.g. windmill sails) bound to named placed props.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["node", "rpm_per_m_s"],
+            "properties": {
+              "node": { "type": "string", "minLength": 1 },
+              "axis": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+              "pivot": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+              "split_plane_z_tol_m": { "type": "number", "exclusiveMinimum": 0 },
+              "rpm_per_m_s": { "type": "number" },
+              "cut_in_m_s": { "type": "number", "minimum": 0 },
+              "max_rpm": { "type": "number", "minimum": 0 },
+              "phase_rad": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "flags": {
+      "type": "array",
+      "description": "Optional procedural wind-driven flags or hanging banners anchored in world space or on a named shape.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "at_m"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "at_m": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+          "attach_to": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["pole", "banner"] },
+          "pole_height_m": { "type": "number", "exclusiveMinimum": 0 },
+          "cloth_size_m": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 } },
+          "yaw_deg": { "type": "number" },
+          "color_srgb": { "$ref": "#/$defs/Rgb" },
+          "motion": { "enum": ["shader", "cloth"], "default": "shader" }
+        }
+      }
+    },
+    "water": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shallow_color": { "$ref": "#/$defs/Rgb" },
+        "deep_color": { "$ref": "#/$defs/Rgb" },
+        "absorption": { "$ref": "#/$defs/Rgb" },
+        "scatter_color": { "$ref": "#/$defs/Rgb" },
+        "reflection_strength": { "type": "number", "minimum": 0, "maximum": 1 },
+        "wave_strength": { "type": "number", "minimum": 0 }
+      }
+    },
+    "gi": {
+      "description": "Bounce light from camera-centred irradiance probe cascades (docs/08 §8.3h, ADR-021). Absent: off. Unset fields keep engine defaults: cascades 1 m / 4 m / 16 m at 32x32x32, 32x32x32, 32x16x32 probes; 128 rays; 3 bounces; 32 probes per frame; 3 voxels per probe spacing; max ray 64 m; normal and view bias 0.3 spacing; intensity 1; foliage extinction 0.25 per m; re-trace after the sun moves 2 degrees; specular occlusion 1; emissive voxels and point lights on. Caps: 3 cascades, 64 probes per axis, 4194304 voxels per cascade (voxel grows).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "cascades": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["spacing_m", "dims"],
+            "properties": {
+              "spacing_m": { "type": "number", "exclusiveMinimum": 0 },
+              "dims": { "type": "array", "items": { "type": "integer", "minimum": 4, "maximum": 64 }, "minItems": 3, "maxItems": 3 }
+            }
+          }
+        },
+        "rays_per_probe": { "type": "integer", "minimum": 64, "maximum": 256 },
+        "bounces": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "probes_per_frame": { "type": "integer", "minimum": 1 },
+        "voxels_per_probe": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "max_ray_m": { "type": "number", "exclusiveMinimum": 0 },
+        "normal_bias": { "type": "number", "minimum": 0 },
+        "view_bias": { "type": "number", "minimum": 0 },
+        "intensity": { "type": "number", "minimum": 0 },
+        "foliage_density_per_m": { "type": "number", "minimum": 0 },
+        "sun_rebake_deg": { "type": "number", "minimum": 0 },
+        "specular_occlusion": { "type": "number", "minimum": 0, "maximum": 1 },
+        "emissive": { "type": "boolean" },
+        "point_lights": { "type": "boolean" }
+      }
+    },
+    "render": {
+      "description": "Render-path data (docs/08 §8.3c). Absent: temporal stage and auto exposure off.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "temporal": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "backend": { "enum": ["off", "wgsl", "metalfx", "dlss"] },
+            "render_scale": { "type": "number", "minimum": 0.5, "maximum": 1 },
+            "sharpness": { "type": "number", "minimum": 0, "maximum": 1 },
+            "history_blend": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+            "warmup_frames": { "type": "integer", "minimum": 0, "maximum": 512 }
+          }
+        },
+        "auto_exposure": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "key": { "type": "number", "exclusiveMinimum": 0 },
+            "min_ev": { "type": "number" },
+            "max_ev": { "type": "number" },
+            "speed_up": { "type": "number", "minimum": 0 },
+            "speed_down": { "type": "number", "minimum": 0 },
+            "low_fraction": { "type": "number", "minimum": 0, "maximum": 1 },
+            "high_fraction": { "type": "number", "minimum": 0, "maximum": 1 },
+            "instant": { "type": "boolean" },
+            "incident_window_ev": { "type": "number", "minimum": 0, "maximum": 8, "description": "Clamp the metered exposure to +-this many EV around the light rig incident exposure" },
+            "target_display": { "type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "Display-linear target of the metered histogram window (the frame median with fractions 0.45/0.55); replaces key" }
+          }
+        },
+        "look": {
+          "description": "Opt-in Filament AgX look (docs/08 §8.3l): preset with ASC CDL and saturation overrides. Absent or disabled preserves the legacy look.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean", "default": false },
+            "preset": { "enum": ["base", "none", "punchy", "golden"] },
+            "slope": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+            "offset": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+            "power": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 }, "minItems": 3, "maxItems": 3 },
+            "saturation": { "type": "number", "minimum": 0 }
+          }
+        },
+        "shadows": {
+          "description": "Opt-in PCSS plus independent far-terrain and screen-space contact-shadow overrides. Absent settings retain legacy behavior. The resolution, max_distance_m and pcss fields are reserved for S05.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "sun_angular_diameter_deg": { "type": "number", "exclusiveMinimum": 0, "maximum": 10 },
+            "max_blocker_distance_m": { "type": "number", "exclusiveMinimum": 0, "maximum": 2000 },
+            "min_filter_texels": { "type": "number", "minimum": 0, "maximum": 64 },
+            "max_filter_texels": { "type": "number", "minimum": 0.5, "maximum": 64 },
+            "cascade_blend": { "type": "number", "minimum": 0, "maximum": 0.35 },
+            "shadow_distance_m": { "type": "number", "minimum": 10, "maximum": 2000 },
+            "far_terrain_shadows": { "type": "boolean" },
+            "far_terrain_max_distance_m": { "type": "number", "exclusiveMinimum": 0, "maximum": 32000 },
+            "far_terrain_softness": { "type": "number", "exclusiveMinimum": 0, "maximum": 20 },
+            "contact_shadows": { "type": "boolean" },
+            "contact_length_m": { "type": "number", "minimum": 0, "maximum": 20 },
+            "contact_thickness_m": { "type": "number", "exclusiveMinimum": 0, "maximum": 20 },
+            "contact_max_distance_m": { "type": "number", "minimum": 0, "maximum": 2000 },
+            "resolution": { "type": "integer", "minimum": 1024, "maximum": 8192 },
+            "max_distance_m": { "type": "number", "minimum": 10 },
+            "pcss": { "type": "boolean" }
+          }
+        },
+        "smaa": {
+          "description": "SMAA 1x quality after tonemap (docs/08 §8.3r). Absent or off: the pass does not run and allocates no full-resolution targets.",
+          "enum": ["off", "low", "medium", "high", "ultra"]
+        },
+        "upscale": {
+          "description": "Unified spatial/temporal upscaler settings (docs/08 §8.3s). Absent or mode off keeps native rendering unchanged and creates zero upscaler pipelines.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": { "enum": ["off", "fsr1", "fsr2", "dlss", "xess", "metalfx"] },
+            "quality": { "enum": ["native", "ultra_quality", "quality", "balanced", "performance"] },
+            "render_scale": { "type": "number", "minimum": 0.5, "maximum": 1 },
+            "sharpness": { "type": "number", "minimum": 0, "maximum": 1 },
+            "fallback": { "enum": ["strict", "fsr2", "fsr1", "off"] }
+          }
+        },
+        "massing": {
+          "description": "Untextured clay/massing review mode: all scene materials overridden to one flat grey; material and texel-density lints not run (structure and silhouette review only).",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "grey": { "type": "number", "minimum": 0.02, "maximum": 0.98, "description": "Linear grey reflectance applied to all surfaces (default 0.42)" },
+            "roughness": { "type": "number", "minimum": 0.05, "maximum": 1, "description": "Matte roughness applied to all surfaces (default 0.88)" }
+          }
+        }
+      }
+    },
+    "relief": {
+      "description": "Terrain stamps applied to the near field and any patch (compound plans add their own requested stamps).",
+      "type": "array",
+      "items": { "$ref": "#/$defs/Relief" }
+    },
+    "compounds": {
+      "description": "Fortified compounds (castles, monasteries, walled towns) planned by `agf compound plan` (`rge-compound/0.1`); the kits assemble the plan.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "plan"],
+        "properties": {
+          "id": { "$ref": "#/$defs/Id" },
+          "plan": { "type": "string", "minLength": 1, "description": "Plan file relative to the world file." },
+          "skip_parts": { "type": "array", "items": { "enum": ["curtain", "towers", "buildings", "palisade", "timber_gate", "cliff", "road", "road_fence"] }, "description": "Parts left out; the compound's ground stamps stay, so an architecture plan (agf arch assemble) can stand on the same crag." },
+          "kit": { "type": "string", "minLength": 1, "description": "Stone kit (default castle)." },
+          "service_kit": { "type": "string", "minLength": 1, "description": "Kit for service buildings (default timber_village)." },
+          "style": { "$ref": "#/$defs/BuildingStyle" },
+          "replaces": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "Patch object ids the compound replaces." },
+          "stone_grade": { "$ref": "#/$defs/Rgb", "description": "Per-settlement stone grade: linear tint multiplied into every piece." },
+          "modules": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 }, "description": "Plan module name -> model id in the module library (AGF_MODULE_LIBRARY)." },
+          "whole_model": { "type": "string", "minLength": 1, "description": "Place the whole compound as this model at the site." },
+          "families": {
+            "type": "object",
+            "description": "Material families: anchor module per family; members' base colours move onto the anchor's Lab statistics; kit pieces optionally tinted.",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["anchor"],
+              "properties": {
+                "anchor": { "type": "string" },
+                "members": { "type": "array", "items": { "type": "string" } },
+                "strength": { "type": "number", "minimum": 0, "maximum": 1 },
+                "max_stretch": { "type": "number", "minimum": 1 },
+                "kit": { "type": "boolean" },
+                "target_srgb": { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 1 }, "minItems": 3, "maxItems": 3, "description": "Family base colour (display sRGB); the anchor is regraded onto it too." },
+                "measure": { "type": "array", "items": { "type": "string" }, "description": "Library family-mask names whose texels define a module's statistics." },
+                "protect": { "type": "array", "items": { "type": "string" }, "description": "Library family-mask names left untouched." },
+                "kit_max_chroma": { "type": "number", "minimum": 0, "description": "Lab chroma limit of the tinted kit mean (gamut clamp)." },
+                "kit_hue_deg": { "$ref": "#/$defs/Range", "description": "Allowed Lab hue of the tinted kit mean; outside it the chroma goes neutral." },
+                "delight": { "type": "number", "minimum": 0, "maximum": 1, "description": "Remove large-scale baked light (1/32 box blur of Lab L) before the regrade." },
+                "albedo_band": { "$ref": "#/$defs/Range", "description": "Albedo lint band (median linear Y); modules report pass/fail." },
+                "world_members": { "type": "array", "items": { "type": "string" }, "description": "World windmills[] / props[] ids that join this family." },
+                "kit_hints": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }, "description": "Kit texel classes (display sRGB hints); the texels nearest this family's hint give the kit mean." }
+              }
+            }
+          },
+          "cliff_dressing": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["models"],
+            "description": "Rock models dressed along the cliff-side curtain (interim rule; data).",
+            "properties": {
+              "models": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+              "spacing_m": { "type": "number", "exclusiveMinimum": 0 },
+              "scale": { "$ref": "#/$defs/Range" },
+              "offset_m": { "type": "number" },
+              "sink_m": { "type": "number", "description": "Rock top below the ground line (negative = above)." },
+              "min_facing": { "type": "number", "minimum": -1, "maximum": 1 },
+              "seed": { "type": "integer", "minimum": 0 },
+              "slope": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["slope_deg", "height_m"],
+                "description": "Slope rule: rocks on every steep face of the compound ground (jittered grid; fall-line facing; outer ward and road kept clear).",
+                "properties": {
+                  "slope_deg": { "$ref": "#/$defs/Range" },
+                  "region_m": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+                  "spacing_m": { "type": "number", "exclusiveMinimum": 0 },
+                  "height_m": { "$ref": "#/$defs/Range" },
+                  "face_toward_m": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+                  "min_facing": { "type": "number", "minimum": -1, "maximum": 1 },
+                  "proud_m": { "type": "number" },
+                  "sink_m": { "type": "number" },
+                  "ward_margin_m": { "type": "number" },
+                  "road_clear_m": { "type": "number", "minimum": 0 },
+                  "yaw_jitter_deg": { "type": "number", "minimum": 0 },
+                  "min_ground_m": { "type": "number" }
+                }
+              }
+            }
+          },
+          "palisade_role": { "type": "string", "minLength": 1, "description": "PBR role for the procedural log palisade along the plan's palisade line." },
+          "road_surface": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["role"],
+            "description": "Draw the plan road as a draped ribbon with this PBR library role.",
+            "properties": {
+              "role": { "type": "string", "minLength": 1 },
+              "width_m": { "type": "number", "exclusiveMinimum": 0 },
+              "fence": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["role", "side_m", "length_m"],
+                "properties": { "role": { "type": "string" }, "side_m": { "type": "number" }, "length_m": { "type": "number", "exclusiveMinimum": 0 } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "clearings": {
+      "description": "Open ground kept free of scattered and patch vegetation: [x, z, radius] in metres.",
+      "type": "array",
+      "items": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }
+    },
+    "grounding": {
+      "description": "Grounding lint tolerances for placed library assets (props, windmills, frame dressing, compound modules and whole models); the lint runs on every world with defaults 0.25 / 6.0.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "float_tol_m": { "type": "number", "minimum": 0 },
+        "bury_max_m": { "type": "number", "minimum": 0 },
+        "embedded": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "Object id prefixes of assets meant to sit embedded in the terrain (cliff-kit pieces): burial is reported, not limited; floating still fails." }
+      }
+    },
+    "props": {
+      "description": "Placed models or trees (module library, world-relative glTF, resolved tree species, or project/pack tree asset) on the ground.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "at_m"],
+        "oneOf": [{ "required": ["model"] }, { "required": ["tree"] }, { "required": ["asset"] }],
+        "properties": {
+          "id": { "$ref": "#/$defs/Id" },
+          "model": { "type": "string", "minLength": 1 },
+          "tree": { "type": "string", "minLength": 1, "description": "Tree species id (trees.species or preset) resolved through the project asset policy." },
+          "asset": { "type": "string", "minLength": 1, "description": "Specific imported or installed-pack tree asset id (e.g. bl_oak_summer, fir_tree_01)." },
+          "variant": { "type": "integer", "minimum": 0, "description": "Variant index for a tree or asset (default 0)." },
+          "height_m": { "type": "number", "exclusiveMinimum": 0, "description": "Target height in metres (overrides scale when set)." },
+          "at_m": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+          "yaw_deg": { "type": "number" },
+          "scale": { "type": "number", "exclusiveMinimum": 0 },
+          "sink_m": { "type": "number", "minimum": 0 },
+          "y_m": { "type": "number", "description": "Absolute world height of the model's base (bounds bottom). Pieces placed from an architecture plan (`agf arch assemble`) carry their own footing; absent, the prop rests on the lowest ground under its footprint." },
+          "hulls": {
+            "description": "Simple collision shapes in the prop frame (origin at the model's bounds centre in x/z and bounds bottom in y, before yaw). Physics prefers them over the LOD0 triangles when present.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": { "type": "string" },
+                "box": { "type": "object", "required": ["min", "max"], "properties": { "min": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }, "max": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 } } },
+                "cylinder": { "type": "object", "required": ["center_xz", "radius", "y"] },
+                "cone": { "type": "object", "required": ["center_xz", "radius", "y"] }
+              }
+            }
+          },
+          "tilt_deg": { "type": "array", "items": { "type": "number", "minimum": -89, "maximum": 89 }, "minItems": 2, "maxItems": 2, "description": "Tilt before yaw: [pitch about model X, roll about model Z] in degrees; model = T * Ry(yaw) * Rx(pitch) * Rz(roll) * S, positive pitch tips the top toward the model's +Z front. Default upright." }
+        }
+      }
+    },
+    "windmills": {
+      "description": "Windmills (stone tower + turning sails) placed on the ground.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "at_m"],
+        "properties": {
+          "id": { "$ref": "#/$defs/Id" },
+          "at_m": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+          "yaw_deg": { "type": "number" },
+          "scale": { "type": "number", "exclusiveMinimum": 0, "maximum": 5 },
+          "speed": { "type": "number" },
+          "model": { "type": "string", "minLength": 1, "description": "Module-library model id instead of the generator windmill." }
+        }
+      }
+    },
+    "wildlife": {
+      "description": "Animals simulated on the CPU and drawn instanced. First step: boid bird flocks.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "flocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "count", "center_m", "radius_m", "altitude_m"],
+            "properties": {
+              "id": { "$ref": "#/$defs/Id" },
+              "count": { "type": "integer", "minimum": 0, "maximum": 2000 },
+              "center_m": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+              "radius_m": { "type": "number", "exclusiveMinimum": 0 },
+              "altitude_m": { "$ref": "#/$defs/Range", "description": "World Y band in metres." },
+              "speed_mps": { "type": "number", "exclusiveMinimum": 0 },
+              "span_m": { "type": "number", "exclusiveMinimum": 0 },
+              "seed": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "weathering": { "$ref": "#/$defs/Weathering" },
+    "decals": { "$ref": "#/$defs/Decals" },
+    "trees": {
+      "description": "Growth-rule tree species and their LOD/impostor settings (docs/08 §8.3g). Scatter rules with generator `tree` and patch tree slots name species ids or built-in presets.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "species": { "type": "object", "propertyNames": { "$ref": "#/$defs/Id" }, "additionalProperties": { "$ref": "#/$defs/TreeSpecies" } },
+        "variants": { "type": "integer", "minimum": 1, "maximum": 8, "description": "Distinct seeds (skeletons) per species; default 3." },
+        "season": { "type": "string", "minLength": 1, "description": "World season; species ids resolve through season_variants[id][season]." },
+        "season_variants": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 } }, "description": "Per species id: season -> species id used in that season." },
+        "foliage_lighting": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Physically based foliage lighting: thin-sheet leaf transmission (distorted half-vector + wrapped diffuse + Beer-Lambert optical thickness) and canopy sky light on outer/upward-facing rim leaves. Default off.",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "transmission_strength": { "type": "number", "minimum": 0 },
+            "transmission_distortion": { "type": "number", "minimum": 0, "maximum": 1 },
+            "transmission_power": { "type": "number", "minimum": 0.25, "maximum": 32 },
+            "transmission_wrap": { "type": "number", "minimum": 0 },
+            "thickness_extinction": { "type": "number", "minimum": 0 },
+            "transmission_tint": { "$ref": "#/$defs/Rgb" },
+            "shadow_transmission_floor": { "type": "number", "minimum": 0, "maximum": 1 },
+            "screen_ao_weight": { "type": "number", "minimum": 0, "maximum": 1 },
+            "canopy_sky_up_bias": { "type": "number", "minimum": 0, "maximum": 1 },
+            "canopy_sky_transmission": { "type": "number", "minimum": 0 },
+            "canopy_ao_floor": { "type": "number", "minimum": 0, "maximum": 1 },
+            "canopy_shell_power": { "type": "number", "minimum": 0.25, "maximum": 8 }
+          }
+        },
+        "lod": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "distances_m": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 }, "minItems": 3, "maxItems": 3, "description": "Ends of mesh LOD 0 (full), 1 (reduced cards), 2 (crown proxy); the impostor draws beyond the last. Default [18, 45, 80]." },
+            "cull_m": { "type": "number", "exclusiveMinimum": 0, "description": "Impostors are culled beyond this distance; default 1500." },
+            "impostor": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "frames": { "type": "integer", "minimum": 2, "maximum": 16, "description": "Frames per axis of the hemi-octahedral atlas; default 8." },
+                "frame_px": { "type": "integer", "minimum": 16, "maximum": 512, "description": "Frame size in texels; default 128." },
+                "fade_m": { "type": "number", "minimum": 0, "description": "Dithered cross-fade from the crown proxy to the impostor before its start distance; default 8." }
+              }
+            }
+          }
+        }
+      }
+    },
+    "weather_families": { "type": "string", "description": "Path relative to the world file for a WeatherFamilies JSON (WEATHER, docs/08 §8.3w), applied to matching model-library assets at load." },
+    "model_libraries": {"description": "Model libraries searched (in order) before AGF_MODULE_LIBRARY: paths relative to the world file, or a locked pack:<id>@<version> (version optional when unambiguous).", "type": "array", "items": {"type": "string"}},
+    "prop_lines": {
+      "description": "Pieces placed along terrain-following polylines (field walls, tumbled stones, broken fences, verge plants); each expands into props.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "models", "points_m", "spacing_m"],
+        "properties": {
+          "id": {"type": "string"},
+          "models": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "points_m": {
+            "type": "array",
+            "items": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+            "minItems": 2
+          },
+          "spacing_m": {"type": "number", "exclusiveMinimum": 0},
+          "yaw_offset_deg": {"type": "number"},
+          "yaw_jitter_deg": {"type": "number"},
+          "lateral_m": {"type": "number"},
+          "scale": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+          "sink_m": {"type": "number"},
+          "gap": {"type": "number", "minimum": 0, "maximum": 1},
+          "seed": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "ground": {
+      "description": "Near-field ground cover (docs/08 §8.3q): biome/road/tint masks for the scanned terrain layers and dense ground-coupled meadow grass. Absent: per-vertex layer weights and the legacy grass.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cell_m": {"type": "number", "minimum": 0.05, "maximum": 4},
+        "rect_m": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+        "maps": {
+          "description": "Externally baked RGBA8 PNG maps (biome: r forest floor, g gravel, b meadow, a lushness; road: r coverage, g across, b verge, a lightness) replacing the engine bake.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"biome": {"type": "string"}, "road": {"type": "string"}},
+          "required": ["biome", "road"]
+        },
+        "layers": {
+          "description": "Scanned set per terrain slot (grass, road, sand, forest, rock): a PBR library role, or library (path relative to the world file, or pack:<name>) + set id; optional load-time grade.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "grass": {"$ref": "#/$defs/GroundLayerSource"},
+            "road": {"$ref": "#/$defs/GroundLayerSource"},
+            "sand": {"$ref": "#/$defs/GroundLayerSource"},
+            "forest": {"$ref": "#/$defs/GroundLayerSource"},
+            "rock": {"$ref": "#/$defs/GroundLayerSource"}
+          }
+        },
+        "tint": {
+          "description": "Macro colour variation shared by soil and grass.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "strength": {"type": "number"},
+            "lightness_scale_m": {"type": "number"},
+            "lightness": {"type": "number"},
+            "lush_scale_m": {"type": "number"},
+            "lush": {"type": "number"},
+            "curvature": {"type": "number"},
+            "bias": {"type": "number"}
+          }
+        },
+        "biomes": {
+          "description": "Forest floor, gravel and bare-patch masks; meadow is the rest.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "forest_floor": {"type": "number"},
+            "forest_scale_m": {"type": "number"},
+            "forest_hollows": {"type": "number"},
+            "gravel_slope_deg": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+            "gravel_crests": {"type": "number"},
+            "bare_patches": {"type": "number"},
+            "bare_scale_m": {"type": "number"}
+          }
+        },
+        "road": {
+          "description": "Roads written into the terrain layers: soft verge, wheel ruts, grass crown.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "replace_ribbons": {"type": "boolean"},
+            "width_m": {"type": "number"},
+            "soft_m": {"type": "number"},
+            "verge_m": {"type": "number"},
+            "rut_offset": {"type": "number"},
+            "rut_width": {"type": "number"},
+            "rut_depth_m": {"type": "number"},
+            "crown_grass": {"type": "number"},
+            "edge_breakup": {"type": "number"}
+          }
+        },
+        "grass": {
+          "description": "Dense instanced meadow grass placed from the masks.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "density_per_m2": {"type": "number"},
+            "radius_m": {"type": "number"},
+            "fade_m": {"type": "number"},
+            "height_m": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+            "clumping": {"type": "number"},
+            "flowers": {"type": "number"},
+            "max_instances": {"type": "integer", "minimum": 0},
+            "draw_budget": {"type": "integer", "minimum": 1},
+            "clump_scale_m": {"type": "number"},
+            "size_variation": {"type": "number"},
+            "lean_deg": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+            "turf": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "density_per_m2": {"type": "number"},
+                "height_m": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+                "radius_m": {"type": "number"}
+              }
+            },
+            "seed_heads": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "density_per_m2": {"type": "number"},
+                "height_m": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+                "drift_scale_m": {"type": "number"},
+                "coverage": {"type": "number"}
+              }
+            },
+            "blade_albedo_linear": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}
+          }
+        },
+        "detail_normal": {"type": "number"},
+        "detail_fade_m": {"type": "number"},
+        "hex_tiling": {"type": "boolean"},
+        "seed": {"type": "integer", "minimum": 0}
+      }
+    },
+    "forest": {
+      "description": "World-scale forest (docs/08 §8.3n, ADR-036): biome rules evaluated once per terrain grid into a mask that drives all three tiers — full trees near the camera, instanced impostors to `tiers.impostor_m`, and a canopy layer on the terrain to the far ring. Absent: no forest.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "biomes"
+      ],
+      "properties": {
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Mixed with the terrain seed."
+        },
+        "biomes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/ForestBiome"
+          }
+        },
+        "coverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Large-scale coverage noise: forest where fbm + edge noise exceeds `threshold`, minus clearings.",
+          "properties": {
+            "frequency_per_km": {
+              "type": "number",
+              "description": "Default 0.9.",
+              "exclusiveMinimum": 0
+            },
+            "octaves": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "threshold": {
+              "type": "number",
+              "description": "Lower = more forest; fbm is roughly in [0.2, 0.8]. Default 0.42."
+            },
+            "softness": {
+              "type": "number",
+              "description": "Default 0.06.",
+              "minimum": 0
+            },
+            "edge_frequency_per_km": {
+              "type": "number",
+              "description": "Ragged edges. Default 9.",
+              "minimum": 0
+            },
+            "edge_strength": {
+              "type": "number",
+              "description": "Default 0.16.",
+              "minimum": 0
+            },
+            "clearing_frequency_per_km": {
+              "type": "number",
+              "description": "Small meadows inside the forest (0 = none). Default 5.",
+              "minimum": 0
+            },
+            "clearing_threshold": {
+              "type": "number",
+              "description": "Default 0.74."
+            },
+            "clearing_softness": {
+              "type": "number",
+              "description": "Default 0.05.",
+              "minimum": 0
+            },
+            "tone_frequency_per_km": {
+              "type": "number",
+              "description": "Stand-to-stand brightness/hue variation. Default 3.",
+              "minimum": 0
+            }
+          }
+        },
+        "exclude": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Exclusion zones: a hard clear distance (no trees, no canopy) plus a ramp with ragged ends.",
+          "properties": {
+            "roads_m": {
+              "type": "number",
+              "description": "Clear distance from road edges (world `roads` and patch lanes). Default 5.",
+              "minimum": 0
+            },
+            "fields_m": {
+              "type": "number",
+              "description": "Open fields along roads: ramp beyond roads_m. Default 30.",
+              "minimum": 0
+            },
+            "water_m": {
+              "type": "number",
+              "description": "Clear distance from water. Default 6.",
+              "minimum": 0
+            },
+            "meadow_m": {
+              "type": "number",
+              "description": "Meadow corridor along shores and rivers. Default 35.",
+              "minimum": 0
+            },
+            "patch_margin_m": {
+              "type": "number",
+              "description": "Clear margin outside authored patches. Default 10.",
+              "minimum": 0
+            },
+            "patch_ramp_m": {
+              "type": "number",
+              "description": "Density ramp outside the margin. Default 70.",
+              "minimum": 0
+            },
+            "rects": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Rect"
+              },
+              "description": "Extra XZ rects kept clear."
+            },
+            "rect_ramp_m": {
+              "type": "number",
+              "description": "Default 20.",
+              "minimum": 0
+            },
+            "ragged_m": {
+              "type": "number",
+              "description": "Noise jitter of ramp ends. Default 12.",
+              "minimum": 0
+            },
+            "moisture_range_m": {
+              "type": "number",
+              "description": "Distance over which moisture falls from 1 at the water. Default 250.",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "tiers": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "tile_m": {
+              "type": "number",
+              "description": "Streaming tile side. Default 64.",
+              "minimum": 16
+            },
+            "near_m": {
+              "type": "number",
+              "description": "Tiles closer than this draw full trees (mesh LOD chain). Default 90.",
+              "minimum": 0
+            },
+            "impostor_m": {
+              "type": "number",
+              "description": "Instanced impostors end here; the terrain canopy takes over. Default 650.",
+              "exclusiveMinimum": 0
+            },
+            "fade_m": {
+              "type": "number",
+              "description": "Dithered impostor fade-out / canopy fade-in band before impostor_m. Default 180.",
+              "minimum": 0
+            },
+            "impostor_shadows": {
+              "type": "boolean",
+              "description": "Impostor-tier trees cast into the shadow cascades. Default true."
+            }
+          }
+        },
+        "canopy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height_m": {
+              "type": "number",
+              "description": "Canopy shell height over full-density forest; default 0.8 x the tallest biome tree.",
+              "minimum": 0
+            },
+            "tile_m": {
+              "type": "number",
+              "description": "Baked canopy tile side. Default 48.",
+              "minimum": 4
+            },
+            "texel_m": {
+              "type": "number",
+              "description": "Canopy tile texel. Default 0.125.",
+              "exclusiveMinimum": 0
+            },
+            "parallax": {
+              "type": "number",
+              "description": "Parallax depth as a fraction of the crown layer (0 = off). Default 1.",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "GroundLayerSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "role": {"type": "string"},
+        "library": {"type": "string"},
+        "set": {"type": "string"},
+        "grade": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["saturation", "gain"],
+          "properties": {
+            "saturation": {"type": "number"},
+            "gain": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}
+          }
+        }
+      },
+      "oneOf": [
+        {"required": ["role"], "not": {"anyOf": [{"required": ["library"]}, {"required": ["set"]}]}},
+        {"required": ["library", "set"], "not": {"required": ["role"]}}
+      ]
+    },
+    "ForestBiome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "species"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "species": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Id"
+          },
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minProperties": 1,
+          "description": "Tree species id (trees.species or a preset) -> pick weight."
+        },
+        "edge_species": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Id"
+          },
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minProperties": 1,
+          "description": "Species that take over toward forest edges (density below edge_below)."
+        },
+        "edge_below": {
+          "type": "number",
+          "description": "Default 0.5.",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "height_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Altitude window (m), soft over height_blend_m with a noisy line."
+        },
+        "height_blend_m": {
+          "type": "number",
+          "description": "Default 40.",
+          "minimum": 0
+        },
+        "slope_deg": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Full weight up to [0] deg, none from [1]. Default [28, 40]."
+        },
+        "moisture": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Moisture window in [0, 1] (1 = at the water)."
+        },
+        "density": {
+          "type": "number",
+          "description": "Weight multiplier. Default 1.",
+          "minimum": 0
+        },
+        "spacing_m": {
+          "type": "number",
+          "description": "Mean tree spacing in a full-density core. Default 6.",
+          "minimum": 1
+        },
+        "scale": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Instance scale range. Default [0.85, 1.15]."
+        }
+      }
+    },
+    "TreeSpecies": {
+      "description": "`preset` (oak, birch, pine, willow, autumn_broadleaf) plus overrides of any parameter; lengths in metres, fractions of height_m.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preset": { "enum": ["oak", "birch", "pine", "willow", "autumn_broadleaf"] },
+        "growth": { "enum": ["colonize", "whorled"], "description": "Space colonisation (broadleaves) or excurrent whorled L-system (conifers)." },
+        "height_m": { "type": "number", "exclusiveMinimum": 0.5, "maximum": 80 },
+        "crown_base": { "type": "number", "minimum": 0, "maximum": 0.95, "description": "Clear bole height as a fraction of the height." },
+        "crown_radius": { "type": "number", "exclusiveMinimum": 0, "description": "Crown half-width as a fraction of the height." },
+        "crown_shape": { "enum": ["ellipsoid", "dome", "cone", "column"] },
+        "crown_profile": { "type": "array", "items": { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 2, "maxItems": 2 }, "description": "Envelope [t, r] pairs (t 0..1 crown base to top; r fraction of crown_radius); overrides crown_shape." },
+        "crown_irregularity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "attractors": { "type": "integer", "minimum": 0, "maximum": 20000 },
+        "influence": { "type": "number", "exclusiveMinimum": 0, "description": "Attractor influence radius (fraction of height)." },
+        "kill": { "type": "number", "exclusiveMinimum": 0, "description": "Attractor kill distance (fraction of height)." },
+        "segment_m": { "type": "number", "exclusiveMinimum": 0.02 },
+        "iterations": { "type": "integer", "minimum": 1, "maximum": 400 },
+        "apical_dominance": { "type": "number", "minimum": 0, "maximum": 1 },
+        "gravitropism": { "type": "number", "minimum": -1, "maximum": 1, "description": "+ grows up, − droops." },
+        "phototropism": { "type": "number", "minimum": -1, "maximum": 1, "description": "Lean toward the open side (placement turns local +X to it)." },
+        "trunk_wander": { "type": "number", "minimum": 0, "maximum": 1 },
+        "pipe_exponent": { "type": "number", "minimum": 1, "maximum": 4, "description": "Pipe model r_parent^n = Σ r_child^n." },
+        "tip_radius_m": { "type": "number", "exclusiveMinimum": 0 },
+        "trunk_radius_m": { "type": "number", "minimum": 0, "description": "> 0: radii scaled uniformly so the trunk base has this radius." },
+        "root_flare": { "type": "number", "minimum": 0, "maximum": 3 },
+        "roots": { "type": "integer", "minimum": 0, "maximum": 16 },
+        "pendulous": { "type": "number", "minimum": 0, "maximum": 1, "description": "Hanging shoots at the tips (fraction of height; willow)." },
+        "whorl_branches": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 2, "maxItems": 2 },
+        "whorl_spacing": { "type": "number", "exclusiveMinimum": 0 },
+        "branch_angle_deg": { "type": "number", "minimum": -80, "maximum": 80 },
+        "foliage": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "layout": { "enum": ["cluster", "sprig"] },
+            "atlas": { "type": "string", "description": "PBR library role of the scanned atlas (leaf:summer, leaf:autumn, leaf:needles)." },
+            "atlas_grid": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 2, "maxItems": 2 },
+            "atlas_rects": { "type": "array", "items": { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 1 }, "minItems": 4, "maxItems": 4 } },
+            "leaves_per_card": { "type": "integer", "minimum": 1, "maximum": 64 },
+            "cluster_m": { "type": "number", "exclusiveMinimum": 0.02 },
+            "elongation": { "type": "number", "exclusiveMinimum": 0 },
+            "clusters_per_tip": { "type": "integer", "minimum": 0, "maximum": 16 },
+            "twig_fill": { "type": "number", "minimum": 0, "maximum": 1 },
+            "twig_radius_m": { "type": "number", "exclusiveMinimum": 0 },
+            "orient_noise": { "type": "number", "minimum": 0, "maximum": 2 },
+            "hang": { "type": "number", "minimum": 0, "maximum": 1 },
+            "normal_bend": { "type": "number", "minimum": 0, "maximum": 1, "description": "0 card face normal, 1 crown-ellipsoid normal." },
+            "palette": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["color"], "properties": { "color": { "$ref": "#/$defs/Rgb" }, "weight": { "type": "number", "minimum": 0 } } } },
+            "palette_coherence": { "type": "number", "minimum": 0, "maximum": 1 },
+            "hue_jitter": { "type": "number", "minimum": 0, "maximum": 1 },
+            "lod1_ratio": { "type": "number", "minimum": 1 }
+          }
+        },
+        "bark": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "role": { "type": "string" },
+            "tint": { "$ref": "#/$defs/Rgb" },
+            "tile_scale": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
+      }
+    },
+    "Id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$", "maxLength": 128 },
+    "Rgb": { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 3, "maxItems": 3 },
+    "Rect": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+    "BuildingForm": {"type": "object", "additionalProperties": false, "required": [], "properties": {"footprint_m": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}, "floors": {"type": "integer", "minimum": 1, "maximum": 8}, "storey_height_m": {"type": "number", "exclusiveMinimum": 0}, "plinth_height_m": {"type": "number", "minimum": 0}, "foundation_depth_m": {"type": "number", "minimum": 0}, "roof": {"enum": ["gable", "hip", "pyramid", "flat"]}, "roof_pitch_deg": {"type": "number", "exclusiveMinimum": 0}, "eave_overhang_m": {"type": "number", "minimum": 0}, "verge_overhang_m": {"type": "number", "minimum": 0}, "jetty": {"type": "boolean"}, "door_offset_m": {"type": "number"}, "window_spacing_m": {"type": "number", "minimum": 0}, "chimney": {"type": "boolean"}, "buttresses": {"type": "boolean"}, "banners": {"type": "integer", "minimum": 0, "maximum": 12}, "slits_per_wall": {"type": "integer", "minimum": 0, "maximum": 12}, "door": {"type": "boolean"}, "towers": {"type": "array", "maxItems": 16, "items": {"type": "object", "additionalProperties": false, "required": ["at_m", "radius_m", "height_m", "roof"], "properties": {"at_m": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}, "radius_m": {"type": "number", "exclusiveMinimum": 0}, "height_m": {"type": "number", "exclusiveMinimum": 0}, "roof": {"enum": ["cone", "crenellated"]}, "cone_ratio": {"type": "number", "exclusiveMinimum": 0}}}}, "bailey": {"type": "object", "additionalProperties": false, "required": ["footprint_m", "wall_height_m", "wall_thickness_m"], "properties": {"footprint_m": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}, "wall_height_m": {"type": "number", "exclusiveMinimum": 0}, "wall_thickness_m": {"type": "number", "exclusiveMinimum": 0}, "keep_offset_m": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}, "gate_m": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}}}}},
+    "Unit": { "type": "number", "minimum": 0, "maximum": 1 },
+    "Receivers": { "type": "array", "items": { "enum": ["terrain", "models"] }, "uniqueItems": true },
+    "Weathering": {
+      "description": "Surface weathering (docs/08 §8.3e). Absent parts are off.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "growth": {
+          "description": "Integration growth on models (ADR-030): north-face moss (needs moss), vertical rain streaks, large-scale albedo variation.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "north": { "$ref": "#/$defs/Unit" },
+            "streaks": { "$ref": "#/$defs/Unit" },
+            "streak_scale_m": { "type": "number", "exclusiveMinimum": 0 },
+            "variation": { "$ref": "#/$defs/Unit" },
+            "variation_scale_m": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "grime": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["strength"],
+          "properties": {
+            "strength": { "$ref": "#/$defs/Unit" },
+            "height_m": { "type": "number", "minimum": 0 },
+            "color": { "$ref": "#/$defs/Rgb" },
+            "desaturate": { "$ref": "#/$defs/Unit" },
+            "cavity": { "type": "number", "minimum": 0 },
+            "occlusion": { "type": "number", "minimum": 0 },
+            "noise_scale_m": { "type": "number", "exclusiveMinimum": 0 },
+            "noise": { "$ref": "#/$defs/Unit" },
+            "receivers": { "$ref": "#/$defs/Receivers" }
+          }
+        },
+        "moss": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["strength"],
+          "properties": {
+            "strength": { "$ref": "#/$defs/Unit" },
+            "max_slope_deg": { "type": "number", "minimum": 0, "maximum": 90 },
+            "color": { "$ref": "#/$defs/Rgb" },
+            "roughness": { "$ref": "#/$defs/Unit" },
+            "noise_scale_m": { "type": "number", "exclusiveMinimum": 0 },
+            "coverage": { "$ref": "#/$defs/Unit" },
+            "slope_blend_deg": { "type": "number", "minimum": 0, "maximum": 90 },
+            "slope_noise_deg": { "type": "number", "minimum": 0, "maximum": 45 },
+            "edge_softness": { "type": "number", "minimum": 0.01, "maximum": 1 },
+            "receivers": { "$ref": "#/$defs/Receivers" }
+          }
+        },
+        "wetness": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "amount": { "$ref": "#/$defs/Unit" },
+            "puddle_coverage": { "$ref": "#/$defs/Unit" },
+            "puddle_scale_m": { "type": "number", "exclusiveMinimum": 0 },
+            "puddle_max_slope_deg": { "type": "number", "minimum": 0, "maximum": 45 },
+            "receivers": { "$ref": "#/$defs/Receivers" },
+            "puddle_receivers": { "$ref": "#/$defs/Receivers" }
+          }
+        },
+        "parallax": {
+          "description": "Bounded, distance-faded parallax occlusion mapping for height-mapped scanned ground layers (e.g. cobblestone road). Default off.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["scale_m"],
+          "properties": {
+            "scale_m": { "type": "number", "minimum": 0, "maximum": 0.25 },
+            "fade_m": { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 2, "maxItems": 2 },
+            "steps": { "type": "integer", "minimum": 2, "maximum": 16 }
+          }
+        }
+      }
+    },
+    "Decals": {
+      "description": "Projected box decals (docs/08 §8.3e): atlas file (relative to the world file; default assets/decals/atlas.json), placement rules on the scatter anchors, explicit items.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "atlas": { "type": "string", "pattern": "^[^/].*\\.json$" },
+        "rules": { "type": "array", "items": { "$ref": "#/$defs/DecalRule" } },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/DecalItem" } }
+      }
+    },
+    "DecalSize": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 }, "minItems": 3, "maxItems": 3 },
+    "DecalRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "anchor", "atlas", "size_m"],
+      "oneOf": [
+        { "required": ["density_per_100m2"], "not": { "required": ["step_m"] } },
+        { "required": ["step_m"], "not": { "required": ["density_per_100m2"] } }
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "anchor": { "enum": ["terrain", "building_wall", "building_door", "under_eave", "road_edge"] },
+        "atlas": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "size_m": { "$ref": "#/$defs/DecalSize" },
+        "projection": { "enum": ["wall", "ground"] },
+        "density_per_100m2": { "type": "number", "minimum": 0 },
+        "step_m": { "type": "number", "exclusiveMinimum": 0 },
+        "scale": { "$ref": "#/$defs/Range" },
+        "offset_m": { "type": "number" },
+        "lift_m": { "type": "number" },
+        "mount_height_m": { "type": "number", "minimum": 0 },
+        "door_width_m": { "type": "number", "exclusiveMinimum": 0 },
+        "yaw_jitter_deg": { "type": "number", "minimum": 0 },
+        "min_spacing_m": { "type": "number", "minimum": 0 },
+        "region_m": { "$ref": "#/$defs/Rect" },
+        "max_instances": { "type": "integer", "minimum": 0 },
+        "seed": { "type": "integer", "minimum": 0 },
+        "tint": { "$ref": "#/$defs/Rgb" },
+        "tint_jitter": { "$ref": "#/$defs/Unit" },
+        "opacity": { "$ref": "#/$defs/Range" },
+        "blend": { "enum": ["alpha", "multiply"] },
+        "angle_fade_deg": { "$ref": "#/$defs/Range" },
+        "distance_fade_m": { "$ref": "#/$defs/Range" },
+        "roughness_weight": { "$ref": "#/$defs/Unit" },
+        "normal_weight": { "type": "number", "minimum": 0 },
+        "wetness": { "$ref": "#/$defs/Unit" },
+        "edge_fade": { "type": "number", "minimum": 0, "maximum": 0.5 },
+        "receivers": { "$ref": "#/$defs/Receivers" }
+      }
+    },
+    "DecalItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["atlas", "position", "size_m"],
+      "properties": {
+        "atlas": { "type": "string", "minLength": 1 },
+        "position": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": ["number", "null"] } },
+        "normal": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+        "rotation_deg": { "type": "number" },
+        "size_m": { "$ref": "#/$defs/DecalSize" },
+        "tint": { "$ref": "#/$defs/Rgb" },
+        "tint_jitter": { "$ref": "#/$defs/Unit" },
+        "opacity": { "$ref": "#/$defs/Range" },
+        "blend": { "enum": ["alpha", "multiply"] },
+        "angle_fade_deg": { "$ref": "#/$defs/Range" },
+        "distance_fade_m": { "$ref": "#/$defs/Range" },
+        "roughness_weight": { "$ref": "#/$defs/Unit" },
+        "normal_weight": { "type": "number", "minimum": 0 },
+        "wetness": { "$ref": "#/$defs/Unit" },
+        "edge_fade": { "type": "number", "minimum": 0, "maximum": 0.5 },
+        "receivers": { "$ref": "#/$defs/Receivers" }
+      }
+    },
+    "BuildingStyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sag_m": { "type": "number", "minimum": 0, "maximum": 0.6 },
+        "lean_deg": { "type": "number", "minimum": 0, "maximum": 8 },
+        "timber_jitter_m": { "type": "number", "minimum": 0, "maximum": 0.12 },
+        "timber_count_scale": { "type": "number", "minimum": 0.25, "maximum": 2.5 },
+        "overhang_m": { "type": "number", "minimum": 0, "maximum": 0.6 },
+        "thatch_thickness_m": { "type": "number", "minimum": 0, "maximum": 0.5 },
+        "thatch_edge_noise": { "type": "number", "minimum": 0, "maximum": 0.5 },
+        "moss": { "type": "number", "minimum": 0, "maximum": 1 },
+        "bevel_m": { "type": "number", "minimum": 0, "maximum": 0.08 },
+        "plaster_tint_jitter": { "type": "number", "minimum": 0, "maximum": 0.25 },
+        "plaster_wall_variation": { "type": "number", "minimum": 0, "maximum": 0.25 },
+        "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 }
+      }
+    },
+    "Range": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "Terrain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["size_m", "resolution", "seed"],
+      "properties": {
+        "size_m": { "type": "number", "exclusiveMinimum": 0 },
+        "resolution": { "type": "integer", "minimum": 65, "maximum": 4097 },
+        "seed": { "type": "integer", "minimum": 0 },
+        "base_height_m": { "type": "number" },
+        "noise": { "type": "array", "items": { "$ref": "#/$defs/NoiseLayer" } },
+        "erosion": { "$ref": "#/$defs/Erosion" },
+        "water_level_m": { "type": "number" },
+        "river": {
+          "description": "Optional one fixed-level near-field reach. XZ centerline knots are in downstream order.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["centerline_m", "level_m", "half_width_m", "depth_m", "bank_width_m", "flow_mps"],
+          "properties": {
+            "centerline_m": {
+              "type": "array", "minItems": 2, "maxItems": 64,
+              "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } }
+            },
+            "level_m": { "type": "number" },
+            "half_width_m": { "type": "number", "exclusiveMinimum": 0 },
+            "depth_m": { "type": "number", "exclusiveMinimum": 0 },
+            "bank_width_m": { "type": "number", "exclusiveMinimum": 0 },
+            "flow_mps": { "type": "number", "exclusiveMinimum": 0 },
+            "flow_cues": { "type": "boolean", "default": false },
+            "bank_vegetation": {
+              "description": "Thin and shorten meadow clumps only on the dry shoulders of both banks. Omit to keep the standard meadow.",
+              "type": "object", "additionalProperties": false,
+              "required": ["width_m", "density_mul", "height_mul"],
+              "properties": {
+                "width_m": { "type": "number", "exclusiveMinimum": 0 },
+                "density_mul": { "type": "number", "minimum": 0, "maximum": 1 },
+                "height_mul": { "type": "number", "minimum": 0, "maximum": 1 }
+              }
+            },
+            "stones": {
+              "description": "Optional instanced bank boulder ring and shallow riverbed/shoreline cobbles and pebbles driven by the river spline. Omit for none.",
+              "type": "object", "additionalProperties": false,
+              "properties": {
+                "bank_spacing_m": { "type": "number", "exclusiveMinimum": 0.2 },
+                "bank_height_m": {
+                  "type": "array", "minItems": 2, "maxItems": 2, "items": false,
+                  "prefixItems": [{ "type": "number", "exclusiveMinimum": 0 }, { "type": "number", "exclusiveMinimum": 0 }]
+                },
+                "pebble_density_per_100m2": { "type": "number", "minimum": 0, "maximum": 400 },
+                "pebble_height_m": {
+                  "type": "array", "minItems": 2, "maxItems": 2, "items": false,
+                  "prefixItems": [{ "type": "number", "exclusiveMinimum": 0 }, { "type": "number", "exclusiveMinimum": 0 }]
+                },
+                "seed": { "type": "integer", "minimum": 0 }
+              }
+            },
+            "rapids": {
+              "type": "array", "maxItems": 64,
+              "items": {
+                "type": "array", "minItems": 3, "maxItems": 3, "items": false,
+                "prefixItems": [{ "type": "number" }, { "type": "number" }, { "type": "number", "exclusiveMinimum": 0 }]
+              }
+            }
+          }
+        },
+        "far_ring": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["size_m", "resolution"],
+          "properties": {
+            "size_m": { "type": "number", "exclusiveMinimum": 0 },
+            "resolution": { "type": "integer", "minimum": 65, "maximum": 4097 },
+            "blend_m": { "type": "number", "exclusiveMinimum": 0 },
+            "stitch_m": { "type": "number", "minimum": 0 },
+            "mountains": { "type": "array", "items": { "$ref": "#/$defs/NoiseLayer" } },
+            "mountain_rise_m": { "$ref": "#/$defs/Range" },
+            "massif_frequency_per_km": { "type": "number", "exclusiveMinimum": 0, "description": "Low-frequency massif envelope grouping peaks into ranges (ported from ag/d6-atmosphere)" },
+            "massif_floor": { "type": "number", "minimum": 0, "maximum": 1 },
+            "erosion": { "$ref": "#/$defs/Erosion", "description": "Droplet erosion of the far ring outside the near field" },
+            "heightmap": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["path", "height_range_m"],
+              "description": "Optional external 16-bit/8-bit greyscale PNG DEM or eroded heightfield (relative to the world file, typically under git-ignored .assets/); absent uses procedural noise only.",
+              "properties": {
+                "path": { "type": "string", "minLength": 1 },
+                "height_range_m": { "$ref": "#/$defs/Range" },
+                "radial_rise_m": { "$ref": "#/$defs/Range" },
+                "blend_base_noise": { "type": "boolean" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "NoiseLayer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "frequency_per_km", "amplitude_m"],
+      "properties": {
+        "kind": { "enum": ["fbm", "ridged"] },
+        "frequency_per_km": { "type": "number", "exclusiveMinimum": 0 },
+        "amplitude_m": { "type": "number" },
+        "octaves": { "type": "integer", "minimum": 1, "maximum": 16 },
+        "lacunarity": { "type": "number", "exclusiveMinimum": 1 },
+        "gain": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "warp_km": { "type": "number", "minimum": 0, "description": "Domain-warp displacement (km)" },
+        "power": { "type": "number", "exclusiveMinimum": 0, "maximum": 8, "description": "Contrast exponent on far-ring mountain layers" }
+      }
+    },
+    "Erosion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "droplets": { "type": "integer", "minimum": 0, "maximum": 100000000 },
+        "inertia": { "type": "number", "minimum": 0, "exclusiveMaximum": 1 },
+        "capacity": { "type": "number", "exclusiveMinimum": 0 },
+        "deposition": { "type": "number", "minimum": 0, "maximum": 1 },
+        "erosion": { "type": "number", "minimum": 0, "maximum": 1 },
+        "evaporation": { "type": "number", "minimum": 0, "maximum": 1 },
+        "radius": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "lifetime": { "type": "integer", "minimum": 1, "maximum": 1000 }
+      }
+    },
+    "Layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "role"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "role": { "type": "string", "pattern": "^[a-z0-9_]+:[A-Za-z0-9_.-]+$" },
+        "rules": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height_m": { "$ref": "#/$defs/Range" },
+            "slope_deg": { "$ref": "#/$defs/Range" },
+            "noise": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["frequency_per_km", "threshold"],
+              "properties": {
+                "frequency_per_km": { "type": "number", "exclusiveMinimum": 0 },
+                "threshold": { "type": "number", "minimum": -1, "maximum": 1 },
+                "strength": { "type": "number", "minimum": 0, "maximum": 1 }
+              }
+            },
+            "blend_m": { "type": "number", "minimum": 0 },
+            "slope_noise_deg": { "type": "number", "minimum": 0, "maximum": 45 },
+            "noise_scale_m": { "type": "number", "exclusiveMinimum": 0 },
+            "edge_softness": { "type": "number", "minimum": 0.02, "maximum": 1 },
+            "slope_blend_deg": { "type": "number", "minimum": 0 },
+            "aspect_bias": { "type": "number", "minimum": 0, "maximum": 2, "description": "Optional sun/shaded-aspect snow-line shift strength (0 = off)" },
+            "concavity_bias": { "type": "number", "minimum": 0, "maximum": 2, "description": "Optional baked heightfield gully/ridge concavity and macro tonal modulation strength (0 = off)" }
+          }
+        },
+        "material": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Optional appearance overrides for data-driven far-terrain material layers",
+          "properties": {
+            "albedo": { "$ref": "#/$defs/Rgb" },
+            "albedo_secondary": { "$ref": "#/$defs/Rgb" },
+            "roughness": { "type": "number", "minimum": 0.05, "maximum": 1 },
+            "normal_strength": { "type": "number", "minimum": 0, "maximum": 4 },
+            "detail_scale_m": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
+      }
+    },
+    "Scatter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "oneOf": [
+        { "required": ["density_per_ha"], "not": { "required": ["density_per_100m2"] } },
+        { "required": ["density_per_100m2"], "not": { "required": ["density_per_ha"] } }
+      ],
+      "anyOf": [
+        { "required": ["source"], "not": { "required": ["tags"] } },
+        { "required": ["tags"], "not": { "required": ["source"] } }
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "source": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["generator"],
+              "properties": {
+                "generator": { "type": "string", "minLength": 1 },
+                "params": { "type": "object" }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["asset"],
+              "properties": { "asset": { "type": "string", "minLength": 1 } }
+            }
+          ]
+        },
+        "tags": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "density_per_ha": { "type": "number", "minimum": 0 },
+        "density_per_100m2": { "type": "number", "minimum": 0 },
+        "anchor": { "enum": ["terrain", "building_wall", "building_door", "under_eave", "road_edge"] },
+        "density_map": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "rect_m"],
+          "properties": {
+            "path": { "type": "string", "pattern": "^[^/].*\\.png$" },
+            "rect_m": { "$ref": "#/$defs/Rect" }
+          }
+        },
+        "cluster": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["count", "radius_m"],
+          "properties": {
+            "count": { "type": "integer", "minimum": 1, "maximum": 64 },
+            "radius_m": { "type": "number", "minimum": 0 },
+            "jitter": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "align": { "enum": ["wall_out", "random_yaw", "road_tangent"] },
+        "yaw_jitter_deg": { "type": "number", "minimum": 0 },
+        "min_spacing_m": { "type": "number", "minimum": 0 },
+        "ground_snap": { "type": "boolean" },
+        "tilt_to_slope": { "type": "boolean" },
+        "overlap_obstacles": { "type": "boolean" },
+        "seed": { "type": "integer", "minimum": 0 },
+        "region_m": { "$ref": "#/$defs/Rect" },
+        "offset_m": { "type": "number", "minimum": 0 },
+        "band_m": { "type": "number", "minimum": 0 },
+        "step_m": { "type": "number", "exclusiveMinimum": 0 },
+        "mount_height_m": { "type": "number", "minimum": 0 },
+        "door_gap_m": { "type": "number", "minimum": 0 },
+        "max_instances": { "type": "integer", "minimum": 0 },
+        "on_layers": { "type": "array", "items": { "$ref": "#/$defs/Id" } },
+        "constraints": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height_m": { "$ref": "#/$defs/Range" },
+            "slope_deg": { "$ref": "#/$defs/Range" },
+            "min_distance_m": { "type": "number", "minimum": 0 },
+            "avoid_roads_m": { "type": "number", "minimum": 0 },
+            "avoid_water_m": { "type": "number", "minimum": 0 }
+          }
+        },
+        "scale": { "$ref": "#/$defs/Range" },
+        "lod_distances_m": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 } },
+        "gpu_scatter": { "type": "boolean" }
+      }
+    },
+    "Road": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "points", "width_m"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "points": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+        },
+        "width_m": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "Settlement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "along_road", "count", "spacing_m", "assets"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "along_road": { "$ref": "#/$defs/Id" },
+        "count": { "type": "integer", "minimum": 1 },
+        "spacing_m": { "type": "number", "exclusiveMinimum": 0 },
+        "assets": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "clear_scatter": { "type": "array", "items": { "$ref": "#/$defs/Id" } },
+        "center_m": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "description": "Centre the run on the road point nearest to this XZ position (default: the road's midpoint)." },
+        "setback_m": { "type": "number", "minimum": 0, "description": "Gap between the road edge and the building fronts (default 3 m)." },
+        "seed": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "Camera": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "eye", "target"],
+      "anyOf": [{ "required": ["fov_deg"] }, { "required": ["focal_length_mm"] }],
+      "properties": {
+        "name": { "$ref": "#/$defs/Id" },
+        "eye": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            { "type": "number" },
+            { "type": ["number", "null"] },
+            { "type": "number" }
+          ]
+        },
+        "target": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+        "fov_deg": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 180 },
+        "time_of_day": { "type": "number", "minimum": 0, "maximum": 24 },
+        "eye_height_m": { "type": "number", "minimum": 0 },
+        "hero": { "type": "boolean" },
+        "exposure_bias_ev": { "type": "number", "minimum": -8, "maximum": 8 },
+        "light_rig": { "type": "object", "additionalProperties": false, "description": "Per-shot light rig (docs/08 8.3c)", "properties": { "key_azimuth_deg": { "type": "number", "minimum": -180, "maximum": 180, "description": "Key around the subject: 0 = from behind the camera, + = camera-left" }, "key_elevation_deg": { "type": "number", "minimum": -10, "maximum": 89 }, "key_cct_k": { "type": "number", "minimum": 1667, "maximum": 25000 }, "key_illuminance_lux": { "type": "number", "exclusiveMinimum": 0, "maximum": 200000 }, "subject_in_sun": { "type": "boolean" }, "subject_radius_m": { "type": "number", "minimum": 0 }, "key_to_fill": { "type": "array", "items": { "type": "number", "minimum": 1 }, "minItems": 2, "maxItems": 2 } } },
+        "lut": { "type": "string", "minLength": 1, "description": "3D LUT (.cube) relative to the world file" },
+        "lut_strength": { "type": "number", "minimum": 0, "maximum": 1 },
+        "composition": { "$ref": "#/$defs/Composition" },
+        "corridor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["width_m"],
+          "description": "View corridor kept clear of trees (scatter, patch and forest) from the eye toward to_m (default target) and also_to_m.",
+          "properties": {
+            "width_m": { "type": "number", "exclusiveMinimum": 0 },
+            "to_m": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "also_to_m": { "type": "array", "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 } }
+          }
+        },
+        "frame_dressing": {
+          "type": "array",
+          "description": "Assets placed relative to this camera's frustum (placed after corridors and clearings so never cleared).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "frame_x", "distance_m"],
+            "if": { "required": ["asset"] },
+            "then": { "not": { "anyOf": [{ "required": ["model"] }, { "required": ["tree"] }] } },
+            "properties": {
+              "id": { "$ref": "#/$defs/Id" },
+              "model": { "type": "string", "minLength": 1 },
+              "tree": { "type": "string", "minLength": 1 },
+              "asset": { "type": "string", "minLength": 1 },
+              "variant": { "type": "integer", "minimum": 0 },
+              "frame_x": { "type": "number", "description": "Vertical frame line of the base (0 left edge, 1 right edge)." },
+              "distance_m": { "type": "number", "exclusiveMinimum": 0 },
+              "height_m": { "type": "number", "exclusiveMinimum": 0 },
+              "scale": { "type": "number", "exclusiveMinimum": 0 },
+              "yaw_deg": { "type": "number" },
+              "sink_m": { "type": "number" },
+              "aspect": { "type": "number", "exclusiveMinimum": 0 }
+            }
+          }
+        },
+        "focal_length_mm": { "type": "number", "exclusiveMinimum": 0, "description": "Lens focal length; sets the vertical field of view on sensor_height_mm" },
+        "sensor_height_mm": { "type": "number", "exclusiveMinimum": 0, "description": "Vertical sensor size, default 24 (full frame)" },
+        "aperture_f": { "type": "number", "exclusiveMinimum": 0, "description": "f-number; present = physically based depth of field" },
+        "focus_distance_m": { "type": "number", "exclusiveMinimum": 0, "description": "Focus distance; default eye-to-target distance" },
+        "rig": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "actor"],
+          "description": "Follow an actor: orbit around it or chase behind its travel direction (eye/target become the fallback)",
+          "properties": {
+            "kind": { "enum": ["orbit", "chase", "track"] },
+            "eye_m": { "$ref": "#/$defs/Vec3", "description": "Fixed eye of a track rig" },
+            "actor": { "type": "string", "minLength": 1 },
+            "distance_m": { "type": "number", "exclusiveMinimum": 0 },
+            "height_m": { "type": "number" },
+            "yaw_deg": { "type": "number" },
+            "orbit_deg_s": { "type": "number" },
+            "look_ahead_s": { "type": "number", "minimum": 0 },
+            "safe_frame": { "type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "Fraction of the half field of view the subject sphere may fill (default 0.8)" },
+            "occlusion_close_s": { "type": "number", "minimum": 0, "description": "Close in when cloud hides the subject this long (default 0.5 s; 0 = off)" }
+          }
+        }
+      }
+    },
+    "Vec3": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+    "Relief": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "anyOf": [{ "required": ["center_m", "radii_m", "lift_m"] }, { "required": ["ramp"] }, { "required": ["plateau"] }],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "center_m": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+        "radii_m": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 }, "minItems": 2, "maxItems": 2 },
+        "lift_m": { "type": "number" },
+        "edge": { "$ref": "#/$defs/Range" },
+        "above_m": { "$ref": "#/$defs/Range" },
+        "crag": { "$ref": "#/$defs/Crag" },
+        "ramp": { "$ref": "#/$defs/Ramp" },
+        "plateau": {
+          "description": "Terrace: the ground inside polygon_m is pulled to level_m (optionally with gentle natural slope_m_per_m and rocky roughness_m), blending back over shoulder_m outside it (smoothstep). Applied after lifts and crags, before ramps. Emitted by `agf arch site` (site conform).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["polygon_m", "level_m", "shoulder_m"],
+          "properties": {
+            "polygon_m": { "type": "array", "minItems": 3, "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 } },
+            "level_m": { "type": "number" },
+            "shoulder_m": { "type": "number", "exclusiveMinimum": 0 },
+            "mode": { "enum": ["both", "fill", "cut"] },
+            "slope_m_per_m": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "roughness_m": { "type": "number", "minimum": 0 },
+            "seed": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "Ramp": {
+      "description": "Graded corridor (saddle, causeway, cutting): within half_width_m of the polyline path_m ([x, z, y] points, y = profile height, linear between) the ground takes the profile, blending back over shoulder_m. Ramps act after every lift and crag. mode fill raises only, cut lowers only.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path_m", "half_width_m", "shoulder_m"],
+      "properties": {
+        "path_m": { "type": "array", "minItems": 2, "items": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 } },
+        "half_width_m": { "type": "number", "minimum": 0 },
+        "shoulder_m": { "type": "number", "exclusiveMinimum": 0 },
+        "shoulder_left_m": { "type": "number", "exclusiveMinimum": 0, "description": "Shoulder left of the path direction (default shoulder_m); short = steep drop on that flank." },
+        "shoulder_right_m": { "type": "number", "exclusiveMinimum": 0 },
+        "mode": { "enum": ["both", "fill", "cut"] }
+      }
+    },
+    "Crag": {
+      "description": "Crag stamp: radii_m are the core half-length along ridge_deg and half-width; one cliff side (cliff_side +1 = left of the ridge direction) falls within cliff_band_m, the rest over slope_band_m; optional flank_cliff_band_m / front_cliff_band_m steepen both flanks and front nose; plan_irregularity warps the plan outline; crag_roughness_m adds fractured rock ledges; ridge_tilt climbs along +u; optional saddle near one end; outcrop_m ridged rock noise on the rim.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ridge_deg"],
+      "properties": {
+        "ridge_deg": { "type": "number" },
+        "cliff_side": { "type": "number", "minimum": -1, "maximum": 1 },
+        "cliff_band_m": { "type": "number", "exclusiveMinimum": 0 },
+        "slope_band_m": { "type": "number", "exclusiveMinimum": 0 },
+        "flank_cliff_band_m": { "type": "number", "exclusiveMinimum": 0 },
+        "front_cliff_band_m": { "type": "number", "exclusiveMinimum": 0 },
+        "plan_irregularity": { "type": "number", "minimum": 0, "maximum": 0.6 },
+        "crag_roughness_m": { "type": "number", "minimum": 0 },
+        "ridge_tilt": { "type": "number", "minimum": -0.8, "maximum": 0.8 },
+        "crown": { "type": "number", "minimum": 0, "maximum": 1 },
+        "saddle": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["along", "depth_m", "width_m"],
+          "properties": { "along": { "type": "number" }, "depth_m": { "type": "number" }, "width_m": { "type": "number", "exclusiveMinimum": 0 } }
+        },
+        "outcrop_m": { "type": "number", "minimum": 0 },
+        "seed": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "Composition": {
+      "description": "Shot composition lint (docs/08 §8.3k, ADR-029): measured by `agf scene-gate` and by `agf shot lint|search` on the CPU proxy. Shares are fractions of the frame; `horizon` is a fraction of the height from the top.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "subject": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "Object ids (also matching `id#k`, `id/part`, `id:part`) that form the subject." },
+        "anchor": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "Object ids of the anchor that may break the top edge." },
+        "foreground_max_m": { "type": "number", "exclusiveMinimum": 0 },
+        "background_min_m": { "type": "number", "exclusiveMinimum": 0 },
+        "foreground_share": { "$ref": "#/$defs/Range" },
+        "midground_share": { "$ref": "#/$defs/Range" },
+        "background_share": { "$ref": "#/$defs/Range" },
+        "subject_share": { "$ref": "#/$defs/Range" },
+        "subject_sky_edge": { "$ref": "#/$defs/Range" },
+        "horizon": { "$ref": "#/$defs/Range" },
+        "frame_edges": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "min_edges": { "type": "integer", "minimum": 0, "maximum": 4 },
+            "min_cover": { "type": "number", "minimum": 0, "maximum": 1 },
+            "strip": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.5 },
+            "edges": { "type": "array", "items": { "enum": ["left", "right", "bottom", "top"] } }
+          }
+        },
+        "top_edge_anchor_only": { "type": "boolean" },
+        "bare_wall_base_max_px": { "type": "number", "minimum": 0, "description": "Longest bare wall-to-ground line, pixels at 1280 wide." },
+        "value_separation_min": { "type": "number", "minimum": 0, "maximum": 1 },
+        "elements": {
+          "type": "array",
+          "description": "Reference-image elements: object ids (prefix match) and their normalised box on the reference [x0,y0,x1,y1], origin top-left.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "ids", "box"],
+            "properties": {
+              "name": { "type": "string" },
+              "ids": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+              "box": { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 1 }, "minItems": 4, "maxItems": 4 }
+            }
+          }
+        }
+      }
+    },
+    "Clouds": {
+      "description": "Volumetric cloud layer (ADR-025, docs/08 §8.3j). Present = on unless enabled is false; omitted fields use engine defaults.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["altitude_m"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "altitude_m": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "description": "[bottom, top] above sea level (world Y = 0)" },
+        "coverage": { "type": "number", "minimum": 0, "maximum": 1, "description": "Fraction of the weather map holding cloud" },
+        "coverage_softness": { "type": "number", "minimum": 0.02, "maximum": 0.5 },
+        "density_per_km": { "type": "number", "exclusiveMinimum": 0, "description": "Extinction per km at full density (cumulus ~20-80)" },
+        "cloud_type": { "oneOf": [{ "enum": ["stratus", "stratocumulus", "cumulus", "cumulonimbus"] }, { "type": "number", "minimum": 0, "maximum": 2 }] },
+        "type_variation": { "type": "number", "minimum": 0, "maximum": 2 },
+        "weather": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "scale_m": { "type": "number", "exclusiveMinimum": 0, "description": "Tile size of the coverage/type map" },
+            "cells": { "type": "integer", "minimum": 1, "maximum": 64, "description": "Coverage features across one tile" }
+          }
+        },
+        "shape_scale_m": { "type": "number", "exclusiveMinimum": 0 },
+        "detail_scale_m": { "type": "number", "exclusiveMinimum": 0 },
+        "detail_strength": { "type": "number", "minimum": 0, "maximum": 1 },
+        "domain_warp": { "type": "number", "minimum": 0, "maximum": 1, "description": "Domain warp of the base shape by the detail noise (fraction of its tile)" },
+        "curl_strength": { "type": "number", "minimum": 0, "maximum": 2, "description": "Curl-noise displacement of the edge erosion (fraction of the detail tile; wispy, swirled edges, strongest at the cloud base)" },
+        "actor_shadow": { "type": "number", "minimum": 0, "description": "Optical depth of the soft shadow actors cast onto the clouds (0 = none)" },
+        "dome_relief": { "type": "number", "minimum": 0, "maximum": 0.95, "description": "Cell rims lower than cores: 0 = flat-topped deck, higher = cumulus domes with valleys" },
+        "wind_m_s": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "description": "Wind (x, z) in m/s" },
+        "seed": { "type": "integer", "minimum": 0 },
+        "lighting": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "albedo": { "type": "number", "minimum": 0, "maximum": 1 },
+            "phase_g": { "type": "array", "items": { "type": "number", "minimum": -0.95, "maximum": 0.95 }, "minItems": 2, "maxItems": 2, "description": "[forward, backward] Henyey-Greenstein g" },
+            "phase_back_weight": { "type": "number", "minimum": 0, "maximum": 1 },
+            "multi_scatter": { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 1 }, "minItems": 3, "maxItems": 3, "description": "[a, b, c] octave attenuation of energy, optical depth, phase" },
+            "powder": { "type": "number", "minimum": 0, "maximum": 1 },
+            "ms_octaves": { "type": "integer", "minimum": 1, "maximum": 8, "description": "Multiple-scattering octaves (default 3)" },
+            "ambient": { "type": "number", "minimum": 0 },
+            "sun_scale": { "type": "number", "minimum": 0, "maximum": 16, "description": "Direct sun multiple-scattering radiance scale (default 1.0)" }
+          }
+        },
+        "quality": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "march_steps": { "type": "integer", "minimum": 8, "maximum": 256 },
+            "light_steps": { "type": "integer", "minimum": 1, "maximum": 16 },
+            "max_distance_m": { "type": "number", "exclusiveMinimum": 0 },
+            "march_scale": { "type": "number", "minimum": 0.25, "maximum": 1, "description": "March resolution as a fraction of render width/height (0.5 = quarter pixels)" },
+            "near_fade_m": { "type": "number", "minimum": 0, "description": "Cloud density fades in over this distance from the camera (fly-through cameras)" },
+            "level": { "enum": ["low", "medium", "high", "cinematic"], "description": "Named march cost level applied before the explicit fields" },
+            "debug_view": { "enum": ["off", "sun_transmittance", "ambient"], "description": "Show one lighting term alone (tuning aid)" },
+            "temporal_blend": { "type": "number", "minimum": 0.02, "maximum": 1 }
+          }
+        },
+        "shadows": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "strength": { "type": "number", "minimum": 0, "maximum": 1 },
+            "extent_m": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "keep_sky_clouds": { "type": "boolean" }
+      }
+    },
+    "Surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "transmission": { "type": "number", "minimum": 0, "maximum": 1, "description": "Back-lit thin-surface transmission" },
+        "transmission_color": { "$ref": "#/$defs/Rgb" },
+        "thickness": { "type": "number", "minimum": 0, "maximum": 1 },
+        "mask_map": { "type": "string", "minLength": 1, "description": "R = transmission mask (1 thin), G = gloss mask" },
+        "detail_normal": { "type": "string", "minLength": 1, "description": "Tangent-space detail normal map tiled over the base UVs" },
+        "detail_tiling": { "type": "number", "exclusiveMinimum": 0 },
+        "detail_strength": { "type": "number", "minimum": 0, "maximum": 4 },
+        "specular_occlusion": { "type": "boolean" },
+        "gloss": { "type": "number", "minimum": 0, "maximum": 1, "description": "Glossy coat (eyes, teeth, wet)" },
+        "gloss_roughness": { "type": "number", "minimum": 0.02, "maximum": 1 },
+        "gloss_variation": { "type": "number", "minimum": 0, "maximum": 1, "description": "Break the coat up with UV noise and an occlusion cavity mask" },
+        "gloss_noise_tiling": { "type": "number", "exclusiveMinimum": 0 },
+        "roughness_scale": { "type": "number", "minimum": 0 },
+        "metallic_scale": { "type": "number", "minimum": 0, "maximum": 1, "description": "Multiplier on the base metallic factor (generated models often over-report metalness)" }
+      }
+    },
+    "Actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "model", "position"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "model": { "type": "string", "minLength": 1, "description": ".glb/.gltf path (relative to the world file, then AGF_ASSET_PATH entries) or a prop-library id" },
+        "position": { "$ref": "#/$defs/Vec3" },
+        "rotation_deg": { "$ref": "#/$defs/Vec3", "description": "[yaw, pitch, roll] degrees" },
+        "scale": { "type": "number", "exclusiveMinimum": 0 },
+        "size_m": { "type": "number", "exclusiveMinimum": 0, "description": "Scale so the largest bounding-box extent equals this" },
+        "path": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["keys"],
+          "properties": {
+            "keys": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["t", "position"],
+                "properties": {
+                  "t": { "type": "number" },
+                  "position": { "$ref": "#/$defs/Vec3" },
+                  "rotation_deg": { "$ref": "#/$defs/Vec3" }
+                }
+              }
+            },
+            "looping": { "type": "boolean" },
+            "orient_to_path": { "type": "boolean" }
+          }
+        },
+        "clip": { "type": ["string", "integer"], "description": "Animation clip name or index" },
+        "clip_speed": { "type": "number" },
+        "materials": { "type": "object", "additionalProperties": { "$ref": "#/$defs/Surface" }, "description": "Surface overrides keyed by part index or *" },
+        "motion": { "type": "object", "description": "Procedural motion driver (P-10 defines the shape)" },
+        "routine": { "type": "string", "minLength": 1, "description": "Path to a separate looping agf-routine/0.1 JSON file: perch, take off, fly, land. For its optional segments[].perch_actions, apply #/$defs/RoutinePerchActions to the loaded routine JSON, not to this path." },
+        "pivot": { "enum": ["center", "base"], "description": "Model point placed at the position (base = bottom centre)" },
+        "attach": { "type": "array", "items": { "type": "object", "required": ["socket", "model"], "properties": { "socket": { "type": "string", "minLength": 1 }, "model": { "type": "string", "minLength": 1 } } }, "description": "Models attached to skeleton sockets (P-10)" },
+        "look_at": { "$ref": "#/$defs/ActorLookAt", "description": "Head/neck look-at target for world-cinematic actors" }
+      }
+    },
+    "ActorLookAt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target"],
+      "properties": {
+        "target": { "$ref": "#/$defs/Id", "description": "Target actor id in the same world; self-links and cycles are invalid" },
+        "bone": { "type": "string", "minLength": 1, "description": "Optional target joint sampled before look-at: exact glTF name or skeleton-map role (head, jaw, neck, chest, pelvis, root)" },
+        "offset": { "$ref": "#/$defs/Vec3", "description": "Optional world-space offset in metres added to the resolved target point" },
+        "max_yaw_deg": { "type": "number", "exclusiveMinimum": 0, "maximum": 180, "description": "Symmetric yaw clamp in degrees (default 60)" },
+        "max_pitch_deg": { "type": "number", "exclusiveMinimum": 0, "maximum": 180, "description": "Symmetric pitch clamp in degrees (default 60)" },
+        "max_pitch_up_deg": { "type": "number", "exclusiveMinimum": 0, "maximum": 180, "description": "Optional upward pitch clamp override in degrees" },
+        "max_pitch_down_deg": { "type": "number", "exclusiveMinimum": 0, "maximum": 180, "description": "Optional downward pitch clamp override in degrees" },
+        "smooth_s": { "type": "number", "minimum": 0, "description": "Critically damped smoothing time constant in seconds (default 0.35; 0 = instant)" },
+        "weight": { "type": "number", "minimum": 0, "maximum": 1, "description": "Overall look-at blend weight in [0, 1] (default 1.0)" },
+        "give_up_yaw_deg": { "type": "number", "exclusiveMinimum": 0, "maximum": 180, "description": "Yaw angle (degrees), at least the yaw clamp, beyond which look-at eases back to neutral (default max(120, max_yaw_deg))" },
+        "give_up_pitch_deg": { "type": "number", "exclusiveMinimum": 0, "maximum": 180, "description": "Pitch angle (degrees), at least both effective pitch clamps, beyond which pitch fades out overhead (default 110)" },
+        "tick_hz": { "type": "number", "exclusiveMinimum": 0, "maximum": 240, "description": "Fixed integration tick rate in Hz for deterministic seek smoothing (default 60)" }
+      }
+    },
+    "RoutinePerchActions": {
+      "description": "Partial schema for the perch-action part of a separate agf-routine/0.1 document. The routine loader owns the remaining fields, timeline and clip resolution.",
+      "type": "object",
+      "required": ["schema", "segments"],
+      "properties": {
+        "schema": { "const": "agf-routine/0.1" },
+        "anchors": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "support_at_m": { "$ref": "#/$defs/Vec3", "description": "World-space support point, independent of the actor pivot." }
+            }
+          }
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "perch_actions": {
+                "description": "Clips scheduled relative to this segment; omitted or empty disables the overlay.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["clip", "start_s"],
+                  "properties": {
+                    "clip": { "type": "string", "pattern": "\\S", "description": "Rig clip name, relative perch-act JSON path, or built-in action id." },
+                    "start_s": { "type": "number", "minimum": 0 },
+                    "fade_in_s": { "type": "number", "minimum": 0, "default": 0.35 },
+                    "fade_out_s": { "type": "number", "minimum": 0, "default": 0.35 },
+                    "speed": { "type": "number", "exclusiveMinimum": 0, "default": 1.0 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "CameraPath": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "camera", "keys"],
+      "properties": {
+        "name": { "$ref": "#/$defs/Id" },
+        "camera": { "type": "string", "minLength": 1, "description": "Camera whose lens, aperture, time of day and grade the path uses" },
+        "keys": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["t", "eye", "target"],
+            "properties": {
+              "t": { "type": "number" },
+              "eye": { "$ref": "#/$defs/Vec3" },
+              "target": { "$ref": "#/$defs/Vec3" },
+              "focal_length_mm": { "type": "number", "exclusiveMinimum": 0 },
+              "focus_distance_m": { "type": "number", "exclusiveMinimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "GpuScatter": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Opt-in GPU compute grass scatter + indirect draw (default disabled)",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "region_m": { "$ref": "#/$defs/Rect" },
+        "density_per_m2": { "type": "number", "minimum": 0, "maximum": 200 },
+        "radius_m": { "type": "number", "exclusiveMinimum": 0, "maximum": 2000 },
+        "fade_m": { "type": "number", "minimum": 0, "maximum": 2000 },
+        "scale": { "$ref": "#/$defs/Range" },
+        "height_scale": { "$ref": "#/$defs/Range" },
+        "clumping": { "type": "number", "minimum": 0, "maximum": 1 },
+        "flowers": { "type": "number", "minimum": 0, "maximum": 1 },
+        "min_normal_y": { "type": "number", "minimum": 0, "maximum": 1 },
+        "hue_bias": { "type": "number", "minimum": -0.5, "maximum": 0.5 },
+        "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "max_instances": { "type": "integer", "minimum": 1024, "maximum": 4194304 }
+      }
+    },
+    "DayCycle": {
+      "description": "Opt-in continuous 24h solar/lunar day-night cycle; absent or enabled=false preserves legacy static lighting.",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean", "default": false },
+        "start_hour": { "type": "number", "minimum": 0, "maximum": 24, "default": 12.0, "description": "Initial world clock hour in [0, 24)" },
+        "day_length_s": { "type": "number", "minimum": 0, "default": 0.0, "description": "Simulation seconds per full 24h cycle (0 = static at start_hour)" },
+        "moon_phase": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.5, "description": "Lunar phase in [0, 1] (0 or 1 = new moon, 0.5 = full moon)" },
+        "star_intensity": { "type": "number", "minimum": 0, "maximum": 4, "default": 1.0, "description": "Procedural starfield brightness multiplier" },
+        "moon_azimuth_offset_deg": { "type": "number", "minimum": -180, "maximum": 180, "default": 0.0, "description": "Azimuth offset in degrees added to the opposite-arc moon position" }
+      }
+    },
+    "SeasonFx": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Opt-in global four-season shading and ambient particles (absent = strictly OFF)",
+      "properties": {
+        "season": { "type": "string", "enum": ["spring", "summer", "autumn", "winter"], "description": "Cardinal season preset" },
+        "phase": { "type": "number", "description": "Continuous seasonal phase in [0, 4): 0=spring, 1=summer, 2=autumn, 3=winter (overrides season)" },
+        "cycle_length_s": { "type": "number", "minimum": 0, "description": "Full 4-season cycle duration in seconds (0 = static)" },
+        "snow_cover": { "type": "number", "minimum": 0, "maximum": 1, "description": "Explicit winter snow cover override" },
+        "autumn_foliage": { "type": "number", "minimum": 0, "maximum": 1, "description": "Explicit autumn foliage color shift override" },
+        "spring_bloom": { "type": "number", "minimum": 0, "maximum": 1, "description": "Explicit spring bloom/freshness override" },
+        "ice_cover": { "type": "number", "minimum": 0, "maximum": 1, "description": "Explicit winter water/shore ice cover override" },
+        "snow_altitude_m": { "type": "number", "minimum": -10000, "maximum": 10000, "description": "Altitude floor (m) for seasonal snow accumulation" },
+        "snow_slope_sharpness": { "type": "number", "minimum": 0.1, "maximum": 4, "description": "Slope falloff sharpness multiplier for snow shedding on steep cliffs" },
+        "leaf_tint_strength": { "type": "number", "minimum": 0, "maximum": 2, "description": "Strength multiplier for seasonal foliage hue shift" },
+        "particles": { "type": "boolean", "description": "Synthesize built-in seasonal ambient particles (snowflakes, fallen leaves, spring petals)" }
+      }
+    }
+  }
+}

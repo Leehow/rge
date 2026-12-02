@@ -1,0 +1,147 @@
+{
+  "commit": "310a4cc6",
+  "host": "leehowpc",
+  "backend": "dx12",
+  "job_id": "20261126-171003-9191-arch-m1-fb483d",
+  "dx12_shader_compiler": "dxc C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\dxcompiler.dll",
+  "pipeline_cache_probe": {
+    "adapter_name": "NVIDIA GeForce RTX 5080",
+    "backend": "Dx12",
+    "device_request_ok": false,
+    "driver": "32.0.16.2140",
+    "driver_info": "",
+    "feature_supported": false,
+    "note": "Features::PIPELINE_CACHE is NOT advertised by wgpu on Dx12 (Vulkan-only in wgpu-hal)"
+  },
+  "snow_monastery": {
+    "asset_fallback_hits": [],
+    "diagnostics": [
+      "far ring texels do not land on the near field's edge (ring/near size ratio 6.000 does not divide 1024 cells); seam error 0.001 m",
+      "layer `scree`: role `terrain:gravel` has no slot in the chunked terrain's surface rule (grass/sand/rock/snow); ignored",
+      "layer `scree`: noise breakup is not applied by the chunked surface rule",
+      "roads: 1 road(s) used as scatter anchors only (no road terrain yet)"
+    ],
+    "fresh_s": 29.16,
+    "gpu_yield_budget_s": 30.0,
+    "gpu_yield_on_waiter_s": 0.37,
+    "resident_req1_cold_s": 27.905,
+    "resident_req2_budget_s": 30.0,
+    "resident_req2_warm_s": 0.814,
+    "resident_req3_rebuild_after_yield_s": 25.374
+  },
+  "skyreach": {
+    "asset_fallback_hits": [],
+    "diagnostics": [
+      "far ring texels do not land on the near field's edge (ring/near size ratio 6.667 does not divide 2048 cells); seam error 5.737 m",
+      "layer `scree`: role `terrain:gravel` has no slot in the chunked terrain's surface rule (grass/sand/rock/snow); ignored"
+    ],
+    "fresh_s": 27.451,
+    "resident_req1_cold_s": 24.661,
+    "resident_req2_budget_s": 30.0,
+    "resident_req2_warm_s": 0.431
+  },
+  "parity": [
+    {
+      "changed_pixels": 0,
+      "exact_zero_diff": true,
+      "fresh_rgb_sha256": "df5399740d4e854d59450b0c93632536f0a5582a49094f8b2412a4dea774b5f8",
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "pair": "snow-monastery/monastery-close/req1",
+      "resident_rgb_sha256": "df5399740d4e854d59450b0c93632536f0a5582a49094f8b2412a4dea774b5f8",
+      "total_pixels": 921600
+    },
+    {
+      "changed_pixels": 0,
+      "exact_zero_diff": true,
+      "fresh_rgb_sha256": "79065e2fbb551ec9443dbca0d1b76819204646ca0e6e3474e5dbc7dd1f3ec9d4",
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "pair": "snow-monastery/monastery-kit/req1",
+      "resident_rgb_sha256": "79065e2fbb551ec9443dbca0d1b76819204646ca0e6e3474e5dbc7dd1f3ec9d4",
+      "total_pixels": 921600
+    },
+    {
+      "changed_pixels": 0,
+      "exact_zero_diff": true,
+      "fresh_rgb_sha256": "df5399740d4e854d59450b0c93632536f0a5582a49094f8b2412a4dea774b5f8",
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "pair": "snow-monastery/monastery-close/req2",
+      "resident_rgb_sha256": "df5399740d4e854d59450b0c93632536f0a5582a49094f8b2412a4dea774b5f8",
+      "total_pixels": 921600
+    },
+    {
+      "changed_pixels": 0,
+      "exact_zero_diff": true,
+      "fresh_rgb_sha256": "79065e2fbb551ec9443dbca0d1b76819204646ca0e6e3474e5dbc7dd1f3ec9d4",
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "pair": "snow-monastery/monastery-kit/req2",
+      "resident_rgb_sha256": "79065e2fbb551ec9443dbca0d1b76819204646ca0e6e3474e5dbc7dd1f3ec9d4",
+      "total_pixels": 921600
+    },
+    {
+      "changed_pixels": 0,
+      "exact_zero_diff": true,
+      "fresh_rgb_sha256": "df5399740d4e854d59450b0c93632536f0a5582a49094f8b2412a4dea774b5f8",
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "pair": "snow-monastery/monastery-close/req3_after_yield",
+      "resident_rgb_sha256": "df5399740d4e854d59450b0c93632536f0a5582a49094f8b2412a4dea774b5f8",
+      "total_pixels": 921600
+    },
+    {
+      "changed_pixels": 0,
+      "exact_zero_diff": true,
+      "fresh_rgb_sha256": "79065e2fbb551ec9443dbca0d1b76819204646ca0e6e3474e5dbc7dd1f3ec9d4",
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "pair": "snow-monastery/monastery-kit/req3_after_yield",
+      "resident_rgb_sha256": "79065e2fbb551ec9443dbca0d1b76819204646ca0e6e3474e5dbc7dd1f3ec9d4",
+      "total_pixels": 921600
+    },
+    {
+      "changed_pixels": 0,
+      "exact_zero_diff": true,
+      "fresh_rgb_sha256": "9f807886c854667e4d30992c5f61948cd077130974e3dba0cb318cd8cfa8d70b",
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "pair": "skyreach/deck_wide/req1",
+      "resident_rgb_sha256": "9f807886c854667e4d30992c5f61948cd077130974e3dba0cb318cd8cfa8d70b",
+      "total_pixels": 921600
+    },
+    {
+      "changed_pixels": 0,
+      "exact_zero_diff": true,
+      "fresh_rgb_sha256": "28bdc4be07118c7da73b8d5501f749ee06bdedad3103376967c3e22335fa8391",
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "pair": "skyreach/hero_dragon/req1",
+      "resident_rgb_sha256": "28bdc4be07118c7da73b8d5501f749ee06bdedad3103376967c3e22335fa8391",
+      "total_pixels": 921600
+    },
+    {
+      "changed_pixels": 0,
+      "exact_zero_diff": true,
+      "fresh_rgb_sha256": "9f807886c854667e4d30992c5f61948cd077130974e3dba0cb318cd8cfa8d70b",
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "pair": "skyreach/deck_wide/req2",
+      "resident_rgb_sha256": "9f807886c854667e4d30992c5f61948cd077130974e3dba0cb318cd8cfa8d70b",
+      "total_pixels": 921600
+    },
+    {
+      "changed_pixels": 0,
+      "exact_zero_diff": true,
+      "fresh_rgb_sha256": "28bdc4be07118c7da73b8d5501f749ee06bdedad3103376967c3e22335fa8391",
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "pair": "skyreach/hero_dragon/req2",
+      "resident_rgb_sha256": "28bdc4be07118c7da73b8d5501f749ee06bdedad3103376967c3e22335fa8391",
+      "total_pixels": 921600
+    }
+  ],
+  "ticket_acquire_count": 5,
+  "ticket_release_count": 5
+}

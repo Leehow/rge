@@ -1,0 +1,160 @@
+{
+  "adapter": {
+    "backend": "Metal",
+    "driver": "",
+    "name": "Apple M1 Max"
+  },
+  "build_profile": "release",
+  "execution_path": "optimized",
+  "grass_instances": 55000,
+  "render_profile": "standard_v1 (4x MSAA)",
+  "scene": "rivervale_village",
+  "shape_count": 519,
+  "shots": [
+    {
+      "eye": [
+        -6.199999809265137,
+        12.25,
+        52.79999923706055
+      ],
+      "fov_y_rad": 0.6800000071525574,
+      "hero": false,
+      "image": "overview_day.jpg",
+      "name": "overview_day",
+      "target": [
+        2.0,
+        5.0,
+        2.0
+      ],
+      "time_of_day": "Daylight"
+    },
+    {
+      "eye": [
+        -6.199999809265137,
+        12.25,
+        52.79999923706055
+      ],
+      "fov_y_rad": 0.6800000071525574,
+      "hero": false,
+      "image": "overview_golden.jpg",
+      "name": "overview_golden",
+      "target": [
+        2.0,
+        5.0,
+        2.0
+      ],
+      "time_of_day": "GoldenHour"
+    },
+    {
+      "eye": [
+        6.0,
+        9.0,
+        34.0
+      ],
+      "fov_y_rad": 0.6800000071525574,
+      "hero": false,
+      "image": "lakeside_high.jpg",
+      "name": "lakeside_high",
+      "target": [
+        -11.0,
+        2.0,
+        16.0
+      ],
+      "time_of_day": "Daylight"
+    },
+    {
+      "eye": [
+        -4.0,
+        13.0,
+        24.0
+      ],
+      "fov_y_rad": 0.6800000071525574,
+      "hero": false,
+      "image": "village_high.jpg",
+      "name": "village_high",
+      "target": [
+        -19.0,
+        2.5,
+        10.0
+      ],
+      "time_of_day": "Daylight"
+    },
+    {
+      "eye": [
+        6.0,
+        16.0,
+        14.0
+      ],
+      "fov_y_rad": 0.6800000071525574,
+      "hero": false,
+      "image": "castle_high.jpg",
+      "name": "castle_high",
+      "target": [
+        33.0,
+        9.0,
+        -17.0
+      ],
+      "time_of_day": "Daylight"
+    },
+    {
+      "eye": [
+        -12.600000381469727,
+        3.9223079681396484,
+        9.600000381469727
+      ],
+      "fov_y_rad": 0.800000011920929,
+      "hero": true,
+      "image": "hero_alley.jpg",
+      "name": "hero_alley",
+      "target": [
+        -21.0,
+        5.354022979736328,
+        11.5
+      ],
+      "time_of_day": "GoldenHour"
+    },
+    {
+      "eye": [
+        4.0,
+        2.200000047683716,
+        6.0
+      ],
+      "fov_y_rad": 0.6200000047683716,
+      "hero": true,
+      "image": "hero_castle.jpg",
+      "name": "hero_castle",
+      "target": [
+        34.0,
+        11.5,
+        -18.5
+      ],
+      "time_of_day": "GoldenHour"
+    },
+    {
+      "eye": [
+        3.0,
+        1.149999976158142,
+        30.0
+      ],
+      "fov_y_rad": 0.699999988079071,
+      "hero": true,
+      "image": "hero_lakeside.jpg",
+      "name": "hero_lakeside",
+      "target": [
+        -12.0,
+        2.4000000953674316,
+        16.0
+      ],
+      "time_of_day": "Daylight"
+    }
+  ],
+  "size": [
+    2560,
+    1440
+  ],
+  "terrain_triangles": 73728,
+  "timing_note": "frame_ms = steady-state throughput of back-to-back scene frames (shadow..post, no UI), median (and best) of 5 interleaved rounds of N frames; marginal cost = best full frame minus best frame with that component skipped. Pass timestamps are not used for attribution because Apple TBDR overlaps passes and per-frame waits down-clock the GPU. Ablation noise is roughly +-0.3 ms.",
+  "timings": {},
+  "tool": "agf scene-gate",
+  "world_build_ms": 1863.4
+}

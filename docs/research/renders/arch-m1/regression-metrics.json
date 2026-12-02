@@ -1,0 +1,330 @@
+{
+  "base_commit": "15486f47d4f3a192c22e4293f2267262f6026ffc",
+  "new_commit": "aab769a5f6fbca97b7b2327c67f25a8566ec14b8",
+  "host": "leehowpc (Windows 11, native)",
+  "backend": "dx12",
+  "adapter": "NVIDIA GeForce RTX 5080 (driver 621.40)",
+  "dx12_shader_compiler": "dxc 10.0.26100.0",
+  "base_job": {
+    "job": "20261126-101117-15312-arch-m1-base-15486f47",
+    "name": "arch-m1-base-15486f47",
+    "prio": 0,
+    "mode": "cargo",
+    "host": "leehowpc (Windows 11, native)",
+    "backend": "dx12 (native Windows, agf-render default)",
+    "adapter": "NVIDIA GeForce RTX 5080 driver  621.40",
+    "gpu_name": "NVIDIA GeForce RTX 5080",
+    "gpu_driver": "621.40",
+    "gpu_lock": true,
+    "gpu_sharing": {
+      "shared_with": [
+        "20261126-100947-11503-castle-roofs-b9c4d7"
+      ],
+      "alone": false,
+      "exclusive": false
+    },
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "source": {
+      "engine_tree": "30709abafb5684e58688566af832a350b4c484a9962b30832f0e033abe6f8efa",
+      "rust_engine_tree": "344f376d3fcc5bbe630d7c2442d32d84f9163b467a2c86569aca4c077199f011",
+      "wgsl_tree": "89d5d2d02712615e123ac6d94dc146264c3fb336999e10fdb7207b714f77a992",
+      "integ_commit": "15486f47d4f3a192c22e4293f2267262f6026ffc",
+      "rust_rs_sha": "eeffc280abc61898ad62ef822da1ebf8eb517b0787f971994455a90d2d41a0db",
+      "shader_hot_capable": false,
+      "tree": "25d48b5cfc42211f7ee4b9d6c1f37e50c61dd8a8",
+      "commit": "15486f47d4f3a192c22e4293f2267262f6026ffc",
+      "engine_dirty": false,
+      "is_integ_commit": true,
+      "dirty": "0"
+    },
+    "evidence": "unknown",
+    "stamp_check": null,
+    "exit": 0,
+    "build_seconds": null,
+    "run_seconds": 110,
+    "total_seconds": 112
+  },
+  "new_job": {
+    "job": "20261126-095844-78585-arch-m1-fb483d",
+    "name": "arch-m1-fb483d",
+    "prio": 0,
+    "mode": "cargo",
+    "host": "leehowpc (Windows 11, native)",
+    "backend": "dx12 (native Windows, agf-render default)",
+    "adapter": "NVIDIA GeForce RTX 5080 driver  621.40",
+    "gpu_name": "NVIDIA GeForce RTX 5080",
+    "gpu_driver": "621.40",
+    "gpu_lock": true,
+    "gpu_sharing": {
+      "shared_with": [
+        "20261126-095220-59169-castle-roofs-b9c4d7",
+        "20261126-095537-69938-atmos-72f583"
+      ],
+      "alone": false,
+      "exclusive": false
+    },
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "source": {
+      "engine_tree": "fe74bf2f7af57d4b77545daa2609a034b4c4d5c46d482cf85dfb652ad976415e",
+      "rust_engine_tree": "3ce05c4a600edd82e36e1da32a3b0a693521442c758705c9a5d53a0ce670144a",
+      "wgsl_tree": "89d5d2d02712615e123ac6d94dc146264c3fb336999e10fdb7207b714f77a992",
+      "integ_commit": "15486f47d4f3a192c22e4293f2267262f6026ffc",
+      "rust_rs_sha": "04e815c259412df0de70580757dc7acd6c22b92bc1fd8ba19be3c8488f7bacda",
+      "shader_hot_capable": true,
+      "tree": "51bef3c8e1e1b887f58fa6aee3bf1d151a62fb36",
+      "commit": "aab769a5f6fbca97b7b2327c67f25a8566ec14b8",
+      "engine_dirty": false,
+      "is_integ_commit": false,
+      "dirty": "0"
+    },
+    "evidence": true,
+    "stamp_check": {
+      "evidence": true,
+      "stamp": {
+        "commit": "aab769a5f6fbca97b7b2327c67f25a8566ec14b8",
+        "dirty": false,
+        "dx12_shader_compiler": "dxc C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\dxcompiler.dll",
+        "tree": "51bef3c8e1e1b887f58fa6aee3bf1d151a62fb36"
+      }
+    },
+    "exit": 0,
+    "build_seconds": 11,
+    "run_seconds": 151,
+    "total_seconds": 214
+  },
+  "worlds": {
+    "rivervale": {
+      "gate_comparison": {
+        "base_commit": "15486f47d4f3a192c22e4293f2267262f6026ffc",
+        "new_commit": "aab769a5f6fbca97b7b2327c67f25a8566ec14b8",
+        "base_dxc": "dxc C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\dxcompiler.dll",
+        "new_dxc": "dxc C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\dxcompiler.dll",
+        "shape_count_base": 1910,
+        "shape_count_new": 1910,
+        "terrain_triangles_base": 73728,
+        "terrain_triangles_new": 73728,
+        "grass_instances_base": 14000,
+        "grass_instances_new": 14000,
+        "msaa_samples_base": 4,
+        "msaa_samples_new": 4,
+        "shots": {
+          "concept_castle": {
+            "auto_exposure_identical": true,
+            "light_identical": true,
+            "composition_measures_identical": true,
+            "eye_target_identical": true
+          },
+          "road_approach": {
+            "auto_exposure_identical": true,
+            "light_identical": true,
+            "composition_measures_identical": true,
+            "eye_target_identical": true
+          },
+          "aerial_three_quarter": {
+            "auto_exposure_identical": true,
+            "light_identical": true,
+            "composition_measures_identical": true,
+            "eye_target_identical": true
+          },
+          "dragon_orbit": {
+            "auto_exposure_identical": true,
+            "light_identical": true,
+            "composition_measures_identical": true,
+            "eye_target_identical": true
+          }
+        }
+      },
+      "cameras": {
+        "concept_castle": {
+          "size": [
+            1280,
+            720
+          ],
+          "sha256_a": "b0eac7a0553d15253838e413f2b985a0ad6316ae7fade4ae084f3b3e9ac71810",
+          "sha256_b": "b0eac7a0553d15253838e413f2b985a0ad6316ae7fade4ae084f3b3e9ac71810",
+          "raw_rgb_sha256_a": "73951e87340431727bf432df806ded299a440ed8b54b74bff933a400789dd896",
+          "raw_rgb_sha256_b": "73951e87340431727bf432df806ded299a440ed8b54b74bff933a400789dd896",
+          "pixel_identical": true,
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "nonzero_pixels": 0,
+          "total_pixels": 921600,
+          "nonzero_pct": 0.0,
+          "psnr_db": null
+        },
+        "road_approach": {
+          "size": [
+            1280,
+            720
+          ],
+          "sha256_a": "f88fd79dc17c5ca4dcca1e730e88981dd4319dbdefc153fe88ad5cf98936e569",
+          "sha256_b": "f88fd79dc17c5ca4dcca1e730e88981dd4319dbdefc153fe88ad5cf98936e569",
+          "raw_rgb_sha256_a": "256f2227260a1a6bdeeb2355ecb4512af5f6d7ef16c3315b2360437b66026083",
+          "raw_rgb_sha256_b": "256f2227260a1a6bdeeb2355ecb4512af5f6d7ef16c3315b2360437b66026083",
+          "pixel_identical": true,
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "nonzero_pixels": 0,
+          "total_pixels": 921600,
+          "nonzero_pct": 0.0,
+          "psnr_db": null
+        },
+        "aerial_three_quarter": {
+          "size": [
+            1280,
+            720
+          ],
+          "sha256_a": "7b319984a6b9ebe94d91009a8d9b425f26f2221ccb5cbb85477d8b13320909e6",
+          "sha256_b": "7b319984a6b9ebe94d91009a8d9b425f26f2221ccb5cbb85477d8b13320909e6",
+          "raw_rgb_sha256_a": "5e0b44984694a48ec40291da512b410d9edc34e385e1ea68f0c953e924d16b53",
+          "raw_rgb_sha256_b": "5e0b44984694a48ec40291da512b410d9edc34e385e1ea68f0c953e924d16b53",
+          "pixel_identical": true,
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "nonzero_pixels": 0,
+          "total_pixels": 921600,
+          "nonzero_pct": 0.0,
+          "psnr_db": null
+        },
+        "dragon_orbit": {
+          "size": [
+            1280,
+            720
+          ],
+          "sha256_a": "7fc11bd6654c187a68714f9f299cb8ce0d664470a8a43043fbcd03e0fa9fbf00",
+          "sha256_b": "7fc11bd6654c187a68714f9f299cb8ce0d664470a8a43043fbcd03e0fa9fbf00",
+          "raw_rgb_sha256_a": "7a7654a3b5cce32e5070bcf4b77947f2a67902593e3dc6be8a38d0fa5d86d26e",
+          "raw_rgb_sha256_b": "7a7654a3b5cce32e5070bcf4b77947f2a67902593e3dc6be8a38d0fa5d86d26e",
+          "pixel_identical": true,
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "nonzero_pixels": 0,
+          "total_pixels": 921600,
+          "nonzero_pct": 0.0,
+          "psnr_db": null
+        }
+      }
+    },
+    "castle-dragon": {
+      "gate_comparison": {
+        "base_commit": "15486f47d4f3a192c22e4293f2267262f6026ffc",
+        "new_commit": "aab769a5f6fbca97b7b2327c67f25a8566ec14b8",
+        "base_dxc": "dxc C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\dxcompiler.dll",
+        "new_dxc": "dxc C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\dxcompiler.dll",
+        "shape_count_base": 5824,
+        "shape_count_new": 5824,
+        "terrain_triangles_base": 73728,
+        "terrain_triangles_new": 73728,
+        "grass_instances_base": 14000,
+        "grass_instances_new": 14000,
+        "msaa_samples_base": 4,
+        "msaa_samples_new": 4,
+        "shots": {
+          "castle_road": {
+            "auto_exposure_identical": true,
+            "light_identical": true,
+            "composition_measures_identical": true,
+            "eye_target_identical": true
+          },
+          "dragon_orbit": {
+            "auto_exposure_identical": true,
+            "light_identical": true,
+            "composition_measures_identical": true,
+            "eye_target_identical": true
+          },
+          "dragon_chase": {
+            "auto_exposure_identical": true,
+            "light_identical": true,
+            "composition_measures_identical": true,
+            "eye_target_identical": true
+          },
+          "road_lookup": {
+            "auto_exposure_identical": true,
+            "light_identical": true,
+            "composition_measures_identical": true,
+            "eye_target_identical": true
+          }
+        }
+      },
+      "cameras": {
+        "castle_road": {
+          "size": [
+            1280,
+            720
+          ],
+          "sha256_a": "404e0fa2a067e1e4c2d95d1e6cc9bd3a94f84c3587a9fb6b1214b692acb8d412",
+          "sha256_b": "404e0fa2a067e1e4c2d95d1e6cc9bd3a94f84c3587a9fb6b1214b692acb8d412",
+          "raw_rgb_sha256_a": "59ace2fe1b866af9289542fab42e53c31248a95480c61a181501208c6ff8bb35",
+          "raw_rgb_sha256_b": "59ace2fe1b866af9289542fab42e53c31248a95480c61a181501208c6ff8bb35",
+          "pixel_identical": true,
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "nonzero_pixels": 0,
+          "total_pixels": 921600,
+          "nonzero_pct": 0.0,
+          "psnr_db": null
+        },
+        "dragon_orbit": {
+          "size": [
+            1280,
+            720
+          ],
+          "sha256_a": "92458ce80f45e7c81a009125c3a328a6ec692e6afbfd0c49108119c0ac8fa5da",
+          "sha256_b": "92458ce80f45e7c81a009125c3a328a6ec692e6afbfd0c49108119c0ac8fa5da",
+          "raw_rgb_sha256_a": "a6a893933fbc837f5b8ba374fb80f969ff5b4ddc795866682dd8ce386132addd",
+          "raw_rgb_sha256_b": "a6a893933fbc837f5b8ba374fb80f969ff5b4ddc795866682dd8ce386132addd",
+          "pixel_identical": true,
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "nonzero_pixels": 0,
+          "total_pixels": 921600,
+          "nonzero_pct": 0.0,
+          "psnr_db": null
+        },
+        "dragon_chase": {
+          "size": [
+            1280,
+            720
+          ],
+          "sha256_a": "f5599046b8897cbc5653fa3c8c24539957b7390f2fa9759e54f21762f704655d",
+          "sha256_b": "f5599046b8897cbc5653fa3c8c24539957b7390f2fa9759e54f21762f704655d",
+          "raw_rgb_sha256_a": "37a701c7d57d007acab3f3b08f178ab972fab8e993bdb9c0aa3942208d643856",
+          "raw_rgb_sha256_b": "37a701c7d57d007acab3f3b08f178ab972fab8e993bdb9c0aa3942208d643856",
+          "pixel_identical": true,
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "nonzero_pixels": 0,
+          "total_pixels": 921600,
+          "nonzero_pct": 0.0,
+          "psnr_db": null
+        },
+        "road_lookup": {
+          "size": [
+            1280,
+            720
+          ],
+          "sha256_a": "f2d30f527be1747cc5f886fba2b24ad7db8dddafb82980b160ec2c34323cb926",
+          "sha256_b": "f2d30f527be1747cc5f886fba2b24ad7db8dddafb82980b160ec2c34323cb926",
+          "raw_rgb_sha256_a": "1082a8d45b5f9491456a9456261e426cefbee37962dcdee4db2b9c8066a5881e",
+          "raw_rgb_sha256_b": "1082a8d45b5f9491456a9456261e426cefbee37962dcdee4db2b9c8066a5881e",
+          "pixel_identical": true,
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "nonzero_pixels": 0,
+          "total_pixels": 921600,
+          "nonzero_pct": 0.0,
+          "psnr_db": null
+        }
+      }
+    }
+  },
+  "all_cameras_pixel_identical": true
+}

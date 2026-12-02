@@ -1,0 +1,386 @@
+{
+  "source_commit": "3c67357884ab73dae73c09b95a27401fc9c5b5d2",
+  "baseline_commit": "835994c40f6e277d878788beba668b83c9c67093",
+  "branch": "claude/shadow-soft",
+  "paths_relative_to": "logs/desk (job inputs) or this directory (review images)",
+  "requests": {
+    "003": {
+      "status": "ok",
+      "exit_code": 0,
+      "reason": "completed",
+      "job_id": "20261127-015322-22798-shadow-soft-8bb51e",
+      "host": "amax",
+      "backend": "vulkan",
+      "elapsed_seconds": 136.935,
+      "result": {
+        "path": "lanes/shadow-soft/submit-results/003.json",
+        "sha256": "fb6a76d9e8cee9162834d5a328f7ed528571e545ef24d3212d10e36010a6816b"
+      },
+      "stages": [
+        {
+          "stage": "test-1",
+          "commit": "3c67357884ab73dae73c09b95a27401fc9c5b5d2",
+          "job_id": "20261127-015322-22798-shadow-soft-8bb51e",
+          "exit_code": 0,
+          "host": "amax",
+          "backend": "vulkan",
+          "record": {
+            "path": "../lpc-out/20261127-015322-22798-shadow-soft-8bb51e/lpc-run.json",
+            "sha256": "9e6bb9d61ccaced967001ed8639f6940f3d7508fa69ee630f048be7633be5c63"
+          },
+          "log": {
+            "path": "lanes/shadow-soft/submit-results/003-4c6uj3ji/test-1.log",
+            "sha256": "58bd9eaf78e3c8c7c2c1bd130b0f6af71ffa53682740ca8414408f688a0991fd"
+          },
+          "pack_free": false,
+          "gpu": 1,
+          "gpu_uuid": "GPU-33941e64-0e3e-4c36-15c1-c9c4b2b87463"
+        }
+      ]
+    },
+    "004": {
+      "status": "ok",
+      "exit_code": 0,
+      "reason": "completed",
+      "job_id": "20261127-015559-58563-shadow-soft-8bb51e",
+      "host": "amax",
+      "backend": "vulkan",
+      "elapsed_seconds": 55.525,
+      "result": {
+        "path": "lanes/shadow-soft/submit-results/004.json",
+        "sha256": "2fe0c27e9177cf40d91c0c7038971038609e885c9d7ea204fb313248155fb965"
+      },
+      "stages": [
+        {
+          "stage": "example",
+          "commit": "3c67357884ab73dae73c09b95a27401fc9c5b5d2",
+          "job_id": "20261127-015559-58563-shadow-soft-8bb51e",
+          "exit_code": 0,
+          "host": "amax",
+          "backend": "vulkan",
+          "output": "lanes/shadow-soft/submit-results/004-amdx5mkm/example",
+          "record": {
+            "path": "lanes/shadow-soft/submit-results/004-amdx5mkm/example/.lpc/lpc-run.json",
+            "sha256": "bdfacc67903fa6edf87a9748350a40f3b04239b1d1cdacb233be0d1c0c02a052"
+          },
+          "log": {
+            "path": "lanes/shadow-soft/submit-results/004-amdx5mkm/example.log",
+            "sha256": "c4e3c002c392d489237ee02e8e195795e976e67a0fa343fd83d212f015f7007e"
+          },
+          "pack_free": false,
+          "gpu": 1,
+          "gpu_uuid": "GPU-33941e64-0e3e-4c36-15c1-c9c4b2b87463"
+        }
+      ]
+    },
+    "005": {
+      "status": "failed",
+      "exit_code": 20,
+      "reason": "base: lpc-run returned 20",
+      "job_id": "20261127-015717-76785-pixel-twin-shadow-soft-7ef93858881e",
+      "host": "amax",
+      "backend": "vulkan",
+      "elapsed_seconds": 67.607,
+      "result": {
+        "path": "lanes/shadow-soft/submit-results/005.json",
+        "sha256": "c74b221f4d5751d9aa555ad47b82034e9a64b079ed1cbe0e734d3a41107bff78"
+      },
+      "stages": [
+        {
+          "stage": "base",
+          "commit": "835994c40f6e277d878788beba668b83c9c67093",
+          "job_id": "20261127-015717-76785-pixel-twin-shadow-soft-7ef93858881e",
+          "exit_code": 20,
+          "host": "amax",
+          "backend": "vulkan",
+          "pixel_twin_assets_absent": true,
+          "output": "lanes/shadow-soft/submit-results/005-c6cno92y/base",
+          "log": {
+            "path": "lanes/shadow-soft/submit-results/005-c6cno92y/base.log",
+            "sha256": "79dc1f3af1a969caab16eb9e47a5822ea59d125f1a4acd905396186c74072ebb"
+          }
+        }
+      ]
+    },
+    "006": {
+      "status": "ok",
+      "exit_code": 0,
+      "reason": "completed",
+      "job_id": "20261127-020251-55705-pixel-twin-shadow-soft-7ef93858881e",
+      "host": "amax",
+      "backend": "vulkan",
+      "elapsed_seconds": 631.917,
+      "result": {
+        "path": "lanes/shadow-soft/submit-results/006.json",
+        "sha256": "5c009e4152ee4a32f06143bf0cf6d0544b29fadcb9c9283056f753789041c3fb"
+      },
+      "stages": [
+        {
+          "stage": "base",
+          "commit": "835994c40f6e277d878788beba668b83c9c67093",
+          "job_id": "20261127-015849-98747-pixel-twin-shadow-soft-7ef93858881e",
+          "exit_code": 0,
+          "host": "amax",
+          "backend": "vulkan",
+          "gpu": 1,
+          "gpu_uuid": "GPU-33941e64-0e3e-4c36-15c1-c9c4b2b87463",
+          "pixel_twin_assets_absent": true,
+          "output": "lanes/shadow-soft/submit-results/006-07z3ui0d/base",
+          "record": {
+            "path": "lanes/shadow-soft/submit-results/006-07z3ui0d/base/.lpc/lpc-run.json",
+            "sha256": "61baad7af9109e3fc583daba72b73603a9eefe49e5c75718045dc6fa3ce814a1"
+          },
+          "log": {
+            "path": "lanes/shadow-soft/submit-results/006-07z3ui0d/base.log",
+            "sha256": "c929a8de62ff3c51e5ca87db2bf596ad718ef8d66244d45a6fcfc6afa3560258"
+          },
+          "pack_free": true
+        },
+        {
+          "stage": "candidate",
+          "commit": "3c67357884ab73dae73c09b95a27401fc9c5b5d2",
+          "job_id": "20261127-020251-55705-pixel-twin-shadow-soft-7ef93858881e",
+          "exit_code": 0,
+          "host": "amax",
+          "backend": "vulkan",
+          "gpu": 1,
+          "gpu_uuid": "GPU-33941e64-0e3e-4c36-15c1-c9c4b2b87463",
+          "pixel_twin_assets_absent": true,
+          "output": "lanes/shadow-soft/submit-results/006-07z3ui0d/candidate",
+          "record": {
+            "path": "lanes/shadow-soft/submit-results/006-07z3ui0d/candidate/.lpc/lpc-run.json",
+            "sha256": "fc7b35ea732d79ea210a9a7e37391129b26162e215abb2ccadbe41a632967410"
+          },
+          "log": {
+            "path": "lanes/shadow-soft/submit-results/006-07z3ui0d/candidate.log",
+            "sha256": "1bc92d327c9300f8a7e97b3df466f61ab8aa6812fcfd59da209d423c8eaa2dca"
+          },
+          "pack_free": true
+        }
+      ]
+    }
+  },
+  "review_images": {
+    "mountain-far.jpg": {
+      "size": [
+        1748,
+        593
+      ],
+      "sha256": "16289d6bdba3ba3f75c1bd13817b631fcee9593239bb7bdb03e61d3301643caf"
+    },
+    "pillar-contact-hardening.jpg": {
+      "size": [
+        1748,
+        1113
+      ],
+      "sha256": "361545f873ba157ff51675e82ac862e340f81cf2eb6f81caefa4d98f9ea52c70"
+    },
+    "pillar-overview.jpg": {
+      "size": [
+        1748,
+        1113
+      ],
+      "sha256": "305670381e948d283ca29101bc250e671adaf79977d075789e0a62e7d62fd967"
+    },
+    "pillar-tip.jpg": {
+      "size": [
+        1748,
+        593
+      ],
+      "sha256": "5c721e5b5ce7dc6716a6c51cfc479df3aa75e244be2f5d93dddcfdc8b4891676"
+    },
+    "pixel-006-1.jpg": {
+      "size": [
+        1320,
+        1113
+      ],
+      "sha256": "bf6996adcc28a56aea5cf73aa076229ef53a289590eecc53a6cbbf3652493d11"
+    },
+    "pixel-006-2.jpg": {
+      "size": [
+        1320,
+        1113
+      ],
+      "sha256": "f47cae9b128fcc30a4c4436a5c684e0bc9fb4390f3f8c2d9c447aed5ef276f38"
+    }
+  },
+  "test_results": {
+    "soft_shadows": {
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0
+    },
+    "soft_shadows_gpu": {
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0
+    }
+  },
+  "pixel_results": {
+    "006": {
+      "summary": {
+        "host": "amax",
+        "backend": "vulkan",
+        "base_commit": "835994c40f6e277d878788beba668b83c9c67093",
+        "commit": "3c67357884ab73dae73c09b95a27401fc9c5b5d2",
+        "cameras": {
+          "castle_road": {
+            "size": [
+              640,
+              480
+            ],
+            "changed_pixels": 0,
+            "max_abs": 0,
+            "mean_abs": 0.0
+          },
+          "dragon_orbit": {
+            "size": [
+              640,
+              480
+            ],
+            "changed_pixels": 0,
+            "max_abs": 0,
+            "mean_abs": 0.0
+          },
+          "dragon_chase": {
+            "size": [
+              640,
+              480
+            ],
+            "changed_pixels": 0,
+            "max_abs": 0,
+            "mean_abs": 0.0
+          },
+          "road_lookup": {
+            "size": [
+              640,
+              480
+            ],
+            "changed_pixels": 0,
+            "max_abs": 0,
+            "mean_abs": 0.0
+          }
+        },
+        "gpu": 1,
+        "gpu_uuid": "GPU-33941e64-0e3e-4c36-15c1-c9c4b2b87463",
+        "encoding": "decoded PNG"
+      },
+      "path": "lanes/shadow-soft/submit-results/006-07z3ui0d/pixel-diff.json",
+      "sha256": "b8b7502208223451655acc3bd491d3968f19495926756f257c062e1606af51f4",
+      "raw_pngs": [
+        {
+          "path": "lanes/shadow-soft/submit-results/006-07z3ui0d/base/castle_road.png",
+          "sha256": "89898a25a7690628f9b493f19a383c38e62cb3a64f745872457a718e24ed2f37"
+        },
+        {
+          "path": "lanes/shadow-soft/submit-results/006-07z3ui0d/base/dragon_orbit.png",
+          "sha256": "cd3b0b30ca973b0ed08ae43bb37c4d7a6028271e4b8ff3eb4af94f2872ce063e"
+        },
+        {
+          "path": "lanes/shadow-soft/submit-results/006-07z3ui0d/base/dragon_chase.png",
+          "sha256": "cd3b0b30ca973b0ed08ae43bb37c4d7a6028271e4b8ff3eb4af94f2872ce063e"
+        },
+        {
+          "path": "lanes/shadow-soft/submit-results/006-07z3ui0d/base/road_lookup.png",
+          "sha256": "1e45fa835568491261d7ddb12dec2f292191e11564047b019c6e22dde7d59f4c"
+        },
+        {
+          "path": "lanes/shadow-soft/submit-results/006-07z3ui0d/candidate/castle_road.png",
+          "sha256": "566f8332065be1e24abfacac0c1a3b801f55a448175532432fa5ab8caf79fbb8"
+        },
+        {
+          "path": "lanes/shadow-soft/submit-results/006-07z3ui0d/candidate/dragon_orbit.png",
+          "sha256": "fc84c8bc26e905573e8f9c4e1883ea4a2246afe3e8a09174ae7375eb363fecbf"
+        },
+        {
+          "path": "lanes/shadow-soft/submit-results/006-07z3ui0d/candidate/dragon_chase.png",
+          "sha256": "fc84c8bc26e905573e8f9c4e1883ea4a2246afe3e8a09174ae7375eb363fecbf"
+        },
+        {
+          "path": "lanes/shadow-soft/submit-results/006-07z3ui0d/candidate/road_lookup.png",
+          "sha256": "0cef66d81613846cab417535bf31aa653a72fd22afa1dfda759fc75989962057"
+        }
+      ]
+    }
+  },
+  "probe_metrics": {
+    "adapter": "NVIDIA GeForce RTX 3090",
+    "backend": "Vulkan",
+    "frame_timing": {
+      "metric": "GPU timestamp span from first profiled pass to last (p50 ms/frame)",
+      "sample_frames": 60,
+      "warmup_frames": 24
+    },
+    "mountain_frame_ms": {
+      "legacy_pcf_ms": 1.851,
+      "no_shadows_ms": 0.603,
+      "pcss_plus_far_delta_ms": -0.902,
+      "pcss_plus_far_ms": 0.95
+    },
+    "pillar_frame_ms": {
+      "legacy_pcf_ms": 0.709,
+      "legacy_shadow_marginal_ms": 0.095,
+      "no_shadows_ms": 0.613,
+      "pcss_053_ms": 0.744,
+      "pcss_shadow_marginal_ms": 0.131
+    },
+    "pillar_penumbra_px_10_to_90": {
+      "legacy_mid_px": 1.36,
+      "legacy_root_px": 1.5,
+      "legacy_tip_px": 0.98,
+      "pcss_053_mid_px": 1.89,
+      "pcss_053_root_px": 1.36,
+      "pcss_053_tip_px": 2.81
+    },
+    "size": [
+      854,
+      480
+    ]
+  },
+  "raw_probe_artifacts": [
+    {
+      "path": "lanes/shadow-soft/submit-results/004-amdx5mkm/example/metrics.json",
+      "sha256": "872b85eed95be2fbb72fb132cf8bf2a7b4f078223b384d597bac1894982176b2"
+    },
+    {
+      "path": "lanes/shadow-soft/submit-results/004-amdx5mkm/example/mountain_legacy_480p.jpg",
+      "sha256": "ed8d38e7ffcd950232efbc7784ed22f327fc85f49aec9c1ce18661c7431a7b02"
+    },
+    {
+      "path": "lanes/shadow-soft/submit-results/004-amdx5mkm/example/mountain_soft_far_480p.jpg",
+      "sha256": "de6c0cccdcfdcf26fe5b624ccfb1f5c61fecc1f35e557c7319c6312fd949a049"
+    },
+    {
+      "path": "lanes/shadow-soft/submit-results/004-amdx5mkm/example/pillar_legacy_480p.jpg",
+      "sha256": "1e3a717e49ff2bbe7d3585fd6fac4a116479a77eb0508408469de09ce686260a"
+    },
+    {
+      "path": "lanes/shadow-soft/submit-results/004-amdx5mkm/example/pillar_pcss_053_480p.jpg",
+      "sha256": "d5fd5c11bcd6978b689d1cc1e3a9ee354acbf61fe8ee012c6672996dab7d16ed"
+    },
+    {
+      "path": "lanes/shadow-soft/submit-results/004-amdx5mkm/example/pillar_pcss_150_480p.jpg",
+      "sha256": "dd5e71e66aa469a16caece20ae00846317d170a999acf38111cea83e7ea070f2"
+    },
+    {
+      "path": "lanes/shadow-soft/submit-results/004-amdx5mkm/example/pillar_root_pcss_480p.jpg",
+      "sha256": "abc244372371125cebceaf14ec27773f5e92787b5c367d3676e666dd0eac7f3c"
+    },
+    {
+      "path": "lanes/shadow-soft/submit-results/004-amdx5mkm/example/pillar_tip_legacy_480p.jpg",
+      "sha256": "9bec84e26b02fae37aa86c49252eaae5263b3a43a9dfd90f43e29f88ed2bc949"
+    },
+    {
+      "path": "lanes/shadow-soft/submit-results/004-amdx5mkm/example/pillar_tip_pcss_480p.jpg",
+      "sha256": "2cee2fdfcf4451469893e44179ec6380d8ffba624b4a1bd0cd228d8c8135fb84"
+    },
+    {
+      "path": "lanes/shadow-soft/submit-results/004-amdx5mkm/example/pillar_topdown_legacy_480p.jpg",
+      "sha256": "d48c80d19c99693a6a84b32abb75c010e973c50f4bff03f579ae3685870068a2"
+    },
+    {
+      "path": "lanes/shadow-soft/submit-results/004-amdx5mkm/example/pillar_topdown_pcss_053_480p.jpg",
+      "sha256": "4ef68e8eba32e66d152c9814a50189f0eae79405199c818f430ebb05fb4bf4cc"
+    }
+  ]
+}

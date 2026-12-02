@@ -1,0 +1,221 @@
+{
+  "schema": "agf-c1-pixel-change-list/0.1",
+  "base_commit": "25e5087ac56f9ff81b98ac4d4abaa2443aabae74",
+  "merge_base_commit": "4f71c728d8e9f3d8ae35c61efce08e45d0bf2687",
+  "candidate_commit": "835994c40f6e277d878788beba668b83c9c67093",
+  "host": "leehowpc (Windows 11, native)",
+  "backend": "dx12 (native Windows, agf-render default)",
+  "asset_set": "pack-free (reduced asset set, matching baseline)",
+  "jobs": {
+    "base_25e5087a": {
+      "job_id": "20261126-175107-20398-pixel-twin-arch-m3t-merge-e14e141dbd0f",
+      "exit": 0
+    },
+    "candidate_835994c4_primary": {
+      "job_id": "20261126-140520-60066-integ-c1-pix",
+      "exit": 0
+    },
+    "candidate_835994c4_verify": {
+      "job_id": "20261126-153130-42253-integ-c1-pix0-cd4e27",
+      "exit": 0
+    },
+    "bisect_step1_4f71c728": {
+      "job_id": "20261126-175044-18057-integ-c1-bisect-6b439c",
+      "exit": 0
+    },
+    "bisect_step2_f4c185da_raw": {
+      "job_id": "20261126-180457-9623-integ-c1-bisect-6b439c",
+      "exit": 101
+    },
+    "bisect_step2b_engine_only": {
+      "job_id": "20261126-181710-42541-integ-c1-bisect-6b439c",
+      "exit": 0
+    },
+    "bisect_step3_data_65fee3b4": {
+      "job_id": "20261126-184556-66420-integ-c1-bisect-6b439c",
+      "exit": 0
+    },
+    "bisect_step4_light_approach": {
+      "job_id": "20261126-185449-66919-integ-c1-bisect-6b439c",
+      "exit": 0
+    }
+  },
+  "cameras": {
+    "castle-dragon/castle_road": {
+      "total_pixels": 921600,
+      "changed_pixels": 916795,
+      "changed_pct": 99.4786,
+      "max_abs": 197,
+      "mean_abs": 41.3815,
+      "before_rgb_sha256": "2d393f830d8d51f55ddb4cbcd23c593722bd1cc2ce9a4925e70fc48c403ebdb9",
+      "after_rgb_sha256": "b1a667bf3a2b2988815beda17f35511a0c7ad8edaa782ada91fa1cf709263191",
+      "sheet": "diff-castle-dragon-castle_road.jpg",
+      "attributed_commits": [
+        "78b36884+b6686165 (light_rig.approach)",
+        "3ae70e8f+8ae8b699 (season=summer, scatter)",
+        "b6bf2e43..94e74dff+8ae8b699 (castle replan, cliff_dressing.slope, palisade, families)",
+        "6a30986f+eeede035 (road_ribbon, props footprint_ground)"
+      ],
+      "bisect_breakdown": {
+        "vs_4f71c728_changed_px": 916795,
+        "engine_only_6a30986f_eeede035_changed_px": 2015,
+        "light_approach_78b36884_changed_px": 775600,
+        "season_castle_data_remaining_changed_px": 758583
+      }
+    },
+    "castle-dragon/dragon_orbit": {
+      "total_pixels": 921600,
+      "changed_pixels": 881309,
+      "changed_pct": 95.6281,
+      "max_abs": 196,
+      "mean_abs": 34.71528,
+      "before_rgb_sha256": "1959c99391a623f82f860305752c64031e836cd3f63866d3d06654352b1b147f",
+      "after_rgb_sha256": "c8235ffef500d1f634d78dfdb991935c0648f886556ed8cbed1c63dd39d2c20b",
+      "sheet": "diff-castle-dragon-dragon_orbit.jpg",
+      "attributed_commits": [
+        "78b36884+b6686165 (light_rig.approach)",
+        "3ae70e8f+8ae8b699 (season=summer, scatter)",
+        "b6bf2e43..94e74dff+8ae8b699 (castle replan, cliff_dressing.slope, far-castle)",
+        "6a30986f+eeede035 (road_ribbon, whole_model, props)"
+      ],
+      "bisect_breakdown": {
+        "vs_4f71c728_changed_px": 881309,
+        "engine_only_6a30986f_eeede035_changed_px": 2530,
+        "light_approach_78b36884_changed_px": 588475,
+        "season_castle_data_remaining_changed_px": 809577
+      }
+    },
+    "castle-dragon/dragon_chase": {
+      "total_pixels": 921600,
+      "changed_pixels": 878410,
+      "changed_pct": 95.3136,
+      "max_abs": 238,
+      "mean_abs": 28.87759,
+      "before_rgb_sha256": "d6cca7ac65b460f8ac1980b8533ee0e5a6c4ba14babaee254ec3cd8502e8278e",
+      "after_rgb_sha256": "6f5332b5c8b1687cffde66dcf31f2935cbc6ca377c3d827cf046b6045e939093",
+      "sheet": "diff-castle-dragon-dragon_chase.jpg",
+      "attributed_commits": [
+        "78b36884+b6686165 (light_rig.approach)",
+        "3ae70e8f+8ae8b699 (season=summer, scatter)",
+        "b6bf2e43..94e74dff+8ae8b699 (castle replan)",
+        "6a30986f+eeede035 (road_ribbon winding/metallic, windmills, props)"
+      ],
+      "bisect_breakdown": {
+        "vs_4f71c728_changed_px": 878410,
+        "engine_only_6a30986f_eeede035_changed_px": 13906,
+        "light_approach_78b36884_changed_px": 452525,
+        "season_castle_data_remaining_changed_px": 810630
+      }
+    },
+    "castle-dragon/road_lookup": {
+      "total_pixels": 921600,
+      "changed_pixels": 908772,
+      "changed_pct": 98.6081,
+      "max_abs": 197,
+      "mean_abs": 37.34865,
+      "before_rgb_sha256": "65c82ab78d2b7a367d141d872f1dfe866f5e79dec6d2229623468cf4e9f2a673",
+      "after_rgb_sha256": "9b25429e85d274885c367877571ccea541bd2ae5dce662cf353a173c519df3d8",
+      "sheet": "diff-castle-dragon-road_lookup.jpg",
+      "attributed_commits": [
+        "78b36884+b6686165 (light_rig.approach)",
+        "3ae70e8f+8ae8b699 (season=summer, scatter)",
+        "b6bf2e43..94e74dff+8ae8b699 (castle replan, cliff_dressing.slope, keep-rooks)",
+        "6a30986f+eeede035 (road_ribbon, props)"
+      ],
+      "bisect_breakdown": {
+        "vs_4f71c728_changed_px": 908772,
+        "engine_only_6a30986f_eeede035_changed_px": 1616,
+        "light_approach_78b36884_changed_px": 783875,
+        "season_castle_data_remaining_changed_px": 675165
+      }
+    },
+    "rivervale/concept_castle": {
+      "total_pixels": 921600,
+      "changed_pixels": 840287,
+      "changed_pct": 91.177,
+      "max_abs": 183,
+      "mean_abs": 10.41713,
+      "before_rgb_sha256": "73951e87340431727bf432df806ded299a440ed8b54b74bff933a400789dd896",
+      "after_rgb_sha256": "9313bfdb4650bf77688f6509a97f358e5c97dfc3b4f63a68fd2bc5f99952c500",
+      "sheet": "diff-rivervale-concept_castle.jpg",
+      "attributed_commits": [
+        "78b36884+b6686165 (light_rig.approach)",
+        "3ae70e8f+8ae8b699+90ce218e (season=summer, corridor, clearings)",
+        "b6bf2e43..94e74dff+b6686165 (castle replan, cliff_dressing.slope, windmill, rooks)",
+        "6a30986f+eeede035 (whole_model, windmills, road_ribbon, props)"
+      ],
+      "bisect_breakdown": {
+        "vs_4f71c728_changed_px": 840287,
+        "engine_only_6a30986f_eeede035_changed_px": 2452,
+        "light_approach_78b36884_changed_px": 709033,
+        "season_castle_data_remaining_changed_px": 296535
+      }
+    },
+    "rivervale/road_approach": {
+      "total_pixels": 921600,
+      "changed_pixels": 740151,
+      "changed_pct": 80.3115,
+      "max_abs": 201,
+      "mean_abs": 14.67693,
+      "before_rgb_sha256": "256f2227260a1a6bdeeb2355ecb4512af5f6d7ef16c3315b2360437b66026083",
+      "after_rgb_sha256": "bc337806e62f075511fd460461ca5050c732c60bf44c3f91c4ae55a18b34a049",
+      "sheet": "diff-rivervale-road_approach.jpg",
+      "attributed_commits": [
+        "78b36884+b6686165 (light_rig.approach)",
+        "3ae70e8f+8ae8b699 (season=summer, scatter)",
+        "b6bf2e43..94e74dff+8ae8b699 (castle replan, cliff_dressing.slope)",
+        "6a30986f (whole_model footprint_ground sinks far-castle)"
+      ],
+      "bisect_breakdown": {
+        "vs_4f71c728_changed_px": 740151,
+        "engine_only_6a30986f_eeede035_changed_px": 7211,
+        "light_approach_78b36884_changed_px": 662746,
+        "season_castle_data_remaining_changed_px": 252427
+      }
+    },
+    "rivervale/aerial_three_quarter": {
+      "total_pixels": 921600,
+      "changed_pixels": 737875,
+      "changed_pct": 80.0646,
+      "max_abs": 140,
+      "mean_abs": 8.81279,
+      "before_rgb_sha256": "5e0b44984694a48ec40291da512b410d9edc34e385e1ea68f0c953e924d16b53",
+      "after_rgb_sha256": "c8cee0c0f085945402df3685903f5676773ea6375a459f004129b7c4da0e08c6",
+      "sheet": "diff-rivervale-aerial_three_quarter.jpg",
+      "attributed_commits": [
+        "78b36884+b6686165 (light_rig.approach)",
+        "3ae70e8f+8ae8b699 (season=summer, scatter)",
+        "b6bf2e43..94e74dff+b6686165 (castle+far-castle replan, windmill)",
+        "6a30986f (whole_model footprint_ground sinks far-castle, windmills)"
+      ],
+      "bisect_breakdown": {
+        "vs_4f71c728_changed_px": 737875,
+        "engine_only_6a30986f_eeede035_changed_px": 8248,
+        "light_approach_78b36884_changed_px": 579260,
+        "season_castle_data_remaining_changed_px": 494139
+      }
+    },
+    "rivervale/dragon_orbit": {
+      "total_pixels": 921600,
+      "changed_pixels": 744641,
+      "changed_pct": 80.7987,
+      "max_abs": 182,
+      "mean_abs": 10.79651,
+      "before_rgb_sha256": "7a7654a3b5cce32e5070bcf4b77947f2a67902593e3dc6be8a38d0fa5d86d26e",
+      "after_rgb_sha256": "71155fd7911ac5b85102ce0c93fb25b3e6ae048925e768e93dff59ece8b6cf77",
+      "sheet": "diff-rivervale-dragon_orbit.jpg",
+      "attributed_commits": [
+        "78b36884+b6686165 (light_rig.approach)",
+        "3ae70e8f+8ae8b699 (season=summer, scatter)",
+        "b6bf2e43..94e74dff+b6686165 (castle replan, windmill)",
+        "6a30986f+eeede035 (windmills, road_ribbon, props)"
+      ],
+      "bisect_breakdown": {
+        "vs_4f71c728_changed_px": 744641,
+        "engine_only_6a30986f_eeede035_changed_px": 8120,
+        "light_approach_78b36884_changed_px": 463401,
+        "season_castle_data_remaining_changed_px": 576158
+      }
+    }
+  }
+}

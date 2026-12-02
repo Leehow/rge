@@ -1,0 +1,22 @@
+{
+ "image": "after/hero_castle.jpg",
+ "size": [
+  2560,
+  1440
+ ],
+ "frame_median": 0.10306364769707897,
+ "frame_mean": 0.13617706586635261,
+ "frame_p5": 0.0019533782553268985,
+ "black_share": 0.009808485243055555,
+ "below_0p003_share": 0.08630669487847223,
+ "castle_median": 0.15069435331334513,
+ "castle_p95": 0.37142748295042943,
+ "castle_p25": 0.052229372656009194,
+ "castle_spread": 7.111467438001005,
+ "sky_p99": 0.4554387522219375,
+ "sky_median": 0.2383117509197452,
+ "sky_saturation": 0.1,
+ "ground_median": 0.1233393538497081,
+ "ground_saturation": 0.625,
+ "foliage_median": 0.017451810498486105
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": "rge-ui/0.2",
+  "title": "对话",
+  "theme": "kit:parchment",
+  "root": {
+    "use": "Dialogue",
+    "speaker": "老税吏",
+    "text": "大人，今年的麦收比去年少了三成。若照旧征收，东北原的佃户怕是熬不过冬天。",
+    "choices": [ "照旧征收，规矩不能破。", "减免三成，开仓借粮。", "先派人去核实账目。" ]
+  }
+}

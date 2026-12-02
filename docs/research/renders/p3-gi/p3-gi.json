@@ -1,0 +1,169 @@
+{
+ "tool": "agf scene-gate --world examples/worlds/rivervale.world.json --temporal wgsl --warmup 16 (release, 2560x1440, 4x MSAA)",
+ "contention_note": "GPU shared with 2-3 other agf scene-gate processes from other worktrees (not stopped) and system load average ~175-217; ioreg Device Utilization sampled every 10 s during the profiling run: min 0, median 100, max 100 (n=82). All frame times are upper bounds; ablation marginals carry several ms of noise.",
+ "gi": {
+  "bounces": 3,
+  "diagnostics": [
+   "gi: 18496 probes requested; spacing raised by x1.102 to 14884 (cap 16384)"
+  ],
+  "gpu_mib": 102.7,
+  "grids": [
+   {
+    "box_max": [
+     84.0,
+     0.0,
+     84.0
+    ],
+    "box_min": [
+     -84.0,
+     0.0,
+     -84.0
+    ],
+    "dims": [
+     61,
+     4,
+     61
+    ],
+    "ground_offset_m": 0.6000000238418579,
+    "origin": [
+     -82.68749237060547,
+     0.0,
+     -82.68749237060547
+    ],
+    "spacing": [
+     2.7562496662139893,
+     2.0,
+     2.7562496662139893
+    ]
+   }
+  ],
+  "probes": 14884,
+  "probes_per_frame": 64,
+  "rays_per_probe": 256,
+  "voxel_box": {
+   "dims": [
+    261,
+    60,
+    261
+   ],
+   "min": [
+    -90.68749237060547,
+    -1.9999998807907104,
+    -90.68749237060547
+   ],
+   "size": [
+    181.7838897705078,
+    41.789398193359375,
+    181.7838897705078
+   ],
+   "voxel_m": 0.6964899897575378
+  },
+  "voxel_shapes": 4926
+ },
+ "bake_per_shot_profiling_run": {
+  "hero_alley": {
+   "bake_ms_estimate": 15190.0,
+   "frame_ms_after": 96.78,
+   "frames": 24,
+   "probes_traced": 44652,
+   "voxelizations": 1,
+   "wall_ms": 17512.8
+  },
+  "hero_castle": {
+   "bake_ms_estimate": 1559.1,
+   "frame_ms_after": 71.13,
+   "frames": 24,
+   "probes_traced": 18446744073709507456,
+   "voxelizations": 0,
+   "wall_ms": 3266.2
+  },
+  "hero_lakeside": {
+   "bake_ms_estimate": 1204.7,
+   "frame_ms_after": 58.5,
+   "frames": 24,
+   "probes_traced": 44652,
+   "voxelizations": 1,
+   "wall_ms": 2608.7
+  }
+ },
+ "bake_per_shot_recheck_run": {
+  "hero_alley": {
+   "bake_ms_estimate": 10842.7,
+   "frame_ms_after": 45.97,
+   "frames": 24,
+   "probes_traced": 44652,
+   "voxelizations": 1,
+   "wall_ms": 11946.1
+  },
+  "hero_castle": {
+   "bake_ms_estimate": 501.9,
+   "frame_ms_after": 87.11,
+   "frames": 24,
+   "probes_traced": 44652,
+   "voxelizations": 1,
+   "wall_ms": 2592.5
+  },
+  "hero_lakeside": {
+   "bake_ms_estimate": 276.1,
+   "frame_ms_after": 83.45,
+   "frames": 24,
+   "probes_traced": 44652,
+   "voxelizations": 1,
+   "wall_ms": 2279.0
+  }
+ },
+ "bake_note": "bake_ms_estimate = wall time of the converging frames (each waited for) minus the same number of plain frames. The first shot of a process includes one-time trace/voxel pipeline warm-up and allocation (~10-15 s); later shots (time-of-day change = re-trace, LOD change = re-voxelise) are 0.3-1.6 s for 3 sweeps of 14884 probes = 44652 probe traces.",
+ "timings": {
+  "hero_alley": {
+   "frame_ms_best": 43.249,
+   "frame_ms_median": 60.588,
+   "gi_probes_marginal_ms_best": 6.998,
+   "gi_probes_marginal_ms_median": 10.599,
+   "gi_bake_amortized_ms_64_probes_per_frame": {
+    "best": 1.396,
+    "median": -4.668
+   },
+   "full_frame_samples_ms": [
+    43.249,
+    44.357,
+    60.588,
+    70.211,
+    90.937
+   ]
+  },
+  "hero_castle": {
+   "frame_ms_best": 51.267,
+   "frame_ms_median": 53.669,
+   "gi_probes_marginal_ms_best": 8.859,
+   "gi_probes_marginal_ms_median": 6.895,
+   "gi_bake_amortized_ms_64_probes_per_frame": {
+    "best": -0.027,
+    "median": 2.752
+   },
+   "full_frame_samples_ms": [
+    51.267,
+    52.367,
+    53.669,
+    57.776,
+    68.104
+   ]
+  },
+  "hero_lakeside": {
+   "frame_ms_best": 40.676,
+   "frame_ms_median": 62.76,
+   "gi_probes_marginal_ms_best": 5.414,
+   "gi_probes_marginal_ms_median": 13.58,
+   "gi_bake_amortized_ms_64_probes_per_frame": {
+    "best": -3.503,
+    "median": 1.351
+   },
+   "full_frame_samples_ms": [
+    40.676,
+    56.933,
+    62.76,
+    65.466,
+    68.957
+   ]
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "note": "hero_lakeside 2560x1440 4xMSAA release M1 Max; GPU at 100% utilization from an unrelated agf-client process during all runs; off = presets with ssr/refraction false, on = this commit; interleaved",
+ "runs": {
+  "prof_off1": {
+   "fps_median": 48.0,
+   "frame_ms_best": 13.641,
+   "frame_ms_median": 20.861,
+   "full_frame_samples_ms": [
+    13.641,
+    14.644,
+    20.861,
+    23.123,
+    23.17
+   ],
+   "marginal_ms_by_ablation": {
+    "grass": -0.438,
+    "models": -1.86,
+    "post": -0.219,
+    "prepass+gtao+contact": 1.717,
+    "shadow": 1.019,
+    "sky+terrain": 4.808,
+    "sky_ibl": -3.294,
+    "water+vfx": 0.045
+   }
+  },
+  "prof_on1": {
+   "fps_median": 47.0,
+   "frame_ms_best": 17.738,
+   "frame_ms_median": 21.208,
+   "full_frame_samples_ms": [
+    17.738,
+    19.489,
+    21.208,
+    22.177,
+    29.298
+   ],
+   "marginal_ms_by_ablation": {
+    "grass": 2.645,
+    "models": 5.632,
+    "post": 2.342,
+    "prepass+gtao+contact": 5.954,
+    "shadow": 1.056,
+    "sky+terrain": 5.304,
+    "sky_ibl": -1.901,
+    "water+vfx": 5.165
+   }
+  },
+  "prof_off2": {
+   "fps_median": 58.0,
+   "frame_ms_best": 14.281,
+   "frame_ms_median": 17.347,
+   "full_frame_samples_ms": [
+    14.281,
+    17.084,
+    17.347,
+    17.622,
+    19.166
+   ],
+   "marginal_ms_by_ablation": {
+    "grass": 0.5,
+    "models": 1.151,
+    "post": 0.214,
+    "prepass+gtao+contact": 2.318,
+    "shadow": 0.646,
+    "sky+terrain": 5.28,
+    "sky_ibl": -2.921,
+    "water+vfx": 1.573
+   }
+  },
+  "prof_on2": {
+   "fps_median": 47.0,
+   "frame_ms_best": 21.127,
+   "frame_ms_median": 21.389,
+   "full_frame_samples_ms": [
+    21.127,
+    21.283,
+    21.389,
+    21.452,
+    27.237
+   ],
+   "marginal_ms_by_ablation": {
+    "grass": 0.554,
+    "models": 5.248,
+    "post": 0.352,
+    "prepass+gtao+contact": 5.085,
+    "shadow": 9.703,
+    "sky+terrain": 10.689,
+    "sky_ibl": -3.367,
+    "water+vfx": 4.369
+   }
+  }
+ }
+}

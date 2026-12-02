@@ -1,0 +1,478 @@
+{
+  "columns": [
+    "LOD0 yaw 0",
+    "LOD0 yaw 90",
+    "LOD0 yaw 180",
+    "LOD0 yaw 270",
+    "LOD0 yaw 45 (raised)",
+    "LOD1 yaw 45",
+    "LOD2 crown proxy yaw 45",
+    "impostor yaw 45"
+  ],
+  "image": "docs/research/asset-library/species-sheet.jpg",
+  "lod": {
+    "cull_m": 1500.0,
+    "distances_m": [
+      20.0,
+      45.0,
+      70.0
+    ],
+    "fade_m": 8.0,
+    "impostor_frame_px": 160,
+    "impostor_frames": 8
+  },
+  "neutral_ground": true,
+  "note": "Bare outdoor world (generated terrain, day sky, sun), 4x MSAA, no temporal AA, 1 variant per species. Columns 5-8 share one camera so LOD silhouettes compare directly; the impostor column is magnified far beyond its working distance.",
+  "rows": [
+    {
+      "crown_width_m": 10.088167190551758,
+      "height_m": 9.664161682128906,
+      "row": 0,
+      "source": "procedural",
+      "species": {
+        "build_ms": 357.3,
+        "id": "oak",
+        "impostor_bake_ms": 63.0,
+        "variants": [
+          {
+            "cards_per_lod": [
+              5438,
+              917,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 4252,
+            "seed": 1890271702323402674,
+            "tips": 1450,
+            "triangles_per_lod": [
+              44218,
+              6584,
+              1652,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "crown_width_m": 7.044958114624023,
+      "height_m": 11.527639389038086,
+      "row": 1,
+      "source": "procedural",
+      "species": {
+        "build_ms": 209.6,
+        "id": "birch",
+        "impostor_bake_ms": 63.5,
+        "variants": [
+          {
+            "cards_per_lod": [
+              3244,
+              539,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 2609,
+            "seed": 11865217844726754913,
+            "tips": 809,
+            "triangles_per_lod": [
+              25450,
+              3332,
+              1252,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "crown_width_m": 5.816925048828125,
+      "height_m": 14.298761367797852,
+      "row": 2,
+      "source": "procedural",
+      "species": {
+        "build_ms": 174.6,
+        "id": "pine",
+        "impostor_bake_ms": 76.7,
+        "variants": [
+          {
+            "cards_per_lod": [
+              1774,
+              294,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 1306,
+            "seed": 13776755410850743363,
+            "tips": 510,
+            "triangles_per_lod": [
+              15886,
+              1740,
+              1172,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "crown_width_m": 7.682645797729492,
+      "height_m": 9.180792808532715,
+      "row": 3,
+      "source": "procedural",
+      "species": {
+        "build_ms": 346.0,
+        "id": "autumn_broadleaf",
+        "impostor_bake_ms": 125.4,
+        "variants": [
+          {
+            "cards_per_lod": [
+              4145,
+              679,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 3188,
+            "seed": 10685016786543857536,
+            "tips": 1123,
+            "triangles_per_lod": [
+              33132,
+              4722,
+              1552,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "crown_width_m": 4.320896148681641,
+      "height_m": 4.590396404266357,
+      "row": 4,
+      "source": "imported",
+      "species": {
+        "build_ms": 791.2,
+        "id": "tree_small_02 <- imported tree_small_02",
+        "impostor_bake_ms": 94.7,
+        "variants": [
+          {
+            "cards_per_lod": [
+              17330,
+              3606,
+              1010
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 0,
+            "tips": 0,
+            "triangles_per_lod": [
+              48244,
+              10839,
+              3053,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "crown_width_m": 4.8977742195129395,
+      "height_m": 5.064428806304932,
+      "row": 5,
+      "source": "imported",
+      "species": {
+        "build_ms": 342.5,
+        "id": "island_tree_01 <- imported island_tree_01",
+        "impostor_bake_ms": 39.3,
+        "variants": [
+          {
+            "cards_per_lod": [
+              13742,
+              3672,
+              946
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 0,
+            "tips": 0,
+            "triangles_per_lod": [
+              41079,
+              10878,
+              2830,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "crown_width_m": 4.207745552062988,
+      "height_m": 3.457979679107666,
+      "row": 6,
+      "source": "imported",
+      "species": {
+        "build_ms": 378.3,
+        "id": "island_tree_02 <- imported island_tree_02",
+        "impostor_bake_ms": 35.7,
+        "variants": [
+          {
+            "cards_per_lod": [
+              15472,
+              4236,
+              1120
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 0,
+            "tips": 0,
+            "triangles_per_lod": [
+              43362,
+              11868,
+              3124,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "crown_width_m": 8.543437957763672,
+      "height_m": 20.486133575439453,
+      "row": 7,
+      "source": "imported",
+      "species": {
+        "build_ms": 1397.2,
+        "id": "pine_tree_01 <- imported pine_tree_01",
+        "impostor_bake_ms": 145.8,
+        "variants": [
+          {
+            "cards_per_lod": [
+              10694,
+              2356,
+              658
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 0,
+            "tips": 0,
+            "triangles_per_lod": [
+              31234,
+              7136,
+              1924,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              9462,
+              2780,
+              812
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 1,
+            "tips": 0,
+            "triangles_per_lod": [
+              29044,
+              8024,
+              2266,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "crown_width_m": 6.923857688903809,
+      "height_m": 19.111303329467773,
+      "row": 8,
+      "source": "imported",
+      "species": {
+        "build_ms": 1599.4,
+        "id": "fir_tree_01 <- imported fir_tree_01",
+        "impostor_bake_ms": 208.3,
+        "variants": [
+          {
+            "cards_per_lod": [
+              11906,
+              3036,
+              776
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 0,
+            "tips": 0,
+            "triangles_per_lod": [
+              34538,
+              8713,
+              2226,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              10626,
+              3006,
+              830
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 1,
+            "tips": 0,
+            "triangles_per_lod": [
+              31922,
+              8649,
+              2362,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "crown_width_m": 5.505036354064941,
+      "height_m": 8.902374267578125,
+      "row": 9,
+      "source": "imported",
+      "species": {
+        "build_ms": 639.3,
+        "id": "fir_sapling_medium <- imported fir_sapling_medium",
+        "impostor_bake_ms": 133.3,
+        "variants": [
+          {
+            "cards_per_lod": [
+              9854,
+              2978,
+              898
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 0,
+            "tips": 0,
+            "triangles_per_lod": [
+              30008,
+              8562,
+              2347,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              12326,
+              2776,
+              820
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 1,
+            "tips": 0,
+            "triangles_per_lod": [
+              30172,
+              7378,
+              2232,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "crown_width_m": 0.7834665179252625,
+      "height_m": 1.0688717365264893,
+      "row": 10,
+      "source": "imported",
+      "species": {
+        "build_ms": 480.2,
+        "id": "pine_sapling_small <- imported pine_sapling_small",
+        "impostor_bake_ms": 85.0,
+        "variants": [
+          {
+            "cards_per_lod": [
+              1948,
+              630,
+              174
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 0,
+            "tips": 0,
+            "triangles_per_lod": [
+              4382,
+              1420,
+              392,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              2890,
+              924,
+              270
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 1,
+            "tips": 0,
+            "triangles_per_lod": [
+              6320,
+              2028,
+              585,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "crown_width_m": 0.8893565535545349,
+      "height_m": 1.3176766633987427,
+      "row": 11,
+      "source": "imported",
+      "species": {
+        "build_ms": 823.2,
+        "id": "fir_sapling <- imported fir_sapling",
+        "impostor_bake_ms": 141.7,
+        "variants": [
+          {
+            "cards_per_lod": [
+              3054,
+              992,
+              330
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 0,
+            "tips": 0,
+            "triangles_per_lod": [
+              6654,
+              2162,
+              699,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              2196,
+              702,
+              226
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 1,
+            "tips": 0,
+            "triangles_per_lod": [
+              4902,
+              1559,
+              505,
+              2
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "tile": [
+    400,
+    450
+  ],
+  "tool": "agf tree-sheet"
+}

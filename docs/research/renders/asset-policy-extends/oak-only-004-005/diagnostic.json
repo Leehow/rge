@@ -1,0 +1,739 @@
+{
+  "oak_only": true,
+  "gate_sha256": [
+    "ae827dba8b43469c1a0340223d0cf6fcc7116723e750314c05d8dc0b5768304f",
+    "18e85eed3a59e8d8cd02cc9468315934b98275522942d7604314394a0dad3544"
+  ],
+  "builds": [
+    {
+      "commit": "7cb56a55a1e618ced39691e45878e96d73232529",
+      "dirty": false,
+      "tree": "f0b8ac050506a36cbfa0c33a859fcaa868170fab"
+    },
+    {
+      "commit": "7cb56a55a1e618ced39691e45878e96d73232529",
+      "dirty": false,
+      "tree": "f0b8ac050506a36cbfa0c33a859fcaa868170fab"
+    }
+  ],
+  "adapter": {
+    "backend": "Dx12",
+    "driver": "",
+    "name": "NVIDIA GeForce RTX 5080"
+  },
+  "build_profile": "release",
+  "msaa_samples": 4,
+  "changed_choice_roles": [
+    "tree:oak"
+  ],
+  "scanned": {
+    "source": "summer-oak <- imported island_tree_01+island_tree_02+tree_small_02",
+    "impostor": {
+      "island_tree_01": {
+        "mean_linear_rgb": [
+          0.06215419992804527,
+          0.06763987988233566,
+          0.015551933087408543
+        ],
+        "luminance_linear": 0.06271287456545978,
+        "coverage_alpha_gte_128": 0.2375158667564392
+      },
+      "island_tree_02": {
+        "mean_linear_rgb": [
+          0.06637170165777206,
+          0.06957503408193588,
+          0.0182852391153574
+        ],
+        "luminance_linear": 0.06519088241197168,
+        "coverage_alpha_gte_128": 0.188720703125
+      },
+      "tree_small_02": {
+        "mean_linear_rgb": [
+          0.05174168571829796,
+          0.07644762098789215,
+          0.025527063757181168
+        ],
+        "luminance_linear": 0.06751867491751909,
+        "coverage_alpha_gte_128": 0.21234741806983948
+      }
+    },
+    "canopy_mixed_biomes": {
+      "valley-broadleaf": {
+        "mean_linear_rgb": [
+          0.09004924446344376,
+          0.11129986494779587,
+          0.026449209079146385
+        ],
+        "luminance_linear": 0.10065576567910611,
+        "coverage_alpha_gte_128": 0.8595038652420044
+      },
+      "montane-conifer": {
+        "mean_linear_rgb": [
+          0.06980938464403152,
+          0.07407437264919281,
+          0.02999204955995083
+        ],
+        "luminance_linear": 0.06998489247225224,
+        "coverage_alpha_gte_128": 0.7896389365196228
+      },
+      "riverbank": {
+        "mean_linear_rgb": [
+          0.09394152462482452,
+          0.1498086005449295,
+          0.020563965663313866
+        ],
+        "luminance_linear": 0.1285997975658625,
+        "coverage_alpha_gte_128": 0.4970228374004364
+      }
+    }
+  },
+  "procedural": {
+    "source": "summer-oak",
+    "impostor": {
+      "variant_0": {
+        "mean_linear_rgb": [
+          0.0635978952050209,
+          0.10711753368377686,
+          0.012132331728935242
+        ],
+        "luminance_linear": 0.09100732696205377,
+        "coverage_alpha_gte_128": 0.38436219096183777
+      },
+      "variant_1": {
+        "mean_linear_rgb": [
+          0.05848270654678345,
+          0.09766829758882523,
+          0.010806315578520298
+        ],
+        "luminance_linear": 0.08306600583214313,
+        "coverage_alpha_gte_128": 0.40711304545402527
+      },
+      "variant_2": {
+        "mean_linear_rgb": [
+          0.06735310703516006,
+          0.10811687260866165,
+          0.012650199234485626
+        ],
+        "luminance_linear": 0.0925578022301197,
+        "coverage_alpha_gte_128": 0.35700318217277527
+      }
+    },
+    "canopy_mixed_biomes": {
+      "valley-broadleaf": {
+        "mean_linear_rgb": [
+          0.09534682333469391,
+          0.15994857251644135,
+          0.01874461956322193
+        ],
+        "luminance_linear": 0.1360193152371794,
+        "coverage_alpha_gte_128": 0.9440714716911316
+      },
+      "montane-conifer": {
+        "mean_linear_rgb": [
+          0.06980938464403152,
+          0.07407437264919281,
+          0.02999204955995083
+        ],
+        "luminance_linear": 0.06998489247225224,
+        "coverage_alpha_gte_128": 0.7896389365196228
+      },
+      "riverbank": {
+        "mean_linear_rgb": [
+          0.0938044935464859,
+          0.15730145573616028,
+          0.019328853115439415
+        ],
+        "luminance_linear": 0.13384037966541945,
+        "coverage_alpha_gte_128": 0.5180121660232544
+      }
+    }
+  },
+  "cameras": {
+    "castle_road": {
+      "image_sha256": [
+        "b8d2bb0e9e1f2cee1678097341c7bcb7cc9a7990973f2ab2ececbc166e7c4032",
+        "38ea84ab3d6aec6aef1b58663a0f7f92b3204da3e667ca9574fc5da93103e369"
+      ],
+      "eye": [
+        4.0,
+        14.0,
+        40.0
+      ],
+      "target": [
+        33.0,
+        22.0,
+        -17.0
+      ],
+      "auto_exposure": [
+        {
+          "average_luminance": 0.29142290353775024,
+          "factor": 0.3773934245109558,
+          "key": 0.07395295798778534
+        },
+        {
+          "average_luminance": 0.2910526692867279,
+          "factor": 0.3773934245109558,
+          "key": 0.07395295798778534
+        }
+      ],
+      "light": {
+        "rig": null,
+        "sun_azimuth_deg": 145.8,
+        "sun_elevation_deg": 47.9,
+        "sun_cct_k": 5534.0
+      }
+    },
+    "dragon_chase": {
+      "image_sha256": [
+        "261f0f8a2f89c2aefbf2c8d05b697ff0393236e607dd6bf025eb080fc519c87e",
+        "76760393e58bed792bacb05604bf41616c0ed104ec528728ce81dbfdbe45387f"
+      ],
+      "eye": [
+        34.5,
+        61.49386215209961,
+        -58.5
+      ],
+      "target": [
+        34.5,
+        24.49386215209961,
+        -18.5
+      ],
+      "auto_exposure": [
+        {
+          "average_luminance": 0.06419418007135391,
+          "factor": 0.5337148904800415,
+          "key": 0.07395295798778534
+        },
+        {
+          "average_luminance": 0.0672193393111229,
+          "factor": 0.5337148904800415,
+          "key": 0.07395295798778534
+        }
+      ],
+      "light": {
+        "rig": null,
+        "sun_azimuth_deg": 145.8,
+        "sun_elevation_deg": 47.9,
+        "sun_cct_k": 5539.0
+      }
+    },
+    "dragon_orbit": {
+      "image_sha256": [
+        "326f5940674d10f121494d99b8a93f948a3a29fc2c5febea189030ee1dbfb866",
+        "af89abd900037be0295b68d35ec8a75eb537573d005b93c3ed0271c5a4f51c96"
+      ],
+      "eye": [
+        52.80315017700195,
+        32.49386215209961,
+        22.60954475402832
+      ],
+      "target": [
+        34.5,
+        24.49386215209961,
+        -18.5
+      ],
+      "auto_exposure": [
+        {
+          "average_luminance": 0.18678191304206848,
+          "factor": 0.39593207836151123,
+          "key": 0.07395295798778534
+        },
+        {
+          "average_luminance": 0.19116665422916412,
+          "factor": 0.3868507146835327,
+          "key": 0.07395295798778534
+        }
+      ],
+      "light": {
+        "rig": null,
+        "sun_azimuth_deg": 145.8,
+        "sun_elevation_deg": 47.9,
+        "sun_cct_k": 5536.0
+      }
+    },
+    "road_lookup": {
+      "image_sha256": [
+        "ce71f612171046d36659dbd1d51d58b3661dcaf98ed4d97a0b3ace14f9cf8257",
+        "a861fe69d45e86ae7e70c5634e4429df6d4977648f40ebdc40d1e89e0328dc69"
+      ],
+      "eye": [
+        4.0,
+        14.0,
+        40.0
+      ],
+      "target": [
+        34.5,
+        24.49386215209961,
+        -18.5
+      ],
+      "auto_exposure": [
+        {
+          "average_luminance": 0.33678770065307617,
+          "factor": 0.3773934245109558,
+          "key": 0.07395295798778534
+        },
+        {
+          "average_luminance": 0.3362423777580261,
+          "factor": 0.3773934245109558,
+          "key": 0.07395295798778534
+        }
+      ],
+      "light": {
+        "rig": null,
+        "sun_azimuth_deg": 145.8,
+        "sun_elevation_deg": 47.9,
+        "sun_cct_k": 5534.0
+      }
+    }
+  },
+  "scanned_pack": {
+    "pack_sha256": "006eda9120c2d5966dda48ae2681c70ee4937e59ee4e6f90e75270358f97449c",
+    "assets": {
+      "island_tree_01": {
+        "sha256": {
+          "impostor/v0_albedo.png": "456ec8331ad58b72b578371f37c9c187a99b4fdf02c3c1685f098cd2d3ff0fe6",
+          "impostor/v0_normal_depth.png": "67f9fad55303fbc89a9c3e5f67c1d17a10fe55839bbb6c213a7b86e6f8aefdef",
+          "textures/foliage_atlas.png": "9e77acd047bb2184cc26aff091f61df90a0032325ad023aac38f566ee1839a98",
+          "textures/foliage_atlas_normal.png": "e6de37925ea8f71b3c70eca9c73aac9948c4626c6f6b1edeec8176f572066234"
+        },
+        "impostor_object_space_normals": {
+          "mean_linear_rgb": [
+            0.06215419564630484,
+            0.0676398767142784,
+            0.015551933237383471
+          ],
+          "luminance_linear": 0.06271287140019541,
+          "coverage_alpha_gte_128": 0.237515869140625,
+          "mean_normal_xyz": [
+            -0.03636141201301424,
+            -0.017510077119098622,
+            0.015570888611490405
+          ],
+          "normal_length_p01_p50_p99": [
+            0.9953911477912162,
+            1.000076890546421,
+            1.0046183243903548
+          ],
+          "normal_positive_y_fraction": 0.4878220513637555
+        },
+        "near_zenith_impostor_object_space_normals": {
+          "mean_linear_rgb": [
+            0.06379901569927607,
+            0.07044823577294702,
+            0.013704575431630922
+          ],
+          "luminance_linear": 0.06493771930864156,
+          "coverage_alpha_gte_128": 0.25109375,
+          "mean_normal_xyz": [
+            -0.04515325109508611,
+            0.0016530009639200956,
+            0.055304305916518526
+          ],
+          "normal_length_p01_p50_p99": [
+            0.9953911477912163,
+            1.0001383987273944,
+            1.0046795545371083
+          ],
+          "normal_positive_y_fraction": 0.4901602364654636
+        },
+        "lod_card_texture_tangent_space_normals": {
+          "mean_linear_rgb": [
+            0.11223349741889775,
+            0.129343426513458,
+            0.017118402786417804
+          ],
+          "luminance_linear": 0.11760320887486218,
+          "coverage_alpha_gte_128": 0.12897968292236328,
+          "mean_normal_xyz": [
+            -0.01315234008868326,
+            -0.06090967807876688,
+            0.6549332765005741
+          ],
+          "normal_length_p01_p50_p99": [
+            0.7369856500302978,
+            0.9993384970854553,
+            1.0965466045629204
+          ],
+          "normal_positive_y_fraction": 0.4640319420311287
+        }
+      },
+      "island_tree_02": {
+        "sha256": {
+          "impostor/v0_albedo.png": "bd8a9ac86506acece5acb355e3c1237497e331b7e9a33d9525b5cfa77cf12242",
+          "impostor/v0_normal_depth.png": "d50569d5efebb3f3d5d2f659cd434691369e0dc1da25cf819247cdebf241a13b",
+          "textures/foliage_atlas.png": "ddf4cc141bcad4c3ef2a6b2e8751cc7d7c74a1eb76fb44a45cdbe0258fc9dde6",
+          "textures/foliage_atlas_normal.png": "b700440362e1c336a80bd7e17f7cc86efd519f5a31ba932d62a3e1a619c6dc40"
+        },
+        "impostor_object_space_normals": {
+          "mean_linear_rgb": [
+            0.06637169305302268,
+            0.06957502734738864,
+            0.018285239010993923
+          ],
+          "luminance_linear": 0.06519087575851873,
+          "coverage_alpha_gte_128": 0.188720703125,
+          "mean_normal_xyz": [
+            0.023729548740577037,
+            -0.024354108008008492,
+            -0.017830226010165453
+          ],
+          "normal_length_p01_p50_p99": [
+            0.9953911477912163,
+            1.000076890546421,
+            1.0046183243903548
+          ],
+          "normal_positive_y_fraction": 0.4630724450194049
+        },
+        "near_zenith_impostor_object_space_normals": {
+          "mean_linear_rgb": [
+            0.06648195724899861,
+            0.07028592128899805,
+            0.01718363311201047
+          ],
+          "luminance_linear": 0.06564321332771567,
+          "coverage_alpha_gte_128": 0.217060546875,
+          "mean_normal_xyz": [
+            0.01710814527817671,
+            0.0011381670587882052,
+            0.002589502080581811
+          ],
+          "normal_length_p01_p50_p99": [
+            0.9953293462453102,
+            1.0000153785822496,
+            1.0046183243903548
+          ],
+          "normal_positive_y_fraction": 0.48031673190264096
+        },
+        "lod_card_texture_tangent_space_normals": {
+          "mean_linear_rgb": [
+            0.11614337430815354,
+            0.13110264257677265,
+            0.01676717749882381
+          ],
+          "luminance_linear": 0.11966728156423631,
+          "coverage_alpha_gte_128": 0.14288711547851562,
+          "mean_normal_xyz": [
+            -0.10856809926371079,
+            -0.023519413371784773,
+            0.7021710123027859
+          ],
+          "normal_length_p01_p50_p99": [
+            0.8587175145797071,
+            1.0007532726146744,
+            1.0913733240328953
+          ],
+          "normal_positive_y_fraction": 0.4909763195130416
+        }
+      },
+      "tree_small_02": {
+        "sha256": {
+          "impostor/v0_albedo.png": "13f0999289fd0aa7de9fa6827e16ae4571d80f338ad9abd77adb442d50c6478e",
+          "impostor/v0_normal_depth.png": "b543cc8f2d5d5ed3e591d70ddd7fe777bf19091984534ab39eca946a40274025",
+          "textures/foliage_atlas.png": "1a3b52e0a35c806757bcae17f492770f56146681ab519926d95d4b252f126d4f",
+          "textures/foliage_atlas_normal.png": "017e46500e6e6430065c46586a03c8a567e16513fd22a1b6fa07052b2971d638"
+        },
+        "impostor_object_space_normals": {
+          "mean_linear_rgb": [
+            0.05174168347336726,
+            0.0764476140789789,
+            0.025527064883204727
+          ],
+          "luminance_linear": 0.06751866958029097,
+          "coverage_alpha_gte_128": 0.212347412109375,
+          "mean_normal_xyz": [
+            0.011694031756018367,
+            0.15515856309461015,
+            -0.0007401057632262581
+          ],
+          "normal_length_p01_p50_p99": [
+            0.9953293462453102,
+            1.0000153785822496,
+            1.0046183243903548
+          ],
+          "normal_positive_y_fraction": 0.6119398695064816
+        },
+        "near_zenith_impostor_object_space_normals": {
+          "mean_linear_rgb": [
+            0.05520998797333985,
+            0.08509907195668667,
+            0.027161266940984946
+          ],
+          "luminance_linear": 0.07456154317969346,
+          "coverage_alpha_gte_128": 0.222607421875,
+          "mean_normal_xyz": [
+            0.027083166673117817,
+            0.28170212765959013,
+            0.00983067322125225
+          ],
+          "normal_length_p01_p50_p99": [
+            0.9953911477912162,
+            1.0000153785822494,
+            1.004557090511478
+          ],
+          "normal_positive_y_fraction": 0.6874314542662865
+        },
+        "lod_card_texture_tangent_space_normals": {
+          "mean_linear_rgb": [
+            0.09540873368759913,
+            0.15498952494083576,
+            0.047202829380692604
+          ],
+          "luminance_linear": 0.1345404493009553,
+          "coverage_alpha_gte_128": 0.2370281219482422,
+          "mean_normal_xyz": [
+            0.034910452661876375,
+            -0.006602300696085207,
+            0.8198081959081324
+          ],
+          "normal_length_p01_p50_p99": [
+            0.8546050932661066,
+            0.9990922446606333,
+            1.0923874153809092
+          ],
+          "normal_positive_y_fraction": 0.4951959829726968
+        }
+      }
+    }
+  },
+  "purpose": "oak policy diagnostic only; both captures rejected by desk",
+  "acceptance": "blocked",
+  "jobs": [
+    {
+      "request": "004",
+      "job_id": "20261128-003024-65607-asset-policy-extends-fd80a5",
+      "input_commit": "7cb56a55a1e618ced39691e45878e96d73232529",
+      "input_tree": "f0b8ac050506a36cbfa0c33a859fcaa868170fab",
+      "engine_tree": "091cce2c3d35eaa51a03c7bb16dace58062c3f62267ef81d2bbded2a5f9516c3",
+      "render_seconds": 127,
+      "build_seconds": 476,
+      "desk_elapsed_seconds": 811.263,
+      "desk_status": "failed",
+      "desk_reason": "render: ASSET FALLBACK, image not usable as evidence; missing: tree:birch",
+      "scene_gate_exit": 0,
+      "gpu_smoke_passed": true,
+      "run_record_sha256": "823a857113e6278f564946c555e8df77da768917c7a64c7669392a051c09f29c",
+      "policy_files": [
+        "examples/worlds/rivervale.asset-policy.json"
+      ],
+      "procedural_missing_hints": [
+        "ground:meadow",
+        "ground:reed",
+        "prop:cloth",
+        "prop:fence",
+        "prop:firewood",
+        "prop:leaning",
+        "prop:plank",
+        "tree:birch",
+        "tree:willow"
+      ]
+    },
+    {
+      "request": "005",
+      "job_id": "20261128-004501-31342-asset-policy-extends-fd80a5",
+      "input_commit": "581476e77ee5e2055fc6f35534b23adc66df70ca",
+      "input_tree": "7bd6c553266300328b9c8b4d58fe63002414db6d",
+      "engine_tree": "091cce2c3d35eaa51a03c7bb16dace58062c3f62267ef81d2bbded2a5f9516c3",
+      "render_seconds": 112,
+      "build_seconds": 0,
+      "desk_elapsed_seconds": 313.031,
+      "desk_status": "failed",
+      "desk_reason": "render: ASSET FALLBACK, image not usable as evidence; missing: tree:oak",
+      "scene_gate_exit": 0,
+      "gpu_smoke_passed": true,
+      "run_record_sha256": "c7a4333cf6640af5fb4dc0cfb4058fa12a8534e118461c380c6aa9ae09f9e9cb",
+      "policy_files": [
+        "examples/worlds/rivervale.asset-policy.json",
+        "examples/worlds/castle-dragon.asset-policy.json"
+      ],
+      "procedural_missing_hints": [
+        "ground:meadow",
+        "ground:reed",
+        "prop:cloth",
+        "prop:fence",
+        "prop:firewood",
+        "prop:leaning",
+        "prop:plank",
+        "tree:birch",
+        "tree:oak",
+        "tree:willow"
+      ]
+    }
+  ],
+  "binary_cache_key": "a1cf35166e02bf6a984e37a4f2711f969e4344aa3f0e47bef29c54495ce853e5",
+  "cached_binary_sha256_from_request_005": "54aab1a5fb8ea55caebab6e5a4ce7bc7118ad7805e838636bcfd6b3ece26c262",
+  "locked_missing": {
+    "picke_dirty_01": "picke_dirty_01.bin not installed",
+    "rusted_spade_01": "rusted_spade_01.bin not installed",
+    "wooden_broom": "textures/wooden_broom_arm_1k.jpg not installed",
+    "wooden_bucket_02": "textures/wooden_bucket_02_arm_1k.jpg not installed",
+    "wooden_lantern_01": "textures/wooden_lantern_01_arm_1k.jpg not installed",
+    "wooden_stool_02": "textures/wooden_stool_02_arm_1k.jpg not installed"
+  },
+  "decision_count_per_capture": 48,
+  "changed_oak_decisions": {
+    "scanned": [
+      {
+        "context": "patch tree slot `autumn` species `autumn-maple`",
+        "source": "scanned",
+        "chosen": [
+          "island_tree_01",
+          "island_tree_02",
+          "tree_small_02"
+        ]
+      },
+      {
+        "context": "patch tree slot `summer` species `summer-oak`",
+        "source": "scanned",
+        "chosen": [
+          "island_tree_01",
+          "island_tree_02",
+          "tree_small_02"
+        ]
+      },
+      {
+        "context": "frame dressing `framing-oak` species `summer-oak`",
+        "source": "scanned",
+        "chosen": [
+          "island_tree_01",
+          "island_tree_02",
+          "tree_small_02"
+        ]
+      },
+      {
+        "context": "forest species `autumn-amber` species `autumn-amber`",
+        "source": "scanned",
+        "chosen": [
+          "island_tree_01",
+          "island_tree_02",
+          "tree_small_02"
+        ]
+      },
+      {
+        "context": "forest species `autumn-maple` species `autumn-maple`",
+        "source": "scanned",
+        "chosen": [
+          "island_tree_01",
+          "island_tree_02",
+          "tree_small_02"
+        ]
+      },
+      {
+        "context": "forest species `summer-oak` species `summer-oak`",
+        "source": "scanned",
+        "chosen": [
+          "island_tree_01",
+          "island_tree_02",
+          "tree_small_02"
+        ]
+      },
+      {
+        "context": "scatter `castle-hillside-amber` species `summer-oak`",
+        "source": "scanned",
+        "chosen": [
+          "island_tree_01",
+          "island_tree_02",
+          "tree_small_02"
+        ]
+      },
+      {
+        "context": "scatter `castle-hillside-late-green` species `summer-oak`",
+        "source": "scanned",
+        "chosen": [
+          "island_tree_01",
+          "island_tree_02",
+          "tree_small_02"
+        ]
+      }
+    ],
+    "procedural": [
+      {
+        "context": "patch tree slot `autumn` species `autumn-maple`",
+        "source": "procedural",
+        "chosen": [
+          "oak"
+        ]
+      },
+      {
+        "context": "patch tree slot `summer` species `summer-oak`",
+        "source": "procedural",
+        "chosen": [
+          "oak"
+        ]
+      },
+      {
+        "context": "frame dressing `framing-oak` species `summer-oak`",
+        "source": "procedural",
+        "chosen": [
+          "oak"
+        ]
+      },
+      {
+        "context": "forest species `autumn-amber` species `autumn-amber`",
+        "source": "procedural",
+        "chosen": [
+          "oak"
+        ]
+      },
+      {
+        "context": "forest species `autumn-maple` species `autumn-maple`",
+        "source": "procedural",
+        "chosen": [
+          "oak"
+        ]
+      },
+      {
+        "context": "forest species `summer-oak` species `summer-oak`",
+        "source": "procedural",
+        "chosen": [
+          "oak"
+        ]
+      },
+      {
+        "context": "scatter `castle-hillside-amber` species `summer-oak`",
+        "source": "procedural",
+        "chosen": [
+          "oak"
+        ]
+      },
+      {
+        "context": "scatter `castle-hillside-late-green` species `summer-oak`",
+        "source": "procedural",
+        "chosen": [
+          "oak"
+        ]
+      }
+    ]
+  },
+  "rivervale_policy_blob": "084d758cc08d0639577949c2f4f3c3e436bb1895",
+  "density_rings_equal": true,
+  "scatter_total_per_capture": 7192,
+  "scatter_instances_per_rule": {
+    "benches": 34,
+    "castle-cliff-faces": 14,
+    "castle-cliff-rubble": 37,
+    "castle-face-rocks": 5,
+    "castle-hillside-amber": 0,
+    "castle-hillside-late-green": 0,
+    "crag-ledge-shrubs": 78,
+    "deadwood": 7,
+    "door-clutter": 42,
+    "eave-cloth": 32,
+    "lakeside-willows": 1,
+    "lane-fences": 18,
+    "meadow-grass": 5583,
+    "meadow-undergrowth": 647,
+    "shore-reeds": 455,
+    "wall-base-stones": 39,
+    "wall-carts": 3,
+    "wall-clutter": 81,
+    "wall-ladders": 3,
+    "wall-undergrowth": 113
+  },
+  "diagnostic_sheet_sha256": {
+    "castle_road.jpg": "d1dce829d1142a4dcd8a14e210f9e93cc86319d52158b81c694eeecbb87ae763",
+    "dragon_chase.jpg": "e0206d8ae2d5bf7199c0b6ef9166a03ecebf7b9b26939d287ce7ccb26be1c3cd",
+    "dragon_orbit.jpg": "a4eadeaf3ddc8539e98d207b2c6ddc8d58f03c5b1c6b90040c323106427e4d9c",
+    "oak-close.jpg": "3cf584bc78bd2b29482a2725c1c9d79e847948f753e5bcb9f003d00005cd3203",
+    "road_lookup.jpg": "1f370f23398bad8cd6978b8c61cbed69c70be5aab4a497a770239e329874d847"
+  }
+}

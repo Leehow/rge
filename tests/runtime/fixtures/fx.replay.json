@@ -1,0 +1,22 @@
+{
+  "schema_version": "agf-test/0.1",
+  "kind": "fixture",
+  "fixture_id": "fx.replay",
+  "provider": "trace_happy_path",
+  "provider_version": 1,
+  "implementation_status": "implemented",
+  "supported_modes": [
+    "cpu_replay"
+  ],
+  "supported_profiles": [
+    "2d",
+    "3d"
+  ],
+  "description": "载入完整现有七条 trace；语义结束于 seq=7 revision=2，不执行任何 GPU 工作。",
+  "sources": [
+    {
+      "path": "examples/happy-path.trace.jsonl",
+      "sha256": "sha256:9a681afcb7928f4a479426a416a852a322b0e3630a7e276a8ce4b1e6dec0234f"
+    }
+  ]
+}

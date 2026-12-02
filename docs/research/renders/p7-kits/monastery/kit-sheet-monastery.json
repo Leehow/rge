@@ -1,0 +1,123 @@
+{
+  "columns": [
+    "pieces (double width, left to right as listed)",
+    "variant 1 LOD0",
+    "variant 2 LOD0",
+    "variant 3 LOD0",
+    "variant 1 LOD1 (merged proxy)",
+    "variant 1 LOD2 (clustered proxy)"
+  ],
+  "image": "docs/research/renders/p7-kits/monastery/kit-sheet-monastery.jpg",
+  "note": "Bare outdoor world (day sky, sun), 4x MSAA, no temporal AA. Variant forms from the world file's buildings using each kit, else the kit defaults; extra variants re-seed the style. LOD columns share variant 1's camera.",
+  "rows": [
+    {
+      "kit": "monastery",
+      "pieces": [
+        "barge",
+        "bracket",
+        "door",
+        "eave",
+        "fascia",
+        "plinth",
+        "rafter",
+        "rubble",
+        "tiles",
+        "window"
+      ],
+      "row": 0,
+      "variants": [
+        {
+          "building": "monastery-hall",
+          "report": {
+            "assemble_ms": 78.1,
+            "cut_out_cards": 0,
+            "decal_anchors": {
+              "beam_plaster": 0,
+              "thresholds": 1,
+              "under_eave": 2,
+              "wall_base": 4
+            },
+            "kit": "monastery",
+            "parallax_cards_not_run": 0,
+            "pieces": {
+              "ashlar_stone": 1756,
+              "beam": 4,
+              "eave": 78,
+              "opening": 24,
+              "plinth_stone": 108,
+              "roof_tile": 2134
+            },
+            "triangles_per_lod": [
+              163470,
+              3810
+            ],
+            "trim_used": false
+          },
+          "seed": 7
+        },
+        {
+          "building": "monastery-tower",
+          "report": {
+            "assemble_ms": 55.3,
+            "cut_out_cards": 0,
+            "decal_anchors": {
+              "beam_plaster": 0,
+              "thresholds": 1,
+              "under_eave": 4,
+              "wall_base": 4
+            },
+            "kit": "monastery",
+            "parallax_cards_not_run": 0,
+            "pieces": {
+              "ashlar_stone": 1590,
+              "eave": 76,
+              "opening": 15,
+              "plinth_stone": 57,
+              "roof_tile": 780
+            },
+            "triangles_per_lod": [
+              129156,
+              3274
+            ],
+            "trim_used": false
+          },
+          "seed": 19
+        },
+        {
+          "building": "prayer-house",
+          "report": {
+            "assemble_ms": 9.9,
+            "cut_out_cards": 0,
+            "decal_anchors": {
+              "beam_plaster": 0,
+              "thresholds": 1,
+              "under_eave": 2,
+              "wall_base": 4
+            },
+            "kit": "monastery",
+            "parallax_cards_not_run": 0,
+            "pieces": {
+              "ashlar_stone": 387,
+              "beam": 4,
+              "eave": 42,
+              "opening": 7,
+              "plinth_stone": 55,
+              "roof_tile": 816
+            },
+            "triangles_per_lod": [
+              44060,
+              1604
+            ],
+            "trim_used": false
+          },
+          "seed": 31
+        }
+      ]
+    }
+  ],
+  "tile": [
+    440,
+    400
+  ],
+  "tool": "agf kit-sheet"
+}

@@ -1,0 +1,307 @@
+{
+  "schema": "agf-arch-m3t-freeze/0.1",
+  "ticket": "ARCH-M3T T1",
+  "frozen_at_utc": "2026-11-26T15:35:00Z",
+  "lane_branch": "claude/arch-m3t-nav",
+  "lane_base_commit": "15486f47",
+  "merges_performed": 0,
+  "pinned_refs": {
+    "integration_base": {
+      "ref": "origin/claude/realism-2",
+      "commit": "15486f47",
+      "role": "Current integration baseline (sky-hdri + world-cache race fix + cone/frustum UV fix)"
+    },
+    "nav_tip": {
+      "ref": "origin/claude/tactical-nav",
+      "commit": "bab81067a747fa36d51f45bba39fa505716cc233",
+      "tree": "108a722cfa8993544f6b8446795fb7bd2ac5cba1",
+      "code_commit": "84fe7e92f61672e3f1fa5d906877eda2303821ae",
+      "merge_base_with_realism2": "fe7813ef86d439614b942d3770db87bf99b4c3ce",
+      "note": "Supersedes 7a8e5332 referenced in arch-m3-map.md by 3 commits (f8c8b40a, 84fe7e92, bab81067)."
+    },
+    "hud_tip": {
+      "ref": "origin/ag/tactical-ui",
+      "commit": "b70bc8ce579374d6b256be185e1c0c2735155d5a",
+      "merge_bases_with_nav": [
+        "c75a9d73f28e936fe301c83bda6f9d84fc8540fb",
+        "a3e59d4cb4c2181190f8cfc9de056cde7322a388"
+      ],
+      "takeover_mode": "exclusive_commits_only_skip_ccf4c905"
+    },
+    "interaction_contract": {
+      "ref": "origin/claude/tactical-interaction",
+      "commit": "c27f3888",
+      "ancestor_of_nav_tip": true,
+      "note": "NAV tip adds section 11 (Interfaces) on top of c27f3888."
+    },
+    "cx2_map": {
+      "ref": "origin/claude/arch-cx2-m3map",
+      "commit": "b9861723"
+    }
+  },
+  "embedded_vs_excluded_upstreams": {
+    "embedded_in_nav_tip_bab81067": [
+      {
+        "source": "claude/realism-2-rapier",
+        "embedded_commit": "6566c0b8",
+        "merged_via": ["427b5ac7", "3e185dbf"],
+        "contents": "Rapier 0.36.1 character controller/colliders (ADR-032), plus transitive P-13/flightplan/P-10 ancestors (92f04858, 5e3510d4, 0838e9e3, 988266fb, 19309366)"
+      },
+      {
+        "source": "claude/realism-2-humanoid",
+        "embedded_commit": "d4feaf17",
+        "merged_via": ["4d3485c9", "22a0d39b"],
+        "contents": "agf_core::retarget, agf_assets::{actor_rig,anim_glb}, tools/build_anim_pack.py, UAL fighter clips wiring"
+      },
+      {
+        "source": "claude/realism-2",
+        "embedded_commit": "fe7813ef",
+        "merged_via": ["7a8e5332"],
+        "contents": "Integration stack 4-8 (L-1, LIGHT-1, P-14 forest, flightplan-tools, p9-general, ATMOS)"
+      }
+    ],
+    "excluded_newer_tips_not_mixed": [
+      {
+        "ref": "origin/claude/realism-2-p13",
+        "tip": "b3ba442b",
+        "unique_non_merge_commits_beyond_nav": ["9bfc0bfa", "eb8e3a72", "b3ba442b"],
+        "reason": "Explicitly excluded per T1: do not mix P-13 terrain/flight/headless-replay tip."
+      },
+      {
+        "ref": "origin/claude/realism-2-rapier",
+        "tip": "c345cc50",
+        "unique_non_merge_commits_beyond_nav": ["9b8ea1a2", "e8aab489", "fdc7ab1f", "615f5fd1", "c345cc50"],
+        "reason": "Keep NAV frozen at embedded 6566c0b8; jump-airborne fix (e8aab489) tracked separately."
+      },
+      {
+        "ref": "origin/claude/realism-2-humanoid",
+        "tip": "2133524b",
+        "unique_non_merge_commits_beyond_nav": 12,
+        "reason": "LocomotionController / VRMC_springBone surcoat not merged into NAV tip; tracked separately."
+      },
+      {
+        "ref": "origin/claude/realism-2-flightplan",
+        "tip": "ec8a7b63",
+        "unique_commits_beyond_nav": 13,
+        "reason": "Dragon flightplan updates remain outside tactical T-line."
+      }
+    ]
+  },
+  "pure_nav_commits": [
+    "c27f3888",
+    "50c98f9e",
+    "a3e59d4c",
+    "7174e0ba",
+    "55babb5a",
+    "f8c8b40a",
+    "84fe7e92",
+    "bab81067"
+  ],
+  "hud_exclusive_commits_vs_a3e59d4c": [
+    {"commit": "b44f062f", "disposition": "keep_docs_optional", "summary": "Tactical UI lane ticket (docs/handoff/tickets/TACTICAL-UI.md)"},
+    {"commit": "72352683", "disposition": "keep_docs_optional", "summary": "Publish NAV interface requests (docs/handoff/tickets/TACTICAL-UI-status.md)"},
+    {"commit": "0e84e7e0", "disposition": "keep_code_in_t2", "summary": "Implement tactical HUD module (crates/agf-client/src/ui/tactical/*, examples/tactical-ui/*, +1 line agf-client/src/lib.rs, +serde in agf-client/Cargo.toml)"},
+    {"commit": "91d16ebe", "disposition": "keep_code_in_t2", "summary": "Wire NAV TacticalSimBridge (nav_adapter.rs), Area layout & 1440p DPI scaling, dedupe serde in agf-client/Cargo.toml"},
+    {"commit": "ccf4c905", "disposition": "skip_superseded", "summary": "model.wgsl alpha_hash_static prepass-only fix; superseded by NAV 55babb5a dither_hash in both fragment and prepass_fragment"},
+    {"commit": "4af01af1", "disposition": "keep_code_in_t2", "summary": "Fix Area fade-in opacity, same-frame Alt highlight, portrait lighting, layout polish"},
+    {"commit": "8aaa48f9", "disposition": "keep_code_in_t2", "summary": "Add Default fields to portrait PointLight in capture_sheet.rs"},
+    {"commit": "b70bc8ce", "disposition": "historical_evidence_only", "summary": "Offscreen replay capture sheet, 1440p DPI evidence, progress records"}
+  ],
+  "frozen_files_sha256": {
+    "bab81067": [
+      {"path": "examples/play/castle-tactical.tactical.json", "bytes": 5707, "sha256": "95c253b7076252b66e96073ae015df6f68b839a29cd94868c61a8fdde9b884b6"},
+      {"path": "examples/play/castle-tactical.replay.json", "bytes": 5083, "sha256": "2cffa2e46c9016e275fbe0df2c5d76fb95a1a529f3e10e6b23e68259e5ee249e"},
+      {"path": "examples/play/castle-tactical.input.json", "bytes": 837, "sha256": "67dbe99e47312acfa17a361ac7e0d8aa5a0b835ae3c1e02c1417e4c7ca319e55"},
+      {"path": "examples/worlds/castle-tactical.world.json", "bytes": 3075, "sha256": "fb617b67477be38ce97224994f59cdb9481a83663714a7bcfc7909d9640c26f7"},
+      {"path": "schemas/agf-v0.1.schema.json", "bytes": 42244, "sha256": "201eab35b0658316b01fcb3499aa91d122b463affbc8940b3c448eb6d9c8ca96"},
+      {"path": "schemas/agf-actor-motion-v0.1.schema.json", "bytes": 10748, "sha256": "598f5f58771b1202d4c467815a516e2abab45bb7f67c63e8981c08afaa25d381"},
+      {"path": "schemas/agf-world-v0.1.schema.json", "bytes": 73686, "sha256": "aa7edbd30ddd216003ae60bb6f9183c463e6861bc5ced2475c4b22279a4b79e1"},
+      {"path": "docs/research/interaction-contract.md", "bytes": 15150, "sha256": "24a24dd9bc52e6f790f308d45393ebd664ca3a33ecbda96b6cb70a89342d9a0d"},
+      {"path": "docs/research/renders/tactical-nav/paths.json", "bytes": 34518, "sha256": "519640291da8e08a0106240dfe72620d5883df58fa60a2abf4d5d368f73da3c6"},
+      {"path": "docs/research/renders/tactical-nav/contact_sheet.json", "bytes": 1585, "sha256": "38a167c353ab7cffaf4ea2e84841d12777a27ae7d0874b892e331c24450b8f1e"},
+      {"path": "docs/research/renders/tactical-nav/README.md", "bytes": 4354, "sha256": "273e1208d6c19c11d8cbda335103195f8e75b2f5b12aee8674d3d55d5abe1952"},
+      {"path": "Cargo.lock", "bytes": 137569, "sha256": "c911418d1234f2623ed4c3e40d14bd119b653edb185b5a2593495b7fe963306b"},
+      {"path": "crates/agf-core/Cargo.toml", "bytes": 681, "sha256": "559f9e8aadb462e57b15c975d3ad19a7f2309e44a31fed87242c2c322c43c8ab"}
+    ],
+    "b70bc8ce": [
+      {"path": "examples/tactical-ui/bindings.json", "bytes": 541, "sha256": "552030ef71eded27acc2c7f5b2c4072ec2e15205d82ec103f52ad93435885158"},
+      {"path": "examples/tactical-ui/strings.json", "bytes": 12547, "sha256": "32c3c26d59951e5bac3055e70650d6fda61de1590a1aa150dcf4515d03e85bb8"},
+      {"path": "docs/research/renders/tactical-ui/report.json", "bytes": 4439, "sha256": "26ad505df4a40d66721c912018123ddbc0d5a1bfd67e4cf84be9fe3ea2778d87"},
+      {"path": "docs/handoff/tickets/TACTICAL-UI-status.md", "bytes": 3001, "sha256": "372c1eb138b5b6821abf87f4d15ac4447355b0b82b35aa333ae0bc222fb3fe2e"}
+    ],
+    "15486f47": [
+      {"path": "Cargo.lock", "bytes": 125158, "sha256": "0426bb9b43537e81690783d2db72e54088d249ff7295d461ece59e09ea0a9084"},
+      {"path": "schemas/agf-v0.1.schema.json", "bytes": 36384, "sha256": "9d6421087ef48b77f1fbe0c3a3b782f4793bdd046979177e50410868a08cae20"},
+      {"path": "schemas/agf-world-v0.1.schema.json", "bytes": 75075, "sha256": "aecee768ae29ccc2055a9a961c22156f304a82559f7d7f4e7f23a469a69931b7"}
+    ]
+  },
+  "cargo_dependency_delta": {
+    "base_lock_packages_15486f47": 496,
+    "nav_lock_packages_bab81067": 545,
+    "added_packages_count": 49,
+    "removed_packages_count": 0,
+    "direct_additions_agf_core": {
+      "rapier3d": "0.36.1 (dim3, f32, std; default-features=false)",
+      "rerecast": "1.0.0 (std; default-features=false)",
+      "landmass": "0.9.3",
+      "glam33": "glam 0.33 (resolved 0.33.12)"
+    },
+    "glam_versions_in_nav_lock": {
+      "0.29.3": ["agf-assets", "agf-client", "agf-core", "agf-render", "agf-testkit", "dodgy_2d 0.5.5"],
+      "0.30.10": ["landmass 0.9.3", "nalgebra 0.35.0"],
+      "0.31.1": ["nalgebra 0.35.0"],
+      "0.32.1": ["nalgebra 0.35.0"],
+      "0.33.12": ["agf-core (glam33)", "glamx 0.3.1", "nalgebra 0.35.0", "rerecast 1.0.0"]
+    },
+    "overlap_with_arch_m2_script_mlua_subtree": {
+      "m2_added_packages": 9,
+      "exact_overlap": [],
+      "name_overlap": []
+    },
+    "hud_exclusive_cargo_delta": {
+      "crates/agf-client/Cargo.toml": "adds serde.workspace = true (already in workspace Cargo.lock; 0 new crates)"
+    }
+  },
+  "merge_tree_conflict_matrix": {
+    "15486f47_plus_bab81067": {
+      "clean_auto_merges": [
+        "crates/agf-assets/src/lib.rs",
+        "crates/agf-assets/src/world.rs",
+        "crates/agf-client/src/scene_gate.rs",
+        "crates/agf-render/src/lib.rs"
+      ],
+      "conflicts": ["docs/progress.md"]
+    },
+    "bab81067_plus_b70bc8ce_naive_merge": {
+      "conflicts": [
+        "AGF_FULL_SPEC.md",
+        "THIRD_PARTY.md",
+        "crates/agf-client/src/scene_gate.rs",
+        "crates/agf-render/src/lib.rs",
+        "crates/agf-render/src/model.wgsl",
+        "docs/07-decisions-sources.md",
+        "docs/progress.md"
+      ],
+      "note": "5 of 7 conflicts are caused by criss-cross merge bases (c75a9d73 & a3e59d4c), not HUD edits."
+    },
+    "bab81067_plus_arch_m0_build": {
+      "conflicts": ["docs/progress.md"]
+    },
+    "bab81067_plus_arch_m1_hot": {
+      "conflicts": ["crates/agf-render/src/lib.rs", "docs/progress.md"]
+    },
+    "bab81067_plus_arch_m2_script": {
+      "conflicts": ["Cargo.lock"]
+    }
+  },
+  "independent_target_verification": {
+    "job_id": "20261126-101510-20712-arch-m3t-8f4dfb",
+    "host": "leehowpc (Windows 11, native)",
+    "target_name": "arch-m3t-8f4dfb",
+    "commit_tested": "bab81067a747fa36d51f45bba39fa505716cc233",
+    "dirty": false,
+    "evidence": true,
+    "gpu_used": false,
+    "exit_code": 0,
+    "run_seconds": 956,
+    "total_seconds": 1026,
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "cargo_tests": {
+      "agf-protocol": {"passed": 4, "failed": 0, "ignored": 0, "seconds": 0.02},
+      "agf-core::tactical": {"passed": 26, "failed": 0, "ignored": 0, "seconds": 0.47},
+      "agf-assets::castle_dragon": {"passed": 1, "failed": 0, "ignored": 0, "seconds": 0.01},
+      "agf-client::tactical": {"passed": 2, "failed": 0, "ignored": 0, "seconds": 0.00},
+      "agf-render::lib": {"passed": 55, "failed": 0, "ignored": 0, "seconds": 1.29}
+    },
+    "tactical_lint_summary": {
+      "evidence_file": "docs/research/renders/arch-m3t/t1-nav-lint.json",
+      "lpc_record_file": "docs/research/renders/arch-m3t/t1-lpc-run.json",
+      "pass": true,
+      "navmesh_tiles": 64,
+      "navmesh_cached": 64,
+      "navmesh_polygons": 3351,
+      "navmesh_hash": "2ec615c37767e33e",
+      "navmesh_bake_ms": 1660.06,
+      "collision_colliders": 1618,
+      "collision_triangles": 8214716,
+      "plain_meshes_without_internal_edge_fix": 0,
+      "path_lint_pass": true,
+      "path_lint_valid": 83,
+      "path_lint_invalid": 0,
+      "path_lint_unreachable_pairs": 117,
+      "path_lint_max_slope_deg": 44.824,
+      "path_lint_max_step_m": 0.248,
+      "path_lint_query_us_p50": 446,
+      "path_lint_query_us_p99": 2506,
+      "pick_accuracy_pass": true,
+      "pick_accuracy": 1.0,
+      "pick_actor": "137/137",
+      "pick_ground": "874/874",
+      "camera_lint_pass": true,
+      "camera_lint_views": 264,
+      "camera_lint_min_subject_visible": 1.0,
+      "camera_lint_below_0_6": 0,
+      "input_latency_pass": true,
+      "input_latency_ground_trials": 4,
+      "input_latency_worst_ticks": 0,
+      "reachability_from_spawn": "39/200 (0.195)",
+      "navmesh_reachable_from_road": "not_run"
+    },
+    "python_validators_on_bab81067": {
+      "validate_contract.py": "PASS (2 schemas, 23 positive, 10 negative, content_hash=sha256:00607242974a96c9c67ac5a90ee9bb91bae55e9a388a9201fe0c5804ab83050f)",
+      "validate_test_specs.py": "passed (1 schema, 23 positive, 10 suites, 13 cases, 11 negative rejected)"
+    },
+    "missing_assets_and_diagnostics": {
+      "procedural_fallback_roles": [
+        "tree:autumn_broadleaf",
+        "tree:birch",
+        "tree:oak",
+        "tree:willow",
+        "prop:firewood",
+        "prop:plank",
+        "prop:leaning",
+        "prop:cloth",
+        "prop:fence",
+        "ground:reed",
+        "ground:meadow"
+      ],
+      "uninstalled_locked_assets": [
+        "picke_dirty_01",
+        "rusted_spade_01",
+        "wooden_broom",
+        "wooden_bucket_02",
+        "wooden_lantern_01",
+        "wooden_stool_02"
+      ],
+      "grounding_out_of_tolerance_count": 30,
+      "missing_arch_nav_hints": "examples/play/castle-tactical.tactical.json has no rge-arch-nav/0.1 document"
+    }
+  },
+  "not_run_items": [
+    {
+      "item": "agf tactical replay (GPU offscreen 16 captures)",
+      "status": "not_run",
+      "reason": "T1 is CPU-only baseline freeze with zero merges; historical NAV-lane DX12 evidence exists on bab81067 (84fe7e92, job 20261126-092829-12936-tactical-nav-e29ced) and is not re-claimed as ARCH-M3T GPU execution."
+    },
+    {
+      "item": "agf tactical lint navmesh_reachable_from_road",
+      "status": "not_run",
+      "reason": "castle-tactical.tactical.json does not configure an rge-arch-nav/0.1 document from ARCH v3."
+    },
+    {
+      "item": "HUD offscreen replay & 1440p DPI sheet (tactical_ui_sheet)",
+      "status": "not_run",
+      "reason": "Zero merges in T1; historical UI-lane DX12 evidence exists on b70bc8ce (8aaa48f) and is re-verified in T2 after HUD exclusive commits land."
+    },
+    {
+      "item": "Native windowed agf play & Chinese IME input",
+      "status": "not_run",
+      "reason": "Headless SSH lane rule forbids windowed processes; IME requires native window verification in T4."
+    },
+    {
+      "item": "Integration of NAV/HUD into claude/realism-2",
+      "status": "blocked_pending_integ_window",
+      "reason": "Zero merges authorized in T1; Cargo.lock (49 crates / 5 glam versions) and agf-render/src/lib.rs (vs ARCH-M1) require desk/INTEG window."
+    }
+  ]
+}

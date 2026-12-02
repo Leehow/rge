@@ -1,0 +1,11 @@
+{
+  "extends": "showcase-v6-shaft-clouds.world.json",
+  "atmosphere": {
+    "scattering": {
+      "sun_shafts": {
+        "enabled": true,
+        "method": "world_space"
+      }
+    }
+  }
+}

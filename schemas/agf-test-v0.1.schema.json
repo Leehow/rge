@@ -1,0 +1,1540 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agf:test:0.1",
+  "title": "AGF executable test contract v0.1; implementation specification",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Suite"
+    },
+    {
+      "$ref": "#/$defs/Fixture"
+    },
+    {
+      "$ref": "#/$defs/Baseline"
+    },
+    {
+      "$ref": "#/$defs/Report"
+    }
+  ],
+  "$defs": {
+    "Scalar": {
+      "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+      ]
+    },
+    "Expected": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Scalar"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Scalar"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        }
+      ]
+    },
+    "Pointer": {
+      "type": "string",
+      "pattern": "^/(semantic|input|render|assets|diagnostics)(/([^~/]|~[01])*)+$",
+      "maxLength": 512
+    },
+    "Barrier": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "scene_ready",
+                "assets_ready",
+                "gpu_idle"
+              ]
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "stream_seq",
+                "view_revision"
+              ]
+            },
+            "at_least": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "kind",
+            "at_least"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Input": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "pointer_click"
+            },
+            "button": {
+              "enum": [
+                "left",
+                "right"
+              ]
+            },
+            "position": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "pixel"
+                    },
+                    "x": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 8191
+                    },
+                    "y": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 8191
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "x",
+                    "y"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "object_anchor"
+                    },
+                    "object_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+                      "maxLength": 128
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "object_id"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "shift": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "kind",
+            "button",
+            "position",
+            "shift"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "focus_control"
+            },
+            "control_id": {
+              "enum": [
+                "intent_input",
+                "map_view"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "control_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "text_commit"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            }
+          },
+          "required": [
+            "kind",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "key"
+            },
+            "key": {
+              "enum": [
+                "Enter",
+                "Escape",
+                "W"
+              ]
+            },
+            "shift": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "kind",
+            "key",
+            "shift"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "invoke_action"
+            },
+            "action_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "action_id"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Assert": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "eq"
+            },
+            "pointer": {
+              "$ref": "#/$defs/Pointer"
+            },
+            "expected": {
+              "$ref": "#/$defs/Expected"
+            }
+          },
+          "required": [
+            "kind",
+            "pointer",
+            "expected"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "approx"
+            },
+            "pointer": {
+              "$ref": "#/$defs/Pointer"
+            },
+            "expected": {
+              "type": "number"
+            },
+            "abs_tolerance": {
+              "type": "number",
+              "minimum": 0
+            },
+            "rel_tolerance": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "kind",
+            "pointer",
+            "expected",
+            "abs_tolerance",
+            "rel_tolerance"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "contains"
+            },
+            "pointer": {
+              "$ref": "#/$defs/Pointer"
+            },
+            "expected": {
+              "$ref": "#/$defs/Scalar"
+            }
+          },
+          "required": [
+            "kind",
+            "pointer",
+            "expected"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "pixel_rgba8"
+            },
+            "capture": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "x": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8191
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8191
+            },
+            "expected": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "channel_tolerance": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 16
+            }
+          },
+          "required": [
+            "kind",
+            "capture",
+            "x",
+            "y",
+            "expected",
+            "channel_tolerance"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "image_diff"
+            },
+            "capture": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "baseline_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "capture",
+            "baseline_id"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Step": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "load_trace"
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9_./-]+$"
+            }
+          },
+          "required": [
+            "op",
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "await"
+            },
+            "barrier": {
+              "$ref": "#/$defs/Barrier"
+            },
+            "deadline_ms": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 120000
+            }
+          },
+          "required": [
+            "op",
+            "barrier",
+            "deadline_ms"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "advance_ticks"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 36000
+            }
+          },
+          "required": [
+            "op",
+            "count"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "input"
+            },
+            "event": {
+              "$ref": "#/$defs/Input"
+            }
+          },
+          "required": [
+            "op",
+            "event"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "inject_fault"
+            },
+            "fault": {
+              "enum": [
+                "invalid_patch_unknown_remove",
+                "transport_disconnect_duplicate_replay",
+                "asset_reload_invalid",
+                "shader_bad_binding"
+              ]
+            },
+            "expected_diagnostic": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "op",
+            "fault",
+            "expected_diagnostic"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "capture"
+            },
+            "capture_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "target": {
+              "const": "final_sdr"
+            }
+          },
+          "required": [
+            "op",
+            "capture_id",
+            "target"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "assert"
+            },
+            "assertion": {
+              "$ref": "#/$defs/Assert"
+            }
+          },
+          "required": [
+            "op",
+            "assertion"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Case": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "fixture": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9_./-]+$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                }
+              },
+              "required": [
+                "id",
+                "path",
+                "sha256"
+              ],
+              "additionalProperties": false
+            },
+            "requires": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "cpu_core",
+                  "gpu_render",
+                  "window",
+                  "capture_rgba8",
+                  "msaa4",
+                  "input_router",
+                  "fault_injection",
+                  "os_ime_manual"
+                ]
+              },
+              "minItems": 0,
+              "maxItems": 8,
+              "uniqueItems": true
+            },
+            "purpose": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "automation": {
+              "const": "automatic"
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Step"
+              },
+              "minItems": 1,
+              "maxItems": 128
+            }
+          },
+          "required": [
+            "id",
+            "required",
+            "fixture",
+            "requires",
+            "purpose",
+            "automation",
+            "steps"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "fixture": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9_./-]+$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                }
+              },
+              "required": [
+                "id",
+                "path",
+                "sha256"
+              ],
+              "additionalProperties": false
+            },
+            "requires": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "cpu_core",
+                  "gpu_render",
+                  "window",
+                  "capture_rgba8",
+                  "msaa4",
+                  "input_router",
+                  "fault_injection",
+                  "os_ime_manual"
+                ]
+              },
+              "minItems": 0,
+              "maxItems": 8,
+              "uniqueItems": true
+            },
+            "purpose": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "automation": {
+              "const": "manual"
+            },
+            "checklist": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "minItems": 1,
+              "maxItems": 20
+            }
+          },
+          "required": [
+            "id",
+            "required",
+            "fixture",
+            "requires",
+            "purpose",
+            "automation",
+            "checklist"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Suite": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "agf-test/0.1"
+        },
+        "kind": {
+          "const": "suite"
+        },
+        "suite_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "execution": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "cpu_replay",
+                "offscreen_gpu",
+                "window"
+              ]
+            },
+            "profile": {
+              "enum": [
+                "2d",
+                "3d"
+              ]
+            },
+            "render_profile": {
+              "enum": [
+                "reference_v1",
+                "standard_v1"
+              ]
+            },
+            "execution_path": {
+              "enum": [
+                "reference",
+                "optimized"
+              ]
+            },
+            "viewport": {
+              "type": "object",
+              "properties": {
+                "width": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8192
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8192
+                },
+                "scale_factor": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 4
+                }
+              },
+              "required": [
+                "width",
+                "height",
+                "scale_factor"
+              ],
+              "additionalProperties": false
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "tick_hz": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 240
+            }
+          },
+          "required": [
+            "mode",
+            "profile",
+            "render_profile",
+            "execution_path",
+            "viewport",
+            "seed",
+            "tick_hz"
+          ],
+          "additionalProperties": false
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "cpu_core",
+              "gpu_render",
+              "window",
+              "capture_rgba8",
+              "msaa4",
+              "input_router",
+              "fault_injection",
+              "os_ime_manual"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Case"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "suite_id",
+        "execution",
+        "requires",
+        "cases"
+      ],
+      "additionalProperties": false
+    },
+    "Fixture": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "agf-test/0.1"
+        },
+        "kind": {
+          "const": "fixture"
+        },
+        "fixture_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "provider": {
+          "enum": [
+            "trace_happy_path",
+            "door_mock",
+            "overlap_pick",
+            "occlusion_pick",
+            "linear_gray_patch",
+            "alpha_overlap_patch",
+            "atomic_bad_patch",
+            "reconnect_duplicate",
+            "asset_reload_invalid",
+            "shader_bad_binding",
+            "manual_ime"
+          ]
+        },
+        "provider_version": {
+          "const": 1
+        },
+        "implementation_status": {
+          "enum": [
+            "planned",
+            "implemented"
+          ]
+        },
+        "supported_modes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "cpu_replay",
+              "offscreen_gpu",
+              "window"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "supported_profiles": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "2d",
+              "3d"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 2
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9_./-]+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 30
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "fixture_id",
+        "provider",
+        "provider_version",
+        "implementation_status",
+        "supported_modes",
+        "supported_profiles",
+        "description",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "Baseline": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "agf-test/0.1"
+        },
+        "kind": {
+          "const": "capture_baseline"
+        },
+        "baseline_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "key": {
+          "type": "object",
+          "properties": {
+            "case_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "profile": {
+              "enum": [
+                "2d",
+                "3d"
+              ]
+            },
+            "render_profile": {
+              "enum": [
+                "reference_v1",
+                "standard_v1"
+              ]
+            },
+            "platform_class": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "viewport": {
+              "type": "object",
+              "properties": {
+                "width": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8192
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8192
+                },
+                "scale_factor": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 4
+                }
+              },
+              "required": [
+                "width",
+                "height",
+                "scale_factor"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "case_id",
+            "profile",
+            "render_profile",
+            "platform_class",
+            "viewport"
+          ],
+          "additionalProperties": false
+        },
+        "produced_by_execution_path": {
+          "enum": [
+            "reference",
+            "optimized"
+          ]
+        },
+        "approval_status": {
+          "enum": [
+            "planned",
+            "approved"
+          ]
+        },
+        "review_record_path": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9_./-]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "image": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9_./-]+$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sha256": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "source_hashes": {
+          "type": "object",
+          "properties": {
+            "content": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "shader": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "fixture": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "engine_commit": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "content",
+            "shader",
+            "fixture",
+            "engine_commit"
+          ],
+          "additionalProperties": false
+        },
+        "comparison": {
+          "type": "object",
+          "properties": {
+            "color_space": {
+              "const": "srgb8"
+            },
+            "rmse_max": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "outlier_channel_delta": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "outlier_fraction_max": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "masks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 8191
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 8191
+                  },
+                  "width": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8192
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8192
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "owner": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "width",
+                  "height",
+                  "reason",
+                  "owner"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 32
+            }
+          },
+          "required": [
+            "color_space",
+            "rmse_max",
+            "outlier_channel_delta",
+            "outlier_fraction_max",
+            "masks"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "baseline_id",
+        "key",
+        "produced_by_execution_path",
+        "approval_status",
+        "review_record_path",
+        "image",
+        "source_hashes",
+        "comparison"
+      ],
+      "additionalProperties": false
+    },
+    "Report": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "agf-test/0.1"
+        },
+        "kind": {
+          "const": "run_report"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "suite_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "execution": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "cpu_replay",
+                "offscreen_gpu",
+                "window"
+              ]
+            },
+            "profile": {
+              "enum": [
+                "2d",
+                "3d"
+              ]
+            },
+            "render_profile": {
+              "enum": [
+                "reference_v1",
+                "standard_v1"
+              ]
+            },
+            "execution_path": {
+              "enum": [
+                "reference",
+                "optimized"
+              ]
+            },
+            "viewport": {
+              "type": "object",
+              "properties": {
+                "width": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8192
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8192
+                },
+                "scale_factor": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 4
+                }
+              },
+              "required": [
+                "width",
+                "height",
+                "scale_factor"
+              ],
+              "additionalProperties": false
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "tick_hz": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 240
+            }
+          },
+          "required": [
+            "mode",
+            "profile",
+            "render_profile",
+            "execution_path",
+            "viewport",
+            "seed",
+            "tick_hz"
+          ],
+          "additionalProperties": false
+        },
+        "status": {
+          "enum": [
+            "passed",
+            "failed",
+            "blocked",
+            "skipped",
+            "not_run"
+          ]
+        },
+        "engine_executed": {
+          "type": "boolean"
+        },
+        "environment": {
+          "type": "object",
+          "properties": {
+            "os": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "gpu": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "driver": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "backend": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "engine_commit": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "available_capabilities": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "cpu_core",
+                  "gpu_render",
+                  "window",
+                  "capture_rgba8",
+                  "msaa4",
+                  "input_router",
+                  "fault_injection",
+                  "os_ime_manual"
+                ]
+              },
+              "minItems": 0,
+              "maxItems": 8,
+              "uniqueItems": true
+            },
+            "driver_unavailable_reason": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 4096
+            }
+          },
+          "required": [
+            "os",
+            "gpu",
+            "driver",
+            "backend",
+            "engine_commit",
+            "available_capabilities",
+            "driver_unavailable_reason"
+          ],
+          "additionalProperties": false
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "case_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "status": {
+                "enum": [
+                  "passed",
+                  "failed",
+                  "blocked",
+                  "skipped",
+                  "not_run"
+                ]
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 4096
+              },
+              "assertions_run": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "artifacts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9_./-]+$"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 100
+              },
+              "review_record": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512,
+                        "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9_./-]+$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^sha256:[0-9a-f]{64}$"
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "sha256"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "case_id",
+              "required",
+              "status",
+              "reason",
+              "assertions_run",
+              "artifacts",
+              "review_record"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "suite_path": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9_./-]+$"
+        },
+        "suite_sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "run_id",
+        "suite_id",
+        "execution",
+        "status",
+        "engine_executed",
+        "environment",
+        "cases",
+        "suite_path",
+        "suite_sha256"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

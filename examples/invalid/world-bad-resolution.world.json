@@ -1,0 +1,5 @@
+{
+  "schema": "agf-world/0.1",
+  "id": "bad-resolution",
+  "terrain": { "size_m": 256, "resolution": 100, "seed": 1 }
+}

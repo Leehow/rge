@@ -1,0 +1,17 @@
+{
+  "protocol": "agf/0.1",
+  "session_id": "session-demo-001",
+  "epoch": "2b65442c-2d8d-4d16-9916-2bbac7f10001",
+  "seq": 5,
+  "delivery": "live",
+  "type": "presentation",
+  "payload": {
+    "event_id": "fx-open-001",
+    "after_revision": 1.0,
+    "kind": "float_text",
+    "target_view_id": "view-door",
+    "text": "门已打开",
+    "duration_ms": 700,
+    "ttl_ms": 1500
+  }
+}

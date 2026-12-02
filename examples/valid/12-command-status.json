@@ -1,0 +1,14 @@
+{
+  "protocol": "agf/0.1",
+  "type": "command.status",
+  "session_id": "session-demo-001",
+  "command_id": "cmd-open-001",
+  "status": "terminal",
+  "result": {
+    "command_id": "cmd-open-001",
+    "status": "succeeded",
+    "code": "OK",
+    "message": "门已经打开",
+    "applied_revision": 1
+  }
+}

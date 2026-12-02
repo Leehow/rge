@@ -1,0 +1,131 @@
+{
+  "host": "amax",
+  "backend": "vulkan",
+  "commit": "b315f7f837c2d0e9389ea8c92728db150ded91ea",
+  "base_commit": "25e5087ac56f9ff81b98ac4d4abaa2443aabae74",
+  "encoding": "decoded PNG",
+  "cameras": {
+    "concept_castle": {
+      "size": [
+        640,
+        480
+      ],
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "source_png_sha256": {
+        "base": "95059bb01c31dbded5ae9d37f33206a522050a3c30e8f5555e020bc4a86ec69d",
+        "candidate": "d355584f725120ffdd3aea1e41204e09af36916b38b210095fd275e354eea8fe"
+      },
+      "review_jpegs": [
+        "rivervale-concept_castle-before.jpg",
+        "rivervale-concept_castle-after.jpg"
+      ]
+    },
+    "road_approach": {
+      "size": [
+        640,
+        480
+      ],
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "source_png_sha256": {
+        "base": "dac160e44dd579f1820bae0d14b969d8b70cfb6838306425d04ef98dd974a27b",
+        "candidate": "d7eadc36d32c94259e02f8646d05db4dd098db14503315266c88117a3fc95682"
+      },
+      "review_jpegs": [
+        "rivervale-road_approach-before.jpg",
+        "rivervale-road_approach-after.jpg"
+      ]
+    },
+    "aerial_three_quarter": {
+      "size": [
+        640,
+        480
+      ],
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "source_png_sha256": {
+        "base": "31c6bb03558fee304d7ae306851900776aad4bddec6d477f51a243702257b7de",
+        "candidate": "4df64b6590fc8b2510ce0dff13f271f55fc1665c2462d2ddb006d20d5a52e62b"
+      },
+      "review_jpegs": [
+        "rivervale-aerial_three_quarter-before.jpg",
+        "rivervale-aerial_three_quarter-after.jpg"
+      ]
+    },
+    "dragon_orbit": {
+      "size": [
+        640,
+        480
+      ],
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "source_png_sha256": {
+        "base": "8a9fb4f4098b41305ed74d922c0e2d7d31afcec0f6ca7defb07f8077f9346359",
+        "candidate": "89731cd26cd2d6e8cd9fe7bf1d03a27eb66dfc6c5b308b582f9dc1e0fd1a9dbb"
+      },
+      "review_jpegs": [
+        "rivervale-dragon_orbit-before.jpg",
+        "rivervale-dragon_orbit-after.jpg"
+      ]
+    }
+  },
+  "desk_receipt_status": "failed",
+  "desk_receipt_reason": "candidate: lpc-run returned 20",
+  "measurement": "Pillow decoded RGB from verified original captures; desk comparison did not run",
+  "world": "examples/worlds/rivervale.world.json",
+  "cameras_file": "examples/scene-gate/showcase-sky-review.cameras.json",
+  "raw_locations": [
+    "lanes/eng-far-terrain/submit-results/002-4iipbnts/base",
+    "lanes/eng-far-terrain/submit-results/002-4iipbnts/candidate-recovered"
+  ],
+  "jobs": [
+    {
+      "job_id": "20261126-235117-92576-pixel-twin-eng-far-terrain-f8d4ba801482",
+      "record": "lanes/eng-far-terrain/submit-results/002-4iipbnts/base/.lpc/lpc-run.json",
+      "remote_exit": 0,
+      "gpu": 1,
+      "world_assets_fallback": [
+        "picke_dirty_01",
+        "rusted_spade_01",
+        "wooden_broom",
+        "wooden_bucket_02",
+        "wooden_lantern_01",
+        "wooden_stool_02"
+      ]
+    },
+    {
+      "job_id": "20261127-000503-78796-pixel-twin-eng-far-terrain-f8d4ba801482",
+      "record": "lanes/eng-far-terrain/submit-results/002-4iipbnts/candidate-recovered/.lpc/lpc-run.json",
+      "remote_exit": 0,
+      "gpu": 1,
+      "world_assets_fallback": [
+        "picke_dirty_01",
+        "rusted_spade_01",
+        "wooden_broom",
+        "wooden_bucket_02",
+        "wooden_lantern_01",
+        "wooden_stool_02"
+      ]
+    }
+  ],
+  "adapter": [
+    {
+      "backend": "Vulkan",
+      "driver": "560.35.05",
+      "name": "NVIDIA GeForce RTX 3090"
+    },
+    {
+      "backend": "Vulkan",
+      "driver": "560.35.05",
+      "name": "NVIDIA GeForce RTX 3090"
+    }
+  ],
+  "evidence_scope": "Reduced asset set, no local private packs; remote verified public assets listed per job.",
+  "local_twin_assets_absent": true,
+  "render_profile": "standard_v1 (1x MSAA, no temporal AA)"
+}

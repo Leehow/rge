@@ -1,0 +1,178 @@
+{
+  "images": {
+    "screen_space_debug_mask.jpg": {
+      "request": "041",
+      "pc_png": "runs/fx-godrays-volfog-041-test-1/screen_space_debug_mask.png",
+      "size_px": [
+        128,
+        96
+      ],
+      "png_sha256": "311fd92165306a61ed59e314982e8dcaba0bdf2538ca70f803b9d339cf6682e2",
+      "jpeg_sha256": "39eae80364630ef34fdf24cf65d70990ad99fc2524494277e17f5fd569e66154"
+    },
+    "canopy_debug_cascade.jpg": {
+      "request": "042",
+      "pc_png": "runs/fx-godrays-volfog-042-test-1/canopy_debug_cascade.png",
+      "size_px": [
+        256,
+        160
+      ],
+      "png_sha256": "8df84cf295775845ab5d065374c67aeaa74430cbaa572c5808f57ecac2192497",
+      "jpeg_sha256": "4ad0535cca6057c12635ea4ccd691626bd846347d053b123f42c54d4f94a3377"
+    },
+    "canopy_debug_inscatter.jpg": {
+      "request": "042",
+      "pc_png": "runs/fx-godrays-volfog-042-test-1/canopy_debug_inscatter.png",
+      "size_px": [
+        256,
+        160
+      ],
+      "png_sha256": "6db0f61a03d3d9e3a5c1572d22037dc63b7da750a84e513039068f15b618ff1c",
+      "jpeg_sha256": "1f2789ed2f969c954fa4e4310a2ac9693a529717fecfcecf17ef4cf0f3e486e7"
+    },
+    "canopy_debug_occlusion_mask.jpg": {
+      "request": "042",
+      "pc_png": "runs/fx-godrays-volfog-042-test-1/canopy_debug_occlusion_mask.png",
+      "size_px": [
+        256,
+        160
+      ],
+      "png_sha256": "41195fbed09f27fbca38f33009dae60fe5083aeb53e4efcc8c4b9be79468dcf7",
+      "jpeg_sha256": "8f1bf22a8ddadaf5933b147f9c0b379408239c6d41c9888f529ab8b7bd97d7c1"
+    },
+    "canopy_debug_visibility.jpg": {
+      "request": "042",
+      "pc_png": "runs/fx-godrays-volfog-042-test-1/canopy_debug_visibility.png",
+      "size_px": [
+        256,
+        160
+      ],
+      "png_sha256": "75ab677e0ccfc506eb0a01bf476ed637a8d72e11cfe2c7309496d86a7d104340",
+      "jpeg_sha256": "e2bbb008580072b9ede538ef62cef6c8dce8b17168d1cd085a4387e326133dbb"
+    },
+    "canopy_off.jpg": {
+      "request": "042",
+      "pc_png": "runs/fx-godrays-volfog-042-test-1/canopy_off.png",
+      "size_px": [
+        256,
+        160
+      ],
+      "png_sha256": "a2ab02316354b50506a916c11ae253463a0222396f494c6a7d82d3fc2591785d",
+      "jpeg_sha256": "e157260bc3eb76e82f6b4fe87a13a41366893e6ce65ce8fa94acc12094e8e239"
+    },
+    "canopy_on.jpg": {
+      "request": "042",
+      "pc_png": "runs/fx-godrays-volfog-042-test-1/canopy_on.png",
+      "size_px": [
+        256,
+        160
+      ],
+      "png_sha256": "08f3668e358f65e3d62c7835e611115486bef5d9649f89689b9903cb1ff59ac9",
+      "jpeg_sha256": "7261fbd2a8c6074ff7a56047e9dc0f9c3dd2cbbbec4d0970caf4a7ffb7f46c17"
+    },
+    "cell8_after_halfres_bilateral.jpg": {
+      "request": "042",
+      "pc_png": "runs/fx-godrays-volfog-042-test-1/cell8_after_halfres_bilateral.png",
+      "size_px": [
+        256,
+        160
+      ],
+      "png_sha256": "f88247f56e327177e2a45e9002b75c53b2639cea81a5ff8ae6407d2eb9aaea5c",
+      "jpeg_sha256": "f655c68c2c10954d170e123d4af1948447541e915c05abccb4775d63ce3bd9ab"
+    },
+    "cell8_before_fullres.jpg": {
+      "request": "042",
+      "pc_png": "runs/fx-godrays-volfog-042-test-1/cell8_before_fullres.png",
+      "size_px": [
+        256,
+        160
+      ],
+      "png_sha256": "fc9b5fe041f1e25a97f83008be4048af9b3814c6273bd742e235abb9b730ae5d",
+      "jpeg_sha256": "bbe4ffe9c52db171907fbc3e275152bbcb5a8296003741b5e6d09f9a8235164c"
+    },
+    "cell8_cold_moved.jpg": {
+      "request": "042",
+      "pc_png": "runs/fx-godrays-volfog-042-test-1/cell8_cold_moved.png",
+      "size_px": [
+        256,
+        160
+      ],
+      "png_sha256": "45c4d285638534ecb226b62d8097f0909ad6108a1bccef7d072d8a16ffaa170a",
+      "jpeg_sha256": "875d65278335da7ee34981630c033ae4cffc523557617ff661b1285be345e4f3"
+    },
+    "cell8_temporal_on_moved.jpg": {
+      "request": "042",
+      "pc_png": "runs/fx-godrays-volfog-042-test-1/cell8_temporal_on_moved.png",
+      "size_px": [
+        256,
+        160
+      ],
+      "png_sha256": "a74ddb5771a7abda76e2944e41aee67599bd0e76568fdbec9d8a2d10b9a0b64c",
+      "jpeg_sha256": "c619fdc59c707f4661b4383163836ce74697d52d813b0edbeeaf8a555100d83e"
+    },
+    "cloud_debug_cascade.jpg": {
+      "request": "042",
+      "pc_png": "runs/fx-godrays-volfog-042-test-1/cloud_debug_cascade.png",
+      "size_px": [
+        256,
+        160
+      ],
+      "png_sha256": "e3e7472fa20b7227992838c17d653a699ea4714f5b78b070a9e464d3fb9ff425",
+      "jpeg_sha256": "a8dc009291d15ce2726ca4021e48fcbe5e65259a2cdd8abba115da9243890d9e"
+    },
+    "cloud_debug_inscatter.jpg": {
+      "request": "042",
+      "pc_png": "runs/fx-godrays-volfog-042-test-1/cloud_debug_inscatter.png",
+      "size_px": [
+        256,
+        160
+      ],
+      "png_sha256": "5783d85b4f3b4b89cbef998fc42a1a6300b6084572022b9570926588e9af39de",
+      "jpeg_sha256": "a198804d56cf2ab42cf298acac5d7cbd6495e1d9a7b7dfffccd9c91d2cc27017"
+    },
+    "cloud_debug_visibility.jpg": {
+      "request": "042",
+      "pc_png": "runs/fx-godrays-volfog-042-test-1/cloud_debug_visibility.png",
+      "size_px": [
+        256,
+        160
+      ],
+      "png_sha256": "5be788935829895095745a6ad3bd6d23dd2a187df53892c86b37a1c032428cba",
+      "jpeg_sha256": "5b452e3be2ff40b3583168fbc28e4e1c1cc7dd3d13c14fa39d05c049b9e0c822"
+    },
+    "cloud_shafts_on.jpg": {
+      "request": "042",
+      "pc_png": "runs/fx-godrays-volfog-042-test-1/cloud_shafts_on.png",
+      "size_px": [
+        256,
+        160
+      ],
+      "png_sha256": "f88247f56e327177e2a45e9002b75c53b2639cea81a5ff8ae6407d2eb9aaea5c",
+      "jpeg_sha256": "f655c68c2c10954d170e123d4af1948447541e915c05abccb4775d63ce3bd9ab"
+    },
+    "volfog_bilateral_16steps.jpg": {
+      "request": "042",
+      "pc_png": "runs/fx-godrays-volfog-042-test-1/volfog_bilateral_16steps.png",
+      "size_px": [
+        256,
+        160
+      ],
+      "png_sha256": "a701e5ef264ff64bd86c856de56fbdd5bec968edc12dc7a9786b0198f69b234d",
+      "jpeg_sha256": "53fe4b1b55c1f372d2c1e48b0c582d4b203cfa26cfa0c63b9590e894c99b682d"
+    },
+    "volfog_raw_16steps.jpg": {
+      "request": "042",
+      "pc_png": "runs/fx-godrays-volfog-042-test-1/volfog_raw_16steps.png",
+      "size_px": [
+        256,
+        160
+      ],
+      "png_sha256": "3c5eae5c5ed82a475064ea8112858642e0e0f994b8154863c8bc069bf9dee46d",
+      "jpeg_sha256": "04e93af2f6fddb3f5fafaea08e81085f5f2dcf9f082f62791151b13eb4810685"
+    }
+  },
+  "comparison": {
+    "file": "same-camera-comparison.jpg",
+    "jpeg_sha256": "617c19a59995e17adac2bc329e591de1c3aa9f3ec67b0bfa657a8e4e3132eb10"
+  }
+}

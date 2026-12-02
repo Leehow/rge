@@ -1,0 +1,102 @@
+{
+  "request_off": "016",
+  "request_on": "017",
+  "desk_status": "failed",
+  "desk_reason": "ASSET FALLBACK missing tree:birch; coordinator 19:09Z known Rivervale gap, rock review still done",
+  "look": "fail",
+  "host": "leehowpc",
+  "os": "windows",
+  "backend": "dx12",
+  "build_profile": "release",
+  "render_profile": "standard_v1",
+  "auto_exposure": false,
+  "time_s": 4,
+  "size": [
+    1280,
+    720
+  ],
+  "samples": 4,
+  "camera": {
+    "name": "aerial_three_quarter",
+    "eye": [
+      182,
+      128,
+      82
+    ],
+    "target": [
+      50,
+      52,
+      -24
+    ],
+    "fov_y_rad": 0.6981316804885864
+  },
+  "off": {
+    "commit": "ff3e3842944b206607e0b64c84069ab290cd9b56",
+    "job_id": "20261127-131144-2895-eng-rock-c1cfa4",
+    "world": "examples/worlds/rivervale.world.json",
+    "exit_code": 0
+  },
+  "on": {
+    "commit": "9785a760877e576cd4b0fbc8e2372e49451a0a92",
+    "job_id": "20261127-141423-67851-eng-rock-c1cfa4",
+    "world": "examples/worlds/rivervale-bedrock.world.json",
+    "exit_code": 0
+  },
+  "engine_delta": "9785a760 vs ff3e3842 is docs and the off JPEG only",
+  "metrics": {
+    "changed": 52554,
+    "changed_gt2": 49248,
+    "frame_pixels": 921600,
+    "max": 100,
+    "mean_abs": 0.7138,
+    "gorge_wall": {
+      "box": [
+        800,
+        320,
+        980,
+        460
+      ],
+      "pixels": 25200,
+      "changed": 5518,
+      "changed_gt2": 4434,
+      "max": 41,
+      "mean_abs": 0.916
+    },
+    "knoll_face": {
+      "box": [
+        600,
+        80,
+        780,
+        220
+      ],
+      "pixels": 25200,
+      "changed": 5182,
+      "changed_gt2": 5072,
+      "max": 74,
+      "mean_abs": 1.6428
+    },
+    "castle_cliff_mesh": {
+      "box": [
+        450,
+        540,
+        680,
+        700
+      ],
+      "pixels": 36800,
+      "changed": 7364,
+      "changed_gt2": 7283,
+      "max": 100,
+      "mean_abs": 7.4705
+    }
+  },
+  "png_sha256": {
+    "016": "2bc46c78a0a751dcdd27923454d3512aa5b55c2898d74cc9bc34dd4aded302cb",
+    "017": "cdfda025d601e656fffcb0dbb6f07df5a6ea0567f156c7ca53b79534c325c1a5"
+  },
+  "jpeg_sha256": {
+    "016-aerial-off.jpg": "b3de6f777e2f03aea929d5981bd69632310d84a8df4de5e63d46a6c7bf82e606",
+    "017-aerial-on.jpg": "7da502576bc42694084260f2e80ec4bef7d9e80e4f57a78c61ca47bd8ffa24c5",
+    "017-comparison.jpg": "0a651309a3820034222dcfa85d69b83701c014781639295698f7a37f193c0a1a",
+    "017-wall.jpg": "ae3f601e2e3e87956b416f9bece358f48a20aa02a6a7eb5c920de3e48ea71465"
+  }
+}

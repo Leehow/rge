@@ -1,0 +1,586 @@
+{
+  "reference_branch_commit": "62913220",
+  "reference_kind": "generated, not ground truth",
+  "opencv": "5.0.0",
+  "numpy": "2.3.2",
+  "grass": {
+    "sha256": "11e8fdeba2824d6b36665e9c3f23ff9bc4309cb03fe63bf6bdddc0cc74bb8660",
+    "size_px": [
+      1280,
+      720
+    ],
+    "fps": 24,
+    "frames": 121,
+    "registered_window_s": [
+      0,
+      5
+    ],
+    "anchor_xyxy": [
+      846,
+      113,
+      1050,
+      285
+    ],
+    "shift_max_abs_px": [
+      0.207,
+      0.154
+    ],
+    "registration_response_min": 0.876,
+    "strips": [
+      {
+        "roi_xyxy": [
+          224,
+          566,
+          1136,
+          596
+        ],
+        "lag_matches": [
+          {
+            "lag_frames": 3,
+            "dx_px": 120,
+            "r": 0.393,
+            "at_search_boundary": true
+          },
+          {
+            "lag_frames": 6,
+            "dx_px": 120,
+            "r": 0.139,
+            "at_search_boundary": true
+          },
+          {
+            "lag_frames": 9,
+            "dx_px": 111,
+            "r": 0.001,
+            "at_search_boundary": false
+          },
+          {
+            "lag_frames": 12,
+            "dx_px": 108,
+            "r": 0.014,
+            "at_search_boundary": false
+          }
+        ],
+        "spatial_peaks": [],
+        "signed_trough_arrival": [
+          {
+            "window_s": [
+              0.75,
+              2.1
+            ],
+            "bin_centers_x_px": [
+              262.0,
+              338.0,
+              414.0,
+              490.0,
+              566.0,
+              642.0,
+              718.0,
+              794.0,
+              870.0,
+              946.0,
+              1022.0,
+              1098.0
+            ],
+            "arrival_s": [
+              1.146,
+              1.229,
+              1.312,
+              1.396,
+              1.521,
+              1.646,
+              1.688,
+              1.729,
+              1.854,
+              1.771,
+              1.729,
+              1.771
+            ],
+            "arrival_x_correlation_r": 0.927,
+            "local_horizontal_front_speed_px_s": 1239.1
+          },
+          {
+            "window_s": [
+              0.55,
+              2.3000000000000003
+            ],
+            "bin_centers_x_px": [
+              262.0,
+              338.0,
+              414.0,
+              490.0,
+              566.0,
+              642.0,
+              718.0,
+              794.0,
+              870.0,
+              946.0,
+              1022.0,
+              1098.0
+            ],
+            "arrival_s": [
+              1.146,
+              1.229,
+              1.312,
+              1.396,
+              1.521,
+              1.646,
+              1.688,
+              1.729,
+              1.854,
+              1.771,
+              1.729,
+              1.771
+            ],
+            "arrival_x_correlation_r": 0.927,
+            "local_horizontal_front_speed_px_s": 1239.1
+          }
+        ]
+      },
+      {
+        "roi_xyxy": [
+          224,
+          608,
+          1136,
+          638
+        ],
+        "lag_matches": [
+          {
+            "lag_frames": 3,
+            "dx_px": 6,
+            "r": 0.385,
+            "at_search_boundary": false
+          },
+          {
+            "lag_frames": 6,
+            "dx_px": 120,
+            "r": 0.167,
+            "at_search_boundary": true
+          },
+          {
+            "lag_frames": 9,
+            "dx_px": 120,
+            "r": -0.03,
+            "at_search_boundary": true
+          },
+          {
+            "lag_frames": 12,
+            "dx_px": 120,
+            "r": -0.062,
+            "at_search_boundary": true
+          }
+        ],
+        "spatial_peaks": [],
+        "signed_trough_arrival": [
+          {
+            "window_s": [
+              2.0,
+              3.6
+            ],
+            "bin_centers_x_px": [
+              262.0,
+              338.0,
+              414.0,
+              490.0,
+              566.0,
+              642.0,
+              718.0,
+              794.0,
+              870.0,
+              946.0,
+              1022.0,
+              1098.0
+            ],
+            "arrival_s": [
+              2.896,
+              2.812,
+              2.812,
+              2.812,
+              2.812,
+              2.854,
+              2.938,
+              2.938,
+              3.104,
+              3.146,
+              3.188,
+              3.104
+            ],
+            "arrival_x_correlation_r": 0.864,
+            "local_horizontal_front_speed_px_s": 2191.9
+          },
+          {
+            "window_s": [
+              1.8,
+              3.8000000000000003
+            ],
+            "bin_centers_x_px": [
+              262.0,
+              338.0,
+              414.0,
+              490.0,
+              566.0,
+              642.0,
+              718.0,
+              794.0,
+              870.0,
+              946.0,
+              1022.0,
+              1098.0
+            ],
+            "arrival_s": [
+              2.896,
+              2.812,
+              2.812,
+              2.812,
+              2.812,
+              2.854,
+              2.938,
+              2.938,
+              3.104,
+              3.146,
+              3.188,
+              3.104
+            ],
+            "arrival_x_correlation_r": 0.864,
+            "local_horizontal_front_speed_px_s": 2191.9
+          }
+        ]
+      },
+      {
+        "roi_xyxy": [
+          224,
+          650,
+          1136,
+          680
+        ],
+        "lag_matches": [
+          {
+            "lag_frames": 3,
+            "dx_px": 3,
+            "r": 0.354,
+            "at_search_boundary": false
+          },
+          {
+            "lag_frames": 6,
+            "dx_px": 120,
+            "r": 0.063,
+            "at_search_boundary": true
+          },
+          {
+            "lag_frames": 9,
+            "dx_px": -111,
+            "r": 0.062,
+            "at_search_boundary": false
+          },
+          {
+            "lag_frames": 12,
+            "dx_px": 24,
+            "r": 0.071,
+            "at_search_boundary": false
+          }
+        ],
+        "spatial_peaks": [
+          {
+            "dx_px": 244,
+            "r": 0.038
+          }
+        ],
+        "signed_trough_arrival": [
+          {
+            "window_s": [
+              1.9,
+              3.4
+            ],
+            "bin_centers_x_px": [
+              262.0,
+              338.0,
+              414.0,
+              490.0,
+              566.0,
+              642.0,
+              718.0,
+              794.0,
+              870.0,
+              946.0,
+              1022.0,
+              1098.0
+            ],
+            "arrival_s": [
+              2.771,
+              2.771,
+              2.854,
+              2.729,
+              2.812,
+              2.896,
+              2.854,
+              2.688,
+              2.812,
+              2.979,
+              1.938,
+              3.021
+            ],
+            "arrival_x_correlation_r": -0.177,
+            "local_horizontal_front_speed_px_s": null
+          },
+          {
+            "window_s": [
+              1.7,
+              3.6
+            ],
+            "bin_centers_x_px": [
+              262.0,
+              338.0,
+              414.0,
+              490.0,
+              566.0,
+              642.0,
+              718.0,
+              794.0,
+              870.0,
+              946.0,
+              1022.0,
+              1098.0
+            ],
+            "arrival_s": [
+              2.771,
+              2.771,
+              2.854,
+              2.729,
+              2.812,
+              2.896,
+              2.854,
+              2.688,
+              2.812,
+              2.979,
+              1.729,
+              3.021
+            ],
+            "arrival_x_correlation_r": -0.217,
+            "local_horizontal_front_speed_px_s": null
+          }
+        ]
+      }
+    ],
+    "clip_wide_horizontal_front_speed_px_s": null,
+    "resolved_horizontal_wavelength_px": null,
+    "grass_tip_texture_proxy": {
+      "roi_xyxy": [
+        224,
+        630,
+        1136,
+        703
+      ],
+      "tracks": 329,
+      "initial_tracks": 1578,
+      "window_s": 0.5,
+      "texture_half_excursion_px_q25_q50_q75": [
+        0.22,
+        0.851,
+        1.713
+      ]
+    }
+  },
+  "smoke": {
+    "sha256": "d1353ebbeaa4425face3763a4344713dac870a583bc5522a95ca1225aae29cac",
+    "size_px": [
+      1280,
+      720
+    ],
+    "fps": 24,
+    "frames": 121,
+    "registered_window_s": [
+      0,
+      5
+    ],
+    "anchor_xyxy": [
+      721,
+      150,
+      1010,
+      380
+    ],
+    "shift_max_abs_px": [
+      0.986,
+      0.203
+    ],
+    "registration_response_min": 0.957,
+    "threshold_sensitivity": [
+      {
+        "roi_xyxy": [
+          389,
+          409,
+          550,
+          539
+        ],
+        "chimney_xy": [
+          383,
+          459
+        ],
+        "residual_threshold_luma_levels": 8,
+        "lean_frames": 121,
+        "lean_from_vertical_deg_q25_q50_q75": [
+          90.988,
+          101.026,
+          102.963
+        ],
+        "flow_pairs": 119,
+        "flow_lag_frames": 2,
+        "vertical_velocity_px_s_q25_q50_q75": [
+          -2.785,
+          -0.598,
+          0.301
+        ],
+        "horizontal_velocity_px_s_q25_q50_q75": [
+          1.839,
+          9.221,
+          23.04
+        ],
+        "spread_frames_paired": 121,
+        "spread_near_x_from_chimney_px": [
+          12,
+          40
+        ],
+        "spread_far_x_from_chimney_px": [
+          65,
+          100
+        ],
+        "near_transverse_sigma_px_q25_q50_q75": [
+          13.459,
+          18.453,
+          21.449
+        ],
+        "far_transverse_sigma_px_q25_q50_q75": [
+          12.949,
+          18.107,
+          22.258
+        ],
+        "paired_sigma_growth_px_q25_q50_q75": [
+          -4.977,
+          -1.8,
+          6.164
+        ]
+      },
+      {
+        "roi_xyxy": [
+          389,
+          409,
+          550,
+          539
+        ],
+        "chimney_xy": [
+          383,
+          459
+        ],
+        "residual_threshold_luma_levels": 12,
+        "lean_frames": 121,
+        "lean_from_vertical_deg_q25_q50_q75": [
+          90.002,
+          97.773,
+          101.758
+        ],
+        "flow_pairs": 119,
+        "flow_lag_frames": 2,
+        "vertical_velocity_px_s_q25_q50_q75": [
+          -4.41,
+          -0.638,
+          0.432
+        ],
+        "horizontal_velocity_px_s_q25_q50_q75": [
+          4.547,
+          23.074,
+          39.445
+        ],
+        "spread_frames_paired": 121,
+        "spread_near_x_from_chimney_px": [
+          12,
+          40
+        ],
+        "spread_far_x_from_chimney_px": [
+          65,
+          100
+        ],
+        "near_transverse_sigma_px_q25_q50_q75": [
+          12.814,
+          15.19,
+          18.307
+        ],
+        "far_transverse_sigma_px_q25_q50_q75": [
+          10.52,
+          15.73,
+          19.596
+        ],
+        "paired_sigma_growth_px_q25_q50_q75": [
+          -5.32,
+          -2.056,
+          5.142
+        ]
+      },
+      {
+        "roi_xyxy": [
+          389,
+          409,
+          550,
+          539
+        ],
+        "chimney_xy": [
+          383,
+          459
+        ],
+        "residual_threshold_luma_levels": 16,
+        "lean_frames": 121,
+        "lean_from_vertical_deg_q25_q50_q75": [
+          89.216,
+          94.305,
+          100.759
+        ],
+        "flow_pairs": 119,
+        "flow_lag_frames": 2,
+        "vertical_velocity_px_s_q25_q50_q75": [
+          -8.66,
+          -0.665,
+          0.824
+        ],
+        "horizontal_velocity_px_s_q25_q50_q75": [
+          10.178,
+          30.983,
+          52.437
+        ],
+        "spread_frames_paired": 121,
+        "spread_near_x_from_chimney_px": [
+          12,
+          40
+        ],
+        "spread_far_x_from_chimney_px": [
+          65,
+          100
+        ],
+        "near_transverse_sigma_px_q25_q50_q75": [
+          9.996,
+          13.099,
+          17.354
+        ],
+        "far_transverse_sigma_px_q25_q50_q75": [
+          9.123,
+          12.904,
+          17.654
+        ],
+        "paired_sigma_growth_px_q25_q50_q75": [
+          -4.963,
+          -1.225,
+          5.536
+        ]
+      }
+    ]
+  },
+  "agf": {
+    "commit": "b1a97b561badb3aada758492a2e83a9c80c60e36",
+    "host": "leehowpc",
+    "backend": "dx12",
+    "job_id": "20261126-200710-23110-pixel-twin-fx-wind-f18daf721400",
+    "request": "011",
+    "world": "rivervale",
+    "camera": "concept_castle",
+    "still_png_sha256": "44c48f94b4f93ae455b35dcf9844f0b87b6f736b6c6afcca4d23719833f7073b",
+    "ambient_wind": "off",
+    "motion": "not_run",
+    "pack_free": true
+  }
+}

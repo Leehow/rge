@@ -1,0 +1,23 @@
+[
+  {
+    "name": "aerial_three_quarter",
+    "eye": [182.0, 128.0, 82.0],
+    "target": [50.0, 52.0, -24.0],
+    "fov_deg": 40.0,
+    "time_of_day": "day",
+    "hero": true,
+    "lut": "../luts/neutral_day.cube",
+    "composition": {
+      "subject": ["rivervale-castle"]
+    }
+  },
+  {
+    "name": "castle_road",
+    "time_of_day": "day",
+    "hero": true,
+    "eye": [4.0, 14.0, 40.0],
+    "target": [33.0, 22.0, -17.0],
+    "fov_deg": 33.4,
+    "_note": "castle-dragon cinematic camera castle_road (40 mm on 24 mm gate)"
+  }
+]

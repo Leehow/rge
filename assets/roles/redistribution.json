@@ -1,0 +1,14 @@
+{
+  "schema": "rge-redistribution/0.1",
+  "note": "Redistribution gate for agf-pack/0.1 (ADR-024). Exact-id policy table, not inference: a demo_only licence id takes precedence; otherwise the declared licence id, or for generated assets the generator id declared in generated_from.generator, selects one entry. Anything not listed is unknown and refused. `public`: allowed | flagged | excluded | refused; `private`: allowed | excluded; `flag`: note carried into the pack manifest and LICENSES; `attribution`: whether LICENSES must credit author and source.",
+  "licenses": {
+    "CC0-1.0": { "public": "allowed", "private": "allowed", "attribution": false },
+    "CC-BY-4.0": { "public": "allowed", "private": "allowed", "attribution": true },
+    "LicenseRef-Fab-Standard": { "class": "demo_only", "public": "refused", "private": "excluded", "attribution": true, "flag": "Fab Standard License (account-bound marketplace asset): demo renders only, never redistributed" }
+  },
+  "generators": {
+    "tripo": { "public": "flagged", "private": "allowed", "attribution": true, "flag": "generated asset (Tripo output, paid-plan terms): confirm the current terms before public release" },
+    "hunyuan3d": { "public": "excluded", "private": "allowed", "attribution": true, "flag": "generated asset (Hunyuan3D output): regional licence limits; local/private packs only" },
+    "codex-image": { "public": "flagged", "private": "allowed", "attribution": true, "flag": "generated asset (Codex image generation, prompt recorded)" }
+  }
+}

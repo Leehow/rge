@@ -1,0 +1,10 @@
+{
+  "extends": "smoke-chimney-close.world.json",
+  "particles": {
+    "files": ["../fx/showcase-smoke.particles.json"],
+    "seed": 6103,
+    "emitters": [
+      {"id": "castle-kitchen-chimney", "effect": "chimney_smoke", "at": {"position": [31.36, 39.93, -4.93]}, "rate_scale": 1.65}
+    ]
+  }
+}

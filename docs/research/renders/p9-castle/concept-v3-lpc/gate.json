@@ -1,0 +1,4844 @@
+{
+  "adapter": {
+    "backend": "Dx12",
+    "driver": "",
+    "name": "NVIDIA GeForce RTX 5080"
+  },
+  "auto_exposure": {
+    "enabled": true,
+    "high_fraction": 0.550000011920929,
+    "instant": true,
+    "key": 0.18000000715255737,
+    "low_fraction": 0.44999998807907104,
+    "max_ev": 3.0,
+    "min_ev": -3.0,
+    "target_display": 0.115
+  },
+  "build": {
+    "commit": "ee0c653292188ba668ee72df69956577b4a8eb28",
+    "dirty": false,
+    "tree": "af3db7898adf492b98045a0084792a7303cea21b"
+  },
+  "build_profile": "release",
+  "capture_skip_mask": 0,
+  "capture_surface_skip_mask": 0,
+  "clip_planes_m": [
+    0.20000000298023224,
+    30000.0
+  ],
+  "clouds": {
+    "bottom_m": 1100.0,
+    "coverage": 0.5,
+    "enabled": true,
+    "march_scale": 0.5,
+    "top_m": 1800.0
+  },
+  "execution_path": "optimized",
+  "gi": null,
+  "grass_instances": 14000,
+  "msaa_samples": 4,
+  "render_profile": "standard_v1 (4x MSAA, no temporal AA)",
+  "scene": "rivervale",
+  "shape_count": 2246,
+  "shots": [
+    {
+      "auto_exposure": {
+        "average_luminance": 0.22628453373908997,
+        "factor": 0.3773934245109558,
+        "key": 0.07951001822948456
+      },
+      "composition": {
+        "analysis_size": [
+          640,
+          360
+        ],
+        "class_png": "E:\\rge\\jobs\\20261125-100658-88467-p9-castle-10dd6c\\result\\hero_castle-composition.png",
+        "path": "gpu_prepass_depth+class_redraws",
+        "report": {
+          "checks": [
+            {
+              "limit": "[0.2, 0.5]",
+              "name": "foreground_share",
+              "pass": true,
+              "penalty": 0.0,
+              "value": 0.3559
+            },
+            {
+              "limit": "[0.25, 0.6]",
+              "name": "midground_share",
+              "pass": true,
+              "penalty": 0.0,
+              "value": 0.4056
+            },
+            {
+              "limit": "[0.25, 0.6]",
+              "name": "background_share",
+              "pass": false,
+              "penalty": 0.0331,
+              "value": 0.2384
+            },
+            {
+              "limit": "[0.1, 0.35]",
+              "name": "subject_share",
+              "pass": false,
+              "penalty": 0.2985,
+              "value": 0.4246
+            },
+            {
+              "limit": "[0.5, 1]",
+              "name": "subject_sky_edge",
+              "pass": false,
+              "penalty": 0.6203,
+              "value": 0.1899
+            },
+            {
+              "limit": "[0.5, 0.8]",
+              "name": "horizon",
+              "pass": true,
+              "penalty": 0.0,
+              "value": 0.653
+            },
+            {
+              "limit": ">= 2 of [\"left\", \"bottom\", \"right\"] with cover >= 0.35",
+              "name": "frame_edges",
+              "pass": true,
+              "penalty": 0.0,
+              "value": 2.0
+            },
+            {
+              "limit": "0 subject pixels on the top row (the anchor may break it)",
+              "name": "top_edge_anchor_only",
+              "pass": true,
+              "penalty": 0.0,
+              "value": 0.0
+            },
+            {
+              "limit": "<= 120 px (1280-wide)",
+              "name": "bare_wall_base",
+              "pass": false,
+              "penalty": 1.3,
+              "value": 276.0
+            },
+            {
+              "limit": ">= 0.12 (|a-b|/max, fg-mid and mid-bg)",
+              "name": "value_separation",
+              "pass": true,
+              "penalty": 0.0,
+              "value": 0.3132
+            }
+          ],
+          "measures": {
+            "anchor_breaks_top": false,
+            "anchor_share": 0.05852430555555556,
+            "background_share": 0.23842881944444444,
+            "bare_wall_base_px": 276.0,
+            "edge_cover": [
+              0.4776315789473684,
+              0.4830409356725146,
+              0.019176136363636364,
+              0.20724431818181818
+            ],
+            "foreground_share": 0.35592881944444443,
+            "horizon": 0.6529960483312607,
+            "layer_luminance": [
+              0.05448880742789653,
+              0.14924298935244346,
+              0.21731295569358317
+            ],
+            "midground_share": 0.4056423611111111,
+            "sky_share": 0.22932291666666665,
+            "subject_share": 0.42462239583333333,
+            "subject_sky_edge": 0.18985395849346656,
+            "subject_touches_top_px": 0
+          },
+          "pass": false,
+          "penalty": 2.2519
+        },
+        "status": "measured"
+      },
+      "decal_overlap": null,
+      "depth_of_field": null,
+      "eye": [
+        58.5,
+        20.385305404663086,
+        56.0
+      ],
+      "forest_coverage": null,
+      "fov_y_rad": 0.6632251143455505,
+      "gi_bake": null,
+      "grade": {
+        "exposure_bias_ev": 0.0,
+        "lut": "examples/worlds\\../luts/neutral_day.cube",
+        "lut_strength": 1.0
+      },
+      "hero": true,
+      "image": "hero_castle.jpg",
+      "light": {
+        "key_azimuth_deg": 45.0,
+        "rig": null,
+        "sun_azimuth_deg": 145.8,
+        "sun_cct_k": 5207.0,
+        "sun_color": [
+          1.1827343702316284,
+          0.9654619097709656,
+          0.8040482997894287
+        ],
+        "sun_elevation_deg": 37.0,
+        "sun_illuminance": 48000.0
+      },
+      "lighting": null,
+      "name": "hero_castle",
+      "sequence": [],
+      "subject_framing": null,
+      "target": [
+        45.0,
+        28.0,
+        -15.0
+      ],
+      "time_of_day": "Daylight"
+    },
+    {
+      "auto_exposure": {
+        "average_luminance": 0.18258100748062134,
+        "factor": 0.4050418734550476,
+        "key": 0.07395295798778534
+      },
+      "composition": null,
+      "decal_overlap": null,
+      "depth_of_field": null,
+      "eye": [
+        110.0,
+        75.0,
+        60.0
+      ],
+      "forest_coverage": null,
+      "fov_y_rad": 0.7853981852531433,
+      "gi_bake": null,
+      "grade": {
+        "exposure_bias_ev": 0.0,
+        "lut": null,
+        "lut_strength": 1.0
+      },
+      "hero": false,
+      "image": "castle_topology.jpg",
+      "light": {
+        "key_azimuth_deg": 79.2,
+        "rig": null,
+        "sun_azimuth_deg": 145.8,
+        "sun_cct_k": 5207.0,
+        "sun_color": [
+          1.1827343702316284,
+          0.9654619097709656,
+          0.8040482997894287
+        ],
+        "sun_elevation_deg": 37.0,
+        "sun_illuminance": 48000.0
+      },
+      "lighting": null,
+      "name": "castle_topology",
+      "sequence": [],
+      "subject_framing": null,
+      "target": [
+        35.0,
+        15.0,
+        -15.0
+      ],
+      "time_of_day": "Daylight"
+    }
+  ],
+  "size": [
+    2560,
+    1440
+  ],
+  "temporal": {
+    "enabled": false,
+    "history_blend": 0.10000000149011612,
+    "render_scale": 1.0,
+    "requested_backend": "wgsl",
+    "sharpness": 0.3499999940395355,
+    "status": null,
+    "warmup_frames": 32
+  },
+  "terrain_triangles": 73728,
+  "timing_note": "frame_ms = steady-state throughput of back-to-back scene frames (shadow..post, no UI; temporal resolve included when enabled), median (and best) of 5 interleaved rounds of N frames; marginal cost = best full frame minus best frame with that component skipped. Pass timestamps are not used for attribution because Apple TBDR overlaps passes and per-frame waits down-clock the GPU. Ablation noise is roughly +-0.3 ms.",
+  "timings": {},
+  "tool": "agf scene-gate",
+  "world": {
+    "actors": [],
+    "aerial_perspective": true,
+    "asset_resolution": {
+      "allow_licenses": [
+        "CC0-1.0"
+      ],
+      "catalog_notes": [
+        "6 locked asset(s) not installed; run `agf assets fetch --all --project examples/worlds`"
+      ],
+      "decisions": [
+        {
+          "chosen": [
+            "island_tree_01",
+            "island_tree_02",
+            "tree_small_02"
+          ],
+          "context": "patch tree slot `autumn` species `autumn-maple`",
+          "matched_role": "tree:broadleaf",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "no `tree:oak` candidate in scanned; policy accepts `tree:broadleaf`",
+          "role": "tree:oak",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "birch"
+          ],
+          "context": "patch tree slot `birch` species `birch`",
+          "matched_role": "tree:birch",
+          "missing": "missing: tree:birch; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `birch`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `tree:birch`",
+          "role": "tree:birch",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "pine_tree_01"
+          ],
+          "context": "patch tree slot `conifer` species `shore-pine`",
+          "matched_role": "tree:pine",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `tree:pine`",
+          "role": "tree:pine",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "island_tree_01",
+            "island_tree_02",
+            "tree_small_02"
+          ],
+          "context": "patch tree slot `summer` species `summer-oak`",
+          "matched_role": "tree:broadleaf",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "no `tree:oak` candidate in scanned; policy accepts `tree:broadleaf`",
+          "role": "tree:oak",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "island_tree_01",
+            "island_tree_02",
+            "tree_small_02"
+          ],
+          "context": "frame dressing `framing-oak` species `summer-oak`",
+          "matched_role": "tree:broadleaf",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "no `tree:oak` candidate in scanned; policy accepts `tree:broadleaf`",
+          "role": "tree:oak",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "island_tree_01",
+            "island_tree_02",
+            "tree_small_02"
+          ],
+          "context": "forest species `autumn-amber` species `autumn-amber`",
+          "matched_role": "tree:broadleaf",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "no `tree:oak` candidate in scanned; policy accepts `tree:broadleaf`",
+          "role": "tree:oak",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "island_tree_01",
+            "island_tree_02",
+            "tree_small_02"
+          ],
+          "context": "forest species `autumn-maple` species `autumn-maple`",
+          "matched_role": "tree:broadleaf",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "no `tree:oak` candidate in scanned; policy accepts `tree:broadleaf`",
+          "role": "tree:oak",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "birch"
+          ],
+          "context": "forest species `birch` species `birch`",
+          "matched_role": "tree:birch",
+          "missing": "missing: tree:birch; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `birch`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `tree:birch`",
+          "role": "tree:birch",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "pine_tree_01"
+          ],
+          "context": "forest species `shore-pine` species `shore-pine`",
+          "matched_role": "tree:pine",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `tree:pine`",
+          "role": "tree:pine",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "island_tree_01",
+            "island_tree_02",
+            "tree_small_02"
+          ],
+          "context": "forest species `summer-oak` species `summer-oak`",
+          "matched_role": "tree:broadleaf",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "no `tree:oak` candidate in scanned; policy accepts `tree:broadleaf`",
+          "role": "tree:oak",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "willow"
+          ],
+          "context": "forest species `lakeside-willow` species `lakeside-willow`",
+          "matched_role": "tree:willow",
+          "missing": "missing: tree:willow; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `willow`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `tree:willow`",
+          "role": "tree:willow",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "scan-ceramic-pot",
+            "scan-jug",
+            "scan-wicker-basket"
+          ],
+          "context": "scatter `door-clutter` tag `pot`",
+          "matched_role": "prop:pot",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:pot`",
+          "role": "prop:pot",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-bucket"
+          ],
+          "context": "scatter `door-clutter` tag `bucket`",
+          "matched_role": "prop:bucket",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:bucket`",
+          "role": "prop:bucket",
+          "skipped": [
+            {
+              "id": "wooden_bucket_02",
+              "reason": "locked but not installed: textures/wooden_bucket_02_arm_1k.jpg not installed; run `agf assets fetch --all --project examples/worlds`",
+              "source": "scanned"
+            }
+          ],
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "sack",
+            "sack-pile"
+          ],
+          "context": "scatter `door-clutter` tag `sack`",
+          "matched_role": "prop:sack",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:sack`",
+          "role": "prop:sack",
+          "skipped": [
+            {
+              "id": "tripo_grain_sack",
+              "reason": "licence `tripo-paid-user-output` not in project allow-list [CC0-1.0]",
+              "source": "generated"
+            }
+          ],
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "cart"
+          ],
+          "context": "scatter `wall-carts` tag `cart`",
+          "matched_role": "prop:cart",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:cart`",
+          "role": "prop:cart",
+          "skipped": [
+            {
+              "id": "tripo_hand_cart",
+              "reason": "licence `tripo-paid-user-output` not in project allow-list [CC0-1.0]",
+              "source": "generated"
+            },
+            {
+              "id": "tripo_lowpoly_cart",
+              "reason": "licence `tripo-paid-user-output` not in project allow-list [CC0-1.0]",
+              "source": "generated"
+            }
+          ],
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "scan-barrel-01",
+            "scan-barrel-02",
+            "scan-wine-barrel"
+          ],
+          "context": "scatter `wall-clutter` tag `barrel`",
+          "matched_role": "prop:barrel",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:barrel`",
+          "role": "prop:barrel",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-crate-01",
+            "scan-crate-02"
+          ],
+          "context": "scatter `wall-clutter` tag `crate`",
+          "matched_role": "prop:crate",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:crate`",
+          "role": "prop:crate",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "firewood-stack"
+          ],
+          "context": "scatter `wall-clutter` tag `firewood`",
+          "matched_role": "prop:firewood",
+          "missing": "missing: prop:firewood; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `firewood-stack`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:firewood`",
+          "role": "prop:firewood",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "hay-bale"
+          ],
+          "context": "scatter `wall-clutter` tag `hay`",
+          "matched_role": "prop:hay",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:hay`",
+          "role": "prop:hay",
+          "skipped": [
+            {
+              "id": "tripo_hay_bale",
+              "reason": "licence `tripo-paid-user-output` not in project allow-list [CC0-1.0]",
+              "source": "generated"
+            }
+          ],
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "plank-pile",
+            "planks-leaning"
+          ],
+          "context": "scatter `wall-clutter` tag `plank`",
+          "matched_role": "prop:plank",
+          "missing": "missing: prop:plank; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `plank-pile`, `planks-leaning`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:plank`",
+          "role": "prop:plank",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "planks-leaning"
+          ],
+          "context": "scatter `wall-clutter` tag `leaning`",
+          "matched_role": "prop:leaning",
+          "missing": "missing: prop:leaning; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `planks-leaning`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:leaning`",
+          "role": "prop:leaning",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "scan-bench"
+          ],
+          "context": "scatter `benches` tag `bench`",
+          "matched_role": "prop:bench",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:bench`",
+          "role": "prop:bench",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "cloth-line-a",
+            "cloth-line-b",
+            "cloth-line-c"
+          ],
+          "context": "scatter `eave-cloth` tag `cloth`",
+          "matched_role": "prop:cloth",
+          "missing": "missing: prop:cloth; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `cloth-line-a`, `cloth-line-b`, `cloth-line-c`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:cloth`",
+          "role": "prop:cloth",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "fence"
+          ],
+          "context": "scatter `lane-fences` tag `fence`",
+          "matched_role": "prop:fence",
+          "missing": "missing: prop:fence; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `fence`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:fence`",
+          "role": "prop:fence",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "scan-rock-face-01",
+            "scan-rock-face-02"
+          ],
+          "context": "scatter `castle-cliff-faces` tag `rock_face`",
+          "matched_role": "prop:rock_face",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:rock_face`",
+          "role": "prop:rock_face",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-mountainside"
+          ],
+          "context": "scatter `castle-cliff-faces` tag `cliff_large`",
+          "matched_role": "prop:cliff_large",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:cliff_large`",
+          "role": "prop:cliff_large",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-rock-face-01",
+            "scan-rock-face-02"
+          ],
+          "context": "scatter `castle-face-rocks` tag `rock_face`",
+          "matched_role": "prop:rock_face",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:rock_face`",
+          "role": "prop:rock_face",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-mountainside"
+          ],
+          "context": "scatter `castle-face-rocks` tag `cliff_large`",
+          "matched_role": "prop:cliff_large",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:cliff_large`",
+          "role": "prop:cliff_large",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-boulder-01"
+          ],
+          "context": "scatter `castle-face-rocks` tag `boulder`",
+          "matched_role": "prop:boulder",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:boulder`",
+          "role": "prop:boulder",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-mossy-rock-01",
+            "scan-mossy-rock-02",
+            "scan-mossy-rock-03",
+            "scan-mossy-rock-04",
+            "scan-mossy-rock-05",
+            "scan-mossy-rock-06",
+            "scan-mossy-rock-07",
+            "scan-mossy-rock-08",
+            "scan-mossy-rock-09",
+            "scan-mossy-rock-10",
+            "scan-mossy-rock-11",
+            "scan-mossy-rock-12",
+            "scan-mossy-rock-13"
+          ],
+          "context": "scatter `castle-cliff-rubble` tag `rubble`",
+          "matched_role": "prop:rubble",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:rubble`",
+          "role": "prop:rubble",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-boulder-01"
+          ],
+          "context": "scatter `castle-cliff-rubble` tag `boulder`",
+          "matched_role": "prop:boulder",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:boulder`",
+          "role": "prop:boulder",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "shrub_01",
+            "scan-shrub-02a",
+            "scan-shrub-02b",
+            "scan-shrub-02c",
+            "scan-shrub-02d",
+            "scan-shrub-03a",
+            "scan-shrub-03b",
+            "scan-shrub-03c",
+            "scan-shrub-03d",
+            "scan-shrub-04"
+          ],
+          "context": "scatter `meadow-undergrowth` tag `shrub`",
+          "matched_role": "prop:shrub",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:shrub`",
+          "role": "prop:shrub",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-fern-02a",
+            "scan-fern-02b",
+            "scan-fern-02c",
+            "scan-fern-02d",
+            "moss_01"
+          ],
+          "context": "scatter `meadow-undergrowth` tag `fern`",
+          "matched_role": "prop:fern",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:fern`",
+          "role": "prop:fern",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "weed_plant_02",
+            "scan-nettle-medium-a",
+            "scan-nettle-medium-b",
+            "scan-nettle-small-a",
+            "scan-nettle-small-b",
+            "scan-nettle-tall-a",
+            "scan-nettle-tall-b",
+            "celandine_01",
+            "dandelion_01",
+            "periwinkle_plant",
+            "shrub_sorrel_01"
+          ],
+          "context": "scatter `meadow-undergrowth` tag `weed`",
+          "matched_role": "prop:weed",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:weed`",
+          "role": "prop:weed",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "tree_stump_02",
+            "scan-tree-stump"
+          ],
+          "context": "scatter `deadwood` tag `stump`",
+          "matched_role": "prop:stump",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:stump`",
+          "role": "prop:stump",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "dead_tree_trunk_02",
+            "scan-dead-log"
+          ],
+          "context": "scatter `deadwood` tag `log`",
+          "matched_role": "prop:log",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:log`",
+          "role": "prop:log",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-mossy-rock-01",
+            "scan-mossy-rock-02",
+            "scan-mossy-rock-03",
+            "scan-mossy-rock-04",
+            "scan-mossy-rock-05",
+            "scan-mossy-rock-06",
+            "scan-mossy-rock-07",
+            "scan-mossy-rock-08",
+            "scan-mossy-rock-09",
+            "scan-mossy-rock-10",
+            "scan-mossy-rock-11",
+            "scan-mossy-rock-12",
+            "scan-mossy-rock-13"
+          ],
+          "context": "scatter `wall-base-stones` tag `rubble`",
+          "matched_role": "prop:rubble",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:rubble`",
+          "role": "prop:rubble",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "rock_09",
+            "stone_01",
+            "scan-stone-07"
+          ],
+          "context": "scatter `wall-base-stones` tag `stone`",
+          "matched_role": "prop:stone",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:stone`",
+          "role": "prop:stone",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-step-ladder"
+          ],
+          "context": "scatter `wall-ladders` tag `ladder`",
+          "matched_role": "prop:ladder",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:ladder`",
+          "role": "prop:ladder",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "weed_plant_02",
+            "scan-nettle-medium-a",
+            "scan-nettle-medium-b",
+            "scan-nettle-small-a",
+            "scan-nettle-small-b",
+            "scan-nettle-tall-a",
+            "scan-nettle-tall-b",
+            "celandine_01",
+            "dandelion_01",
+            "periwinkle_plant",
+            "shrub_sorrel_01"
+          ],
+          "context": "scatter `wall-undergrowth` tag `weed`",
+          "matched_role": "prop:weed",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:weed`",
+          "role": "prop:weed",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-fern-02a",
+            "scan-fern-02b",
+            "scan-fern-02c",
+            "scan-fern-02d",
+            "moss_01"
+          ],
+          "context": "scatter `wall-undergrowth` tag `fern`",
+          "matched_role": "prop:fern",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:fern`",
+          "role": "prop:fern",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "reed"
+          ],
+          "context": "scatter `shore-reeds`",
+          "matched_role": "ground:reed",
+          "missing": "missing: ground:reed; needs gltf/glb with base_color, alpha for cut-out foliage, height 0.01–3 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `reed`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `ground:reed`",
+          "role": "ground:reed",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "meadow"
+          ],
+          "context": "scatter `meadow-grass`",
+          "matched_role": "ground:meadow",
+          "missing": "missing: ground:meadow; needs gltf/glb with base_color, alpha for cut-out foliage, height 0.01–3 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `meadow`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `ground:meadow`",
+          "role": "ground:meadow",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "willow"
+          ],
+          "context": "scatter `lakeside-willows` species `lakeside-willow`",
+          "matched_role": "tree:willow",
+          "missing": "missing: tree:willow; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `willow`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `tree:willow`",
+          "role": "tree:willow",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "island_tree_01",
+            "island_tree_02",
+            "tree_small_02"
+          ],
+          "context": "scatter `castle-hillside-amber` species `summer-oak`",
+          "matched_role": "tree:broadleaf",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "no `tree:oak` candidate in scanned; policy accepts `tree:broadleaf`",
+          "role": "tree:oak",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "island_tree_01",
+            "island_tree_02",
+            "tree_small_02"
+          ],
+          "context": "scatter `castle-hillside-late-green` species `summer-oak`",
+          "matched_role": "tree:broadleaf",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "no `tree:oak` candidate in scanned; policy accepts `tree:broadleaf`",
+          "role": "tree:oak",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "shrub_01",
+            "scan-shrub-02a",
+            "scan-shrub-02b",
+            "scan-shrub-02c",
+            "scan-shrub-02d",
+            "scan-shrub-03a",
+            "scan-shrub-03b",
+            "scan-shrub-03c",
+            "scan-shrub-03d",
+            "scan-shrub-04"
+          ],
+          "context": "scatter `crag-ledge-shrubs` tag `shrub`",
+          "matched_role": "prop:shrub",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:shrub`",
+          "role": "prop:shrub",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-fern-02a",
+            "scan-fern-02b",
+            "scan-fern-02c",
+            "scan-fern-02d",
+            "moss_01"
+          ],
+          "context": "scatter `crag-ledge-shrubs` tag `fern`",
+          "matched_role": "prop:fern",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:fern`",
+          "role": "prop:fern",
+          "source": "scanned"
+        }
+      ],
+      "order": [
+        "scanned",
+        "generated",
+        "procedural"
+      ],
+      "policy": "examples/worlds\\rivervale.asset-policy.json",
+      "project": {
+        "asset_dir": "examples/worlds\\.assets",
+        "assets": 6,
+        "fetch": "agf assets fetch --all --project examples/worlds",
+        "lockfile": "examples/worlds\\assets.lock.json",
+        "missing": {
+          "picke_dirty_01": "picke_dirty_01.bin not installed",
+          "rusted_spade_01": "rusted_spade_01.bin not installed",
+          "wooden_broom": "textures/wooden_broom_arm_1k.jpg not installed",
+          "wooden_bucket_02": "textures/wooden_bucket_02_arm_1k.jpg not installed",
+          "wooden_lantern_01": "textures/wooden_lantern_01_arm_1k.jpg not installed",
+          "wooden_stool_02": "textures/wooden_stool_02_arm_1k.jpg not installed"
+        },
+        "pack_problems": {},
+        "packs": [
+          {
+            "assets": 23,
+            "dir": "../rge-support/packs/vegetation-0.1.0",
+            "missing": {},
+            "ref": "pack:vegetation@0.1.0"
+          }
+        ]
+      }
+    },
+    "clouds": true,
+    "compounds": [
+      {
+        "id": "rivervale-castle",
+        "trees_cleared": 25
+      },
+      {
+        "build_ms": 90967.0,
+        "id": "rivervale-castle",
+        "placed": [
+          {
+            "compound": "rivervale-castle",
+            "overlap_m": 0.675990879535675,
+            "palisade_posts": 2,
+            "palisade_segments": 8,
+            "segment_length_m": 8.449886322021484
+          },
+          {
+            "compound": "rivervale-castle",
+            "slope_rocks": 2
+          },
+          {
+            "compound": "rivervale-castle",
+            "pieces": 58,
+            "triangles_lod0": 3588488
+          }
+        ]
+      },
+      {
+        "id": "rivervale-far-castle",
+        "trees_cleared": 0
+      },
+      {
+        "build_ms": 695.0,
+        "id": "rivervale-far-castle",
+        "placed": [
+          {
+            "compound": "rivervale-far-castle",
+            "scale": 0.7953732013702393,
+            "whole_model": true
+          }
+        ]
+      }
+    ],
+    "decal_anchor_lines": 2576,
+    "diagnostics": [
+      "sky.light_rig: clouds drifted 206 s along the wind to put the subject in sun",
+      "missing: tree:birch; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `birch`",
+      "missing: tree:willow; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `willow`",
+      "missing: prop:firewood; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `firewood-stack`",
+      "missing: prop:plank; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `plank-pile`, `planks-leaning`",
+      "missing: prop:leaning; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `planks-leaning`",
+      "missing: prop:cloth; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `cloth-line-a`, `cloth-line-b`, `cloth-line-c`",
+      "missing: prop:fence; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `fence`",
+      "missing: ground:reed; needs gltf/glb with base_color, alpha for cut-out foliage, height 0.01–3 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `reed`",
+      "missing: ground:meadow; needs gltf/glb with base_color, alpha for cut-out foliage, height 0.01–3 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `meadow`",
+      "assets: 6 locked asset(s) not installed (picke_dirty_01, rusted_spade_01, wooden_broom, wooden_bucket_02, wooden_lantern_01, wooden_stool_02); run `agf assets fetch --all --project examples/worlds`",
+      "grounding: 31 placed asset(s) float or are buried beyond tolerance (stats.grounding)"
+    ],
+    "far_ring": {
+      "generate_ms": 335.3,
+      "max_height_m": 2239.98974609375,
+      "peaks": [
+        [
+          -4256.0,
+          2239.98974609375,
+          -14208.0
+        ],
+        [
+          10848.0,
+          2230.817138671875,
+          7936.0
+        ],
+        [
+          -14368.0,
+          2225.069580078125,
+          8960.0
+        ],
+        [
+          -11200.0,
+          2215.287353515625,
+          10016.0
+        ],
+        [
+          2304.0,
+          2198.80859375,
+          13984.0
+        ],
+        [
+          15648.0,
+          2197.767578125,
+          -4352.0
+        ],
+        [
+          12288.0,
+          2197.119384765625,
+          -14368.0
+        ],
+        [
+          -14368.0,
+          2196.0439453125,
+          5664.0
+        ]
+      ],
+      "resolution": 1025,
+      "seam_error_m": 3.814697265625e-6,
+      "size_m": 32768.0
+    },
+    "forest": {
+      "build_ms": 4534.1,
+      "canopy": {
+        "bake_ms": 670.6,
+        "fade_m": [
+          470.0,
+          650.0
+        ],
+        "height_scale_m": 16.4348087310791,
+        "px": 384,
+        "shell_m": 11.070033073425293,
+        "stats": [
+          {
+            "coverage": 0.8595038652420044,
+            "mean": [
+              0.09004924446344376,
+              0.11129986494779587,
+              0.026449209079146385
+            ],
+            "std": [
+              0.035890333354473114,
+              0.04225625842809677,
+              0.02078741230070591
+            ]
+          },
+          {
+            "coverage": 0.7896389365196228,
+            "mean": [
+              0.06980938464403152,
+              0.07407437264919281,
+              0.02999204955995083
+            ],
+            "std": [
+              0.030181551352143288,
+              0.041513144969940186,
+              0.011218009516596794
+            ]
+          },
+          {
+            "coverage": 0.4970228374004364,
+            "mean": [
+              0.09394152462482452,
+              0.1498086005449295,
+              0.020563965663313866
+            ],
+            "std": [
+              0.038157399743795395,
+              0.04878387227654457,
+              0.019927244633436203
+            ]
+          }
+        ],
+        "tile_m": 48.0
+      },
+      "density_rings": [
+        {
+          "mean_density": 0.5956232676717779,
+          "ring_m": [
+            0.0,
+            300.0
+          ]
+        },
+        {
+          "mean_density": 0.876257094769711,
+          "ring_m": [
+            300.0,
+            1000.0
+          ]
+        },
+        {
+          "mean_density": 0.825591859695681,
+          "ring_m": [
+            1000.0,
+            3000.0
+          ]
+        },
+        {
+          "mean_density": 0.7409231231513433,
+          "ring_m": [
+            3000.0,
+            10000.0
+          ]
+        }
+      ],
+      "impostor_atlas_stats": [
+        {
+          "coverage": 0.2375158667564392,
+          "mean": [
+            0.06215419992804527,
+            0.06763987988233566,
+            0.015551933087408543
+          ],
+          "std": [
+            0.030361946672201157,
+            0.02983345277607441,
+            0.015586592257022858
+          ]
+        },
+        {
+          "coverage": 0.188720703125,
+          "mean": [
+            0.06637170165777206,
+            0.06957503408193588,
+            0.0182852391153574
+          ],
+          "std": [
+            0.032352644950151443,
+            0.030499231070280075,
+            0.019075801596045494
+          ]
+        },
+        {
+          "coverage": 0.21234741806983948,
+          "mean": [
+            0.05174168571829796,
+            0.07644762098789215,
+            0.025527063757181168
+          ],
+          "std": [
+            0.02357427217066288,
+            0.03314581513404846,
+            0.010730980895459652
+          ]
+        },
+        {
+          "coverage": 0.2375158667564392,
+          "mean": [
+            0.06215419992804527,
+            0.06763987988233566,
+            0.015551933087408543
+          ],
+          "std": [
+            0.030361946672201157,
+            0.02983345277607441,
+            0.015586592257022858
+          ]
+        },
+        {
+          "coverage": 0.188720703125,
+          "mean": [
+            0.06637170165777206,
+            0.06957503408193588,
+            0.0182852391153574
+          ],
+          "std": [
+            0.032352644950151443,
+            0.030499231070280075,
+            0.019075801596045494
+          ]
+        },
+        {
+          "coverage": 0.21234741806983948,
+          "mean": [
+            0.05174168571829796,
+            0.07644762098789215,
+            0.025527063757181168
+          ],
+          "std": [
+            0.02357427217066288,
+            0.03314581513404846,
+            0.010730980895459652
+          ]
+        },
+        {
+          "coverage": 0.23007263243198395,
+          "mean": [
+            0.07166198641061783,
+            0.1030375063419342,
+            0.019519245252013206
+          ],
+          "std": [
+            0.044627007097005844,
+            0.05004741996526718,
+            0.02397064119577408
+          ]
+        },
+        {
+          "coverage": 0.24107666313648224,
+          "mean": [
+            0.07663852721452713,
+            0.11656803637742996,
+            0.018489910289645195
+          ],
+          "std": [
+            0.04343121126294136,
+            0.057958051562309265,
+            0.021184826269745827
+          ]
+        },
+        {
+          "coverage": 0.22700805962085724,
+          "mean": [
+            0.07445909827947617,
+            0.1077284887433052,
+            0.019423656165599823
+          ],
+          "std": [
+            0.04534970223903656,
+            0.05230776593089104,
+            0.02430063672363758
+          ]
+        },
+        {
+          "coverage": 0.12028686702251434,
+          "mean": [
+            0.04418201744556427,
+            0.04075034335255623,
+            0.0211141686886549
+          ],
+          "std": [
+            0.023632492870092392,
+            0.019414791837334633,
+            0.009790239855647087
+          ]
+        },
+        {
+          "coverage": 0.14760863780975342,
+          "mean": [
+            0.04314292594790459,
+            0.041569724678993225,
+            0.020735003054142
+          ],
+          "std": [
+            0.023105455562472343,
+            0.020405830815434456,
+            0.009823856875300407
+          ]
+        },
+        {
+          "coverage": 0.2375158667564392,
+          "mean": [
+            0.06215419992804527,
+            0.06763987988233566,
+            0.015551933087408543
+          ],
+          "std": [
+            0.030361946672201157,
+            0.02983345277607441,
+            0.015586592257022858
+          ]
+        },
+        {
+          "coverage": 0.188720703125,
+          "mean": [
+            0.06637170165777206,
+            0.06957503408193588,
+            0.0182852391153574
+          ],
+          "std": [
+            0.032352644950151443,
+            0.030499231070280075,
+            0.019075801596045494
+          ]
+        },
+        {
+          "coverage": 0.21234741806983948,
+          "mean": [
+            0.05174168571829796,
+            0.07644762098789215,
+            0.025527063757181168
+          ],
+          "std": [
+            0.02357427217066288,
+            0.03314581513404846,
+            0.010730980895459652
+          ]
+        },
+        {
+          "coverage": 0.4355224668979645,
+          "mean": [
+            0.054421182721853256,
+            0.09494394809007645,
+            0.009646235965192318
+          ],
+          "std": [
+            0.02685038186609745,
+            0.04465683177113533,
+            0.006735943257808685
+          ]
+        },
+        {
+          "coverage": 0.4008062779903412,
+          "mean": [
+            0.05538949742913246,
+            0.09967494010925293,
+            0.01027784962207079
+          ],
+          "std": [
+            0.027735108509659767,
+            0.04871735721826553,
+            0.006695126183331013
+          ]
+        },
+        {
+          "coverage": 0.3859637379646301,
+          "mean": [
+            0.05376556143164635,
+            0.09222935140132904,
+            0.010657683946192265
+          ],
+          "std": [
+            0.025386938825249672,
+            0.04277802258729935,
+            0.007473974488675594
+          ]
+        }
+      ],
+      "mask": {
+        "bake_ms": 2024.6,
+        "far_mean_density": 0.4859006106853485,
+        "far_resolution": 1025,
+        "near_mean_density": 0.8498468399047852,
+        "near_resolution": 1025
+      },
+      "species": [
+        {
+          "groups": [
+            0,
+            1,
+            2
+          ],
+          "id": "autumn-amber",
+          "source": "autumn-amber <- imported island_tree_01+island_tree_02+tree_small_02"
+        },
+        {
+          "groups": [
+            3,
+            4,
+            5
+          ],
+          "id": "autumn-maple",
+          "source": "autumn-maple <- imported island_tree_01+island_tree_02+tree_small_02"
+        },
+        {
+          "groups": [
+            6,
+            7,
+            8
+          ],
+          "id": "birch",
+          "source": "birch"
+        },
+        {
+          "groups": [
+            14,
+            15,
+            16
+          ],
+          "id": "lakeside-willow",
+          "source": "lakeside-willow"
+        },
+        {
+          "groups": [
+            9,
+            10
+          ],
+          "id": "shore-pine",
+          "source": "shore-pine <- imported pine_tree_01"
+        },
+        {
+          "groups": [
+            11,
+            12,
+            13
+          ],
+          "id": "summer-oak",
+          "source": "summer-oak <- imported island_tree_01+island_tree_02+tree_small_02"
+        }
+      ],
+      "species_ms": 1449.2,
+      "tiers": {
+        "fade_m": 180.0,
+        "impostor_m": 650.0,
+        "near_m": 90.0,
+        "tile_m": 64.0
+      }
+    },
+    "frame_dressing": [
+      {
+        "at_m": [
+          48.1,
+          46.6
+        ],
+        "camera": "hero_castle",
+        "id": "framing-oak",
+        "scale": 1.4534883499145508
+      }
+    ],
+    "gi": null,
+    "grounding": {
+      "assets": 49,
+      "bury_max_m": 6.0,
+      "fail": 31,
+      "float_tol_m": 0.25,
+      "pass": false,
+      "rows": [
+        {
+          "buried_m": 2.069999933242798,
+          "float_m": 1.1299999952316284,
+          "id": "rivervale-castle/outer-t0",
+          "pass": false
+        },
+        {
+          "buried_m": 1.7200000286102295,
+          "float_m": 1.7599999904632568,
+          "id": "rivervale-castle/outer-t1",
+          "pass": false
+        },
+        {
+          "buried_m": 2.619999885559082,
+          "float_m": 2.869999885559082,
+          "id": "rivervale-castle/outer-t2",
+          "pass": false
+        },
+        {
+          "buried_m": 0.27000001072883606,
+          "float_m": 1.6200000047683716,
+          "id": "rivervale-castle/outer-t3",
+          "pass": false
+        },
+        {
+          "buried_m": -3.700000047683716,
+          "float_m": 4.829999923706055,
+          "id": "rivervale-castle/outer-t4",
+          "pass": false
+        },
+        {
+          "buried_m": -7.239999771118164,
+          "float_m": 7.440000057220459,
+          "id": "rivervale-castle/outer-t5",
+          "pass": false
+        },
+        {
+          "buried_m": 5.079999923706055,
+          "float_m": -0.9100000262260437,
+          "id": "rivervale-castle/outer-t6",
+          "pass": true
+        },
+        {
+          "buried_m": 10.09000015258789,
+          "float_m": 11.350000381469727,
+          "id": "rivervale-castle/outer-t7",
+          "pass": false
+        },
+        {
+          "buried_m": 14.640000343322754,
+          "float_m": 11.670000076293945,
+          "id": "rivervale-castle/outer-t8",
+          "pass": false
+        },
+        {
+          "buried_m": 10.069999694824219,
+          "float_m": 11.84000015258789,
+          "id": "rivervale-castle/outer-t9",
+          "pass": false
+        },
+        {
+          "buried_m": 1.0299999713897705,
+          "float_m": 13.489999771118164,
+          "id": "rivervale-castle/outer-t10",
+          "pass": false
+        },
+        {
+          "buried_m": 3.559999942779541,
+          "float_m": -0.6700000166893005,
+          "id": "rivervale-castle/outer-t11",
+          "pass": true
+        },
+        {
+          "buried_m": 4.989999771118164,
+          "float_m": -0.27000001072883606,
+          "id": "rivervale-castle/outer-t12",
+          "pass": true
+        },
+        {
+          "buried_m": 6.21999979019165,
+          "float_m": 0.8199999928474426,
+          "id": "rivervale-castle/outer-t13",
+          "pass": false
+        },
+        {
+          "buried_m": 3.5799999237060547,
+          "float_m": 0.11999999731779099,
+          "id": "rivervale-castle/outer-t14",
+          "pass": true
+        },
+        {
+          "buried_m": 1.850000023841858,
+          "float_m": -0.2199999988079071,
+          "id": "rivervale-castle/outer-t15",
+          "pass": true
+        },
+        {
+          "buried_m": 1.4299999475479126,
+          "float_m": -0.05999999865889549,
+          "id": "rivervale-castle/outer-t16",
+          "pass": true
+        },
+        {
+          "buried_m": 2.0799999237060547,
+          "float_m": 6.789999961853027,
+          "id": "rivervale-castle/inner-t0",
+          "pass": false
+        },
+        {
+          "buried_m": 6.71999979019165,
+          "float_m": 5.710000038146973,
+          "id": "rivervale-castle/inner-t1",
+          "pass": false
+        },
+        {
+          "buried_m": 5.46999979019165,
+          "float_m": 16.639999389648438,
+          "id": "rivervale-castle/inner-t2",
+          "pass": false
+        },
+        {
+          "buried_m": 2.2699999809265137,
+          "float_m": 7.059999942779541,
+          "id": "rivervale-castle/inner-t3",
+          "pass": false
+        },
+        {
+          "buried_m": 7.710000038146973,
+          "float_m": 12.109999656677246,
+          "id": "rivervale-castle/inner-t4",
+          "pass": false
+        },
+        {
+          "buried_m": 7.420000076293945,
+          "float_m": 3.2100000381469727,
+          "id": "rivervale-castle/inner-t5",
+          "pass": false
+        },
+        {
+          "buried_m": 8.0600004196167,
+          "float_m": 4.099999904632568,
+          "id": "rivervale-castle/inner-t6",
+          "pass": false
+        },
+        {
+          "buried_m": 8.859999656677246,
+          "float_m": 4.329999923706055,
+          "id": "rivervale-castle/inner-t7",
+          "pass": false
+        },
+        {
+          "buried_m": 3.240000009536743,
+          "float_m": 3.799999952316284,
+          "id": "rivervale-castle/inner-t8",
+          "pass": false
+        },
+        {
+          "buried_m": 1.4299999475479126,
+          "float_m": 4.010000228881836,
+          "id": "rivervale-castle/inner-t9",
+          "pass": false
+        },
+        {
+          "buried_m": 0.5,
+          "float_m": 12.100000381469727,
+          "id": "rivervale-castle/timber-gate",
+          "pass": false
+        },
+        {
+          "buried_m": 2.890000104904175,
+          "float_m": -0.09000000357627869,
+          "id": "rivervale-castle/palisade#0",
+          "pass": true
+        },
+        {
+          "buried_m": 6.389999866485596,
+          "float_m": 1.0299999713897705,
+          "id": "rivervale-castle/palisade#1",
+          "pass": false
+        },
+        {
+          "buried_m": 4.670000076293945,
+          "float_m": 0.5799999833106995,
+          "id": "rivervale-castle/palisade#2",
+          "pass": false
+        },
+        {
+          "buried_m": 2.380000114440918,
+          "float_m": 0.4000000059604645,
+          "id": "rivervale-castle/palisade#3",
+          "pass": false
+        },
+        {
+          "buried_m": 2.049999952316284,
+          "float_m": 0.12999999523162842,
+          "id": "rivervale-castle/palisade#4",
+          "pass": true
+        },
+        {
+          "buried_m": 1.100000023841858,
+          "float_m": -0.30000001192092896,
+          "id": "rivervale-castle/palisade#5",
+          "pass": true
+        },
+        {
+          "buried_m": 13.020000457763672,
+          "float_m": -0.30000001192092896,
+          "id": "rivervale-castle/palisade#6",
+          "pass": false
+        },
+        {
+          "buried_m": 1.5,
+          "float_m": -0.23000000417232513,
+          "id": "rivervale-castle/palisade#7",
+          "pass": true
+        },
+        {
+          "buried_m": 0.8999999761581421,
+          "float_m": -0.33000001311302185,
+          "id": "rivervale-castle/palisade-post#0",
+          "pass": true
+        },
+        {
+          "buried_m": 5.159999847412109,
+          "float_m": -0.07000000029802322,
+          "id": "rivervale-castle/palisade-post#1",
+          "pass": true
+        },
+        {
+          "buried_m": 2.319999933242798,
+          "float_m": 3.680000066757202,
+          "id": "rivervale-castle/gatehouse",
+          "pass": false
+        },
+        {
+          "buried_m": 1.1200000047683716,
+          "float_m": 10.430000305175781,
+          "id": "rivervale-castle/keep",
+          "pass": false
+        },
+        {
+          "buried_m": -0.20000000298023224,
+          "float_m": 5.130000114440918,
+          "id": "rivervale-castle/great-hall",
+          "pass": false
+        },
+        {
+          "buried_m": 27.610000610351562,
+          "float_m": 4.019999980926514,
+          "id": "rivervale-far-castle/whole",
+          "pass": false
+        },
+        {
+          "buried_m": 0.009999999776482582,
+          "float_m": 0.009999999776482582,
+          "id": "mill-barrel-1",
+          "pass": true
+        },
+        {
+          "buried_m": 0.019999999552965164,
+          "float_m": 0.019999999552965164,
+          "id": "mill-barrel-2",
+          "pass": true
+        },
+        {
+          "buried_m": 0.6100000143051147,
+          "float_m": -0.5899999737739563,
+          "id": "road-boulder-1",
+          "pass": true
+        },
+        {
+          "buried_m": 0.41999998688697815,
+          "float_m": -0.3799999952316284,
+          "id": "road-boulder-2",
+          "pass": true
+        },
+        {
+          "buried_m": 0.20999999344348907,
+          "float_m": -0.1899999976158142,
+          "id": "road-boulder-3",
+          "pass": true
+        },
+        {
+          "buried_m": 6.769999980926514,
+          "float_m": 1.4199999570846558,
+          "id": "framing-oak",
+          "pass": false
+        },
+        {
+          "buried_m": 1.3300000429153442,
+          "float_m": -0.25,
+          "id": "castle-windmill",
+          "pass": true
+        }
+      ]
+    },
+    "kit_buildings": 64,
+    "material_families": [
+      {
+        "anchor": "keep",
+        "anchor_lab_measured": [
+          44.27425765991211,
+          -0.34008467197418213,
+          7.394251823425293
+        ],
+        "compound": "rivervale-castle",
+        "family": "castle_stone",
+        "family_lab_target": [
+          64.7997055053711,
+          0.5384683609008789,
+          13.639688491821289
+        ],
+        "measure": [
+          "castle_stone"
+        ],
+        "modules": [
+          {
+            "albedo_band": [
+              0.3,
+              0.5
+            ],
+            "albedo_band_pass": true,
+            "anchor": false,
+            "delight": 0.6000000238418579,
+            "delta_e_after": 1.0,
+            "delta_e_before": 19.200000762939453,
+            "lab_mean_after": [
+              63.900001525878906,
+              0.5,
+              13.300000190734863
+            ],
+            "lab_mean_before": [
+              46.70000076293945,
+              0.800000011920929,
+              7.400000095367432
+            ],
+            "masked": true,
+            "median_linear_y_after": 0.31299999356269836,
+            "median_linear_y_before": 0.15800000727176666,
+            "module": "gatehouse",
+            "outlier": false,
+            "std_ratio": [
+              1.1399999856948853,
+              0.75,
+              1.2400000095367432
+            ],
+            "stretch_clamped": false
+          },
+          {
+            "albedo_band": [
+              0.3,
+              0.5
+            ],
+            "albedo_band_pass": true,
+            "anchor": false,
+            "delight": 0.6000000238418579,
+            "delta_e_after": 1.0,
+            "delta_e_before": 20.700000762939453,
+            "lab_mean_after": [
+              63.79999923706055,
+              0.5,
+              13.300000190734863
+            ],
+            "lab_mean_before": [
+              45.5,
+              -0.20000000298023224,
+              6.300000190734863
+            ],
+            "masked": true,
+            "median_linear_y_after": 0.3269999921321869,
+            "median_linear_y_before": 0.164000004529953,
+            "module": "great_hall",
+            "outlier": false,
+            "std_ratio": [
+              1.0299999713897705,
+              1.0099999904632568,
+              0.8700000047683716
+            ],
+            "stretch_clamped": false
+          },
+          {
+            "albedo_band": [
+              0.3,
+              0.5
+            ],
+            "albedo_band_pass": true,
+            "anchor": true,
+            "delight": 0.6000000238418579,
+            "delta_e_after": 1.100000023841858,
+            "delta_e_before": 22.200000762939453,
+            "lab_mean_after": [
+              63.70000076293945,
+              0.5,
+              13.300000190734863
+            ],
+            "lab_mean_before": [
+              43.5,
+              -0.30000001192092896,
+              7.400000095367432
+            ],
+            "masked": true,
+            "median_linear_y_after": 0.32199999690055847,
+            "median_linear_y_before": 0.1379999965429306,
+            "module": "keep",
+            "outlier": false,
+            "std_ratio": [
+              1.0700000524520874,
+              1.0,
+              1.0
+            ],
+            "stretch_clamped": false
+          },
+          {
+            "albedo_band": [
+              0.3,
+              0.5
+            ],
+            "albedo_band_pass": true,
+            "anchor": false,
+            "delight": 0.6000000238418579,
+            "delta_e_after": 1.100000023841858,
+            "delta_e_before": 21.700000762939453,
+            "lab_mean_after": [
+              63.79999923706055,
+              0.5,
+              13.199999809265137
+            ],
+            "lab_mean_before": [
+              44.5,
+              -0.8999999761581421,
+              6.0
+            ],
+            "masked": true,
+            "median_linear_y_after": 0.3190000057220459,
+            "median_linear_y_before": 0.14300000667572021,
+            "module": "round_tower",
+            "outlier": false,
+            "std_ratio": [
+              1.1699999570846558,
+              1.3200000524520874,
+              0.8799999952316284
+            ],
+            "stretch_clamped": false
+          },
+          {
+            "albedo_band": [
+              0.3,
+              0.5
+            ],
+            "albedo_band_pass": true,
+            "anchor": false,
+            "delight": 0.6000000238418579,
+            "delta_e_after": 0.8999999761581421,
+            "delta_e_before": 18.399999618530273,
+            "lab_mean_after": [
+              63.900001525878906,
+              0.5,
+              13.300000190734863
+            ],
+            "lab_mean_before": [
+              47.79999923706055,
+              0.6000000238418579,
+              6.699999809265137
+            ],
+            "masked": true,
+            "median_linear_y_after": 0.32600000500679016,
+            "median_linear_y_before": 0.17499999701976776,
+            "module": "square_tower",
+            "outlier": false,
+            "std_ratio": [
+              1.0499999523162842,
+              1.0399999618530273,
+              1.1299999952316284
+            ],
+            "stretch_clamped": false
+          }
+        ],
+        "protect": [
+          "castle_slate"
+        ]
+      },
+      {
+        "anchor": "timber_gate",
+        "anchor_lab_measured": [
+          32.525184631347656,
+          2.5800907611846924,
+          9.450960159301758
+        ],
+        "compound": "rivervale-castle",
+        "family": "castle_timber",
+        "family_lab_target": [
+          38.39729690551758,
+          4.654869556427002,
+          16.46183204650879
+        ],
+        "measure": [
+          "castle_timber"
+        ],
+        "modules": [
+          {
+            "albedo_band": [
+              0.08,
+              0.25
+            ],
+            "albedo_band_pass": true,
+            "anchor": false,
+            "delight": 0.5,
+            "delta_e_after": 0.30000001192092896,
+            "delta_e_before": 6.699999809265137,
+            "lab_mean_after": [
+              38.20000076293945,
+              4.5,
+              16.200000762939453
+            ],
+            "lab_mean_before": [
+              34.900001525878906,
+              2.200000047683716,
+              11.300000190734863
+            ],
+            "masked": true,
+            "median_linear_y_after": 0.1080000028014183,
+            "median_linear_y_before": 0.08799999952316284,
+            "module": "palisade_gate_post",
+            "outlier": false,
+            "std_ratio": [
+              0.9700000286102295,
+              0.9599999785423279,
+              0.6899999976158142
+            ],
+            "stretch_clamped": false
+          },
+          {
+            "albedo_band": [
+              0.08,
+              0.25
+            ],
+            "albedo_band_pass": true,
+            "anchor": false,
+            "delight": 0.5,
+            "delta_e_after": 0.30000001192092896,
+            "delta_e_before": 6.300000190734863,
+            "lab_mean_after": [
+              38.29999923706055,
+              4.5,
+              16.200000762939453
+            ],
+            "lab_mean_before": [
+              37.20000076293945,
+              2.0999999046325684,
+              10.800000190734863
+            ],
+            "masked": true,
+            "median_linear_y_after": 0.10100000351667404,
+            "median_linear_y_before": 0.09399999678134918,
+            "module": "palisade_segment",
+            "outlier": true,
+            "std_ratio": [
+              0.8100000023841858,
+              2.0,
+              0.7799999713897705
+            ],
+            "stretch_clamped": true
+          },
+          {
+            "albedo_band": [
+              0.08,
+              0.25
+            ],
+            "albedo_band_pass": true,
+            "anchor": true,
+            "delight": 0.5,
+            "delta_e_after": 0.5,
+            "delta_e_before": 9.100000381469727,
+            "lab_mean_after": [
+              38.099998474121094,
+              4.599999904632568,
+              16.100000381469727
+            ],
+            "lab_mean_before": [
+              32.900001525878906,
+              2.5999999046325684,
+              9.399999618530273
+            ],
+            "masked": true,
+            "median_linear_y_after": 0.10400000214576721,
+            "median_linear_y_before": 0.07699999958276749,
+            "module": "timber_gate",
+            "outlier": false,
+            "std_ratio": [
+              1.1299999952316284,
+              1.0,
+              1.0
+            ],
+            "stretch_clamped": false
+          }
+        ],
+        "protect": [
+          "castle_stone",
+          "castle_slate"
+        ]
+      },
+      {
+        "compound": "rivervale-castle",
+        "family": "castle_stone",
+        "kit_pieces": [
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w0-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w0-1",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w0-2",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w1-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w1-1",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w2-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w2-1",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w3-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w3-1",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w4-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w4-1",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w5-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w5-1",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w6-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w6-1",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w6-2",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w6-3",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w7-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w8-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w9-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w9-1",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w9-2",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w10-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w11-1",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w12-1",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w12-2",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w12-3",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w13-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w14-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w15-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w16-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/outer-w16-1",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/inner-w0-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/inner-w0-1",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/inner-w1-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/inner-w1-2",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/inner-w2-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/inner-w3-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/inner-w3-1",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/inner-w3-2",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.200000762939453,
+              100.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.700000762939453,
+              100.9000015258789
+            ],
+            "delta_e_after": 13.199999809265137,
+            "delta_e_before": 17.600000381469727,
+            "kit_piece": "rivervale-castle/inner-w3-gate",
+            "lab_mean_after": [
+              60.099998474121094,
+              -4.599999904632568,
+              24.799999237060547
+            ],
+            "lab_mean_before": [
+              55.29999923706055,
+              -5.199999809265137,
+              27.200000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.215000033378601,
+              1.1970000267028809,
+              1.437000036239624
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/inner-w4-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/inner-w4-1",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/inner-w5-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/inner-w6-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/inner-w7-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/inner-w7-1",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/inner-w7-2",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/inner-w8-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/inner-w8-1",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              25.5,
+              104.4000015258789
+            ],
+            "chroma_hue_before": [
+              27.899999618530273,
+              106.30000305175781
+            ],
+            "delta_e_after": 13.5,
+            "delta_e_before": 17.899999618530273,
+            "kit_piece": "rivervale-castle/inner-w9-0",
+            "lab_mean_after": [
+              61.29999923706055,
+              -6.300000190734863,
+              24.700000762939453
+            ],
+            "lab_mean_before": [
+              55.900001525878906,
+              -7.800000190734863,
+              26.700000762939453
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.2660000324249268,
+              1.215000033378601,
+              1.4579999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              7.699999809265137,
+              88.19999694824219
+            ],
+            "chroma_hue_before": [
+              3.4000000953674316,
+              97.4000015258789
+            ],
+            "delta_e_after": 5.900000095367432,
+            "delta_e_before": 10.399999618530273,
+            "kit_piece": "rivervale-castle/cliff-rock#0",
+            "lab_mean_after": [
+              64.5999984741211,
+              0.20000000298023224,
+              7.699999809265137
+            ],
+            "lab_mean_before": [
+              63.400001525878906,
+              -0.4000000059604645,
+              3.4000000953674316
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.121999979019165,
+              1.0499999523162842,
+              0.9350000023841858
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              11.300000190734863,
+              88.0
+            ],
+            "chroma_hue_before": [
+              6.199999809265137,
+              84.69999694824219
+            ],
+            "delta_e_after": 2.4000000953674316,
+            "delta_e_before": 7.599999904632568,
+            "kit_piece": "rivervale-castle/cliff-rock#1",
+            "lab_mean_after": [
+              64.69999694824219,
+              0.4000000059604645,
+              11.300000190734863
+            ],
+            "lab_mean_before": [
+              66.30000305175781,
+              0.6000000238418579,
+              6.199999809265137
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              0.9919999837875366,
+              0.9459999799728394,
+              0.8270000219345093
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              10.800000190734863,
+              87.0999984741211
+            ],
+            "chroma_hue_before": [
+              6.199999809265137,
+              94.5999984741211
+            ],
+            "delta_e_after": 2.9000000953674316,
+            "delta_e_before": 7.5,
+            "kit_piece": "rivervale-castle/cliff-rock#2",
+            "lab_mean_after": [
+              64.69999694824219,
+              0.6000000238418579,
+              10.699999809265137
+            ],
+            "lab_mean_before": [
+              64.9000015258789,
+              -0.5,
+              6.199999809265137
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.0640000104904175,
+              0.9890000224113464,
+              0.8870000243186951
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              8.100000381469727,
+              92.19999694824219
+            ],
+            "chroma_hue_before": [
+              3.200000047683716,
+              96.9000015258789
+            ],
+            "delta_e_after": 5.599999904632568,
+            "delta_e_before": 10.600000381469727,
+            "kit_piece": "rivervale-castle/cliff-rock#3",
+            "lab_mean_after": [
+              64.9000015258789,
+              -0.30000001192092896,
+              8.100000381469727
+            ],
+            "lab_mean_before": [
+              63.099998474121094,
+              -0.4000000059604645,
+              3.200000047683716
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.1299999952316284,
+              1.0520000457763672,
+              0.9409999847412109
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              10.199999809265137,
+              86.0
+            ],
+            "chroma_hue_before": [
+              5.099999904632568,
+              87.4000015258789
+            ],
+            "delta_e_after": 3.4000000953674316,
+            "delta_e_before": 8.600000381469727,
+            "kit_piece": "rivervale-castle/cliff-rock#4",
+            "lab_mean_after": [
+              64.80000305175781,
+              0.699999988079071,
+              10.199999809265137
+            ],
+            "lab_mean_before": [
+              64.0999984741211,
+              0.20000000298023224,
+              5.099999904632568
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.0779999494552612,
+              1.0160000324249268,
+              0.8980000019073486
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              9.399999618530273,
+              89.30000305175781
+            ],
+            "chroma_hue_before": [
+              4.800000190734863,
+              100.5999984741211
+            ],
+            "delta_e_after": 4.199999809265137,
+            "delta_e_before": 9.0,
+            "kit_piece": "rivervale-castle/cliff-rock#6",
+            "lab_mean_after": [
+              64.5999984741211,
+              0.10000000149011612,
+              9.399999618530273
+            ],
+            "lab_mean_before": [
+              64.19999694824219,
+              -0.8999999761581421,
+              4.699999809265137
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.0859999656677246,
+              1.00600004196167,
+              0.9049999713897705
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              19.100000381469727,
+              73.5999984741211
+            ],
+            "chroma_hue_before": [
+              19.5,
+              67.4000015258789
+            ],
+            "delta_e_after": 6.699999809265137,
+            "delta_e_before": 15.5,
+            "kit_piece": "rivervale-castle/road",
+            "lab_mean_after": [
+              64.80000305175781,
+              5.400000095367432,
+              18.299999237060547
+            ],
+            "lab_mean_before": [
+              51.599998474121094,
+              7.5,
+              18.0
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.565000057220459,
+              1.7480000257492065,
+              1.878000020980835
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              11.899999618530273,
+              87.0
+            ],
+            "chroma_hue_before": [
+              14.0,
+              104.30000305175781
+            ],
+            "delta_e_after": 1.7000000476837158,
+            "delta_e_before": 11.899999618530273,
+            "kit_piece": "rivervale-castle/chapel",
+            "lab_mean_after": [
+              64.80000305175781,
+              0.6000000238418579,
+              11.899999618530273
+            ],
+            "lab_mean_before": [
+              53.599998474121094,
+              -3.5,
+              13.600000381469727
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.7029999494552612,
+              1.5140000581741333,
+              1.7430000305175781
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              11.899999618530273,
+              87.0
+            ],
+            "chroma_hue_before": [
+              10.899999618530273,
+              93.69999694824219
+            ],
+            "delta_e_after": 1.7000000476837158,
+            "delta_e_before": 12.899999618530273,
+            "kit_piece": "rivervale-castle/stables",
+            "lab_mean_after": [
+              64.80000305175781,
+              0.6000000238418579,
+              11.899999618530273
+            ],
+            "lab_mean_before": [
+              52.29999923706055,
+              -0.699999988079071,
+              10.800000190734863
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.7029999494552612,
+              1.6490000486373901,
+              1.7079999446868896
+            ]
+          },
+          {
+            "chroma_hue_after": [
+              11.899999618530273,
+              87.0
+            ],
+            "chroma_hue_before": [
+              10.899999618530273,
+              93.69999694824219
+            ],
+            "delta_e_after": 1.7000000476837158,
+            "delta_e_before": 12.899999618530273,
+            "kit_piece": "rivervale-castle/bakehouse",
+            "lab_mean_after": [
+              64.80000305175781,
+              0.6000000238418579,
+              11.899999618530273
+            ],
+            "lab_mean_before": [
+              52.29999923706055,
+              -0.699999988079071,
+              10.800000190734863
+            ],
+            "measured_by_hint": true,
+            "tint": [
+              1.7029999494552612,
+              1.6490000486373901,
+              1.7079999446868896
+            ]
+          }
+        ]
+      },
+      {
+        "family": "rivervale-castle/castle_stone",
+        "world_member": {
+          "albedo_band": [
+            0.3,
+            0.5
+          ],
+          "albedo_band_pass": true,
+          "delight": 0.6000000238418579,
+          "delta_e_after": 1.0,
+          "delta_e_before": 19.700000762939453,
+          "lab_mean_after": [
+            63.900001525878906,
+            0.4000000059604645,
+            13.199999809265137
+          ],
+          "lab_mean_before": [
+            46.79999923706055,
+            -1.0,
+            5.699999809265137
+          ],
+          "masked": true,
+          "median_linear_y_after": 0.31299999356269836,
+          "median_linear_y_before": 0.15800000727176666,
+          "module": "castle-windmill",
+          "outlier": false,
+          "std_ratio": [
+            0.9700000286102295,
+            1.350000023841858,
+            0.800000011920929
+          ],
+          "stretch_clamped": false
+        }
+      }
+    ],
+    "near_field": {
+      "generate_or_cache_ms": 10.2,
+      "resolution": 1025,
+      "size_m": 2048.0
+    },
+    "patch": "builtin:rivervale-village",
+    "scatter": {
+      "build_ms": 15182.8,
+      "instances": 7160,
+      "rules": {
+        "benches": {
+          "instances": 34,
+          "ms": 110.0,
+          "rejected": {
+            "building": 52,
+            "obstacle": 44,
+            "occupied": 1,
+            "spacing": 40
+          },
+          "variants": [
+            34
+          ]
+        },
+        "castle-cliff-faces": {
+          "instances": 14,
+          "ms": 518.6,
+          "rejected": {
+            "building": 37,
+            "height_slope_layer": 98,
+            "occupied": 7,
+            "spacing": 6
+          },
+          "variants": [
+            1,
+            11,
+            2
+          ]
+        },
+        "castle-cliff-rubble": {
+          "instances": 37,
+          "ms": 3.3,
+          "rejected": {
+            "building": 56,
+            "height_slope_layer": 92,
+            "occupied": 46
+          },
+          "variants": [
+            2,
+            2,
+            1,
+            5,
+            1,
+            0,
+            2,
+            8,
+            1,
+            3,
+            2,
+            2,
+            7,
+            1
+          ]
+        },
+        "castle-face-rocks": {
+          "instances": 5,
+          "ms": 2.5,
+          "rejected": {
+            "building": 52,
+            "height_slope_layer": 174,
+            "occupied": 9,
+            "spacing": 16
+          },
+          "variants": [
+            0,
+            2,
+            0,
+            3
+          ]
+        },
+        "castle-hillside-amber": {
+          "instances": 0,
+          "ms": 0.3,
+          "rejected": {
+            "height_slope_layer": 26,
+            "obstacle": 3
+          },
+          "variants": [
+            0,
+            0,
+            0
+          ]
+        },
+        "castle-hillside-late-green": {
+          "instances": 0,
+          "ms": 0.2,
+          "rejected": {
+            "height_slope_layer": 17,
+            "obstacle": 4
+          },
+          "variants": [
+            0,
+            0,
+            0
+          ]
+        },
+        "crag-ledge-shrubs": {
+          "instances": 75,
+          "ms": 393.4,
+          "rejected": {
+            "building": 28,
+            "height_slope_layer": 247,
+            "occupied": 64
+          },
+          "variants": [
+            2,
+            2,
+            5,
+            2,
+            4,
+            5,
+            6,
+            2,
+            9,
+            2,
+            4,
+            5,
+            1,
+            5,
+            3,
+            4,
+            8,
+            6
+          ]
+        },
+        "deadwood": {
+          "instances": 7,
+          "ms": 1057.1,
+          "rejected": {
+            "building": 3,
+            "height_slope_layer": 9,
+            "obstacle": 4,
+            "occupied": 1,
+            "spacing": 2
+          },
+          "variants": [
+            3,
+            1,
+            1,
+            2
+          ]
+        },
+        "door-clutter": {
+          "instances": 42,
+          "ms": 905.1,
+          "rejected": {
+            "building": 91,
+            "obstacle": 64,
+            "occupied": 46
+          },
+          "variants": [
+            8,
+            4,
+            5,
+            12,
+            11,
+            2
+          ]
+        },
+        "eave-cloth": {
+          "instances": 32,
+          "ms": 31.8,
+          "rejected": {
+            "spacing": 88
+          },
+          "variants": [
+            12,
+            4,
+            16
+          ]
+        },
+        "lakeside-willows": {
+          "instances": 1,
+          "ms": 1.3,
+          "rejected": {
+            "height_slope_layer": 186,
+            "obstacle": 4,
+            "occupied": 1,
+            "spacing": 3
+          },
+          "variants": [
+            0,
+            0,
+            1
+          ]
+        },
+        "lane-fences": {
+          "instances": 18,
+          "ms": 7.6,
+          "rejected": {
+            "obstacle": 1
+          },
+          "variants": [
+            18
+          ]
+        },
+        "meadow-grass": {
+          "instances": 5558,
+          "ms": 322.3,
+          "rejected": {
+            "building": 437,
+            "height_slope_layer": 3913,
+            "obstacle": 1436,
+            "occupied": 1166
+          },
+          "variants": [
+            1897,
+            1907,
+            1754
+          ]
+        },
+        "meadow-undergrowth": {
+          "instances": 643,
+          "ms": 5514.8,
+          "rejected": {
+            "building": 44,
+            "height_slope_layer": 470,
+            "obstacle": 200,
+            "occupied": 64
+          },
+          "variants": [
+            8,
+            15,
+            15,
+            7,
+            13,
+            10,
+            14,
+            9,
+            14,
+            19,
+            22,
+            8,
+            14,
+            15,
+            16,
+            21,
+            17,
+            13,
+            14,
+            13,
+            17,
+            15,
+            10,
+            11,
+            8,
+            8,
+            10,
+            9,
+            17,
+            15,
+            21,
+            21,
+            10,
+            12,
+            15,
+            20,
+            20,
+            17,
+            19,
+            18,
+            21,
+            17,
+            14,
+            21
+          ]
+        },
+        "shore-reeds": {
+          "instances": 455,
+          "ms": 1084.9,
+          "rejected": {
+            "height_slope_layer": 109404,
+            "obstacle": 348,
+            "occupied": 335
+          },
+          "variants": [
+            244,
+            211
+          ]
+        },
+        "wall-base-stones": {
+          "instances": 39,
+          "ms": 526.8,
+          "rejected": {
+            "building": 55,
+            "obstacle": 39,
+            "occupied": 17
+          },
+          "variants": [
+            1,
+            2,
+            1,
+            2,
+            2,
+            5,
+            2,
+            2,
+            0,
+            2,
+            1,
+            4,
+            4,
+            3,
+            5,
+            3
+          ]
+        },
+        "wall-carts": {
+          "instances": 3,
+          "ms": 54.7,
+          "rejected": {
+            "building": 10,
+            "obstacle": 3
+          },
+          "variants": [
+            3
+          ]
+        },
+        "wall-clutter": {
+          "instances": 81,
+          "ms": 1194.8,
+          "rejected": {
+            "building": 214,
+            "obstacle": 130,
+            "occupied": 89
+          },
+          "variants": [
+            14,
+            10,
+            8,
+            8,
+            7,
+            8,
+            8,
+            5,
+            13
+          ]
+        },
+        "wall-ladders": {
+          "instances": 3,
+          "ms": 108.9,
+          "rejected": {
+            "building": 5,
+            "obstacle": 2,
+            "occupied": 1,
+            "spacing": 1
+          },
+          "variants": [
+            3
+          ]
+        },
+        "wall-undergrowth": {
+          "instances": 113,
+          "ms": 3343.6,
+          "rejected": {
+            "building": 120,
+            "obstacle": 91,
+            "occupied": 36
+          },
+          "variants": [
+            2,
+            6,
+            3,
+            4,
+            3,
+            5,
+            4,
+            5,
+            2,
+            4,
+            3,
+            3,
+            5,
+            3,
+            2,
+            1,
+            2,
+            3,
+            1,
+            3,
+            2,
+            6,
+            2,
+            3,
+            4,
+            5,
+            6,
+            2,
+            0,
+            3,
+            1,
+            4,
+            7,
+            4
+          ]
+        }
+      }
+    },
+    "settlements": null,
+    "surface": {
+      "decals": 0,
+      "decals_reason": "atlas E:\\rge\\work\\p9-castle-10dd6c\\crates\\agf-cli\\../..\\assets/decals/atlas.json not installed (decal pack)",
+      "decals_status": "not_run",
+      "weathering": true
+    },
+    "trees": [
+      {
+        "build_ms": 536.2,
+        "id": "birch",
+        "impostor_bake_ms": 69.2,
+        "variants": [
+          {
+            "cards_per_lod": [
+              3244,
+              539,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 2609,
+            "seed": 11865217844726754913,
+            "tips": 809,
+            "triangles_per_lod": [
+              25450,
+              3332,
+              1252,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              3301,
+              529,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 2542,
+            "seed": 11865217844726762832,
+            "tips": 851,
+            "triangles_per_lod": [
+              25274,
+              3218,
+              1312,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              3365,
+              579,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 2800,
+            "seed": 11865217844726770751,
+            "tips": 818,
+            "triangles_per_lod": [
+              27232,
+              3396,
+              1220,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "build_ms": 437.0,
+        "id": "lakeside-willow",
+        "impostor_bake_ms": 113.9,
+        "variants": [
+          {
+            "cards_per_lod": [
+              6006,
+              1696,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 7524,
+            "seed": 5720560128857298698,
+            "tips": 668,
+            "triangles_per_lod": [
+              29644,
+              6142,
+              1488,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              5508,
+              1543,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 6873,
+            "seed": 5720560128857306617,
+            "tips": 644,
+            "triangles_per_lod": [
+              28510,
+              6114,
+              1412,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              6195,
+              1752,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 7740,
+            "seed": 5720560128857314536,
+            "tips": 631,
+            "triangles_per_lod": [
+              32320,
+              6970,
+              1550,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "build_ms": 1011.6,
+        "id": "autumn-amber <- imported island_tree_01+island_tree_02+tree_small_02",
+        "impostor_bake_ms": 81.2,
+        "variants": [
+          {
+            "cards_per_lod": [
+              13742,
+              3672,
+              946
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 0,
+            "tips": 0,
+            "triangles_per_lod": [
+              41079,
+              10878,
+              2830,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              15472,
+              4236,
+              1120
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 0,
+            "tips": 0,
+            "triangles_per_lod": [
+              43362,
+              11868,
+              3124,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              17330,
+              3606,
+              1010
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 0,
+            "tips": 0,
+            "triangles_per_lod": [
+              48244,
+              10839,
+              3053,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "build_ms": 1076.8,
+        "id": "autumn-maple <- imported island_tree_01+island_tree_02+tree_small_02",
+        "impostor_bake_ms": 107.9,
+        "variants": [
+          {
+            "cards_per_lod": [
+              13742,
+              3672,
+              946
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 0,
+            "tips": 0,
+            "triangles_per_lod": [
+              41079,
+              10878,
+              2830,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              15472,
+              4236,
+              1120
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 0,
+            "tips": 0,
+            "triangles_per_lod": [
+              43362,
+              11868,
+              3124,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              17330,
+              3606,
+              1010
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 0,
+            "tips": 0,
+            "triangles_per_lod": [
+              48244,
+              10839,
+              3053,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "build_ms": 871.6,
+        "id": "shore-pine <- imported pine_tree_01",
+        "impostor_bake_ms": 62.9,
+        "variants": [
+          {
+            "cards_per_lod": [
+              10694,
+              2356,
+              658
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 0,
+            "tips": 0,
+            "triangles_per_lod": [
+              31234,
+              7136,
+              1924,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              9462,
+              2780,
+              812
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 1,
+            "tips": 0,
+            "triangles_per_lod": [
+              29044,
+              8024,
+              2266,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "build_ms": 836.7,
+        "id": "summer-oak <- imported island_tree_01+island_tree_02+tree_small_02",
+        "impostor_bake_ms": 67.0,
+        "variants": [
+          {
+            "cards_per_lod": [
+              13742,
+              3672,
+              946
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 0,
+            "tips": 0,
+            "triangles_per_lod": [
+              41079,
+              10878,
+              2830,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              15472,
+              4236,
+              1120
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 0,
+            "tips": 0,
+            "triangles_per_lod": [
+              43362,
+              11868,
+              3124,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              17330,
+              3606,
+              1010
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 0,
+            "tips": 0,
+            "triangles_per_lod": [
+              48244,
+              10839,
+              3053,
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "water_triangles": 37536,
+    "world": "rivervale"
+  },
+  "world_build_ms": 135109.5,
+  "world_file": "examples/worlds/rivervale.world.json"
+}

@@ -1,0 +1,547 @@
+{
+  "gate_evidence_key": "ape3-pre-7a416175",
+  "cleared_env_vars": [
+    "AGF_PACK_DIR",
+    "AGF_PROJECT_ASSETS",
+    "AGF_DECAL_ATLAS"
+  ],
+  "capture": {
+    "adapter": {
+      "backend": "Dx12",
+      "driver": "",
+      "name": "NVIDIA GeForce RTX 5080"
+    },
+    "build_profile": "release",
+    "execution_path": "optimized",
+    "render_profile": "standard_v1 (4x MSAA, no temporal AA)",
+    "msaa_samples": 4,
+    "capture_skip_mask": 0,
+    "capture_surface_skip_mask": 0,
+    "auto_exposure": {
+      "enabled": true,
+      "high_fraction": 0.550000011920929,
+      "instant": true,
+      "key": 0.18000000715255737,
+      "low_fraction": 0.44999998807907104,
+      "max_ev": 3.0,
+      "min_ev": -3.0,
+      "target_display": 0.115
+    },
+    "size": [
+      1280,
+      720
+    ]
+  },
+  "source": [
+    {
+      "stage": "base",
+      "job_id": "20261128-033047-36514-m1b-base-6d2ce8",
+      "host": "leehowpc (Windows 11, native)",
+      "gpu_name": "NVIDIA GeForce RTX 5080",
+      "gpu_driver": "621.40",
+      "backend": "dx12 (native Windows, WGPU_BACKEND override)",
+      "build": {
+        "commit": "7a416175e94288c28b26d52897aa6c324da5bab0",
+        "dirty": false,
+        "tree": "69a4be7a05d2ea70e716645f900b83c6fbbe50ff"
+      },
+      "castle_gate_sha256": "db66dd9934465bcd4bc36db8b49545fe0ff6ad0ec0dedeeb2768dd828a76d650",
+      "rivervale_gate_sha256": "e0cd8e8e1f1937f0367a361fb50ebb61f14c0b6a70903642171798ded692a9b2",
+      "log_sha256": "6f335a7d31f63c3fb351c0915eacf6be08cd79f4965bfbc2fefd457a881fa1e6"
+    },
+    {
+      "stage": "candidate",
+      "merged_branch_commit": "7fd20cf1",
+      "job_id": "20261128-033509-17425-integ-ape3-pre-748b54",
+      "host": "leehowpc (Windows 11, native)",
+      "gpu_name": "NVIDIA GeForce RTX 5080",
+      "gpu_driver": "621.40",
+      "backend": "dx12 (native Windows, WGPU_BACKEND override)",
+      "build": {
+        "commit": "7a416175e94288c28b26d52897aa6c324da5bab0",
+        "dirty": true,
+        "tree": "723030ff1c551b85c166477809fa674483bdaac0"
+      },
+      "castle_gate_sha256": "456bda73ced8e79b2087e799e7e1a53c0438b0b52032b3d1ba6101e75522c483",
+      "rivervale_gate_sha256": "a30335c516882e2d80650ae0693e0d62f1a9cf8b578e2011c4a1b361bdcedd61",
+      "log_sha256": "bb4b9a45608b88a45b37cd98db87cffb8f793f9f8a381bf812df445cec569862"
+    }
+  ],
+  "rivervale_control": {
+    "policy": [
+      "examples/worlds/rivervale.asset-policy.json",
+      "examples/worlds/rivervale.asset-policy.json"
+    ],
+    "cameras": {
+      "concept_castle.png": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "png_sha256": [
+          "37d93c5d6f172bd198f8ba0b9f7a5c6d689cf51b01d2f67f31b0213377500f6c",
+          "37d93c5d6f172bd198f8ba0b9f7a5c6d689cf51b01d2f67f31b0213377500f6c"
+        ]
+      },
+      "concept_castle-composition.png": {
+        "size": [
+          320,
+          180
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "png_sha256": [
+          "86587c29ca3a2c90ec5e26f6c140d9ed81e696adb1b4067abe50e0c33bc37853",
+          "86587c29ca3a2c90ec5e26f6c140d9ed81e696adb1b4067abe50e0c33bc37853"
+        ]
+      },
+      "road_approach.png": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "png_sha256": [
+          "9fcdadb6785211b98f6289a64940a887729486887a97753fb76f53e2825bad9e",
+          "9fcdadb6785211b98f6289a64940a887729486887a97753fb76f53e2825bad9e"
+        ]
+      },
+      "road_approach-composition.png": {
+        "size": [
+          320,
+          180
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "png_sha256": [
+          "4c97fab9935e88de28ba593c094c0e614529c4292e9a2fbe8df227674ca5303b",
+          "4c97fab9935e88de28ba593c094c0e614529c4292e9a2fbe8df227674ca5303b"
+        ]
+      },
+      "aerial_three_quarter.png": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "png_sha256": [
+          "ac563ef1731840b74f7615a9db483f5b9021635a607ea0983a4550806afd38c4",
+          "ac563ef1731840b74f7615a9db483f5b9021635a607ea0983a4550806afd38c4"
+        ]
+      },
+      "aerial_three_quarter-composition.png": {
+        "size": [
+          320,
+          180
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "png_sha256": [
+          "70d7112ac234b4059b000fc5b51c4581b4f8be0f8633f0f85f95286e5298eaf4",
+          "70d7112ac234b4059b000fc5b51c4581b4f8be0f8633f0f85f95286e5298eaf4"
+        ]
+      },
+      "dragon_orbit.png": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "png_sha256": [
+          "6f066d9b637cf579c2e58289e3748fdb1ff4f764260f86e5aa852922adea7fad",
+          "6f066d9b637cf579c2e58289e3748fdb1ff4f764260f86e5aa852922adea7fad"
+        ]
+      },
+      "dragon_orbit-composition.png": {
+        "size": [
+          320,
+          180
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "png_sha256": [
+          "0a7c05333ff735e9d5f0ac4a76dbca8a664d75f4e6294b2a3c62e1f79a02c658",
+          "0a7c05333ff735e9d5f0ac4a76dbca8a664d75f4e6294b2a3c62e1f79a02c658"
+        ]
+      }
+    }
+  },
+  "policy": [
+    "default",
+    "examples/worlds/rivervale.asset-policy.json -> examples/worlds/castle-dragon.asset-policy.json"
+  ],
+  "policy_files_after": [
+    "examples/worlds/rivervale.asset-policy.json",
+    "examples/worlds/castle-dragon.asset-policy.json"
+  ],
+  "selected_role_changes": {
+    "prop:fern": 3,
+    "prop:weed": 2
+  },
+  "resolution_rows": [
+    {
+      "role": "prop:fern",
+      "context": "scatter `crag-ledge-shrubs` tag `fern`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "scan-fern-02a",
+          "scan-fern-02b",
+          "scan-fern-02c",
+          "scan-fern-02d"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:fern"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "scan-fern-02a",
+          "scan-fern-02b",
+          "scan-fern-02c",
+          "scan-fern-02d",
+          "moss_01"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:fern"
+      }
+    },
+    {
+      "role": "prop:fern",
+      "context": "scatter `meadow-undergrowth` tag `fern`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "scan-fern-02a",
+          "scan-fern-02b",
+          "scan-fern-02c",
+          "scan-fern-02d"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:fern"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "scan-fern-02a",
+          "scan-fern-02b",
+          "scan-fern-02c",
+          "scan-fern-02d",
+          "moss_01"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:fern"
+      }
+    },
+    {
+      "role": "prop:fern",
+      "context": "scatter `wall-undergrowth` tag `fern`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "scan-fern-02a",
+          "scan-fern-02b",
+          "scan-fern-02c",
+          "scan-fern-02d"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:fern"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "scan-fern-02a",
+          "scan-fern-02b",
+          "scan-fern-02c",
+          "scan-fern-02d",
+          "moss_01"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:fern"
+      }
+    },
+    {
+      "role": "prop:weed",
+      "context": "scatter `meadow-undergrowth` tag `weed`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "weed_plant_02",
+          "scan-nettle-medium-a",
+          "scan-nettle-medium-b",
+          "scan-nettle-small-a",
+          "scan-nettle-small-b",
+          "scan-nettle-tall-a",
+          "scan-nettle-tall-b"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:weed"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "weed_plant_02",
+          "scan-nettle-medium-a",
+          "scan-nettle-medium-b",
+          "scan-nettle-small-a",
+          "scan-nettle-small-b",
+          "scan-nettle-tall-a",
+          "scan-nettle-tall-b",
+          "celandine_01",
+          "dandelion_01",
+          "periwinkle_plant",
+          "shrub_sorrel_01"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:weed"
+      }
+    },
+    {
+      "role": "prop:weed",
+      "context": "scatter `wall-undergrowth` tag `weed`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "weed_plant_02",
+          "scan-nettle-medium-a",
+          "scan-nettle-medium-b",
+          "scan-nettle-small-a",
+          "scan-nettle-small-b",
+          "scan-nettle-tall-a",
+          "scan-nettle-tall-b"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:weed"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "weed_plant_02",
+          "scan-nettle-medium-a",
+          "scan-nettle-medium-b",
+          "scan-nettle-small-a",
+          "scan-nettle-small-b",
+          "scan-nettle-tall-a",
+          "scan-nettle-tall-b",
+          "celandine_01",
+          "dandelion_01",
+          "periwinkle_plant",
+          "shrub_sorrel_01"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:weed"
+      }
+    }
+  ],
+  "scatter_instances": [
+    7033,
+    7192
+  ],
+  "cameras": {
+    "castle_road": {
+      "size": [
+        1280,
+        720
+      ],
+      "total_pixels": 921600,
+      "changed_pixels": 238,
+      "changed_pct": 0.0258,
+      "delta_1_to_4": 221,
+      "delta_ge_5": 17,
+      "max_abs": 45,
+      "mean_abs": 0.000365,
+      "in_central_4_3": 55,
+      "in_16_9_wings": 183,
+      "wings_pct": 76.89,
+      "delta_ge_5_in_central_4_3": 3,
+      "delta_ge_5_in_16_9_wings": 14,
+      "bbox_xy": [
+        101,
+        451,
+        1237,
+        719
+      ],
+      "png_sha256": [
+        "799a6209339e2eb8a57f771806d624dd2e2cca98c426368a7b6dd4fca1935f97",
+        "7c779489cc6f50df827aad419482988f89776f0ecde5682080b8027cb2948d66"
+      ],
+      "exposure": [
+        {
+          "average_luminance": 0.2910526692867279,
+          "factor": 0.3773934245109558,
+          "key": 0.07395295798778534
+        },
+        {
+          "average_luminance": 0.2910526692867279,
+          "factor": 0.3773934245109558,
+          "key": 0.07395295798778534
+        }
+      ]
+    },
+    "dragon_chase": {
+      "size": [
+        1280,
+        720
+      ],
+      "total_pixels": 921600,
+      "changed_pixels": 3797,
+      "changed_pct": 0.412,
+      "delta_1_to_4": 2221,
+      "delta_ge_5": 1576,
+      "max_abs": 77,
+      "mean_abs": 0.033184,
+      "in_central_4_3": 1866,
+      "in_16_9_wings": 1931,
+      "wings_pct": 50.86,
+      "delta_ge_5_in_central_4_3": 323,
+      "delta_ge_5_in_16_9_wings": 1253,
+      "bbox_xy": [
+        16,
+        89,
+        1279,
+        719
+      ],
+      "png_sha256": [
+        "1aa1ff7f42640dd46593eb7fd5423a7d508d12af6d4864bad3431d5ec9d76b13",
+        "530e0e94845c6892a8fa30dcfba51c2f146cc880fb7ace6628af09fba13d558a"
+      ],
+      "exposure": [
+        {
+          "average_luminance": 0.06722326576709747,
+          "factor": 0.5337148904800415,
+          "key": 0.07395295798778534
+        },
+        {
+          "average_luminance": 0.0672193393111229,
+          "factor": 0.5337148904800415,
+          "key": 0.07395295798778534
+        }
+      ]
+    },
+    "dragon_orbit": {
+      "size": [
+        1280,
+        720
+      ],
+      "total_pixels": 921600,
+      "changed_pixels": 566,
+      "changed_pct": 0.0614,
+      "delta_1_to_4": 540,
+      "delta_ge_5": 26,
+      "max_abs": 31,
+      "mean_abs": 0.000516,
+      "in_central_4_3": 125,
+      "in_16_9_wings": 441,
+      "wings_pct": 77.92,
+      "delta_ge_5_in_central_4_3": 12,
+      "delta_ge_5_in_16_9_wings": 14,
+      "bbox_xy": [
+        7,
+        332,
+        999,
+        666
+      ],
+      "png_sha256": [
+        "bc5dae61fcfa82b509bfd5c3b3b67b9d12c8ca1ecba3359f2de267a2409d6399",
+        "a82832bcf3bff955a6d32177898cd8c4381c6304af4d41bf99c4dd9c66147106"
+      ],
+      "exposure": [
+        {
+          "average_luminance": 0.19116665422916412,
+          "factor": 0.3868507146835327,
+          "key": 0.07395295798778534
+        },
+        {
+          "average_luminance": 0.19116665422916412,
+          "factor": 0.3868507146835327,
+          "key": 0.07395295798778534
+        }
+      ]
+    },
+    "road_lookup": {
+      "size": [
+        1280,
+        720
+      ],
+      "total_pixels": 921600,
+      "changed_pixels": 268,
+      "changed_pct": 0.0291,
+      "delta_1_to_4": 238,
+      "delta_ge_5": 30,
+      "max_abs": 33,
+      "mean_abs": 0.000595,
+      "in_central_4_3": 71,
+      "in_16_9_wings": 197,
+      "wings_pct": 73.51,
+      "delta_ge_5_in_central_4_3": 9,
+      "delta_ge_5_in_16_9_wings": 21,
+      "bbox_xy": [
+        154,
+        474,
+        1208,
+        719
+      ],
+      "png_sha256": [
+        "cb476786cdec8dc74499dd142763c7e66f66b342a6b118869a96bdcf23051e8a",
+        "4f1b79951eda4b3e1b5c08382939e81fc48bc77e5d8df2b7da8513fec93495e8"
+      ],
+      "exposure": [
+        {
+          "average_luminance": 0.3362390995025635,
+          "factor": 0.3773934245109558,
+          "key": 0.07395295798778534
+        },
+        {
+          "average_luminance": 0.3362423777580261,
+          "factor": 0.3773934245109558,
+          "key": 0.07395295798778534
+        }
+      ]
+    }
+  }
+}

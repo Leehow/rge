@@ -1,0 +1,29 @@
+{
+  "status": "asset-preflight-only",
+  "world": "examples/worlds/showcase-v6.world.json",
+  "architecture": "examples/arch/showcase-castle.arch.json",
+  "camera": "concept_castle",
+  "lighting_reference": 1014,
+  "wind_candidate": {
+    "dir_deg": -48.3,
+    "speed_m_s": 5.0,
+    "gust_strength": 0.35,
+    "gust_period_s": 8.0,
+    "turbulence": 0.12,
+    "seed": 9,
+    "altitude_gradient": 0.0
+  },
+  "windmill_attachment": {
+    "prop": "rivervale-castle.windmill-mill",
+    "local_pivot_m": [0.0, 12.0, -3.8],
+    "local_axis": [0.0, 0.0, 1.0],
+    "rpm_per_m_s": 1.8,
+    "cut_in_m_s": 1.5,
+    "max_rpm": 12.0,
+    "phase_rad": 0.0
+  },
+  "chimney_candidates": {
+    "prop": "rivervale-castle.bldg-kitchen",
+    "local_positions_m": [[-1.568, 10.41, 0.0], [1.568, 10.41, 0.0]]
+  }
+}

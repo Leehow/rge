@@ -1,0 +1,442 @@
+{
+  "adapter": {
+    "backend": "Metal",
+    "driver": "",
+    "name": "Apple M1 Max"
+  },
+  "auto_exposure": {
+    "enabled": false,
+    "instant": true,
+    "key": 0.18000000715255737,
+    "max_ev": 4.0,
+    "min_ev": -4.0
+  },
+  "build_profile": "release",
+  "capture_skip_mask": 0,
+  "clip_planes_m": [
+    0.20000000298023224,
+    30000.0
+  ],
+  "execution_path": "optimized",
+  "gi": {
+    "bounces": 3,
+    "diagnostics": [
+      "gi: 18496 probes requested; spacing raised by x1.102 to 14884 (cap 16384)"
+    ],
+    "gpu_mib": 102.7,
+    "grids": [
+      {
+        "box_max": [
+          84.0,
+          0.0,
+          84.0
+        ],
+        "box_min": [
+          -84.0,
+          0.0,
+          -84.0
+        ],
+        "dims": [
+          61,
+          4,
+          61
+        ],
+        "ground_offset_m": 0.6000000238418579,
+        "origin": [
+          -82.68749237060547,
+          0.0,
+          -82.68749237060547
+        ],
+        "spacing": [
+          2.7562496662139893,
+          2.0,
+          2.7562496662139893
+        ]
+      }
+    ],
+    "probes": 14884,
+    "probes_per_frame": 64,
+    "rays_per_probe": 256,
+    "voxel_box": {
+      "dims": [
+        261,
+        60,
+        261
+      ],
+      "min": [
+        -90.68749237060547,
+        -1.9999998807907104,
+        -90.68749237060547
+      ],
+      "size": [
+        181.7838897705078,
+        41.789398193359375,
+        181.7838897705078
+      ],
+      "voxel_m": 0.6964899897575378
+    },
+    "voxel_shapes": 5561
+  },
+  "grass_instances": 14000,
+  "msaa_samples": 4,
+  "render_profile": "standard_v1 (4x MSAA, TAA 100%)",
+  "scene": "rivervale",
+  "shape_count": 5561,
+  "shots": [
+    {
+      "auto_exposure": null,
+      "eye": [
+        -13.0,
+        3.962733745574951,
+        6.5
+      ],
+      "fov_y_rad": 1.0821040868759155,
+      "gi_bake": {
+        "bake_ms_estimate": 17138.2,
+        "frame_ms_after": 41.46,
+        "frames": 24,
+        "probes_traced": 44652,
+        "voxelizations": 1,
+        "wall_ms": 18133.2
+      },
+      "grade": {
+        "exposure_bias_ev": -0.6000000238418579,
+        "lut": "examples/worlds/../luts/dusk_alley.cube",
+        "lut_strength": 1.0
+      },
+      "hero": true,
+      "image": "hero_alley.jpg",
+      "name": "hero_alley",
+      "sequence": [],
+      "target": [
+        -19.0,
+        2.4000000953674316,
+        0.20000000298023224
+      ],
+      "time_of_day": "GoldenHour"
+    }
+  ],
+  "size": [
+    2560,
+    1440
+  ],
+  "temporal": {
+    "enabled": true,
+    "history_blend": 0.10000000149011612,
+    "render_scale": 1.0,
+    "requested_backend": "wgsl",
+    "sharpness": 0.3499999940395355,
+    "status": {
+      "backend": "wgsl",
+      "fallback_reason": null,
+      "hashed_alpha": false,
+      "history_frames_at_capture": 17,
+      "jitter_phases": 8,
+      "mip_bias": 0.0,
+      "msaa_samples": 4,
+      "output_size": [
+        2560,
+        1440
+      ],
+      "render_scale": 1.0,
+      "render_size": [
+        2560,
+        1440
+      ],
+      "requested_backend": "wgsl"
+    },
+    "warmup_frames": 16
+  },
+  "terrain_triangles": 73728,
+  "timing_note": "frame_ms = steady-state throughput of back-to-back scene frames (shadow..post, no UI; temporal resolve included when enabled), median (and best) of 5 interleaved rounds of N frames; marginal cost = best full frame minus best frame with that component skipped. Pass timestamps are not used for attribution because Apple TBDR overlaps passes and per-frame waits down-clock the GPU. Ablation noise is roughly +-0.3 ms.",
+  "timings": {},
+  "tool": "agf scene-gate",
+  "world": {
+    "aerial_perspective": true,
+    "diagnostics": [],
+    "far_ring": {
+      "generate_ms": 2267.0,
+      "max_height_m": 2239.98974609375,
+      "resolution": 1025,
+      "seam_error_m": 3.814697265625e-6,
+      "size_m": 32768.0
+    },
+    "gi_volumes": 1,
+    "near_field": {
+      "generate_or_cache_ms": 2.0,
+      "resolution": 1025,
+      "size_m": 2048.0
+    },
+    "patch": "builtin:rivervale-village",
+    "scatter": {
+      "build_ms": 17572.7,
+      "instances": 7556,
+      "rules": {
+        "benches": {
+          "instances": 8,
+          "ms": 375.8,
+          "rejected": {
+            "building": 1,
+            "obstacle": 1,
+            "occupied": 2,
+            "spacing": 5
+          },
+          "variants": [
+            8
+          ]
+        },
+        "castle-cliff-faces": {
+          "instances": 23,
+          "ms": 1694.2,
+          "rejected": {
+            "height_slope_layer": 80,
+            "occupied": 46,
+            "spacing": 13
+          },
+          "variants": [
+            6,
+            5,
+            12
+          ]
+        },
+        "castle-cliff-rubble": {
+          "instances": 43,
+          "ms": 0.6,
+          "rejected": {
+            "height_slope_layer": 68,
+            "occupied": 120
+          },
+          "variants": [
+            3,
+            3,
+            0,
+            5,
+            2,
+            1,
+            1,
+            6,
+            3,
+            6,
+            1,
+            4,
+            5,
+            3
+          ]
+        },
+        "castle-face-rocks": {
+          "instances": 10,
+          "ms": 0.5,
+          "rejected": {
+            "height_slope_layer": 140,
+            "occupied": 65,
+            "spacing": 41
+          },
+          "variants": [
+            7,
+            0,
+            1,
+            2
+          ]
+        },
+        "deadwood": {
+          "instances": 7,
+          "ms": 1025.2,
+          "rejected": {
+            "height_slope_layer": 13,
+            "obstacle": 1,
+            "occupied": 3,
+            "spacing": 2
+          },
+          "variants": [
+            3,
+            4
+          ]
+        },
+        "door-clutter": {
+          "instances": 21,
+          "ms": 2660.8,
+          "rejected": {
+            "obstacle": 4,
+            "occupied": 20
+          },
+          "variants": [
+            5,
+            1,
+            2,
+            5,
+            3,
+            5
+          ]
+        },
+        "eave-cloth": {
+          "instances": 18,
+          "ms": 1383.5,
+          "rejected": {
+            "spacing": 14
+          },
+          "variants": [
+            7,
+            11
+          ]
+        },
+        "lane-fences": {
+          "instances": 18,
+          "ms": 2.7,
+          "rejected": {
+            "obstacle": 1
+          },
+          "variants": [
+            18
+          ]
+        },
+        "meadow-grass": {
+          "instances": 6303,
+          "ms": 1474.9,
+          "rejected": {
+            "building": 88,
+            "height_slope_layer": 3851,
+            "obstacle": 729,
+            "occupied": 1532
+          },
+          "variants": [
+            2131,
+            2178,
+            1994
+          ]
+        },
+        "meadow-undergrowth": {
+          "instances": 645,
+          "ms": 4213.9,
+          "rejected": {
+            "building": 20,
+            "height_slope_layer": 478,
+            "obstacle": 95,
+            "occupied": 184
+          },
+          "variants": [
+            46,
+            38,
+            60,
+            41,
+            30,
+            30,
+            22,
+            25,
+            30,
+            20,
+            36,
+            39,
+            25,
+            35,
+            40,
+            32,
+            34,
+            31,
+            31
+          ]
+        },
+        "shore-reeds": {
+          "instances": 404,
+          "ms": 1540.7,
+          "rejected": {
+            "height_slope_layer": 109556,
+            "obstacle": 267,
+            "occupied": 315
+          },
+          "variants": [
+            217,
+            187
+          ]
+        },
+        "wall-base-stones": {
+          "instances": 8,
+          "ms": 560.4,
+          "rejected": {
+            "obstacle": 1,
+            "occupied": 5
+          },
+          "variants": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            2,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "wall-carts": {
+          "instances": 2,
+          "ms": 78.9,
+          "rejected": {
+            "obstacle": 1
+          },
+          "variants": [
+            2
+          ]
+        },
+        "wall-clutter": {
+          "instances": 26,
+          "ms": 2333.5,
+          "rejected": {
+            "building": 1,
+            "obstacle": 1,
+            "occupied": 20
+          },
+          "variants": [
+            1,
+            1,
+            1,
+            2,
+            7,
+            4,
+            3,
+            4,
+            3
+          ]
+        },
+        "wall-ladders": {
+          "instances": 2,
+          "ms": 226.5,
+          "rejected": {
+            "occupied": 3,
+            "spacing": 3
+          },
+          "variants": [
+            2
+          ]
+        },
+        "wall-undergrowth": {
+          "instances": 18,
+          "ms": 0.3,
+          "rejected": {
+            "occupied": 16
+          },
+          "variants": [
+            3,
+            0,
+            2,
+            3,
+            2,
+            1,
+            2,
+            3,
+            2,
+            0
+          ]
+        }
+      }
+    },
+    "water_triangles": 37888,
+    "world": "rivervale"
+  },
+  "world_build_ms": 45725.7,
+  "world_file": "examples/worlds/_p3_old_exposure.world.json"
+}

@@ -1,0 +1,27 @@
+{
+  "request": "008",
+  "status": "failed",
+  "host": "amax",
+  "backend": "vulkan",
+  "gpu": 0,
+  "gpu_uuid": "GPU-ab46d8c9-81e2-d3c8-d250-4db008ebb98d",
+  "commit": "d73cefa423275c218d9101cbf80f2a61f171462d",
+  "job_id": "20261127-023622-2294-eng-rock-c1cfa4",
+  "exit_code": 1,
+  "metrics": {
+    "width": 768,
+    "height": 512,
+    "changed_gt2": 138681,
+    "panel_changed_gt2": 0,
+    "terrain_changed_gt2": 138681
+  },
+  "thresholds": {
+    "terrain_changed_gt2": ">400",
+    "panel_changed_gt2": ">128"
+  },
+  "source_sha256": {
+    "before.png": "f89564075219e8a37adb36185e4c2e192257a93fcecc2e70a37f1e819c18b2bd",
+    "after.png": "775fc9fc39d9add26719802eebe651c8ce9e3741b507ec74a8f4840f9d1716d0",
+    "summary.json": "c589641238d464869e6959187da967d4881b13e93ccf5bac2ebba50cf17c1d63"
+  }
+}

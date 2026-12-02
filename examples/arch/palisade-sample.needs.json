@@ -1,0 +1,10 @@
+{
+  "schema": "rge-arch-needs/0.1",
+  "plan": "rivervale-castle",
+  "_note": "Hand-picked subset of what `agf arch assemble examples/arch/rivervale-castle.arch.json --needs` lists for the palisade (one 4 m and one 2 m module, 5 m from the sunk foot to the tips), for the kit turntable; the full list comes from the engine.",
+  "pieces": [
+    {"id": "palisade-palisade-l4-h5", "kind": "palisade", "params": {"profile": "palisade", "length_m": 4, "height_m": 5}},
+    {"id": "palisade-palisade-l2-h5", "kind": "palisade", "params": {"profile": "palisade", "length_m": 2, "height_m": 5}}
+  ],
+  "pending": []
+}

@@ -1,0 +1,1968 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agf:wire:0.1",
+  "title": "AGF 0.1 wire contract",
+  "description": "Normative wire shape. Semantic requirements in docs/03-protocol.md also apply.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/ServerEnvelope"
+    },
+    {
+      "$ref": "#/$defs/PlayerCommand"
+    },
+    {
+      "$ref": "#/$defs/SessionRequest"
+    },
+    {
+      "$ref": "#/$defs/SessionAccepted"
+    },
+    {
+      "$ref": "#/$defs/CommandReceipt"
+    },
+    {
+      "$ref": "#/$defs/CommandStatus"
+    },
+    {
+      "$ref": "#/$defs/ErrorResponse"
+    }
+  ],
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$"
+    },
+    "Counter": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "Epoch": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "Hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "MapPosition": {
+      "type": "object",
+      "properties": {
+        "u": {
+          "type": "number",
+          "minimum": -1000000.0,
+          "maximum": 1000000.0
+        },
+        "v": {
+          "type": "number",
+          "minimum": -1000000.0,
+          "maximum": 1000000.0
+        },
+        "h": {
+          "type": "number",
+          "minimum": -10000.0,
+          "maximum": 10000.0
+        }
+      },
+      "required": [
+        "u",
+        "v",
+        "h"
+      ],
+      "additionalProperties": false
+    },
+    "MapPose": {
+      "type": "object",
+      "properties": {
+        "u": {
+          "type": "number",
+          "minimum": -1000000.0,
+          "maximum": 1000000.0
+        },
+        "v": {
+          "type": "number",
+          "minimum": -1000000.0,
+          "maximum": 1000000.0
+        },
+        "h": {
+          "type": "number",
+          "minimum": -10000.0,
+          "maximum": 10000.0
+        },
+        "yaw_rad": {
+          "type": "number",
+          "minimum": -1000,
+          "maximum": 1000
+        }
+      },
+      "required": [
+        "u",
+        "v",
+        "h",
+        "yaw_rad"
+      ],
+      "additionalProperties": false
+    },
+    "Scalar": {
+      "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+      ]
+    },
+    "Args": {
+      "type": "object",
+      "maxProperties": 32,
+      "propertyNames": {
+        "$ref": "#/$defs/Id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Scalar"
+      }
+    },
+    "ActionField": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/Id"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "value_type": {
+          "enum": [
+            "string",
+            "integer",
+            "number",
+            "boolean",
+            "enum"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "minimum": {
+          "type": "number"
+        },
+        "maximum": {
+          "type": "number"
+        },
+        "default": {
+          "$ref": "#/$defs/Scalar"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "value_type",
+        "required"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "value_type": {
+                "const": "enum"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "options"
+            ]
+          }
+        }
+      ]
+    },
+    "ActionDescriptor": {
+      "type": "object",
+      "properties": {
+        "action_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "target_kind": {
+          "enum": [
+            "none",
+            "object",
+            "point",
+            "selection"
+          ]
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "disabled_reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ActionField"
+          },
+          "minItems": 0,
+          "maxItems": 16
+        },
+        "tactical": {
+          "$ref": "#/$defs/TacticalAction"
+        }
+      },
+      "required": [
+        "action_id",
+        "label",
+        "target_kind",
+        "enabled",
+        "fields"
+      ],
+      "additionalProperties": false
+    },
+    "Target": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "object"
+            },
+            "object_id": {
+              "$ref": "#/$defs/Id"
+            }
+          },
+          "required": [
+            "kind",
+            "object_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "point"
+            },
+            "scene_id": {
+              "$ref": "#/$defs/Id"
+            },
+            "position": {
+              "$ref": "#/$defs/MapPosition"
+            }
+          },
+          "required": [
+            "kind",
+            "scene_id",
+            "position"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "ViewEntity": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "object_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "prefab": {
+          "$ref": "#/$defs/Id"
+        },
+        "pose": {
+          "$ref": "#/$defs/MapPose"
+        },
+        "state": {
+          "$ref": "#/$defs/Id"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 256
+        },
+        "pickable": {
+          "type": "boolean"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ActionDescriptor"
+          },
+          "minItems": 0,
+          "maxItems": 32
+        },
+        "interactable": {
+          "$ref": "#/$defs/Interactable"
+        }
+      },
+      "required": [
+        "id",
+        "prefab",
+        "pose",
+        "state",
+        "pickable",
+        "actions"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "pickable": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "object_id"
+            ]
+          }
+        }
+      ]
+    },
+    "LogEntry": {
+      "type": "object",
+      "properties": {
+        "message_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "kind": {
+          "enum": [
+            "narration",
+            "dialogue",
+            "system"
+          ]
+        },
+        "speaker": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "text": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 16384
+        }
+      },
+      "required": [
+        "message_id",
+        "kind",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "InspectField": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "value": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2048
+        }
+      },
+      "required": [
+        "label",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "Inspection": {
+      "type": "object",
+      "properties": {
+        "object_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InspectField"
+          },
+          "minItems": 0,
+          "maxItems": 64
+        }
+      },
+      "required": [
+        "object_id",
+        "title",
+        "fields"
+      ],
+      "additionalProperties": false
+    },
+    "InventoryItem": {
+      "type": "object",
+      "properties": {
+        "object_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        }
+      },
+      "required": [
+        "object_id",
+        "label",
+        "count"
+      ],
+      "additionalProperties": false
+    },
+    "UiState": {
+      "type": "object",
+      "properties": {
+        "log": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LogEntry"
+          },
+          "minItems": 0,
+          "maxItems": 200
+        },
+        "inspection": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Inspection"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inventory": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InventoryItem"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ActionDescriptor"
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "status_text": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 512
+        },
+        "input_enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "log",
+        "inspection",
+        "inventory",
+        "actions",
+        "status_text",
+        "input_enabled"
+      ],
+      "additionalProperties": false
+    },
+    "Visibility": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "all"
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "grid"
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 256
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 256
+            },
+            "cell_size": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "origin": {
+              "type": "object",
+              "properties": {
+                "u": {
+                  "type": "number"
+                },
+                "v": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "u",
+                "v"
+              ],
+              "additionalProperties": false
+            },
+            "visible_cells": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "minItems": 0,
+              "maxItems": 65536,
+              "uniqueItems": true
+            },
+            "explored_cells": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "minItems": 0,
+              "maxItems": 65536,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "mode",
+            "width",
+            "height",
+            "cell_size",
+            "origin",
+            "visible_cells",
+            "explored_cells"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Rgba": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "Overlay": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "kind": {
+          "enum": [
+            "path",
+            "polygon",
+            "range",
+            "label"
+          ]
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MapPosition"
+          },
+          "minItems": 1,
+          "maxItems": 4096
+        },
+        "rgba": {
+          "$ref": "#/$defs/Rgba"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "points",
+        "rgba"
+      ],
+      "additionalProperties": false
+    },
+    "View": {
+      "type": "object",
+      "properties": {
+        "scene_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ViewEntity"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "ui": {
+          "$ref": "#/$defs/UiState"
+        },
+        "visibility": {
+          "$ref": "#/$defs/Visibility"
+        },
+        "overlays": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Overlay"
+          },
+          "minItems": 0,
+          "maxItems": 128
+        },
+        "interaction": {
+          "$ref": "#/$defs/Interaction"
+        },
+        "turn": {
+          "$ref": "#/$defs/Turn"
+        }
+      },
+      "required": [
+        "scene_id",
+        "entities",
+        "ui",
+        "visibility",
+        "overlays"
+      ],
+      "additionalProperties": false
+    },
+    "PatchOp": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "entity.upsert"
+            },
+            "entity": {
+              "$ref": "#/$defs/ViewEntity"
+            }
+          },
+          "required": [
+            "op",
+            "entity"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "entity.remove"
+            },
+            "id": {
+              "$ref": "#/$defs/Id"
+            }
+          },
+          "required": [
+            "op",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "ui.replace"
+            },
+            "ui": {
+              "$ref": "#/$defs/UiState"
+            }
+          },
+          "required": [
+            "op",
+            "ui"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "visibility.replace"
+            },
+            "visibility": {
+              "$ref": "#/$defs/Visibility"
+            }
+          },
+          "required": [
+            "op",
+            "visibility"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "overlay.upsert"
+            },
+            "overlay": {
+              "$ref": "#/$defs/Overlay"
+            }
+          },
+          "required": [
+            "op",
+            "overlay"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "overlay.remove"
+            },
+            "id": {
+              "$ref": "#/$defs/Id"
+            }
+          },
+          "required": [
+            "op",
+            "id"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Snapshot": {
+      "type": "object",
+      "properties": {
+        "revision": {
+          "$ref": "#/$defs/Counter"
+        },
+        "view": {
+          "$ref": "#/$defs/View"
+        }
+      },
+      "required": [
+        "revision",
+        "view"
+      ],
+      "additionalProperties": false
+    },
+    "Patch": {
+      "type": "object",
+      "properties": {
+        "base_revision": {
+          "$ref": "#/$defs/Counter"
+        },
+        "revision": {
+          "$ref": "#/$defs/Counter"
+        },
+        "ops": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PatchOp"
+          },
+          "minItems": 1,
+          "maxItems": 512
+        }
+      },
+      "required": [
+        "base_revision",
+        "revision",
+        "ops"
+      ],
+      "additionalProperties": false
+    },
+    "Presentation": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "after_revision": {
+          "$ref": "#/$defs/Counter"
+        },
+        "kind": {
+          "enum": [
+            "animate",
+            "float_text",
+            "camera_focus",
+            "sound"
+          ]
+        },
+        "target_view_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "clip": {
+          "$ref": "#/$defs/Id"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1024
+        },
+        "asset_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 30000
+        },
+        "ttl_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30000
+        }
+      },
+      "required": [
+        "event_id",
+        "after_revision",
+        "kind",
+        "ttl_ms"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "animate"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "target_view_id",
+              "clip"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "float_text"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "target_view_id",
+              "text"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "camera_focus"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "target_view_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "sound"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "asset_id"
+            ]
+          }
+        }
+      ]
+    },
+    "CommandResult": {
+      "type": "object",
+      "properties": {
+        "command_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "status": {
+          "enum": [
+            "succeeded",
+            "rejected",
+            "failed"
+          ]
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "message": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2048
+        },
+        "applied_revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Counter"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "command_id",
+        "status",
+        "code",
+        "message",
+        "applied_revision"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "succeeded"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "applied_revision": {
+                "$ref": "#/$defs/Counter"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "NarrationDelta": {
+      "type": "object",
+      "properties": {
+        "message_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "chunk_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4095
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "message_id",
+        "chunk_index",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "SessionNotice": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "enum": [
+            "sync_complete",
+            "backend.slow",
+            "session.resync_required",
+            "session.closed"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2048
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "retryable"
+      ],
+      "additionalProperties": false
+    },
+    "SnapshotEnvelope": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "agf/0.1"
+        },
+        "session_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "epoch": {
+          "$ref": "#/$defs/Epoch"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "delivery": {
+          "enum": [
+            "live",
+            "replay"
+          ]
+        },
+        "type": {
+          "const": "view.snapshot"
+        },
+        "payload": {
+          "$ref": "#/$defs/Snapshot"
+        }
+      },
+      "required": [
+        "protocol",
+        "session_id",
+        "epoch",
+        "seq",
+        "delivery",
+        "type",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "PatchEnvelope": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "agf/0.1"
+        },
+        "session_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "epoch": {
+          "$ref": "#/$defs/Epoch"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "delivery": {
+          "enum": [
+            "live",
+            "replay"
+          ]
+        },
+        "type": {
+          "const": "view.patch"
+        },
+        "payload": {
+          "$ref": "#/$defs/Patch"
+        }
+      },
+      "required": [
+        "protocol",
+        "session_id",
+        "epoch",
+        "seq",
+        "delivery",
+        "type",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "PresentationEnvelope": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "agf/0.1"
+        },
+        "session_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "epoch": {
+          "$ref": "#/$defs/Epoch"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "delivery": {
+          "enum": [
+            "live",
+            "replay"
+          ]
+        },
+        "type": {
+          "const": "presentation"
+        },
+        "payload": {
+          "$ref": "#/$defs/Presentation"
+        }
+      },
+      "required": [
+        "protocol",
+        "session_id",
+        "epoch",
+        "seq",
+        "delivery",
+        "type",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "CommandResultEnvelope": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "agf/0.1"
+        },
+        "session_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "epoch": {
+          "$ref": "#/$defs/Epoch"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "delivery": {
+          "enum": [
+            "live",
+            "replay"
+          ]
+        },
+        "type": {
+          "const": "command.result"
+        },
+        "payload": {
+          "$ref": "#/$defs/CommandResult"
+        }
+      },
+      "required": [
+        "protocol",
+        "session_id",
+        "epoch",
+        "seq",
+        "delivery",
+        "type",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "NarrationDeltaEnvelope": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "agf/0.1"
+        },
+        "session_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "epoch": {
+          "$ref": "#/$defs/Epoch"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "delivery": {
+          "enum": [
+            "live",
+            "replay"
+          ]
+        },
+        "type": {
+          "const": "narration.delta"
+        },
+        "payload": {
+          "$ref": "#/$defs/NarrationDelta"
+        }
+      },
+      "required": [
+        "protocol",
+        "session_id",
+        "epoch",
+        "seq",
+        "delivery",
+        "type",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "SessionNoticeEnvelope": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "agf/0.1"
+        },
+        "session_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "epoch": {
+          "$ref": "#/$defs/Epoch"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "delivery": {
+          "enum": [
+            "live",
+            "replay"
+          ]
+        },
+        "type": {
+          "const": "session.notice"
+        },
+        "payload": {
+          "$ref": "#/$defs/SessionNotice"
+        }
+      },
+      "required": [
+        "protocol",
+        "session_id",
+        "epoch",
+        "seq",
+        "delivery",
+        "type",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "ServerEnvelope": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/SnapshotEnvelope"
+        },
+        {
+          "$ref": "#/$defs/PatchEnvelope"
+        },
+        {
+          "$ref": "#/$defs/PresentationEnvelope"
+        },
+        {
+          "$ref": "#/$defs/CommandResultEnvelope"
+        },
+        {
+          "$ref": "#/$defs/NarrationDeltaEnvelope"
+        },
+        {
+          "$ref": "#/$defs/SessionNoticeEnvelope"
+        }
+      ]
+    },
+    "IntentContext": {
+      "type": "object",
+      "properties": {
+        "selected_object_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "point": {
+          "type": "object",
+          "properties": {
+            "scene_id": {
+              "$ref": "#/$defs/Id"
+            },
+            "position": {
+              "$ref": "#/$defs/MapPosition"
+            }
+          },
+          "required": [
+            "scene_id",
+            "position"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "selected_object_ids"
+      ],
+      "additionalProperties": false
+    },
+    "CommandInput": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "action"
+            },
+            "action_id": {
+              "$ref": "#/$defs/Id"
+            },
+            "targets": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Target"
+              },
+              "minItems": 0,
+              "maxItems": 256
+            },
+            "args": {
+              "$ref": "#/$defs/Args"
+            }
+          },
+          "required": [
+            "kind",
+            "action_id",
+            "targets",
+            "args"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "intent"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384
+            },
+            "context": {
+              "$ref": "#/$defs/IntentContext"
+            }
+          },
+          "required": [
+            "kind",
+            "text",
+            "context"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "description": "agf-interaction/0.1 move: walk the path (map positions); the backend accepts, clips or rejects it.",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "move"
+            },
+            "path": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/MapPosition"
+              },
+              "minItems": 1,
+              "maxItems": 512
+            },
+            "gait": {
+              "enum": [
+                "walk",
+                "run"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "path",
+            "gait"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "PlayerCommand": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "agf/0.1"
+        },
+        "type": {
+          "const": "player.command"
+        },
+        "session_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "epoch": {
+          "$ref": "#/$defs/Epoch"
+        },
+        "command_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "observed_revision": {
+          "$ref": "#/$defs/Counter"
+        },
+        "actor_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "input": {
+          "$ref": "#/$defs/CommandInput"
+        }
+      },
+      "required": [
+        "protocol",
+        "type",
+        "session_id",
+        "epoch",
+        "command_id",
+        "observed_revision",
+        "actor_ids",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "SessionRequest": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "session.request"
+        },
+        "protocols": {
+          "type": "array",
+          "items": {
+            "const": "agf/0.1"
+          },
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "client_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "client": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            }
+          },
+          "required": [
+            "name",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        "project_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 0,
+          "maxItems": 32,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "type",
+        "protocols",
+        "client_id",
+        "client",
+        "project_id",
+        "content_hash",
+        "capabilities"
+      ],
+      "additionalProperties": false
+    },
+    "SessionAccepted": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "agf/0.1"
+        },
+        "type": {
+          "const": "session.accepted"
+        },
+        "session_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "epoch": {
+          "$ref": "#/$defs/Epoch"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 0,
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "controlled_actor_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "heartbeat_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 60000
+        },
+        "limits": {
+          "type": "object",
+          "properties": {
+            "max_snapshot_bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8388608
+            },
+            "max_patch_bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1048576
+            },
+            "max_ops": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 512
+            },
+            "max_pending_commands": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 32
+            },
+            "dedup_retention_ms": {
+              "type": "integer",
+              "minimum": 60000,
+              "maximum": 86400000
+            }
+          },
+          "required": [
+            "max_snapshot_bytes",
+            "max_patch_bytes",
+            "max_ops",
+            "max_pending_commands",
+            "dedup_retention_ms"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol",
+        "type",
+        "session_id",
+        "epoch",
+        "content_hash",
+        "capabilities",
+        "controlled_actor_ids",
+        "heartbeat_ms",
+        "limits"
+      ],
+      "additionalProperties": false
+    },
+    "CommandReceipt": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "agf/0.1"
+        },
+        "type": {
+          "const": "command.receipt"
+        },
+        "session_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "command_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "status": {
+          "enum": [
+            "accepted",
+            "duplicate"
+          ]
+        }
+      },
+      "required": [
+        "protocol",
+        "type",
+        "session_id",
+        "command_id",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "CommandStatus": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "agf/0.1"
+        },
+        "type": {
+          "const": "command.status"
+        },
+        "session_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "command_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "terminal",
+            "unknown"
+          ]
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CommandResult"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "protocol",
+        "type",
+        "session_id",
+        "command_id",
+        "status",
+        "result"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "terminal"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "result": {
+                "$ref": "#/$defs/CommandResult"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "result": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ErrorResponse": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "error"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "message": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2048
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "code",
+        "message",
+        "retryable"
+      ],
+      "additionalProperties": false
+    },
+    "TacticalAction": {
+      "description": "agf-interaction/0.1 (docs/03 §8.1): tactical presentation of an action; the engine renders it, never computes availability or effects.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "icon": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "range_m": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "target": {
+          "enum": [
+            "single",
+            "self",
+            "ground_point",
+            "cone",
+            "circle"
+          ]
+        },
+        "area": {
+          "type": "object",
+          "properties": {
+            "radius_m": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "angle_deg": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 360
+            },
+            "length_m": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000
+            }
+          },
+          "additionalProperties": false
+        },
+        "cost": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "maxLength": 128
+            },
+            "available": {
+              "type": "boolean"
+            },
+            "reason": {
+              "type": "string",
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "label",
+            "available"
+          ],
+          "additionalProperties": false
+        },
+        "anim": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "motion_event": {
+                  "$ref": "#/$defs/Id"
+                }
+              },
+              "required": [
+                "motion_event"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "sound": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "effect_hook": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "verbs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "maxItems": 16,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "Interactable": {
+      "description": "agf-interaction/0.1: verbs a target offers (first = default click), tooltip facts.",
+      "type": "object",
+      "properties": {
+        "verbs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "maxItems": 8
+        },
+        "hostile": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "verbs"
+      ],
+      "additionalProperties": false
+    },
+    "Interaction": {
+      "description": "agf-interaction/0.1: interaction mode and party (docs/03 §5.1).",
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "tactical_click",
+            "third_person"
+          ]
+        },
+        "allow_switch": {
+          "type": "boolean"
+        },
+        "party": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "turn_mode": {
+          "enum": [
+            "realtime",
+            "turn_based"
+          ]
+        }
+      },
+      "required": [
+        "mode",
+        "party"
+      ],
+      "additionalProperties": false
+    },
+    "Turn": {
+      "description": "agf-interaction/0.1: turn state decided by the backend.",
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "realtime",
+            "turn_based"
+          ]
+        },
+        "active_actor": {
+          "$ref": "#/$defs/Id"
+        },
+        "movement_budget_m": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

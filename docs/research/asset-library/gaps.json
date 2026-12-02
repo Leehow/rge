@@ -1,0 +1,247 @@
+{
+ "schema": "rge-asset-requests/0.1",
+ "note": "A-LIB gap list for the medieval village (rivervale). Roles the project's installed ready-made assets do not fill after the 2026-11-25 Poly Haven trial. These are request specs for the generation queues (agf image request lives on claude/imagegen-capability, not merged here) or for an agent to find and import a ready-made asset; nothing was generated. Requirements come from assets/roles/asset-roles.json (`agf assets roles <role>`). No sources are named (ADR-023).",
+ "created": "2026-11-25",
+ "requests": [
+  {
+   "role": "prop:cart",
+   "priority": 1,
+   "description": "Two-wheeled wooden farm cart, plank bed, spoked wheels with iron tyres, shafts resting on the ground; weathered oak.",
+   "used_by": "wall-carts",
+   "current_fallback": "village_gen wooden cart recipe",
+   "status": "pending",
+   "requirements_ref": "agf assets roles prop:cart",
+   "licence": "must be allowed by the project policy (rivervale: CC0-1.0); declared by whoever imports it"
+  },
+  {
+   "role": "prop:hay",
+   "priority": 1,
+   "description": "Rectangular straw bales and a loose conical haystack; dry golden straw, frayed edges, twine bindings.",
+   "used_by": "wall-clutter",
+   "current_fallback": "hay-bale recipe",
+   "status": "pending",
+   "requirements_ref": "agf assets roles prop:hay",
+   "licence": "must be allowed by the project policy (rivervale: CC0-1.0); declared by whoever imports it"
+  },
+  {
+   "role": "prop:sack",
+   "priority": 1,
+   "description": "Hessian grain sacks, tied tops, slumped under their own weight, single and stacked.",
+   "used_by": "door-clutter",
+   "current_fallback": "sack / sack-pile recipes",
+   "status": "pending",
+   "requirements_ref": "agf assets roles prop:sack",
+   "licence": "must be allowed by the project policy (rivervale: CC0-1.0); declared by whoever imports it"
+  },
+  {
+   "role": "prop:fence",
+   "priority": 1,
+   "description": "Split-rail and woven wattle fence sections 2 m long with posts; grey weathered wood, some lichen.",
+   "used_by": "lane-fences",
+   "current_fallback": "fence recipe",
+   "status": "pending",
+   "requirements_ref": "agf assets roles prop:fence",
+   "licence": "must be allowed by the project policy (rivervale: CC0-1.0); declared by whoever imports it"
+  },
+  {
+   "role": "prop:firewood",
+   "priority": 2,
+   "description": "Split-log firewood stack against a wall, end grain visible, bark on outer faces.",
+   "used_by": "wall-clutter",
+   "current_fallback": "firewood-stack recipe",
+   "status": "pending",
+   "requirements_ref": "agf assets roles prop:firewood",
+   "licence": "must be allowed by the project policy (rivervale: CC0-1.0); declared by whoever imports it"
+  },
+  {
+   "role": "prop:plank",
+   "priority": 3,
+   "description": "Loose sawn planks, stacked and leaning, rough-sawn oak with nail holes.",
+   "used_by": "wall-clutter",
+   "current_fallback": "plank-pile / planks-leaning recipes",
+   "status": "pending",
+   "requirements_ref": "agf assets roles prop:plank",
+   "licence": "must be allowed by the project policy (rivervale: CC0-1.0); declared by whoever imports it"
+  },
+  {
+   "role": "prop:market_stall",
+   "priority": 2,
+   "description": "Medieval market stall: timber frame, plank counter, striped canvas awning, crates of produce.",
+   "used_by": "(none yet)",
+   "current_fallback": "nothing",
+   "status": "pending",
+   "requirements_ref": "agf assets roles prop:market_stall",
+   "licence": "must be allowed by the project policy (rivervale: CC0-1.0); declared by whoever imports it"
+  },
+  {
+   "role": "prop:sign",
+   "priority": 2,
+   "description": "Hanging shop signs on wrought-iron brackets: painted wooden boards (tavern, smith, baker).",
+   "used_by": "(none yet)",
+   "current_fallback": "nothing",
+   "status": "pending",
+   "requirements_ref": "agf assets roles prop:sign",
+   "licence": "must be allowed by the project policy (rivervale: CC0-1.0); declared by whoever imports it"
+  },
+  {
+   "role": "prop:tool",
+   "priority": 3,
+   "description": "Farm hand tools: pitchfork, scythe, hoe, rake, wooden mallet (spade, pickaxe and broom are already imported).",
+   "used_by": "wall-ladders/ clutter",
+   "current_fallback": "imported spade/pickaxe/broom only",
+   "status": "pending",
+   "requirements_ref": "agf assets roles prop:tool",
+   "licence": "must be allowed by the project policy (rivervale: CC0-1.0); declared by whoever imports it"
+  },
+  {
+   "role": "prop:wheelbarrow",
+   "priority": 3,
+   "description": "Wooden wheelbarrow with a single spoked wheel and plank tray.",
+   "used_by": "(none yet)",
+   "current_fallback": "nothing",
+   "status": "pending",
+   "requirements_ref": "agf assets roles prop:wheelbarrow",
+   "licence": "must be allowed by the project policy (rivervale: CC0-1.0); declared by whoever imports it"
+  },
+  {
+   "role": "prop:trough",
+   "priority": 3,
+   "description": "Hollowed-log or stone water trough for animals.",
+   "used_by": "(none yet)",
+   "current_fallback": "nothing",
+   "status": "pending",
+   "requirements_ref": "agf assets roles prop:trough",
+   "licence": "must be allowed by the project policy (rivervale: CC0-1.0); declared by whoever imports it"
+  },
+  {
+   "role": "prop:anvil",
+   "priority": 3,
+   "description": "Smith's anvil on a tree-stump base, with tongs and hammer.",
+   "used_by": "(none yet)",
+   "current_fallback": "nothing",
+   "status": "pending",
+   "requirements_ref": "agf assets roles prop:anvil",
+   "licence": "must be allowed by the project policy (rivervale: CC0-1.0); declared by whoever imports it"
+  },
+  {
+   "role": "prop:well",
+   "priority": 2,
+   "description": "Village well: round fieldstone wall, timber windlass roof, bucket on rope.",
+   "used_by": "(patch)",
+   "current_fallback": "well recipe",
+   "status": "pending",
+   "requirements_ref": "agf assets roles prop:well",
+   "licence": "must be allowed by the project policy (rivervale: CC0-1.0); declared by whoever imports it"
+  },
+  {
+   "role": "prop:cloth",
+   "priority": 3,
+   "description": "Laundry and hanging cloth: linen sheets and shirts on a line, banners.",
+   "used_by": "eave-cloth",
+   "current_fallback": "cloth-line recipes (mesh_gen cloth)",
+   "status": "pending",
+   "requirements_ref": "agf assets roles prop:cloth",
+   "licence": "must be allowed by the project policy (rivervale: CC0-1.0); declared by whoever imports it"
+  },
+  {
+   "role": "ground:hedge",
+   "priority": 2,
+   "description": "Hawthorn/hazel hedgerow section 3 m long, dense twigs and leaves, cut-out foliage.",
+   "used_by": "(none yet)",
+   "current_fallback": "nothing",
+   "status": "pending",
+   "requirements_ref": "agf assets roles ground:hedge",
+   "licence": "must be allowed by the project policy (rivervale: CC0-1.0); declared by whoever imports it"
+  },
+  {
+   "role": "ground:reed",
+   "priority": 2,
+   "description": "Reed / cattail clumps for river banks.",
+   "used_by": "shore-reeds",
+   "current_fallback": "grass-tuft generator (reed)",
+   "status": "pending",
+   "requirements_ref": "agf assets roles ground:reed",
+   "licence": "must be allowed by the project policy (rivervale: CC0-1.0); declared by whoever imports it"
+  },
+  {
+   "role": "ground:wildflowers",
+   "priority": 3,
+   "description": "Mixed meadow wildflower clumps (poppy, cornflower, clover) for a pasture.",
+   "used_by": "meadow-grass",
+   "current_fallback": "grass-tuft generator + imported celandine/dandelion/periwinkle",
+   "status": "pending",
+   "requirements_ref": "agf assets roles ground:wildflowers",
+   "licence": "must be allowed by the project policy (rivervale: CC0-1.0); declared by whoever imports it"
+  },
+  {
+   "role": "tree:oak",
+   "priority": 1,
+   "description": "Mature European oak, 12–18 m, broad crown, leaf cards with alpha.",
+   "used_by": "patch slot summer",
+   "current_fallback": "growth-rule oak preset",
+   "status": "pending",
+   "requirements_ref": "agf assets roles tree:oak",
+   "licence": "must be allowed by the project policy (rivervale: CC0-1.0); declared by whoever imports it"
+  },
+  {
+   "role": "tree:birch",
+   "priority": 2,
+   "description": "Silver birch, 10–15 m, white bark, pendulous fine twigs.",
+   "used_by": "patch slot birch",
+   "current_fallback": "growth-rule birch preset",
+   "status": "pending",
+   "requirements_ref": "agf assets roles tree:birch",
+   "licence": "must be allowed by the project policy (rivervale: CC0-1.0); declared by whoever imports it"
+  },
+  {
+   "role": "tree:autumn_broadleaf",
+   "priority": 2,
+   "description": "Maple or beech in autumn colour, 10–14 m.",
+   "used_by": "patch slot autumn",
+   "current_fallback": "growth-rule autumn_broadleaf preset",
+   "status": "pending",
+   "requirements_ref": "agf assets roles tree:autumn_broadleaf",
+   "licence": "must be allowed by the project policy (rivervale: CC0-1.0); declared by whoever imports it"
+  },
+  {
+   "role": "tree:willow",
+   "priority": 3,
+   "description": "Weeping willow for the riverbank.",
+   "used_by": "(none yet)",
+   "current_fallback": "growth-rule willow preset",
+   "status": "pending",
+   "requirements_ref": "agf assets roles tree:willow",
+   "licence": "must be allowed by the project policy (rivervale: CC0-1.0); declared by whoever imports it"
+  },
+  {
+   "role": "rock:drystone_wall",
+   "priority": 2,
+   "description": "Dry-stone field wall section, lichen-covered fieldstones.",
+   "used_by": "(none yet)",
+   "current_fallback": "nothing",
+   "status": "pending",
+   "requirements_ref": "agf assets roles rock:drystone_wall",
+   "licence": "must be allowed by the project policy (rivervale: CC0-1.0); declared by whoever imports it"
+  },
+  {
+   "role": "building:house",
+   "priority": 3,
+   "description": "Half-timbered and thatched cottages (whole buildings) as a reference for the kits.",
+   "used_by": "settlements",
+   "current_fallback": "modular kits (timber_village, thatched_cottage)",
+   "status": "pending",
+   "requirements_ref": "agf assets roles building:house",
+   "licence": "must be allowed by the project policy (rivervale: CC0-1.0); declared by whoever imports it"
+  },
+  {
+   "role": "character:villager",
+   "priority": 3,
+   "description": "Villagers with cloth, hair and simple rig.",
+   "used_by": "(none yet)",
+   "current_fallback": "nothing",
+   "status": "pending",
+   "requirements_ref": "agf assets roles character:villager",
+   "licence": "must be allowed by the project policy (rivervale: CC0-1.0); declared by whoever imports it"
+  }
+ ]
+}

@@ -1,0 +1,956 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agf.local/schemas/rge-compound-v0.1.schema.json",
+  "title": "rge-compound/0.1: fortified compound spec and generated plan",
+  "description": "A spec document has `schema` and `spec`. `agf compound plan` adds the generated fields (site, terraces, walls, towers, buildings, road, palisade, timber_gate, report); a world references the plan file through `compounds[].plan`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "spec"
+  ],
+  "properties": {
+    "schema": {
+      "const": "rge-compound/0.1"
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "seed",
+        "site",
+        "approach",
+        "wards",
+        "towers"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "castle",
+            "monastery",
+            "walled_town"
+          ]
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "site": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "search_center_m",
+            "search_radius_m"
+          ],
+          "properties": {
+            "search_center_m": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "search_radius_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "fixed_center_m": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "prominence_weight": {
+              "type": "number"
+            },
+            "ridge_deg": {
+              "type": "number"
+            },
+            "cliff_side": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "crag": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "half_length_m",
+                "half_width_m",
+                "lift_m"
+              ],
+              "properties": {
+                "half_length_m": {
+                  "type": "number"
+                },
+                "half_width_m": {
+                  "type": "number"
+                },
+                "lift_m": {
+                  "type": "number"
+                },
+                "shift_m": {
+                  "type": "number"
+                },
+                "cliff_band_m": {
+                  "type": "number"
+                },
+                "slope_band_m": {
+                  "type": "number"
+                },
+                "saddle_depth_m": {
+                  "type": "number"
+                },
+                "saddle_width_m": {
+                  "type": "number"
+                },
+                "outcrop_m": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "approach": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from_m"
+          ],
+          "properties": {
+            "from_m": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "inner_gate_turn_deg": {
+              "type": "number"
+            },
+            "gate_toward_m": {
+              "description": "The outer gate, ridge approach end, palisade arc and timber gate face this point instead of from_m; the road still starts at from_m.",
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "via_m": {
+              "description": "Road waypoints between from_m and the outer gate.",
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          }
+        },
+        "wards": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "radius_m",
+              "wall_height_m",
+              "wall_thickness_m"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "radius_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "wall_height_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "wall_thickness_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "parapet_m": {
+                "type": "number",
+                "minimum": 0
+              },
+              "elongation": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "shift_m": {
+                "type": "number"
+              },
+              "outline_tolerance_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        "towers": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "spacing_m",
+            "radius_m",
+            "rise_m"
+          ],
+          "properties": {
+            "spacing_m": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "radius_m": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "rise_m": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "square_fraction": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "roofs": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "conical",
+                "pyramidal",
+                "crenellated"
+              ],
+              "properties": {
+                "conical": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "pyramidal": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "crenellated": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        },
+        "buildings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "role",
+              "footprint_m",
+              "height_m",
+              "roof"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "role": {
+                "enum": [
+                  "keep",
+                  "hall",
+                  "chapel",
+                  "gatehouse",
+                  "service",
+                  "windmill",
+                  "dwelling"
+                ]
+              },
+              "ward": {
+                "type": "string"
+              },
+              "footprint_m": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "height_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "roof": {
+                "enum": [
+                  "conical",
+                  "pyramidal",
+                  "crenellated",
+                  "gable",
+                  "hip"
+                ]
+              },
+              "roof_pitch_deg": {
+                "type": "number",
+                "minimum": 5,
+                "maximum": 80
+              },
+              "place": {
+                "enum": [
+                  "highest",
+                  "along_wall",
+                  "any",
+                  "cliff_edge",
+                  "along_ridge"
+                ]
+              },
+              "dormers": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "module": {
+                "type": "string"
+              },
+              "annexes": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "stair_turret": {
+                    "type": "boolean"
+                  },
+                  "bartizans": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4
+                  },
+                  "forebuilding": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "outworks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "palisade_offset_m",
+            "palisade_height_m"
+          ],
+          "properties": {
+            "palisade_offset_m": {
+              "type": "number"
+            },
+            "palisade_height_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "palisade_arc": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "silhouette": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "dominant_min_ratio": {
+              "type": "number",
+              "minimum": 1
+            },
+            "secondary_count": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "secondary_band": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "adjacent_min_delta_m": {
+              "type": "number",
+              "minimum": 0
+            },
+            "terrace_min_step_m": {
+              "type": "number",
+              "minimum": 0
+            },
+            "skyline_min_roofs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "aspect_min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "asymmetry_min": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "keep_offset_min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "reentrant_min": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "views": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "center_m",
+        "crest_m",
+        "prominence_m",
+        "approach_deg",
+        "candidates_scored",
+        "ridge_deg",
+        "cliff_side"
+      ],
+      "properties": {
+        "center_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "crest_m": {
+          "type": "number"
+        },
+        "prominence_m": {
+          "type": "number"
+        },
+        "approach_deg": {
+          "type": "number"
+        },
+        "candidates_scored": {
+          "type": "integer"
+        },
+        "ridge_deg": {
+          "type": "number"
+        },
+        "cliff_side": {
+          "type": "number"
+        },
+        "views": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "eye_m"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "eye_m": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "eye_y_m": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "terraces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ward",
+          "level_m",
+          "contour_m",
+          "polygon_m",
+          "max_cut_m",
+          "max_fill_m"
+        ],
+        "properties": {
+          "ward": {
+            "type": "string"
+          },
+          "level_m": {
+            "type": "number"
+          },
+          "contour_m": {
+            "type": "number"
+          },
+          "polygon_m": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 3
+          },
+          "max_cut_m": {
+            "type": "number"
+          },
+          "max_fill_m": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "walls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "ward",
+          "from_tower",
+          "to_tower",
+          "thickness_m",
+          "points",
+          "top_m",
+          "step_m"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "ward": {
+            "type": "string"
+          },
+          "from_tower": {
+            "type": "string"
+          },
+          "to_tower": {
+            "type": "string"
+          },
+          "thickness_m": {
+            "type": "number"
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "minItems": 2
+          },
+          "top_m": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "step_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "gate_at": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "towers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "ward",
+          "at_m",
+          "base_m",
+          "shape",
+          "radius_m",
+          "wall_top_m",
+          "roof",
+          "roof_height_m",
+          "top_m",
+          "corner",
+          "tier"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "ward": {
+            "type": "string"
+          },
+          "at_m": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "base_m": {
+            "type": "number"
+          },
+          "shape": {
+            "enum": [
+              "round",
+              "square"
+            ]
+          },
+          "radius_m": {
+            "type": "number"
+          },
+          "wall_top_m": {
+            "type": "number"
+          },
+          "roof": {
+            "enum": [
+              "conical",
+              "pyramidal",
+              "crenellated",
+              "gable",
+              "hip"
+            ]
+          },
+          "roof_height_m": {
+            "type": "number"
+          },
+          "top_m": {
+            "type": "number"
+          },
+          "corner": {
+            "type": "boolean"
+          },
+          "tier": {
+            "enum": [
+              "dominant",
+              "secondary",
+              "small"
+            ]
+          }
+        }
+      }
+    },
+    "buildings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "role",
+          "ward",
+          "at_m",
+          "yaw_deg",
+          "footprint_m",
+          "base_m",
+          "eave_m",
+          "roof",
+          "roof_pitch_deg",
+          "top_m",
+          "tier"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "keep",
+              "hall",
+              "chapel",
+              "gatehouse",
+              "service",
+              "windmill",
+              "dwelling"
+            ]
+          },
+          "ward": {
+            "type": "string"
+          },
+          "at_m": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "yaw_deg": {
+            "type": "number"
+          },
+          "footprint_m": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "base_m": {
+            "type": "number"
+          },
+          "eave_m": {
+            "type": "number"
+          },
+          "roof": {
+            "enum": [
+              "conical",
+              "pyramidal",
+              "crenellated",
+              "gable",
+              "hip"
+            ]
+          },
+          "roof_pitch_deg": {
+            "type": "number"
+          },
+          "top_m": {
+            "type": "number"
+          },
+          "dormers": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "tier": {
+            "enum": [
+              "dominant",
+              "secondary",
+              "small"
+            ]
+          },
+          "module": {
+            "type": "string"
+          },
+          "annexes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "at_m",
+                "yaw_deg",
+                "base_m",
+                "wall_top_m",
+                "roof",
+                "top_m"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "stair_turret",
+                    "bartizan",
+                    "forebuilding"
+                  ]
+                },
+                "at_m": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "yaw_deg": {
+                  "type": "number"
+                },
+                "radius_m": {
+                  "type": "number"
+                },
+                "footprint_m": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "base_m": {
+                  "type": "number"
+                },
+                "wall_top_m": {
+                  "type": "number"
+                },
+                "roof": {
+                  "enum": [
+                    "conical",
+                    "pyramidal",
+                    "crenellated",
+                    "gable",
+                    "hip"
+                  ]
+                },
+                "top_m": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "road": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3
+      }
+    },
+    "palisade": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3
+      }
+    },
+    "timber_gate": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pass",
+        "rules",
+        "wall_ground_error_m"
+      ],
+      "properties": {
+        "pass": {
+          "type": "boolean"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "rule",
+              "pass",
+              "value",
+              "limit",
+              "detail"
+            ],
+            "properties": {
+              "rule": {
+                "type": "string"
+              },
+              "pass": {
+                "type": "boolean"
+              },
+              "value": {
+                "type": "number"
+              },
+              "limit": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "unplaced": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "wall_ground_error_m": {
+          "type": "number"
+        }
+      }
+    },
+    "relief": {
+      "type": "array",
+      "description": "Terrain stamps the plan requests; same shape as agf-world/0.1 $defs/Relief (validated there when the world loads).",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "center_m",
+          "radii_m",
+          "lift_m"
+        ]
+      }
+    }
+  }
+}

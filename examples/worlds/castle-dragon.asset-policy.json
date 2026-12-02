@@ -1,0 +1,7 @@
+{
+  "schema": "rge-asset-policy/0.1",
+  "note": "Castle-dragon keeps the procedural oak crown; the scanned broadleaf substitutes are too sparse and muted for this world. Other roles inherit Rivervale's policy.",
+  "roles": {
+    "tree:oak": { "order": ["procedural"] }
+  }
+}

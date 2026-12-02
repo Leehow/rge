@@ -1,0 +1,226 @@
+{
+  "006": {
+    "status": "ok",
+    "reason": "completed",
+    "job_id": "20261128-195559-85447-integ-atmos-3-37fda3",
+    "exit_code": 0,
+    "sha256": "bf6b52f3c8d001837639d92c1b7ce2f5163e9e371bb04dcfc26a4e30ab72aa7e",
+    "stages": [
+      {
+        "job_id": "20261128-195559-85447-integ-atmos-3-37fda3",
+        "commit": "df46f87f05bc3f003d7abcaabe1af74569e6c875",
+        "exit_code": 0,
+        "stage": "build",
+        "host": "leehowpc",
+        "backend": "dx12",
+        "log": {
+          "file": "build.log",
+          "sha256": "05a632dcd43f671da0dd7479f7737411c0b30565ba5bea22ced7d466348a8ac4"
+        },
+        "record": {
+          "file": "lpc-run.json",
+          "sha256": "34dadc57c2a37be34fbda79a52df69af30235e4a816e034e6f55b6dcb6028307"
+        },
+        "command": "cargo build --locked -p agf-client -p agf-cli --profile dev-opt",
+        "adapter": "NVIDIA GeForce RTX 5080 driver  621.40",
+        "actual_commit": "df46f87f05bc3f003d7abcaabe1af74569e6c875",
+        "raw_exit": 0
+      }
+    ]
+  },
+  "007": {
+    "status": "ok",
+    "reason": "completed",
+    "job_id": "20261128-195559-85450-integ-atmos-3-37fda3",
+    "exit_code": 0,
+    "sha256": "43b575b9335cc8b802bdd5bfd0824aeeb88274f055db35439e0af49c3f59e449",
+    "stages": [
+      {
+        "job_id": "20261128-195559-85450-integ-atmos-3-37fda3",
+        "commit": "df46f87f05bc3f003d7abcaabe1af74569e6c875",
+        "exit_code": 0,
+        "stage": "test-1",
+        "host": "leehowpc",
+        "backend": "dx12",
+        "log": {
+          "file": "test-1.log",
+          "sha256": "babb1f2369ebb7118ea5cdebd4c7216cdec00b2dca0faf36bedd568420b5612d"
+        },
+        "record": {
+          "file": "lpc-run.json",
+          "sha256": "1d6b425f90f3559b9752de50b20e32fd976c4267f8909b669a42a2bcafea45ea"
+        },
+        "command": "cargo test --offline --locked -p agf-render --profile dev-opt --lib",
+        "adapter": "NVIDIA GeForce RTX 5080 driver  621.40",
+        "actual_commit": "df46f87f05bc3f003d7abcaabe1af74569e6c875",
+        "raw_exit": 0,
+        "test_counts": [
+          {
+            "passed": 73,
+            "failed": 0,
+            "ignored": 0
+          }
+        ],
+        "sky_hdri_cloud_coverage_precedence": "passed"
+      }
+    ]
+  },
+  "008": {
+    "status": "failed",
+    "reason": "test-1: lpc-run returned 101",
+    "job_id": "20261128-195559-85448-integ-atmos-3-37fda3",
+    "exit_code": 101,
+    "sha256": "23d6bc83fff5baa8b55ca25cb8f962041f5d0ec869a8d56560dc2eef34b4932d",
+    "stages": [
+      {
+        "job_id": "20261128-195559-85448-integ-atmos-3-37fda3",
+        "commit": "df46f87f05bc3f003d7abcaabe1af74569e6c875",
+        "exit_code": 101,
+        "stage": "test-1",
+        "host": "leehowpc",
+        "backend": "dx12",
+        "log": {
+          "file": "test-1.log",
+          "sha256": "63f7987b9bcbac8d8bb85e14801e14a46b247503d7a6b66b34861d1c82125880"
+        },
+        "record": {
+          "file": "lpc-run.json",
+          "sha256": "4e4ae4dbbfe9a1bc7f7720db91f712961dd0a872177375bc71c1cc1a27d2aaca"
+        },
+        "command": "cargo test --offline --locked -p agf-client --profile dev-opt --lib",
+        "adapter": "NVIDIA GeForce RTX 5080 driver  621.40",
+        "actual_commit": "df46f87f05bc3f003d7abcaabe1af74569e6c875",
+        "raw_exit": 101,
+        "test_counts": [
+          {
+            "passed": 123,
+            "failed": 17,
+            "ignored": 4
+          }
+        ],
+        "baseline_failures_match": [
+          "live_hall::tests::content_authored_in_an_empty_project_is_clickable_in_both_modes",
+          "live_hall::tests::draft_precedes_final_log_in_normal_player_panel",
+          "live_hall::tests::failed_live_reload_retains_authority_until_repaired",
+          "live_hall::tests::inbound_burst_resynchronizes_and_accepts_next_action_once",
+          "live_hall::tests::incompatible_content_never_opens_event_stream",
+          "live_hall::tests::live_input_resume_and_exact_text",
+          "live_hall::tests::locked_door_rejects_3d_input",
+          "live_hall::tests::loopback_handshake_can_wait_for_the_transport_to_start_listening",
+          "live_hall::tests::narrative_claim_does_not_open_door_or_publish_hidden_witness",
+          "live_hall::tests::negotiated_patch_limit_forces_one_coherent_snapshot",
+          "live_hall::tests::pending_is_painted_before_the_remote_command_returns",
+          "live_hall::tests::removing_selected_object_in_replay_clears_player_selection",
+          "live_hall::tests::replay_of_captured_socket_messages_matches_live_commands_and_effects",
+          "live_hall::tests::second_external_project_owns_grid_prefab_and_action_target",
+          "live_hall::tests::sequence_gap_recovers_with_snapshot",
+          "live_hall::tests::unknown_post_is_queried_by_original_id_without_resubmission",
+          "live_ui::tests::live_ui_connects_clicks_3d_door_runs_action_and_sends_chinese_text"
+        ],
+        "new_failures": [],
+        "baseline_failures_not_seen": []
+      }
+    ],
+    "failure_baseline_commit": "ac13bff1",
+    "failure_baseline_scope": "agf-client-lib"
+  },
+  "009": {
+    "status": "ok",
+    "reason": "completed",
+    "job_id": "20261128-195559-85679-integ-atmos-3-37fda3",
+    "exit_code": 0,
+    "sha256": "8ffd1f2be7d37817c86e30923adebae13ff35f1fe81d9bf375736bed285af29a",
+    "stages": [
+      {
+        "job_id": "20261128-195559-85679-integ-atmos-3-37fda3",
+        "commit": "df46f87f05bc3f003d7abcaabe1af74569e6c875",
+        "exit_code": 0,
+        "stage": "test-1",
+        "host": "leehowpc",
+        "backend": "dx12",
+        "log": {
+          "file": "test-1.log",
+          "sha256": "f0dc4fe1cfbc25280b6ccbffda572944c7b6b0fb29a04bfdfcaea0a614736302"
+        },
+        "record": {
+          "file": "lpc-run.json",
+          "sha256": "2ab69a435afa1e0d9932ec6e2f03a200cc91839f0b54e19e7f293ed83824153f"
+        },
+        "command": "cmd /c \"set AGF_HOT_RELOAD_EVIDENCE_DIR=runs/ATMOS-3-009-test-1&& cargo test --offline --locked -p agf-client --profile dev-opt --test hot_reload_gpu resident_sky_hdri_aba_matches_cold -- --ignored --nocapture\"",
+        "adapter": "NVIDIA GeForce RTX 5080 driver  621.40",
+        "actual_commit": "df46f87f05bc3f003d7abcaabe1af74569e6c875",
+        "raw_exit": 0,
+        "test_counts": [
+          {
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0
+          }
+        ],
+        "resident_sky_hdri_aba_matches_cold": "passed"
+      }
+    ],
+    "parity": {
+      "json": {
+        "adapter": "NVIDIA GeForce RTX 5080",
+        "backend": "dx12",
+        "cold_a_vs_b_changed_px": 34280,
+        "resident_frames": [
+          "e1eb0bf341785588be062a0ceace336f4381d4f09cb61f2dc1ef6232e85ce68a",
+          "13f0a825aa436d5dd4c9c8453727f3968c00342abe3a47f47b3d1bb45fb87d9a",
+          "e1eb0bf341785588be062a0ceace336f4381d4f09cb61f2dc1ef6232e85ce68a"
+        ],
+        "resident_vs_cold_changed_px": {
+          "resident_a1": 0,
+          "resident_a2": 0,
+          "resident_b": 0
+        },
+        "size": [
+          320,
+          180
+        ],
+        "yield_count": 0
+      },
+      "sha256": "14571910c4d024d9c61dd111e85b6b47b5d0d6f00d68e00d39a4a6c6c73d8965",
+      "decoded_rgb_metrics": {
+        "cold_a__cold_b": {
+          "changed_px": 34280,
+          "max_abs": 92,
+          "mean_abs": 24.70484953703704
+        },
+        "cold_a__resident_a1": {
+          "changed_px": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        },
+        "cold_b__resident_b": {
+          "changed_px": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        },
+        "cold_a__resident_a2": {
+          "changed_px": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        }
+      },
+      "source_png_sha256": {
+        "cold_a": "d0d7b9327137f3b0e96560d9f244ffa6379b7504a3c2bd5611a4db81419d79b3",
+        "cold_b": "a48f88d4c190cdf3b793a957c776b92e7df11c3e8d45736eb164458c11d210d1",
+        "resident_a1": "d0d7b9327137f3b0e96560d9f244ffa6379b7504a3c2bd5611a4db81419d79b3",
+        "resident_b": "a48f88d4c190cdf3b793a957c776b92e7df11c3e8d45736eb164458c11d210d1",
+        "resident_a2": "d0d7b9327137f3b0e96560d9f244ffa6379b7504a3c2bd5611a4db81419d79b3"
+      },
+      "camera": "horizon",
+      "pc_output_relative_to_checkout": "runs/ATMOS-3-009-test-1",
+      "review_jpg_sha256": {
+        "cold_a.jpg": "df035d31b3c69f545745d8a720962859ab7b80bcf9f2a22e43b91378d116cbaa",
+        "cold_b.jpg": "68bad75a3163da9a6e486bd4df73845931e9aaad66a8a612f2a15f063beed8fe",
+        "horizon-cold-resident-comparison.jpg": "49086a7fdffb3f06a3fdb328243c61062a02cb48da88ca3adee95dda7a90f37f",
+        "resident_a1.jpg": "df035d31b3c69f545745d8a720962859ab7b80bcf9f2a22e43b91378d116cbaa",
+        "resident_a2.jpg": "df035d31b3c69f545745d8a720962859ab7b80bcf9f2a22e43b91378d116cbaa",
+        "resident_b.jpg": "68bad75a3163da9a6e486bd4df73845931e9aaad66a8a612f2a15f063beed8fe"
+      }
+    }
+  }
+}

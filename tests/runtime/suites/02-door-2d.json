@@ -1,0 +1,130 @@
+{
+  "schema_version": "agf-test/0.1",
+  "kind": "suite",
+  "suite_id": "TS-DOOR-2D",
+  "execution": {
+    "mode": "offscreen_gpu",
+    "profile": "2d",
+    "render_profile": "reference_v1",
+    "execution_path": "reference",
+    "viewport": {
+      "width": 640,
+      "height": 480,
+      "scale_factor": 1
+    },
+    "seed": 42,
+    "tick_hz": 60
+  },
+  "requires": [
+    "cpu_core",
+    "gpu_render"
+  ],
+  "cases": [
+    {
+      "id": "TC-DOOR-2D",
+      "required": true,
+      "fixture": {
+        "id": "fx.door",
+        "path": "tests/runtime/fixtures/fx.door.json",
+        "sha256": "sha256:9ebb473cf0f87555464e6ac372db151a137f3f37167b34016032ccdc0f0f7915"
+      },
+      "requires": [
+        "input_router",
+        "capture_rgba8"
+      ],
+      "purpose": "两种表现共享相同 object_id、行动与权威状态；对象锚点投影后走真实拾取。",
+      "automation": "automatic",
+      "steps": [
+        {
+          "op": "await",
+          "barrier": {
+            "kind": "scene_ready"
+          },
+          "deadline_ms": 10000
+        },
+        {
+          "op": "input",
+          "event": {
+            "kind": "pointer_click",
+            "button": "left",
+            "position": {
+              "kind": "object_anchor",
+              "object_id": "door-study"
+            },
+            "shift": false
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/semantic/selection",
+            "expected": [
+              "door-study"
+            ]
+          }
+        },
+        {
+          "op": "input",
+          "event": {
+            "kind": "invoke_action",
+            "action_id": "door.open"
+          }
+        },
+        {
+          "op": "await",
+          "barrier": {
+            "kind": "view_revision",
+            "at_least": 1
+          },
+          "deadline_ms": 10000
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/semantic/entities_by_object/door-study/state",
+            "expected": "open"
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/input/last_command_target_ids",
+            "expected": [
+              "door-study"
+            ]
+          }
+        },
+        {
+          "op": "await",
+          "barrier": {
+            "kind": "scene_ready"
+          },
+          "deadline_ms": 10000
+        },
+        {
+          "op": "await",
+          "barrier": {
+            "kind": "gpu_idle"
+          },
+          "deadline_ms": 10000
+        },
+        {
+          "op": "capture",
+          "capture_id": "door-open",
+          "target": "final_sdr"
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/render/uncaptured_gpu_error_count",
+            "expected": 0
+          }
+        }
+      ]
+    }
+  ]
+}

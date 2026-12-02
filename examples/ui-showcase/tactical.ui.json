@@ -1,0 +1,867 @@
+{
+  "schema_version": "rge-ui/0.1",
+  "title": "RGE 原生界面引擎 · Godot 级战术工作台",
+  "design_size": [1280, 720],
+  "theme": "tactical.theme.json",
+  "components": {
+    "InventorySlot": {
+      "id": "slot_tpl",
+      "kind": "button",
+      "class": "inv_slot",
+      "action": "item.inspect:{{name}}",
+      "tooltip": "[gold][b]{{name}}[/b][/gold]  [muted]{{rarity}}[/muted]\n{{desc}}\n[muted]点击检视详情[/muted]",
+      "children": [
+        {
+          "id": "icon",
+          "kind": "image",
+          "image": "{{image}}",
+          "style": { "width": 50, "height": 50, "fit": "contain" }
+        }
+      ]
+    }
+  },
+  "root": {
+    "id": "root",
+    "kind": "stack",
+    "style": { "width": "100%", "height": "100%" },
+    "children": [
+      {
+        "id": "world_viewport",
+        "kind": "viewport",
+        "viewport_scene": "main",
+        "style": { "width": "100%", "height": "100%" }
+      },
+      {
+        "id": "stage_vignette",
+        "kind": "box",
+        "style": {
+          "width": "100%",
+          "height": "100%",
+          "pointer_events": "none",
+          "shader": "vignette_stage"
+        }
+      },
+      {
+        "id": "location_badge",
+        "kind": "column",
+        "class": "hud_pill location_plaque",
+        "style": {
+          "position": "absolute",
+          "left": 20,
+          "top": 18,
+          "gap": 2,
+          "pointer_events": "none"
+        },
+        "children": [
+          {
+            "id": "loc_title",
+            "kind": "text",
+            "text": "东塔档案室 · 战术回合",
+            "bind_text": "location.title",
+            "style": { "font_size": 16, "font_weight": 700, "color": "$text_light" }
+          },
+          {
+            "id": "loc_sub",
+            "kind": "text",
+            "text": "拖拽旋转 3D · 滚轮缩放 · F2 排版 · F3 检查器",
+            "bind_text": "location.sub",
+            "style": { "font_size": 12, "color": "$gold" }
+          }
+        ]
+      },
+      {
+        "id": "initiative_bar",
+        "kind": "column",
+        "style": {
+          "position": "absolute",
+          "left": 0,
+          "right": 0,
+          "top": 12,
+          "align_items": "center",
+          "gap": 8,
+          "pointer_events": "none"
+        },
+        "children": [
+          {
+            "id": "round_banner",
+            "kind": "box",
+            "class": "round_banner",
+            "children": [
+              {
+                "id": "round_text",
+                "kind": "text",
+                "text": "第 2 轮",
+                "bind_text": "round.label",
+                "style": { "font_size": 14, "font_weight": 700, "color": "$on_crimson", "text_align": "center" }
+              }
+            ]
+          },
+          {
+            "id": "initiative_cards",
+            "kind": "row",
+            "style": { "gap": 10, "align_items": "start", "justify_content": "center" },
+            "children": [
+              {
+                "id": "init_hero",
+                "kind": "column",
+                "image": "deckle",
+                "style": {
+                  "width": 84,
+                  "padding": [6, 6, 8, 6],
+                  "gap": 4,
+                  "align_items": "center",
+                  "visual_outset": 3,
+                  "shadow": { "color": "$shadow_deep", "offset": [0, 5], "blur": 14 }
+                },
+                "children": [
+                  {
+                    "id": "init_hero_img_wrap",
+                    "kind": "box",
+                    "style": {
+                      "width": 66,
+                      "height": 66,
+                      "radius": 4,
+                      "border_width": 1.5,
+                      "border_color": "$gold_bright",
+                      "overflow": "hidden"
+                    },
+                    "foreground_layers": [
+                      {
+                        "kind": "custom_shader",
+                        "shader": "gold_shimmer",
+                        "params": [0.95, 0, 0, 0],
+                        "radius": 4
+                      }
+                    ],
+                    "children": [
+                      {
+                        "id": "init_hero_img",
+                        "kind": "image",
+                        "image": "portrait_fighter",
+                        "style": { "width": 66, "height": 66, "fit": "cover" }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "init_hero_name",
+                    "kind": "text",
+                    "text": "战士",
+                    "style": { "font_size": 13, "font_weight": 700, "color": "$ink_dark" }
+                  },
+                  {
+                    "id": "init_hero_tag",
+                    "kind": "box",
+                    "style": {
+                      "width": "100%",
+                      "padding": [2, 4],
+                      "radius": 3,
+                      "background": "$crimson",
+                      "align_items": "center"
+                    },
+                    "children": [
+                      {
+                        "id": "init_hero_tag_txt",
+                        "kind": "text",
+                        "text": "你的回合",
+                        "style": { "font_size": 11, "font_weight": 700, "color": "#f8f1e4", "text_align": "center" }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "init_ally",
+                "kind": "column",
+                "image": "deckle",
+                "style": {
+                  "width": 74,
+                  "padding": [6, 6, 7, 6],
+                  "gap": 4,
+                  "align_items": "center",
+                  "opacity": 0.92,
+                  "shadow": { "color": "$shadow_soft", "offset": [0, 4], "blur": 10 }
+                },
+                "children": [
+                  {
+                    "id": "init_ally_img",
+                    "kind": "image",
+                    "image": "portrait_paladin",
+                    "style": { "width": 56, "height": 56, "radius": 4, "fit": "cover" }
+                  },
+                  {
+                    "id": "init_ally_name",
+                    "kind": "text",
+                    "text": "圣骑士",
+                    "style": { "font_size": 12, "font_weight": 600, "color": "$ink_dark" }
+                  }
+                ]
+              },
+              {
+                "id": "init_foe",
+                "kind": "column",
+                "image": "deckle",
+                "style": {
+                  "width": 74,
+                  "padding": [6, 6, 7, 6],
+                  "gap": 4,
+                  "align_items": "center",
+                  "opacity": 0.92,
+                  "shadow": { "color": "$shadow_soft", "offset": [0, 4], "blur": 10 }
+                },
+                "children": [
+                  {
+                    "id": "init_foe_img",
+                    "kind": "image",
+                    "image": "portrait_beast",
+                    "style": { "width": 56, "height": 56, "radius": 4, "fit": "cover" }
+                  },
+                  {
+                    "id": "init_foe_name",
+                    "kind": "text",
+                    "text": "荒原兽",
+                    "style": { "font_size": 12, "font_weight": 600, "color": "#7b1d18" }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "top_right_controls",
+        "kind": "row",
+        "style": {
+          "position": "absolute",
+          "right": 20,
+          "top": 18,
+          "gap": 8,
+          "align_items": "center"
+        },
+        "children": [
+          {
+            "id": "btn_inspector",
+            "kind": "button",
+            "class": "hud_pill top_bookmark",
+            "action": "ui.toggle_inspector",
+            "tooltip": "[b]RGE 实时检查器 (F3)[/b]\n查看实时 FPS 曲线、悬停节点属性与场景节点树",
+            "children": [
+              { "id": "lbl_inspector", "kind": "text", "text": "检查器 F3", "style": { "font_size": 13, "color": "$accent_info" } }
+            ]
+          },
+          {
+            "id": "btn_theme",
+            "kind": "button",
+            "class": "hud_pill top_bookmark",
+            "action": "ui.toggle_theme",
+            "tooltip": "[gold][b]热切换皮肤主题[/b][/gold]\n在「暗金黑曜石」与「古卷羊皮纸」间无刷新切换",
+            "children": [
+              { "id": "lbl_theme", "kind": "text", "text": "换肤", "style": { "font_size": 13, "color": "$gold_bright" } }
+            ]
+          },
+          {
+            "id": "btn_drawer",
+            "kind": "button",
+            "class": "hud_pill top_bookmark",
+            "toggle_target": "narrative_drawer",
+            "action": "ui.toggle_narrative",
+            "tooltip": "[b]战术工作台抽屉[/b]\n切换叙事日志、12 格 AI 装备行囊与 3D 视口光照滑块",
+            "style": { "gap": 6, "align_items": "center" },
+            "children": [
+              { "id": "ico_drawer", "kind": "image", "image": "icon_book", "class": "icon_20", "style": { "tint": "$gold_bright" } },
+              { "id": "lbl_drawer", "kind": "text", "text": "工作台", "style": { "font_size": 13, "color": "$text_light" } }
+            ]
+          },
+          {
+            "id": "btn_system",
+            "kind": "button",
+            "class": "hud_pill top_bookmark",
+            "toggle_target": "pause_modal",
+            "action": "system.toggle_pause",
+            "style": { "gap": 6, "align_items": "center" },
+            "children": [
+              { "id": "lbl_system", "kind": "text", "text": "系统 Esc", "style": { "font_size": 13, "color": "$text_light" } }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "world_callout",
+        "kind": "world_anchor",
+        "class": "world_callout",
+        "world_anchor": [0.54, 0.50],
+        "style": {
+          "pointer_events": "none"
+        },
+        "children": [
+          {
+            "id": "callout_txt",
+            "kind": "text",
+            "text": "确认移动 · 东塔侧门",
+            "bind_text": "callout.text",
+            "style": { "font_size": 13, "font_weight": 700, "color": "$ink_dark" }
+          }
+        ]
+      },
+      {
+        "id": "tactical_hint",
+        "kind": "row",
+        "class": "hud_pill hint_banner",
+        "style": {
+          "position": "absolute",
+          "left": 24,
+          "bottom": 106,
+          "gap": 14,
+          "align_items": "center",
+          "pointer_events": "none"
+        },
+        "children": [
+          { "id": "hint_move", "kind": "text", "text": "移动 0尺", "bind_text": "move.used", "style": { "font_size": 13, "color": "$text_light", "font_weight": 600 } },
+          { "id": "hint_sep1", "kind": "text", "text": "|", "style": { "font_size": 13, "color": "$gold" } },
+          { "id": "hint_rem", "kind": "text", "text": "剩余 30尺", "bind_text": "move.rem", "style": { "font_size": 13, "color": "$text_muted" } },
+          { "id": "hint_sep2", "kind": "text", "text": "|", "style": { "font_size": 13, "color": "$gold" } },
+          { "id": "hint_oa", "kind": "text", "text": "可能触发借机攻击", "style": { "font_size": 13, "color": "$gold_bright", "font_weight": 600 } }
+        ]
+      },
+      {
+        "id": "narrative_drawer",
+        "kind": "column",
+        "class": "drawer_panel",
+        "visible": false,
+        "style": {
+          "position": "absolute",
+          "right": 20,
+          "top": 74,
+          "bottom": 108,
+          "width": 358,
+          "gap": 10,
+          "overflow": "hidden",
+          "z_index": 20
+        },
+        "children": [
+          {
+            "id": "drawer_header",
+            "kind": "row",
+            "style": { "justify_content": "space_between", "align_items": "center", "flex_shrink": 0 },
+            "children": [
+              { "id": "drawer_title", "kind": "text", "text": "冒险工作台", "style": { "font_size": 17, "font_weight": 700, "color": "$gold_bright" } },
+              {
+                "id": "drawer_close",
+                "kind": "button",
+                "class": "drawer_close_btn",
+                "toggle_target": "narrative_drawer",
+                "text": "收起"
+              }
+            ]
+          },
+          {
+            "id": "drawer_tabs",
+            "kind": "tab_bar",
+            "class": "drawer_tabs",
+            "active_tab": "log",
+            "tabs": [
+              { "id": "log", "label": "叙事日志", "target": "tab_log" },
+              { "id": "inv", "label": "行囊装备", "target": "tab_inv" },
+              { "id": "cfg", "label": "3D 视口", "target": "tab_cfg" }
+            ],
+            "style": {
+              "height": 34
+            }
+          },
+          {
+            "id": "drawer_flourish",
+            "kind": "box",
+            "class": "drawer_flourish",
+            "style": { "flex_shrink": 0, "pointer_events": "none" }
+          },
+          {
+            "id": "tab_log",
+            "kind": "column",
+            "style": { "flex_grow": 1, "gap": 10 },
+            "children": [
+              {
+                "id": "narrative_scroll",
+                "kind": "scroll",
+                "style": {
+                  "flex_grow": 1,
+                  "gap": 8,
+                  "padding": [4, 4],
+                  "overflow": "scroll"
+                },
+                "children": [
+                  {
+                    "id": "log_1",
+                    "kind": "rich_text",
+                    "text": "东塔档案室书架间弥漫着陈年羊皮纸气息，远处[gold]红木侧门[/gold]虚掩，隐约传来铁甲摩擦声。",
+                    "style": { "font_size": 13, "line_height": 20, "color": "$text_light" }
+                  },
+                  {
+                    "id": "log_2",
+                    "kind": "rich_text",
+                    "text": "• [b]战士[/b] 检定 [gold][b]【察觉】17[/b][/gold]（[green]成功[/green]）：注意到右侧高台后方潜伏着[red]荒原兽[/red]。",
+                    "style": { "font_size": 13, "line_height": 20, "color": "$text_light" }
+                  },
+                  {
+                    "id": "log_3",
+                    "kind": "rich_text",
+                    "text": "• [muted]提示：点击底部「烈焰火球 / 左轮开枪 / 回气」体验 HDR 特效与物理建模音效；「3D 视口」可开关 UE5 光效与配乐。[/muted]",
+                    "style": { "font_size": 12, "line_height": 18, "color": "$text_muted" }
+                  }
+                ]
+              },
+              {
+                "id": "free_input_row",
+                "kind": "row",
+                "style": { "gap": 8, "align_items": "center", "flex_shrink": 0 },
+                "children": [
+                  {
+                    "id": "free_input",
+                    "kind": "input",
+                    "class": "input_field",
+                    "placeholder": "输入任意自由行动…",
+                    "action": "intent.submit_text",
+                    "style": {
+                      "flex_grow": 1,
+                      "height": 38,
+                      "padding": [0, 12],
+                      "font_size": 14
+                    },
+                    "states": {
+                      "focus": { "border_color": "$gold_bright", "border_width": 1.5 }
+                    }
+                  },
+                  {
+                    "id": "btn_send_intent",
+                    "kind": "button",
+                    "class": "crimson_cta",
+                    "text": "发送",
+                    "action": "intent.send",
+                    "style": { "height": 38, "padding": [0, 14], "font_size": 14 }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "tab_inv",
+            "kind": "column",
+            "visible": false,
+            "style": { "flex_grow": 1, "gap": 10 },
+            "children": [
+              {
+                "id": "inv_hint",
+                "kind": "rich_text",
+                "text": "[muted]悬停任意 AI 手绘道具查看富文本 Tooltip · 4×3 Grid 布局[/muted]",
+                "style": { "font_size": 12, "line_height": 17 }
+              },
+              {
+                "id": "inv_grid",
+                "kind": "grid",
+                "style": { "columns": 4, "gap": 8, "width": "100%" },
+                "children": [
+                  { "id": "inv_01", "use": "InventorySlot", "props": { "name": "精钢长剑", "rarity": "精良", "image": "item_sword", "desc": "1d8 挥砍（双手 1d10）\n破甲重击 +1 命中" } },
+                  { "id": "inv_02", "use": "InventorySlot", "props": { "name": "猎手轻弩", "rarity": "普通", "image": "item_crossbow", "desc": "1d8 穿刺 · 射程 80/320尺" } },
+                  { "id": "inv_03", "use": "InventorySlot", "props": { "name": "包铁橡木盾", "rarity": "精良", "image": "item_shield", "desc": "护甲等级 [green]+2 AC[/green]\n可格挡借机攻击" } },
+                  { "id": "inv_04", "use": "InventorySlot", "props": { "name": "矮人锁子甲", "rarity": "稀有", "image": "item_chainmail", "desc": "基础护甲 [gold]AC 16[/gold]\n隐匿检定具劣势" } },
+                  { "id": "inv_05", "use": "InventorySlot", "props": { "name": "影铁匕首", "rarity": "普通", "image": "item_dagger", "desc": "1d4 穿刺 · 轻型 / 灵巧 / 投掷" } },
+                  { "id": "inv_06", "use": "InventorySlot", "props": { "name": "赤红治疗药水", "rarity": "消耗品", "image": "item_potion", "desc": "饮用恢复 [green]2d4+2 生命值[/green]" } },
+                  { "id": "inv_07", "use": "InventorySlot", "props": { "name": "探险者行囊", "rarity": "装备", "image": "item_backpack", "desc": "负重上限 45 磅 · 内含火把与麻绳" } },
+                  { "id": "inv_08", "use": "InventorySlot", "props": { "name": "露营帐篷", "rarity": "补给", "image": "item_camp", "desc": "允许队伍在荒野安全进行[gold]长休[/gold]" } },
+                  { "id": "inv_09", "use": "InventorySlot", "props": { "name": "暮影斗篷", "rarity": "稀有", "image": "item_cloak", "desc": "微光下隐匿检定获得[green]优势[/green]" } },
+                  { "id": "inv_10", "use": "InventorySlot", "props": { "name": "星象秘法典", "rarity": "珍奇", "image": "item_grimoire", "desc": "记录 3 环奥术仪轨，散发微弱魔力" } },
+                  { "id": "inv_11", "use": "InventorySlot", "props": { "name": "黄铜星盘罗盘", "rarity": "工具", "image": "item_compass", "desc": "在地下城中不会迷失方向" } },
+                  { "id": "inv_12", "use": "InventorySlot", "props": { "name": "紫晶命运骰", "rarity": "传奇", "image": "item_d20", "desc": "每日一次，重投任意一次 [gold]d20[/gold] 检定" } }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "tab_cfg",
+            "kind": "scroll",
+            "visible": false,
+            "style": { "flex_grow": 1, "gap": 5, "padding": [0, 2], "overflow": "scroll" },
+            "children": [
+              {
+                "id": "cfg_hint",
+                "kind": "rich_text",
+                "text": "[muted]实时驱动底层 [gold]wgpu[/gold] 大世界、光效与物理建模音频：[/muted]",
+                "style": { "font_size": 12, "line_height": 16 }
+              },
+              {
+                "id": "cfg_row_outdoor",
+                "kind": "row",
+                "style": { "justify_content": "space_between", "align_items": "center" },
+                "children": [
+                  { "id": "cfg_lbl_outdoor", "kind": "text", "text": "野外大世界（溪谷村落）", "style": { "font_size": 13, "color": "$text_light" } },
+                  { "id": "sw_outdoor_village", "kind": "switch", "class": "ctrl_switch", "checked": false, "bind_checked": "viewport.outdoor_village", "action": "viewport.outdoor_village" }
+                ]
+              },
+              {
+                "id": "btn_cycle_tod",
+                "kind": "button",
+                "class": "drawer_close_btn",
+                "text": "切换时段：晴日午后",
+                "bind_text": "viewport.tod_btn",
+                "action": "viewport.cycle_tod",
+                "style": { "width": "100%", "height": 28 }
+              },
+              {
+                "id": "cfg_row_ue5",
+                "kind": "row",
+                "style": { "justify_content": "space_between", "align_items": "center" },
+                "children": [
+                  { "id": "cfg_lbl_ue5", "kind": "text", "text": "UE5 电影光效 (Bloom + ACES)", "style": { "font_size": 13, "color": "$text_light" } },
+                  { "id": "sw_ue5_hdr", "kind": "switch", "class": "ctrl_switch", "checked": true, "bind_checked": "viewport.ue5_hdr", "action": "viewport.ue5_hdr" }
+                ]
+              },
+              {
+                "id": "cfg_row_music",
+                "kind": "row",
+                "style": { "justify_content": "space_between", "align_items": "center" },
+                "children": [
+                  { "id": "cfg_lbl_music", "kind": "text", "text": "纯数学物理建模配乐", "style": { "font_size": 13, "color": "$text_light" } },
+                  { "id": "sw_music", "kind": "switch", "class": "ctrl_switch", "checked": false, "bind_checked": "audio.music", "action": "audio.music" }
+                ]
+              },
+              {
+                "id": "cfg_row_combat_music",
+                "kind": "row",
+                "style": { "justify_content": "space_between", "align_items": "center" },
+                "children": [
+                  { "id": "cfg_lbl_combat_music", "kind": "text", "text": "战斗情绪变奏（战鼓/铜管）", "style": { "font_size": 13, "color": "$text_light" } },
+                  { "id": "sw_music_combat", "kind": "switch", "class": "ctrl_switch", "checked": false, "bind_checked": "audio.combat", "action": "audio.combat" }
+                ]
+              },
+              {
+                "id": "cfg_row_3d",
+                "kind": "row",
+                "style": { "justify_content": "space_between", "align_items": "center" },
+                "children": [
+                  { "id": "cfg_lbl_3d", "kind": "text", "text": "3D 立体箱庭投影", "style": { "font_size": 13, "color": "$text_light" } },
+                  { "id": "sw_mode_3d", "kind": "switch", "class": "ctrl_switch", "checked": true, "bind_checked": "viewport.mode_3d", "action": "viewport.mode_3d" }
+                ]
+              },
+              {
+                "id": "cfg_row_shadow",
+                "kind": "row",
+                "style": { "justify_content": "space_between", "align_items": "center" },
+                "children": [
+                  { "id": "cfg_lbl_shadow", "kind": "text", "text": "实时方向光阴影", "style": { "font_size": 13, "color": "$text_light" } },
+                  { "id": "sw_shadows", "kind": "switch", "class": "ctrl_switch", "checked": true, "bind_checked": "viewport.shadows", "action": "viewport.shadows" }
+                ]
+              },
+              {
+                "id": "cfg_row_theme",
+                "kind": "row",
+                "style": { "justify_content": "space_between", "align_items": "center" },
+                "children": [
+                  { "id": "cfg_lbl_theme", "kind": "text", "text": "古卷羊皮纸皮肤", "style": { "font_size": 13, "color": "$text_light" } },
+                  { "id": "sw_theme", "kind": "switch", "class": "ctrl_switch", "checked": false, "bind_checked": "theme.parchment", "action": "theme.parchment" }
+                ]
+              },
+              {
+                "id": "cfg_bloom_col",
+                "kind": "column",
+                "style": { "gap": 3 },
+                "children": [
+                  { "id": "cfg_lbl_bloom", "kind": "text", "text": "HDR Bloom 辉光强度", "style": { "font_size": 12, "color": "$gold" } },
+                  {
+                    "id": "sld_bloom",
+                    "kind": "slider",
+                    "class": "ctrl_slider",
+                    "min": 0.0,
+                    "max": 1.2,
+                    "value": 0.56,
+                    "bind_value": "viewport.bloom_val",
+                    "action": "viewport.bloom",
+                    "style": { "height": 20 }
+                  }
+                ]
+              },
+              {
+                "id": "cfg_sun_col",
+                "kind": "column",
+                "style": { "gap": 3 },
+                "children": [
+                  { "id": "cfg_lbl_sun", "kind": "text", "text": "主光源方位角（拖拽看阴影旋转）", "style": { "font_size": 12, "color": "$gold" } },
+                  {
+                    "id": "sld_sun",
+                    "kind": "slider",
+                    "class": "ctrl_slider",
+                    "min": -3.14,
+                    "max": 3.14,
+                    "value": 0.7,
+                    "bind_value": "viewport.sun_val",
+                    "action": "viewport.sun_azimuth",
+                    "style": { "height": 20 }
+                  }
+                ]
+              },
+              {
+                "id": "cfg_zoom_col",
+                "kind": "column",
+                "style": { "gap": 3 },
+                "children": [
+                  { "id": "cfg_lbl_zoom", "kind": "text", "text": "摄像机视距缩放", "style": { "font_size": 12, "color": "$gold" } },
+                  {
+                    "id": "sld_zoom",
+                    "kind": "slider",
+                    "class": "ctrl_slider",
+                    "min": 0.5,
+                    "max": 2.0,
+                    "value": 1.0,
+                    "bind_value": "viewport.zoom_val",
+                    "action": "viewport.zoom",
+                    "style": { "height": 20 }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bottom_dock",
+        "kind": "row",
+        "class": "bottom_dock",
+        "style": {
+          "position": "absolute",
+          "left": 0,
+          "right": 0,
+          "bottom": 0,
+          "height": 90,
+          "gap": 18,
+          "align_items": "center",
+          "justify_content": "space_between"
+        },
+        "children": [
+          {
+            "id": "hero_block",
+            "kind": "row",
+            "style": { "gap": 16, "align_items": "center" },
+            "children": [
+              {
+                "id": "hero_portrait_frame",
+                "kind": "box",
+                "class": "portrait_bezel",
+                "bind_progress": "hero.ap_ratio",
+                "tooltip": "[gold][b]战士 · 莱恩 Lv.3[/b][/gold]\n力量 16 · 体质 15 · 护甲 AC 18\n外环为解析 SDF 实时动作能量环",
+                "style": {
+                  "width": 68,
+                  "height": 68,
+                  "radius": 34,
+                  "overflow": "hidden"
+                },
+                "foreground_layers": [
+                  {
+                    "kind": "arc",
+                    "start_deg": -90,
+                    "sweep_deg": 270,
+                    "thickness": 3.5,
+                    "color": "$dock_gold",
+                    "gradient_to": "$hp_hi",
+                    "outset": 3
+                  }
+                ],
+                "children": [
+                  {
+                    "id": "hero_portrait",
+                    "kind": "image",
+                    "image": "portrait_fighter",
+                    "style": { "width": 68, "height": 68, "radius": 34, "fit": "cover" }
+                  }
+                ]
+              },
+              {
+                "id": "hero_stats",
+                "kind": "column",
+                "style": { "gap": 5, "width": 258, "min_width": 190, "flex_shrink": 1 },
+                "children": [
+                  {
+                    "id": "hero_name_row",
+                    "kind": "row",
+                    "style": { "justify_content": "space_between", "align_items": "center" },
+                    "children": [
+                      { "id": "hero_name", "kind": "text", "text": "战士 · Lv.3", "style": { "font_size": 17, "font_weight": 700, "color": "$dock_text" } },
+                      { "id": "hero_hp_label", "kind": "text", "text": "生命 9 / 12", "bind_text": "hero.hp_text", "style": { "font_size": 14, "font_weight": 600, "color": "$dock_gold" } }
+                    ]
+                  },
+                  {
+                    "id": "hp_bar",
+                    "kind": "progress_bar",
+                    "class": "hp_progress",
+                    "value": 0.75,
+                    "bind_progress": "hero.hp_ratio",
+                    "style": {
+                      "width": "100%",
+                      "height": 11
+                    }
+                  },
+                  {
+                    "id": "hero_econ",
+                    "kind": "text",
+                    "text": "移动 30尺  |  动作 可用  |  附赠 可用  |  反应 可用",
+                    "style": { "font_size": 12, "color": "$dock_muted" }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "action_group",
+            "kind": "row",
+            "style": { "gap": 8, "align_items": "center" },
+            "children": [
+              {
+                "id": "btn_move",
+                "kind": "button",
+                "class": "action_btn_active",
+                "action": "combat.move",
+                "tooltip": "[gold][b]战术移动[/b][/gold]\n剩余移动力 30尺 · 经过敌方威胁区可能触发借机攻击",
+                "children": [
+                  { "id": "ico_move", "kind": "image", "image": "icon_stealth", "class": "icon_20", "style": { "tint": "$active_btn_fg" } },
+                  { "id": "lbl_move", "kind": "text", "text": "移动", "style": { "font_size": 15, "font_weight": 700, "color": "$active_btn_fg" } }
+                ]
+              },
+              {
+                "id": "btn_sword",
+                "kind": "button",
+                "class": "action_btn",
+                "action": "combat.cast_fireball",
+                "tooltip": "[gold][b]烈焰火球 (Arcane Fireball)[/b][/gold]  [muted]3 环法术[/muted]\n旋转奥术法阵 + 拖尾流星火球 + 爆裂冲击波 & HDR 辉光\n[muted]附带纯数学物理建模火球呼啸与爆裂音效[/muted]",
+                "children": [
+                  { "id": "ico_sword", "kind": "image", "image": "icon_sword", "class": "icon_20" },
+                  { "id": "lbl_sword", "kind": "text", "text": "烈焰火球", "style": { "font_size": 14, "color": "$text_light" } }
+                ]
+              },
+              {
+                "id": "btn_bow",
+                "kind": "button",
+                "class": "action_btn",
+                "disabled": false,
+                "action": "combat.coc_gunshot",
+                "tooltip": "[gold][b]左轮开枪 (CoC .38 Revolver)[/b][/gold]  [muted]调查员射击[/muted]\n瞬时枪口星芒 + 70ms 照亮全室火光 + 黄金弹道 + 硝烟与跳弹火星\n[muted]附带纯数学物理建模枪声冲击波与石室混响[/muted]",
+                "children": [
+                  { "id": "ico_bow", "kind": "image", "image": "icon_bow", "class": "icon_20" },
+                  { "id": "lbl_bow", "kind": "text", "text": "左轮开枪", "style": { "font_size": 14, "color": "$text_light" } }
+                ]
+              },
+              {
+                "id": "btn_wind",
+                "kind": "button",
+                "class": "action_btn",
+                "action": "combat.second_wind",
+                "tooltip": "[green][b]回气 (Second Wind)[/b][/green]  [muted]附赠动作[/muted]\n平滑恢复 [green]+4 生命值[/green] 并充盈头像能量环",
+                "children": [
+                  { "id": "ico_wind", "kind": "image", "image": "icon_wind", "class": "icon_20", "style": { "tint": "$gold_bright" } },
+                  { "id": "lbl_wind", "kind": "text", "text": "回气", "style": { "font_size": 15, "color": "$text_light" } }
+                ]
+              },
+              {
+                "id": "btn_log",
+                "kind": "button",
+                "class": "action_btn",
+                "toggle_target": "narrative_drawer",
+                "action": "ui.toggle_log",
+                "tooltip": "[b]打开冒险工作台[/b]\n查看战报日志、装备行囊与 3D 视口设置",
+                "children": [
+                  { "id": "ico_log", "kind": "image", "image": "icon_book", "class": "icon_20" },
+                  { "id": "lbl_log", "kind": "text", "text": "工作台", "style": { "font_size": 15, "color": "$text_light" } }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "btn_end_turn",
+            "kind": "button",
+            "class": "end_turn_cta",
+            "text": "结束回合",
+            "action": "combat.end_turn",
+            "tooltip": "[gold]推进至下一战斗轮[/gold]"
+          }
+        ]
+      },
+      {
+        "id": "pause_modal",
+        "kind": "stack",
+        "visible": false,
+        "style": {
+          "position": "absolute",
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "background": "rgba(8, 7, 6, 0.56)",
+          "align_items": "center",
+          "justify_content": "center",
+          "z_index": 50
+        },
+        "children": [
+          {
+            "id": "pause_sheet",
+            "kind": "column",
+            "class": "pause_folio",
+            "image": "deckle",
+            "style": {
+              "width": 318,
+              "padding": [32, 28, 28, 28],
+              "gap": 8,
+              "visual_outset": 10,
+              "shadow": { "color": "rgba(0, 0, 0, 0.72)", "offset": [0, 14], "blur": 32 }
+            },
+            "children": [
+              {
+                "id": "pause_heading",
+                "kind": "text",
+                "text": "冒险暂停",
+                "style": {
+                  "font_size": 24,
+                  "font_weight": 700,
+                  "color": "$ink_dark",
+                  "text_align": "center",
+                  "margin": [0, 0, 4, 0]
+                }
+              },
+              {
+                "id": "pause_divider",
+                "kind": "box",
+                "class": "folio_divider"
+              },
+              {
+                "id": "btn_resume",
+                "kind": "button",
+                "class": "parchment_menu_btn",
+                "text": "继续冒险",
+                "toggle_target": "pause_modal",
+                "action": "system.resume",
+                "style": { "background": "rgba(136, 109, 49, 0.16)", "font_weight": 700 }
+              },
+              {
+                "id": "btn_switch_theme_modal",
+                "kind": "button",
+                "class": "parchment_menu_btn",
+                "text": "切换暗金 / 羊皮纸主题",
+                "action": "ui.toggle_theme"
+              },
+              {
+                "id": "btn_inspector_modal",
+                "kind": "button",
+                "class": "parchment_menu_btn",
+                "text": "打开实时检查器 (F3)",
+                "toggle_target": "pause_modal",
+                "action": "ui.toggle_inspector"
+              },
+              {
+                "id": "btn_quit",
+                "kind": "button",
+                "class": "parchment_menu_btn",
+                "text": "返回标题",
+                "action": "system.quit",
+                "style": { "color": "$crimson" }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

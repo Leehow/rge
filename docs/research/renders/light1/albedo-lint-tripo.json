@@ -1,0 +1,1979 @@
+{
+ "tool": "tools/albedo_lint.py",
+ "library": "../rge-support/records/tripo/library",
+ "config": {
+  "_note": "Albedo lint bands (linear luminance of the base colour) for tools/albedo_lint.py; machine copy of docs/09 \u00a79.6. Families and models map to bands by exact name (data, no name guessing).",
+  "floor": 0.03,
+  "below_floor_share_max": 0.02,
+  "baked_shading_ev_max": 1.5,
+  "bands": {
+   "stone": [
+    0.3,
+    0.5
+   ],
+   "roof_slate": [
+    0.1,
+    0.25
+   ],
+   "timber": [
+    0.08,
+    0.25
+   ],
+   "grass": [
+    0.1,
+    0.2
+   ],
+   "rock": [
+    0.2,
+    0.45
+   ]
+  },
+  "families": {
+   "castle_stone": "stone",
+   "castle_slate": "roof_slate",
+   "castle_timber": "timber",
+   "(whole texture)": null
+  }
+ },
+ "models": [
+  {
+   "model": "tripo_castle_aged_far_castle",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 151550,
+     "median": 0.17695284466322028,
+     "p5": 0.09534948851500039,
+     "p95": 0.36085770208336065,
+     "below_floor_share": 0.0,
+     "baked_shading_ev": 0.6563548913751264,
+     "family": "castle_stone",
+     "band": "stone",
+     "suggested_tint": 2.26,
+     "checks": {
+      "floor": true,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    },
+    {
+     "texels": 83277,
+     "median": 0.1611970567063226,
+     "p5": 0.09887934739873791,
+     "p95": 0.3198281456575866,
+     "below_floor_share": 0.0,
+     "baked_shading_ev": 0.5753514384965924,
+     "family": "castle_slate",
+     "band": "roof_slate",
+     "suggested_tint": 1.086,
+     "checks": {
+      "floor": true,
+      "band": true,
+      "baked_shading": true
+     },
+     "pass": true
+    },
+    {
+     "texels": 361075,
+     "median": 0.06451222381481728,
+     "p5": 0.02372736644222376,
+     "p95": 0.12792655546322973,
+     "below_floor_share": 0.09604098871425604,
+     "baked_shading_ev": 0.9721076594830254,
+     "family": "castle_timber",
+     "band": "timber",
+     "suggested_tint": 2.558,
+     "checks": {
+      "floor": false,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_castle_aged_gatehouse",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 250547,
+     "median": 0.20117001273722748,
+     "p5": 0.11971967018907827,
+     "p95": 0.3478116304695331,
+     "below_floor_share": 0.0,
+     "baked_shading_ev": 0.5303213427123827,
+     "family": "castle_stone",
+     "band": "stone",
+     "suggested_tint": 1.988,
+     "checks": {
+      "floor": true,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    },
+    {
+     "texels": 62043,
+     "median": 0.17994096123689243,
+     "p5": 0.10735057152515856,
+     "p95": 0.3093420608523897,
+     "below_floor_share": 0.0,
+     "baked_shading_ev": 0.5257869849405197,
+     "family": "castle_slate",
+     "band": "roof_slate",
+     "suggested_tint": 0.973,
+     "checks": {
+      "floor": true,
+      "band": true,
+      "baked_shading": true
+     },
+     "pass": true
+    },
+    {
+     "texels": 300918,
+     "median": 0.06690668166482759,
+     "p5": 0.018285744722297628,
+     "p95": 0.14626930819856204,
+     "below_floor_share": 0.2182887032347683,
+     "baked_shading_ev": 1.7327816006026378,
+     "family": "castle_timber",
+     "band": "timber",
+     "suggested_tint": 2.466,
+     "checks": {
+      "floor": false,
+      "band": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_castle_aged_great_hall",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 178926,
+     "median": 0.18435353499271645,
+     "p5": 0.09336361702777746,
+     "p95": 0.31295767780830747,
+     "below_floor_share": 7.824463744788348e-05,
+     "baked_shading_ev": 0.4516886011365033,
+     "family": "castle_stone",
+     "band": "stone",
+     "suggested_tint": 2.17,
+     "checks": {
+      "floor": true,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    },
+    {
+     "texels": 117731,
+     "median": 0.11600938267654365,
+     "p5": 0.07069210460492648,
+     "p95": 0.2763530985813324,
+     "below_floor_share": 8.493939574113869e-05,
+     "baked_shading_ev": 0.7261370704457197,
+     "family": "castle_slate",
+     "band": "roof_slate",
+     "suggested_tint": 1.508,
+     "checks": {
+      "floor": true,
+      "band": true,
+      "baked_shading": true
+     },
+     "pass": true
+    },
+    {
+     "texels": 279595,
+     "median": 0.03944112107640264,
+     "p5": 0.013819160434553534,
+     "p95": 0.1152289526290439,
+     "below_floor_share": 0.4045458609774853,
+     "baked_shading_ev": 1.130303607285838,
+     "family": "castle_timber",
+     "band": "timber",
+     "suggested_tint": 4.183,
+     "checks": {
+      "floor": false,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_castle_aged_keep",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 249925,
+     "median": 0.158955586606317,
+     "p5": 0.09011254697662573,
+     "p95": 0.2924756156183582,
+     "below_floor_share": 3.6010803240972294e-05,
+     "baked_shading_ev": 0.7138701065865751,
+     "family": "castle_stone",
+     "band": "stone",
+     "suggested_tint": 2.516,
+     "checks": {
+      "floor": true,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    },
+    {
+     "texels": 56532,
+     "median": 0.1250132675417816,
+     "p5": 0.0750533927209303,
+     "p95": 0.32898663786742965,
+     "below_floor_share": 1.7689096440953798e-05,
+     "baked_shading_ev": 0.4904097105319601,
+     "family": "castle_slate",
+     "band": "roof_slate",
+     "suggested_tint": 1.4,
+     "checks": {
+      "floor": true,
+      "band": true,
+      "baked_shading": true
+     },
+     "pass": true
+    },
+    {
+     "texels": 256994,
+     "median": 0.05049797651398694,
+     "p5": 0.011353115611311172,
+     "p95": 0.12394499714247505,
+     "below_floor_share": 0.3273928574207958,
+     "baked_shading_ev": 1.8160975876845238,
+     "family": "castle_timber",
+     "band": "timber",
+     "suggested_tint": 3.267,
+     "checks": {
+      "floor": false,
+      "band": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_castle_aged_round_tower",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 290626,
+     "median": 0.18011473231975048,
+     "p5": 0.09941870975477887,
+     "p95": 0.3369315721978315,
+     "below_floor_share": 0.0,
+     "baked_shading_ev": 0.8245683116425253,
+     "family": "castle_stone",
+     "band": "stone",
+     "suggested_tint": 2.221,
+     "checks": {
+      "floor": true,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    },
+    {
+     "texels": 99459,
+     "median": 0.1085990551088392,
+     "p5": 0.0644915696231206,
+     "p95": 0.22941809846219255,
+     "below_floor_share": 8.043515418413617e-05,
+     "baked_shading_ev": 0.620075442877351,
+     "family": "castle_slate",
+     "band": "roof_slate",
+     "suggested_tint": 1.611,
+     "checks": {
+      "floor": true,
+      "band": true,
+      "baked_shading": true
+     },
+     "pass": true
+    },
+    {
+     "texels": 281545,
+     "median": 0.05221818578711034,
+     "p5": 0.00869915833153593,
+     "p95": 0.11557119200998883,
+     "below_floor_share": 0.2610275444422739,
+     "baked_shading_ev": 1.3718974645013788,
+     "family": "castle_timber",
+     "band": "timber",
+     "suggested_tint": 3.16,
+     "checks": {
+      "floor": false,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_castle_aged_square_tower",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 343283,
+     "median": 0.20047949810541374,
+     "p5": 0.11340262849392917,
+     "p95": 0.3597222658220322,
+     "below_floor_share": 0.0,
+     "baked_shading_ev": 0.5569752936569323,
+     "family": "castle_stone",
+     "band": "stone",
+     "suggested_tint": 1.995,
+     "checks": {
+      "floor": true,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    },
+    {
+     "texels": 36039,
+     "median": 0.17922725322847535,
+     "p5": 0.10079961072291599,
+     "p95": 0.369554071001292,
+     "below_floor_share": 0.0,
+     "baked_shading_ev": null,
+     "family": "castle_slate",
+     "band": "roof_slate",
+     "suggested_tint": 0.976,
+     "checks": {
+      "floor": true,
+      "band": true
+     },
+     "pass": true
+    },
+    {
+     "texels": 290775,
+     "median": 0.06512848309532061,
+     "p5": 0.007760980566941221,
+     "p95": 0.14290810064729004,
+     "below_floor_share": 0.16861834751955979,
+     "baked_shading_ev": 1.1644928792254128,
+     "family": "castle_timber",
+     "band": "timber",
+     "suggested_tint": 2.533,
+     "checks": {
+      "floor": false,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_castle_aged_timber_barbican",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 236103,
+     "median": 0.16632561360889025,
+     "p5": 0.0959647296128597,
+     "p95": 0.33602293016334783,
+     "below_floor_share": 4.235439617455094e-06,
+     "baked_shading_ev": 0.7127267394892953,
+     "family": "castle_stone",
+     "band": "stone",
+     "suggested_tint": 2.405,
+     "checks": {
+      "floor": true,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    },
+    {
+     "texels": 70607,
+     "median": 0.1626280106545664,
+     "p5": 0.10163120196303436,
+     "p95": 0.34546065539435994,
+     "below_floor_share": 1.4162901695299333e-05,
+     "baked_shading_ev": 0.6725061457044794,
+     "family": "castle_slate",
+     "band": "roof_slate",
+     "suggested_tint": 1.076,
+     "checks": {
+      "floor": true,
+      "band": true,
+      "baked_shading": true
+     },
+     "pass": true
+    },
+    {
+     "texels": 283771,
+     "median": 0.05120595785511965,
+     "p5": 0.006741392236168311,
+     "p95": 0.10308778397336121,
+     "below_floor_share": 0.23949945554690225,
+     "baked_shading_ev": 1.5400233579028633,
+     "family": "castle_timber",
+     "band": "timber",
+     "suggested_tint": 3.222,
+     "checks": {
+      "floor": false,
+      "band": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_castle_aged_windmill",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 259628,
+     "median": 0.20032298687337344,
+     "p5": 0.11173955359339331,
+     "p95": 0.4096961776688705,
+     "below_floor_share": 0.0,
+     "baked_shading_ev": 0.6619182931660937,
+     "family": "castle_stone",
+     "band": "stone",
+     "suggested_tint": 1.997,
+     "checks": {
+      "floor": true,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    },
+    {
+     "texels": 53751,
+     "median": 0.19717500164862303,
+     "p5": 0.11111395626170088,
+     "p95": 0.44400912212768023,
+     "below_floor_share": 0.0,
+     "baked_shading_ev": 0.9548149586014255,
+     "family": "castle_slate",
+     "band": "roof_slate",
+     "suggested_tint": 0.888,
+     "checks": {
+      "floor": true,
+      "band": true,
+      "baked_shading": true
+     },
+     "pass": true
+    },
+    {
+     "texels": 318088,
+     "median": 0.05218382731048152,
+     "p5": 0.0074737478212756475,
+     "p95": 0.127072677982254,
+     "below_floor_share": 0.25483828374537865,
+     "baked_shading_ev": 1.7685761354703113,
+     "family": "castle_timber",
+     "band": "timber",
+     "suggested_tint": 3.162,
+     "checks": {
+      "floor": false,
+      "band": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_castle_far_castle",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 460496,
+     "median": 0.19925552275615876,
+     "p5": 0.07124261208698228,
+     "p95": 0.3673938720280431,
+     "below_floor_share": 0.017120669886383378,
+     "baked_shading_ev": 0.9345046883209106,
+     "family": "castle_stone",
+     "band": "stone",
+     "suggested_tint": 2.007,
+     "checks": {
+      "floor": true,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    },
+    {
+     "texels": 159483,
+     "median": 0.18583505458476252,
+     "p5": 0.09069513879435155,
+     "p95": 0.3747154658357209,
+     "below_floor_share": 0.004019237160073488,
+     "baked_shading_ev": 0.9664617039623775,
+     "family": "castle_slate",
+     "band": "roof_slate",
+     "suggested_tint": 0.942,
+     "checks": {
+      "floor": true,
+      "band": true,
+      "baked_shading": true
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "model": "tripo_castle_gatehouse",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 379686,
+     "median": 0.23468216376768797,
+     "p5": 0.0938904327854137,
+     "p95": 0.3749981479069251,
+     "below_floor_share": 0.0,
+     "baked_shading_ev": 0.8108053946750241,
+     "family": "castle_stone",
+     "band": "stone",
+     "suggested_tint": 1.704,
+     "checks": {
+      "floor": true,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    },
+    {
+     "texels": 257874,
+     "median": 0.05574026325807639,
+     "p5": 0.026646873271853194,
+     "p95": 0.1440386553867624,
+     "below_floor_share": 0.07818159256070795,
+     "baked_shading_ev": 1.786472766237115,
+     "family": "castle_slate",
+     "band": "roof_slate",
+     "suggested_tint": 3.14,
+     "checks": {
+      "floor": false,
+      "band": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_castle_great_hall",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 327075,
+     "median": 0.23299744065770328,
+     "p5": 0.10482053586679554,
+     "p95": 0.4224405872219694,
+     "below_floor_share": 1.5287013681877247e-05,
+     "baked_shading_ev": 0.7566053832769497,
+     "family": "castle_stone",
+     "band": "stone",
+     "suggested_tint": 1.717,
+     "checks": {
+      "floor": true,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    },
+    {
+     "texels": 245506,
+     "median": 0.06047507109593524,
+     "p5": 0.022740505882239984,
+     "p95": 0.14749413482464682,
+     "below_floor_share": 0.07083329938983161,
+     "baked_shading_ev": 0.9593410360430482,
+     "family": "castle_slate",
+     "band": "roof_slate",
+     "suggested_tint": 2.894,
+     "checks": {
+      "floor": false,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_castle_keep",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 401787,
+     "median": 0.23757237130163192,
+     "p5": 0.12350306837204134,
+     "p95": 0.37734019263700647,
+     "below_floor_share": 0.0,
+     "baked_shading_ev": 0.5899033732740692,
+     "family": "castle_stone",
+     "band": "stone",
+     "suggested_tint": 1.684,
+     "checks": {
+      "floor": true,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    },
+    {
+     "texels": 171102,
+     "median": 0.06655969924997567,
+     "p5": 0.023013705689198295,
+     "p95": 0.17314771877466212,
+     "below_floor_share": 0.06991735923601126,
+     "baked_shading_ev": 1.1143951062443687,
+     "family": "castle_slate",
+     "band": "roof_slate",
+     "suggested_tint": 2.629,
+     "checks": {
+      "floor": false,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_castle_round_tower",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 554135,
+     "median": 0.19834614013056573,
+     "p5": 0.08745493945823148,
+     "p95": 0.42185893309929084,
+     "below_floor_share": 5.23338175715304e-05,
+     "baked_shading_ev": 1.4963740900389106,
+     "family": "castle_stone",
+     "band": "stone",
+     "suggested_tint": 2.017,
+     "checks": {
+      "floor": true,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    },
+    {
+     "texels": 122770,
+     "median": 0.04517664822645315,
+     "p5": 0.0017992472530807989,
+     "p95": 0.14742645122955103,
+     "below_floor_share": 0.3678260161277185,
+     "baked_shading_ev": 2.636550183269373,
+     "family": "castle_slate",
+     "band": "roof_slate",
+     "suggested_tint": 3.874,
+     "checks": {
+      "floor": false,
+      "band": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_castle_round_tower_aged",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 326923,
+     "median": 0.20942078992039226,
+     "p5": 0.11326371510782712,
+     "p95": 0.3820940976825317,
+     "below_floor_share": 0.0,
+     "baked_shading_ev": 0.8374974760208703,
+     "family": "castle_stone",
+     "band": "stone",
+     "suggested_tint": 1.91,
+     "checks": {
+      "floor": true,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    },
+    {
+     "texels": 72128,
+     "median": 0.09848758627495925,
+     "p5": 0.06141964672561329,
+     "p95": 0.18569785087393426,
+     "below_floor_share": 0.0,
+     "baked_shading_ev": 0.6519544228486487,
+     "family": "castle_slate",
+     "band": "roof_slate",
+     "suggested_tint": 1.777,
+     "checks": {
+      "floor": true,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    },
+    {
+     "texels": 252807,
+     "median": 0.042727478361473836,
+     "p5": 0.007115285441069173,
+     "p95": 0.10808503537080465,
+     "below_floor_share": 0.3301886419284276,
+     "baked_shading_ev": 1.9571813454689144,
+     "family": "castle_timber",
+     "band": "timber",
+     "suggested_tint": 3.862,
+     "checks": {
+      "floor": false,
+      "band": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_castle_square_tower",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 472350,
+     "median": 0.19905088870458773,
+     "p5": 0.08297892218984117,
+     "p95": 0.3865789929502958,
+     "below_floor_share": 3.175611305176246e-05,
+     "baked_shading_ev": 0.8929435451859375,
+     "family": "castle_stone",
+     "band": "stone",
+     "suggested_tint": 2.01,
+     "checks": {
+      "floor": true,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    },
+    {
+     "texels": 162148,
+     "median": 0.035612398677588475,
+     "p5": 0.00889389952296139,
+     "p95": 0.1137464135732766,
+     "below_floor_share": 0.4004366381330636,
+     "baked_shading_ev": 1.8415124129599096,
+     "family": "castle_slate",
+     "band": "roof_slate",
+     "suggested_tint": 4.914,
+     "checks": {
+      "floor": false,
+      "band": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_castle_timber_barbican",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 224367,
+     "median": 0.162223043498325,
+     "p5": 0.0864619650124433,
+     "p95": 0.3621495797472092,
+     "below_floor_share": 3.119888397135051e-05,
+     "baked_shading_ev": 0.8667517325850683,
+     "family": "castle_stone",
+     "band": "stone",
+     "suggested_tint": 2.466,
+     "checks": {
+      "floor": true,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    },
+    {
+     "texels": 54762,
+     "median": 0.1497149904724233,
+     "p5": 0.08257884574023419,
+     "p95": 0.31711304590842593,
+     "below_floor_share": 1.8260837807238595e-05,
+     "baked_shading_ev": null,
+     "family": "castle_slate",
+     "band": "roof_slate",
+     "suggested_tint": 1.169,
+     "checks": {
+      "floor": true,
+      "band": true
+     },
+     "pass": true
+    },
+    {
+     "texels": 284838,
+     "median": 0.040306121184901976,
+     "p5": 0.00422358640841964,
+     "p95": 0.0893873825216297,
+     "below_floor_share": 0.36156692576130994,
+     "baked_shading_ev": 0.9906356229188857,
+     "family": "castle_timber",
+     "band": "timber",
+     "suggested_tint": 4.094,
+     "checks": {
+      "floor": false,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_castle_tower",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 556333,
+     "median": 0.1661147629885414,
+     "p5": 0.0655785494604686,
+     "p95": 0.35195140209275433,
+     "below_floor_share": 0.00030197741280851576,
+     "baked_shading_ev": 1.1962755814990118,
+     "family": "castle_stone",
+     "band": "stone",
+     "suggested_tint": 2.408,
+     "checks": {
+      "floor": true,
+      "band": false,
+      "baked_shading": true
+     },
+     "pass": false
+    },
+    {
+     "texels": 110667,
+     "median": 0.03470416401497917,
+     "p5": 0.0031360530655347306,
+     "p95": 0.12922302660237864,
+     "below_floor_share": 0.4486070825087876,
+     "baked_shading_ev": 1.7464200453147214,
+     "family": "castle_slate",
+     "band": "roof_slate",
+     "suggested_tint": 5.043,
+     "checks": {
+      "floor": false,
+      "band": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_castle_windmill",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.16370146209218,
+     "p5": 0.0053319111301715185,
+     "p95": 0.3987463890823833,
+     "below_floor_share": 0.14644145965576172,
+     "baked_shading_ev": 2.2917667590892328,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_grain_sack",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.19213377407060034,
+     "p5": 0.035000046624748433,
+     "p95": 0.4513541914200097,
+     "below_floor_share": 0.035119056701660156,
+     "baked_shading_ev": 1.8691283707927009,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_halftimber_house",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.10509360909711297,
+     "p5": 0.008265999710731109,
+     "p95": 0.5091749388039042,
+     "below_floor_share": 0.22327899932861328,
+     "baked_shading_ev": 3.254264447716944,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_hand_cart",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.1117831596449873,
+     "p5": 0.016624942910420666,
+     "p95": 0.33462539358815263,
+     "below_floor_share": 0.14470863342285156,
+     "baked_shading_ev": 2.199710927800168,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_hay_bale",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.2090634762496903,
+     "p5": 0.0367199588865952,
+     "p95": 0.46696012326296105,
+     "below_floor_share": 0.03587913513183594,
+     "baked_shading_ev": 1.7736409237035284,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_lowpoly_cart",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.09335506444086701,
+     "p5": 0.01696108190563282,
+     "p95": 0.3234520810948649,
+     "below_floor_share": 0.17668437957763672,
+     "baked_shading_ev": 1.9182811035621459,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_monastery_bell_tower",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.13024771078635183,
+     "p5": 0.025779591633089526,
+     "p95": 0.43851672930611735,
+     "below_floor_share": 0.09134197235107422,
+     "baked_shading_ev": 2.2640395568173424,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_monastery_chorten",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.24085331879393201,
+     "p5": 0.04648384634931272,
+     "p95": 0.6259321010264983,
+     "below_floor_share": 0.022409439086914062,
+     "baked_shading_ev": 1.79162317338384,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_monastery_dormitory",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.15038954362300722,
+     "p5": 0.026648673497885574,
+     "p95": 0.4895727816115004,
+     "below_floor_share": 0.06656551361083984,
+     "baked_shading_ev": 2.114899769214164,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_monastery_gate",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.12224531651121737,
+     "p5": 0.02547054448113056,
+     "p95": 0.44350669107027396,
+     "below_floor_share": 0.0710916519165039,
+     "baked_shading_ev": 2.0213741851653713,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_monastery_main_hall",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.1311065876920957,
+     "p5": 0.032015047130499394,
+     "p95": 0.56599486719586,
+     "below_floor_share": 0.04260730743408203,
+     "baked_shading_ev": 1.9029560501840177,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_monastery_prayer_post",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.15506458715538543,
+     "p5": 0.01834533213604921,
+     "p95": 0.47556418757674623,
+     "below_floor_share": 0.08793449401855469,
+     "baked_shading_ev": 2.040387673777481,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_multiview_house",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.10014525555992289,
+     "p5": 0.007113549988325487,
+     "p95": 0.5328172326896625,
+     "below_floor_share": 0.25479698181152344,
+     "baked_shading_ev": 3.5230941068946318,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_oak_tree",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.06468991335837795,
+     "p5": 0.014922862777519252,
+     "p95": 0.24468344751609167,
+     "below_floor_share": 0.19882869720458984,
+     "baked_shading_ev": 1.805207877612318,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_prop_helmet",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.03875866820391323,
+     "p5": 0.01359852019317178,
+     "p95": 0.21999153354483447,
+     "below_floor_share": 0.40798473358154297,
+     "baked_shading_ev": 3.0639606486178237,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_prop_shield",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.04854811041718092,
+     "p5": 0.02053826641422034,
+     "p95": 0.28543999378274143,
+     "below_floor_share": 0.18793392181396484,
+     "baked_shading_ev": 2.4525603760338472,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_prop_sword",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.21079082144646485,
+     "p5": 0.017734359575199782,
+     "p95": 0.6227426962465119,
+     "below_floor_share": 0.08201217651367188,
+     "baked_shading_ev": 2.4042347014805285,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_retex_cottage",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 262144,
+     "median": 0.0,
+     "p5": 0.0,
+     "p95": 0.40393961145286406,
+     "below_floor_share": 0.8048782348632812,
+     "baked_shading_ev": 13.828323939891197,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_retex_tudor",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 4096,
+     "median": 0.0,
+     "p5": 0.0,
+     "p95": 0.10554770741252792,
+     "below_floor_share": 0.877685546875,
+     "baked_shading_ev": null,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_rock_boulder_l",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.21011905734881522,
+     "p5": 0.05597901147118761,
+     "p95": 0.4588563462128028,
+     "below_floor_share": 0.016455650329589844,
+     "baked_shading_ev": 1.3806330686953798,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": true,
+      "baked_shading": true
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "model": "tripo_rock_boulder_m",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.15914569247924037,
+     "p5": 0.03896450285671927,
+     "p95": 0.44604820774383847,
+     "below_floor_share": 0.029573440551757812,
+     "baked_shading_ev": 1.5962815023646628,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_rock_boulder_s",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.2097493961355591,
+     "p5": 0.05543186185517233,
+     "p95": 0.45324609008219974,
+     "below_floor_share": 0.014710426330566406,
+     "baked_shading_ev": 1.2689775766104658,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": true,
+      "baked_shading": true
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "model": "tripo_rock_cliff_corner",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.3586372782294615,
+     "p5": 0.1380345731385307,
+     "p95": 0.5666242898998013,
+     "below_floor_share": 0.0006017684936523438,
+     "baked_shading_ev": 0.8378936262704209,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": true,
+      "baked_shading": true
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "model": "tripo_rock_cliff_ledges",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.3042689203743003,
+     "p5": 0.08145426238548074,
+     "p95": 0.5790751036212853,
+     "below_floor_share": 0.0055675506591796875,
+     "baked_shading_ev": 1.169120292039059,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": true,
+      "baked_shading": true
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "model": "tripo_rock_cliff_overhang",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.25359380442856316,
+     "p5": 0.062430753188511275,
+     "p95": 0.5144844784995476,
+     "below_floor_share": 0.005940437316894531,
+     "baked_shading_ev": 1.5508193670174129,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": true,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_rock_cliff_wall_tall",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.2911633056323681,
+     "p5": 0.09537067720377039,
+     "p95": 0.5271085327631572,
+     "below_floor_share": 0.0011959075927734375,
+     "baked_shading_ev": 1.1676551267975648,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": true,
+      "baked_shading": true
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "model": "tripo_rock_crag_a",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.3115413107374232,
+     "p5": 0.08473881320326193,
+     "p95": 0.5977381403191089,
+     "below_floor_share": 0.013678550720214844,
+     "baked_shading_ev": 1.1637289222280658,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": true,
+      "baked_shading": true
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "model": "tripo_rock_crag_b",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.28631241930232015,
+     "p5": 0.08064335824878585,
+     "p95": 0.5868978428007653,
+     "below_floor_share": 0.0041294097900390625,
+     "baked_shading_ev": 1.4078592699070749,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": true,
+      "baked_shading": true
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "model": "tripo_rock_crag_c",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.3202162513386157,
+     "p5": 0.11918765470830907,
+     "p95": 0.5643651427937784,
+     "below_floor_share": 0.00124359130859375,
+     "baked_shading_ev": 0.9070234548069344,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": true,
+      "baked_shading": true
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "model": "tripo_rock_scree",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.23159783136527892,
+     "p5": 0.035438761000298205,
+     "p95": 0.552452140304302,
+     "below_floor_share": 0.03861808776855469,
+     "baked_shading_ev": 1.1151278961295632,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": true
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_stone_steps",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.12736358859236607,
+     "p5": 0.04806691625188812,
+     "p95": 0.5230522123965683,
+     "below_floor_share": 0.010071754455566406,
+     "baked_shading_ev": 2.2977763865974548,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": true,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_text_barrel",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.06738539834590102,
+     "p5": 0.006392769007013377,
+     "p95": 0.2574614099606698,
+     "below_floor_share": 0.24618911743164062,
+     "baked_shading_ev": 2.6855765285322177,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_text_chest",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.030656899145532553,
+     "p5": 0.005212120471696991,
+     "p95": 0.18966526997789868,
+     "below_floor_share": 0.49097442626953125,
+     "baked_shading_ev": 3.6609456308975727,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_thatched_cottage",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.14112207970469634,
+     "p5": 0.021936172714350315,
+     "p95": 0.4783125238193404,
+     "below_floor_share": 0.07528018951416016,
+     "baked_shading_ev": 2.096601409106377,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_village_barn",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.10058836008321666,
+     "p5": 0.013570817933935851,
+     "p95": 0.2498175596890759,
+     "below_floor_share": 0.18142318725585938,
+     "baked_shading_ev": 2.2430057352790445,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_village_bridge",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.11582406399150957,
+     "p5": 0.02530490249615508,
+     "p95": 0.40652441495045943,
+     "below_floor_share": 0.06652641296386719,
+     "baked_shading_ev": 2.131023813492286,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_village_chapel",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.09989872824711389,
+     "p5": 0.012437332154940303,
+     "p95": 0.3028273522797176,
+     "below_floor_share": 0.2309398651123047,
+     "baked_shading_ev": 2.6234937693962346,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_village_cottage_b",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.1370109344175306,
+     "p5": 0.019055381891620066,
+     "p95": 0.4730710146362308,
+     "below_floor_share": 0.09504508972167969,
+     "baked_shading_ev": 2.3475479391846528,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_village_house_jetty2",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.10179059757086754,
+     "p5": 0.013413055027831326,
+     "p95": 0.38481828523407247,
+     "below_floor_share": 0.20116138458251953,
+     "baked_shading_ev": 2.5369587032737235,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_village_house_lshape",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.14598279372597614,
+     "p5": 0.029597498784901314,
+     "p95": 0.47606024909048833,
+     "below_floor_share": 0.05086326599121094,
+     "baked_shading_ev": 1.4694393860164536,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": true
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_village_house_narrow",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.12770749497999645,
+     "p5": 0.01799398016486674,
+     "p95": 0.46853253376629644,
+     "below_floor_share": 0.08419132232666016,
+     "baked_shading_ev": 1.8319089890565705,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_village_market_stalls",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.10621128112067627,
+     "p5": 0.023292017583753606,
+     "p95": 0.38899684447558674,
+     "below_floor_share": 0.08859539031982422,
+     "baked_shading_ev": 1.5794901530171948,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_village_smithy",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.09359566370935503,
+     "p5": 0.013252882453616853,
+     "p95": 0.34952761319814246,
+     "below_floor_share": 0.16724586486816406,
+     "baked_shading_ev": 2.145270475830783,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_village_stall_a",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.10213887643629216,
+     "p5": 0.017345030116034832,
+     "p95": 0.4208504866956559,
+     "below_floor_share": 0.14812374114990234,
+     "baked_shading_ev": 2.5624027959362263,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_village_stall_b",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.11249759220147897,
+     "p5": 0.013487260945855561,
+     "p95": 0.4116221227782311,
+     "below_floor_share": 0.14062213897705078,
+     "baked_shading_ev": 2.5089704735719085,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_village_tavern",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.08839194169650023,
+     "p5": 0.013252965102741461,
+     "p95": 0.36245430277842433,
+     "below_floor_share": 0.14871501922607422,
+     "baked_shading_ev": 2.18423990995025,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_village_watermill",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.09089508613206972,
+     "p5": 0.02125617679569001,
+     "p95": 0.25054952406976266,
+     "below_floor_share": 0.104766845703125,
+     "baked_shading_ev": 1.2516879801896958,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": true
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_village_well_house",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.10028402267247696,
+     "p5": 0.01037137069768839,
+     "p95": 0.36062872829708587,
+     "below_floor_share": 0.22240638732910156,
+     "baked_shading_ev": 2.9830578121021043,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_villager",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.10189117288573246,
+     "p5": 0.02600600257153981,
+     "p95": 0.27256086105716465,
+     "below_floor_share": 0.0639495849609375,
+     "baked_shading_ev": 1.7789525042909977,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_windmill",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.19152700399271694,
+     "p5": 0.019658397667909083,
+     "p95": 0.5437522846031191,
+     "below_floor_share": 0.07950878143310547,
+     "baked_shading_ev": 1.6914117331127911,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_wyvern_flight",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.05103208380755451,
+     "p5": 0.009417999792072192,
+     "p95": 0.20689756477936697,
+     "below_floor_share": 0.32111454010009766,
+     "baked_shading_ev": 1.9312331561217329,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "model": "tripo_wyvern_perch",
+   "status": "measured",
+   "families": [
+    {
+     "texels": 1048576,
+     "median": 0.0392894609834047,
+     "p5": 0.00675578540054105,
+     "p95": 0.23456392616867927,
+     "below_floor_share": 0.4088554382324219,
+     "baked_shading_ev": 2.1699440230726688,
+     "family": "(whole texture)",
+     "band": "unclassified",
+     "checks": {
+      "floor": false,
+      "baked_shading": false
+     },
+     "pass": false
+    }
+   ]
+  }
+ ]
+}

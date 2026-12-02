@@ -1,0 +1,10 @@
+{
+  "schema": "rge-asset-policy/0.1",
+  "note": "Rivervale (A-LIB, ADR-023/024): ready-made first, CC0 only. Exact-role matches come from pack:vegetation (scanned pine for the shore pines, scanned ground cover, deadwood and pebbles). There is no scanned oak, birch or autumn maple: the summer oak slot accepts the scanned broadleaf trees, birch and autumn keep the growth-rule presets. Meadow flowers join the weed/undergrowth rules.",
+  "allow_licenses": ["CC0-1.0"],
+  "roles": {
+    "tree:oak": { "accept": ["tree:broadleaf"] },
+    "prop:weed": { "also": ["ground:flower"] },
+    "prop:fern": { "also": ["ground:moss"] }
+  }
+}

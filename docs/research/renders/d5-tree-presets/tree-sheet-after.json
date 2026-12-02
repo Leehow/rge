@@ -1,0 +1,206 @@
+{
+  "columns": [
+    "LOD0 yaw 0",
+    "LOD0 yaw 90",
+    "LOD0 yaw 180",
+    "LOD0 yaw 270",
+    "LOD0 yaw 45 (raised)",
+    "LOD1 yaw 45",
+    "LOD2 crown proxy yaw 45",
+    "impostor yaw 45"
+  ],
+  "image": "docs/research/renders/d5-tree-presets/tree-sheet-after.jpg",
+  "lod": {
+    "cull_m": 1500.0,
+    "distances_m": [
+      20.0,
+      45.0,
+      70.0
+    ],
+    "fade_m": 8.0,
+    "impostor_frame_px": 160,
+    "impostor_frames": 8
+  },
+  "note": "Bare outdoor world (generated terrain, day sky, sun), 4x MSAA, no temporal AA, 1 variant per species. Columns 5-8 share one camera so LOD silhouettes compare directly; the impostor column is magnified far beyond its working distance.",
+  "rows": [
+    {
+      "crown_width_m": 8.983541488647461,
+      "height_m": 9.211585998535156,
+      "row": 0,
+      "species": {
+        "build_ms": 349.9,
+        "id": "summer-oak",
+        "impostor_bake_ms": 87.6,
+        "variants": [
+          {
+            "cards_per_lod": [
+              4901,
+              882,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 3610,
+            "seed": 9167412889607795876,
+            "tips": 1313,
+            "triangles_per_lod": [
+              38010,
+              5688,
+              1386,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "crown_width_m": 8.698495864868164,
+      "height_m": 9.341024398803711,
+      "row": 1,
+      "species": {
+        "build_ms": 244.0,
+        "id": "autumn-maple",
+        "impostor_bake_ms": 44.0,
+        "variants": [
+          {
+            "cards_per_lod": [
+              4788,
+              843,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 3677,
+            "seed": 15720052618696173319,
+            "tips": 1228,
+            "triangles_per_lod": [
+              38008,
+              5228,
+              1528,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "crown_width_m": 8.336472511291504,
+      "height_m": 9.082921981811523,
+      "row": 2,
+      "species": {
+        "build_ms": 189.3,
+        "id": "autumn-amber",
+        "impostor_bake_ms": 51.8,
+        "variants": [
+          {
+            "cards_per_lod": [
+              4417,
+              831,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 3415,
+            "seed": 12437649538060463685,
+            "tips": 1164,
+            "triangles_per_lod": [
+              34698,
+              5060,
+              1446,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "crown_width_m": 7.044958114624023,
+      "height_m": 11.527639389038086,
+      "row": 3,
+      "species": {
+        "build_ms": 186.0,
+        "id": "birch",
+        "impostor_bake_ms": 44.4,
+        "variants": [
+          {
+            "cards_per_lod": [
+              3244,
+              539,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 2609,
+            "seed": 11865217844726754913,
+            "tips": 809,
+            "triangles_per_lod": [
+              25450,
+              3332,
+              1252,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "crown_width_m": 6.218015670776367,
+      "height_m": 13.799962043762207,
+      "row": 4,
+      "species": {
+        "build_ms": 206.2,
+        "id": "shore-pine",
+        "impostor_bake_ms": 97.6,
+        "variants": [
+          {
+            "cards_per_lod": [
+              2589,
+              664,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 1901,
+            "seed": 5513939564237450987,
+            "tips": 729,
+            "triangles_per_lod": [
+              22990,
+              3128,
+              1162,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "crown_width_m": 9.87246036529541,
+      "height_m": 9.252930641174316,
+      "row": 5,
+      "species": {
+        "build_ms": 147.3,
+        "id": "lakeside-willow",
+        "impostor_bake_ms": 42.8,
+        "variants": [
+          {
+            "cards_per_lod": [
+              6006,
+              1696,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 7524,
+            "seed": 5720560128857298698,
+            "tips": 668,
+            "triangles_per_lod": [
+              29644,
+              6142,
+              1488,
+              2
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "tile": [
+    400,
+    450
+  ],
+  "tool": "agf tree-sheet"
+}

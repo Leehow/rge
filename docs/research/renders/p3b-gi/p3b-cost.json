@@ -1,0 +1,119 @@
+{
+ "tool": "agf scene-gate --world examples/worlds/rivervale.world.json --gi on --temporal wgsl --warmup 16 --profile-frames 60 --profile-rounds 5 (release, 2560x1440, 4x MSAA, TAA 100 %)",
+ "window": "coordinator-scheduled GPU window 2026-11-25 ~01:17-01:40 local; our other workers' GPU jobs paused",
+ "contention": {
+  "ioreg_device_utilization_pct": {
+   "samples": 76,
+   "min": 14,
+   "median": 100,
+   "max": 100,
+   "note": "includes this run's own load"
+  },
+  "load_average_1min": {
+   "min": 204.0,
+   "median": 396.04,
+   "max": 536.67
+  },
+  "other_agf_or_build_processes_seen": [
+   "~/.rustup/toolchains/1.100.0-aarch64-apple-darwin/bin/cargo",
+   "~/.rustup/toolchains/1.100.0-aarch64-apple-darwin/bin/rustc",
+   "../rge-support/build/ag-d2-target/debug/build/agf-client/2c1dc2ed2cde08a1/out/agf_client-2c1dc2ed2cde08a1",
+   "../rge-support/build/assetlib-target/release/agf",
+   "../rge-support/build/codexmat-target/release/agf",
+   "gh"
+  ],
+  "note": "Not a quiet machine: CPU load 200-537 (Antigravity builds, another project's job) inflates CPU encode time; other agf processes (codexmat texture derive, asset-library agf, ag-d2 tests) ran during the window. All numbers are upper bounds with several ms of noise."
+ },
+ "per_camera": {
+  "hero_alley": {
+   "full_frame_gi_on_ms": {
+    "best": 51.064,
+    "median": 62.924,
+    "samples": [
+     51.064,
+     56.732,
+     62.924,
+     74.385,
+     112.977
+    ]
+   },
+   "gi_lookup_marginal_ms (GI on minus ablation bit 256 = GI off, same binary, interleaved)": {
+    "best": 4.649,
+    "median": -1.48
+   },
+   "amortised_bake_ms_at_256_probes_per_frame": {
+    "best": 14.789,
+    "median": 8.298
+   }
+  },
+  "hero_castle": {
+   "full_frame_gi_on_ms": {
+    "best": 48.802,
+    "median": 52.431,
+    "samples": [
+     48.802,
+     51.016,
+     52.431,
+     55.867,
+     58.639
+    ]
+   },
+   "gi_lookup_marginal_ms (GI on minus ablation bit 256 = GI off, same binary, interleaved)": {
+    "best": -3.673,
+    "median": -6.818
+   },
+   "amortised_bake_ms_at_256_probes_per_frame": {
+    "best": 6.717,
+    "median": 6.245
+   }
+  },
+  "hero_lakeside": {
+   "full_frame_gi_on_ms": {
+    "best": 56.778,
+    "median": 62.856,
+    "samples": [
+     56.778,
+     60.847,
+     62.856,
+     63.526,
+     65.746
+    ]
+   },
+   "gi_lookup_marginal_ms (GI on minus ablation bit 256 = GI off, same binary, interleaved)": {
+    "best": -0.009,
+    "median": 3.315
+   },
+   "amortised_bake_ms_at_256_probes_per_frame": {
+    "best": 10.339,
+    "median": 6.386
+   }
+  }
+ },
+ "converged_bake_per_shot": {
+  "hero_alley": {
+   "bake_ms_estimate": 23004.7,
+   "frame_ms_after": 63.32,
+   "frames": 80,
+   "probes_traced": 327680,
+   "voxelizations": 3,
+   "wall_ms": 28070.3
+  },
+  "hero_castle": {
+   "bake_ms_estimate": 4941.3,
+   "frame_ms_after": 42.5,
+   "frames": 80,
+   "probes_traced": 327680,
+   "voxelizations": 3,
+   "wall_ms": 8341.5
+  },
+  "hero_lakeside": {
+   "bake_ms_estimate": 4514.3,
+   "frame_ms_after": 55.8,
+   "frames": 80,
+   "probes_traced": 327680,
+   "voxelizations": 3,
+   "wall_ms": 8978.1
+  }
+ },
+ "reading": "Lookup: the interleaved on/off difference is within noise (-3.7 to +4.6 ms best), so the <= 0.5 ms target is neither confirmed nor refuted on this machine state. Amortised update at 256 probes/frame costs +6.2 to +8.3 ms (median), +6.7 to +14.8 ms (best) -- far above the 1 ms target; at ~25-30 us per probe the 1 ms budget is ~32 probes/frame, which is now the default (a full 3-sweep re-bake of 81 920 probes then takes ~7700 frames; scene-gate converges at 4096/frame)."
+}

@@ -1,0 +1,63 @@
+{
+  "kind": "test_spec_validation_report",
+  "status": "passed",
+  "scope": "JSON Schema, fixture references and hashes, barriers, capability declarations, evidence rules",
+  "python": "3.13.5",
+  "jsonschema": "4.25.1",
+  "schemas_checked": 1,
+  "positive_documents_checked": 23,
+  "suite_definitions_checked": 10,
+  "case_definitions_checked": 13,
+  "negative_documents_rejected": 11,
+  "negative_results": [
+    {
+      "file": "bad-json-pointer.json",
+      "observed_code": "SCHEMA_INVALID"
+    },
+    {
+      "file": "unknown-step-op.json",
+      "observed_code": "SCHEMA_INVALID"
+    },
+    {
+      "file": "capture-without-barrier.json",
+      "observed_code": "CAPTURE_BARRIER_REQUIRED"
+    },
+    {
+      "file": "fixture-hash-mismatch.json",
+      "observed_code": "FIXTURE_HASH_MISMATCH"
+    },
+    {
+      "file": "gpu-capability-missing.json",
+      "observed_code": "GPU_CAPABILITY_REQUIRED"
+    },
+    {
+      "file": "false-green-report.json",
+      "observed_code": "REPORT_FALSE_PASS"
+    },
+    {
+      "file": "approved-without-image.json",
+      "observed_code": "BASELINE_APPROVAL_INCOMPLETE"
+    },
+    {
+      "file": "duplicate-case-id.json",
+      "observed_code": "DUPLICATE_CASE_ID"
+    },
+    {
+      "file": "passed-planned-provider.json",
+      "observed_code": "PLANNED_FIXTURE_CANNOT_PASS"
+    },
+    {
+      "file": "under-counted-assertions.json",
+      "observed_code": "REPORT_ASSERTION_COUNT_MISMATCH"
+    },
+    {
+      "file": "fractional-counter-token.json",
+      "observed_code": "SCHEMA_INVALID"
+    }
+  ],
+  "engine_implemented": false,
+  "engine_tests_run": false,
+  "gpu_tests_run": false,
+  "fixture_providers_implemented": false,
+  "approved_image_baselines": 0
+}

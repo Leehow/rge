@@ -1,0 +1,208 @@
+{
+ "note": "Frame cost by ablation, release, 2560x1440, 4x MSAA, 3 interleaved rounds x 60 frames per camera. The Mac's GPU was shared with other agents (gpu-lock serialises renders, but utilisation before each run was 0-42%, other CPU load was high): every timing is an upper bound. 'trees' = full frame minus the same frame with every tree shape removed. before = rivervale world alone (default policy, no project assets: growth-rule trees, bundled scans); after = rivervale project (rivervale.asset-policy.json + pack:vegetation@0.1.0 + 6 prop imports).",
+ "gpu_util_log": "== sheet 02:48:57\nsheet exit 0 02:49:26\n== before util_before=42 02:49:26\nexit 0 util_after=98 02:52:56\nALL-DONE\n== after util_before=0 02:52:56\nexit 0 util_after=99 02:56:44\n== monastery util_before=0 02:56:44\nexit 0 util_after=52 02:57:06\nALL-DONE\n",
+ "cameras": {
+  "hero_alley": {
+   "before": {
+    "frame_ms_median": 28.291,
+    "frame_ms_best": 22.091,
+    "marginal_ms_by_ablation_median": {
+     "gi_probes": -1.089,
+     "grass": -0.39,
+     "models": 4.997,
+     "post": -0.196,
+     "prepass+gtao+contact": 4.217,
+     "shadow": 7.555,
+     "sky+terrain": 0.771,
+     "sky_ibl": -1.047,
+     "trees": 8.375,
+     "water+vfx": -0.206
+    },
+    "tree_counts": {
+     "cards_by_lod": {
+      "impostor_quads": 187,
+      "lod0": 40864,
+      "lod1": 66236,
+      "proxy_lobes": 1288
+     },
+     "instances_by_lod": {
+      "impostor": 187,
+      "legacy": 0,
+      "lod0": 10,
+      "lod1": 86,
+      "proxy": 161
+     },
+     "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+    }
+   },
+   "after": {
+    "frame_ms_median": 28.457,
+    "frame_ms_best": 20.921,
+    "marginal_ms_by_ablation_median": {
+     "gi_probes": -2.299,
+     "grass": -1.11,
+     "models": 2.413,
+     "post": -2.851,
+     "prepass+gtao+contact": 2.97,
+     "shadow": 6.551,
+     "sky+terrain": 4.52,
+     "sky_ibl": -1.042,
+     "trees": 3.526,
+     "water+vfx": -1.705
+    },
+    "tree_counts": {
+     "cards_by_lod": {
+      "impostor_quads": 187,
+      "lod0": 79856,
+      "lod1": 128603,
+      "proxy_lobes": 47156
+     },
+     "instances_by_lod": {
+      "impostor": 187,
+      "legacy": 0,
+      "lod0": 10,
+      "lod1": 86,
+      "proxy": 161
+     },
+     "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+    }
+   }
+  },
+  "hero_castle": {
+   "before": {
+    "frame_ms_median": 26.958,
+    "frame_ms_best": 26.158,
+    "marginal_ms_by_ablation_median": {
+     "gi_probes": -0.0,
+     "grass": -0.324,
+     "models": 7.613,
+     "post": 0.509,
+     "prepass+gtao+contact": 5.513,
+     "shadow": 2.822,
+     "sky+terrain": 5.832,
+     "sky_ibl": -0.302,
+     "trees": 4.489,
+     "water+vfx": 2.178
+    },
+    "tree_counts": {
+     "cards_by_lod": {
+      "impostor_quads": 237,
+      "lod0": 0,
+      "lod1": 50840,
+      "proxy_lobes": 984
+     },
+     "instances_by_lod": {
+      "impostor": 237,
+      "legacy": 0,
+      "lod0": 0,
+      "lod1": 65,
+      "proxy": 123
+     },
+     "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+    }
+   },
+   "after": {
+    "frame_ms_median": 27.699,
+    "frame_ms_best": 21.809,
+    "marginal_ms_by_ablation_median": {
+     "gi_probes": -1.113,
+     "grass": -0.613,
+     "models": 7.729,
+     "post": -0.577,
+     "prepass+gtao+contact": 4.596,
+     "shadow": 2.04,
+     "sky+terrain": 5.793,
+     "sky_ibl": -1.012,
+     "trees": 3.986,
+     "water+vfx": 1.769
+    },
+    "tree_counts": {
+     "cards_by_lod": {
+      "impostor_quads": 237,
+      "lod0": 0,
+      "lod1": 91275,
+      "proxy_lobes": 38678
+     },
+     "instances_by_lod": {
+      "impostor": 237,
+      "legacy": 0,
+      "lod0": 0,
+      "lod1": 65,
+      "proxy": 123
+     },
+     "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+    }
+   }
+  },
+  "hero_lakeside": {
+   "before": {
+    "frame_ms_median": 30.668,
+    "frame_ms_best": 30.512,
+    "marginal_ms_by_ablation_median": {
+     "gi_probes": 0.192,
+     "grass": 0.316,
+     "models": 7.973,
+     "post": 0.577,
+     "prepass+gtao+contact": 6.688,
+     "shadow": 4.037,
+     "sky+terrain": 6.259,
+     "sky_ibl": -0.588,
+     "trees": 5.34,
+     "water+vfx": 4.405
+    },
+    "tree_counts": {
+     "cards_by_lod": {
+      "impostor_quads": 224,
+      "lod0": 0,
+      "lod1": 56857,
+      "proxy_lobes": 1088
+     },
+     "instances_by_lod": {
+      "impostor": 224,
+      "legacy": 0,
+      "lod0": 0,
+      "lod1": 72,
+      "proxy": 136
+     },
+     "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+    }
+   },
+   "after": {
+    "frame_ms_median": 31.876,
+    "frame_ms_best": 29.863,
+    "marginal_ms_by_ablation_median": {
+     "gi_probes": -0.755,
+     "grass": -0.324,
+     "models": 8.122,
+     "post": -0.072,
+     "prepass+gtao+contact": 6.063,
+     "shadow": 2.763,
+     "sky+terrain": 7.72,
+     "sky_ibl": -0.953,
+     "trees": 5.202,
+     "water+vfx": 4.048
+    },
+    "tree_counts": {
+     "cards_by_lod": {
+      "impostor_quads": 224,
+      "lod0": 0,
+      "lod1": 96889,
+      "proxy_lobes": 39372
+     },
+     "instances_by_lod": {
+      "impostor": 224,
+      "legacy": 0,
+      "lod0": 0,
+      "lod1": 72,
+      "proxy": 136
+     },
+     "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+    }
+   }
+  }
+ },
+ "before_world_build_ms": 22491.2,
+ "before_shape_count": 4922,
+ "after_world_build_ms": 23512.5,
+ "after_shape_count": 5100
+}

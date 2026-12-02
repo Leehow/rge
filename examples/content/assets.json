@@ -1,0 +1,60 @@
+{
+  "schema_version": "agf-content/0.1",
+  "kind": "asset_manifest",
+  "assets": [
+    {
+      "asset_id": "builtin-token",
+      "asset_type": "builtin",
+      "source": {
+        "kind": "builtin",
+        "name": "token"
+      },
+      "provenance": {
+        "origin": "original",
+        "source_url": "",
+        "license": "LicenseRef-Project-Original",
+        "author": "AGF example",
+        "attribution": ""
+      },
+      "tags": [
+        "2d"
+      ]
+    },
+    {
+      "asset_id": "builtin-cube",
+      "asset_type": "builtin",
+      "source": {
+        "kind": "builtin",
+        "name": "cube"
+      },
+      "provenance": {
+        "origin": "original",
+        "source_url": "",
+        "license": "LicenseRef-Project-Original",
+        "author": "AGF example",
+        "attribution": ""
+      },
+      "tags": [
+        "3d"
+      ]
+    },
+    {
+      "asset_id": "builtin-plane",
+      "asset_type": "builtin",
+      "source": {
+        "kind": "builtin",
+        "name": "plane"
+      },
+      "provenance": {
+        "origin": "original",
+        "source_url": "",
+        "license": "LicenseRef-Project-Original",
+        "author": "AGF example",
+        "attribution": ""
+      },
+      "tags": [
+        "3d"
+      ]
+    }
+  ]
+}

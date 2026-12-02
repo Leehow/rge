@@ -1,0 +1,301 @@
+{
+  "extends": "rivervale.world.json",
+  "id": "castle-dragon",
+  "terrain": {
+    "far_ring": {
+      "mountains": [
+        {
+          "kind": "ridged",
+          "frequency_per_km": 0.12,
+          "amplitude_m": 3000,
+          "octaves": 7,
+          "gain": 0.5,
+          "warp_km": 1.5,
+          "power": 1.4
+        },
+        {
+          "kind": "fbm",
+          "frequency_per_km": 0.7,
+          "amplitude_m": 400,
+          "octaves": 5
+        }
+      ],
+      "massif_frequency_per_km": 0.06,
+      "massif_floor": 0.2,
+      "resolution": 2049
+    }
+  },
+  "clouds": {
+    "altitude_m": [
+      1100,
+      1800
+    ],
+    "coverage": 0.5,
+    "density_per_km": 40,
+    "cloud_type": 0.8,
+    "type_variation": 0.5,
+    "weather": {
+      "scale_m": 20000,
+      "cells": 12
+    },
+    "shape_scale_m": 1600,
+    "detail_scale_m": 220,
+    "detail_strength": 0.55,
+    "dome_relief": 0.6,
+    "domain_warp": 0.15,
+    "wind_m_s": [
+      6,
+      2
+    ],
+    "seed": 3,
+    "actor_shadow": 2.0,
+    "lighting": {
+      "phase_g": [
+        0.8,
+        -0.3
+      ],
+      "phase_back_weight": 0.3,
+      "multi_scatter": [
+        0.75,
+        0.45,
+        0.35
+      ],
+      "powder": 0.6,
+      "ambient": 0.4,
+      "ms_octaves": 6
+    },
+    "quality": {
+      "march_steps": 64,
+      "light_steps": 6,
+      "max_distance_m": 60000,
+      "march_scale": 0.5,
+      "temporal_blend": 0.1,
+      "near_fade_m": 80
+    },
+    "shadows": {
+      "strength": 0.75,
+      "extent_m": 20000
+    }
+  },
+  "append": {
+    "actors": [
+      {
+        "id": "dragon",
+        "model": "wyvern_rig_4k.glb",
+        "position": [
+          34.5,
+          20.6,
+          -18.5
+        ],
+        "size_m": 16,
+        "pivot": "base",
+        "routine": "castle-dragon.routine.json",
+        "motion": {
+          "skeleton_map": "../../assets/rigs/wyvern_rig.skeleton.json",
+          "flight": {
+            "flap_hz": 0.9,
+            "flap_amplitude_deg": 30.0,
+            "dihedral_deg": 12.0,
+            "downstroke_fraction": 0.42,
+            "wave_lag": 0.07,
+            "wave_gain": 0.25,
+            "fold": 0.7,
+            "wrist_sweep_deg": 28.0,
+            "wrist_flex_deg": 26.0,
+            "finger_fold": 0.45,
+            "glide": 0.0,
+            "bank_deg": 0.0,
+            "body_bob": 0.025,
+            "body_pitch_deg": 3.0,
+            "head_stabilize": 0.85,
+            "tail_stiffness": 55.0,
+            "tail_damping": 7.0,
+            "tail_coupling": 0.8,
+            "tail_sway_deg": 4.0,
+            "tail_sway_hz": 0.35,
+            "legs_tuck_deg": 10.0,
+            "tick_hz": 120.0,
+            "seed": 7
+          },
+          "states": [
+            {
+              "state": "glide",
+              "at_s": 0.0
+            }
+          ]
+        },
+        "materials": {
+          "*": {
+            "metallic_scale": 0.15,
+            "specular_occlusion": true,
+            "transmission": 0.6,
+            "transmission_color": [
+              1.0,
+              0.45,
+              0.3
+            ],
+            "thickness": 0.1,
+            "gloss": 0.3,
+            "gloss_roughness": 0.2,
+            "gloss_variation": 0.7,
+            "gloss_noise_tiling": 40
+          }
+        }
+      }
+    ],
+    "cameras": [
+      {
+        "name": "castle_road",
+        "eye": [
+          4,
+          14,
+          40
+        ],
+        "target": [
+          33,
+          22,
+          -17
+        ],
+        "focal_length_mm": 40,
+        "time_of_day": 12.0,
+        "hero": true
+      },
+      {
+        "name": "dragon_orbit",
+        "eye": [
+          0,
+          60,
+          80
+        ],
+        "target": [
+          34.5,
+          20,
+          -18.5
+        ],
+        "fov_deg": 40,
+        "time_of_day": 12.0,
+        "rig": {
+          "kind": "orbit",
+          "actor": "dragon",
+          "distance_m": 45,
+          "height_m": 8,
+          "orbit_deg_s": 6
+        }
+      },
+      {
+        "name": "dragon_chase",
+        "eye": [
+          0,
+          60,
+          80
+        ],
+        "target": [
+          34.5,
+          20,
+          -18.5
+        ],
+        "fov_deg": 40,
+        "time_of_day": 12.0,
+        "rig": {
+          "kind": "chase",
+          "actor": "dragon",
+          "height_m": 7,
+          "look_ahead_s": 0.5
+        }
+      },
+      {
+        "name": "cloud_top",
+        "eye": [
+          -600,
+          2050,
+          600
+        ],
+        "target": [
+          0,
+          1900,
+          -100
+        ],
+        "focal_length_mm": 50,
+        "time_of_day": 12.0
+      },
+      {
+        "name": "road_lookup",
+        "eye": [
+          4,
+          14,
+          40
+        ],
+        "target": [
+          60,
+          120,
+          -60
+        ],
+        "focal_length_mm": 35,
+        "time_of_day": 12.0,
+        "rig": {
+          "kind": "track",
+          "actor": "dragon",
+          "eye_m": [
+            4,
+            14,
+            40
+          ]
+        }
+      }
+    ]
+  },
+  "layers": [
+    {
+      "id": "meadow",
+      "role": "terrain:grass"
+    },
+    {
+      "id": "shore",
+      "role": "terrain:sand",
+      "rules": {
+        "height_m": [
+          -2,
+          1.2
+        ],
+        "blend_m": 0.8
+      }
+    },
+    {
+      "id": "cliff",
+      "role": "terrain:rock",
+      "rules": {
+        "slope_deg": [
+          30,
+          90
+        ],
+        "blend_m": 10
+      }
+    },
+    {
+      "id": "snow",
+      "role": "terrain:snow",
+      "rules": {
+        "height_m": [
+          1000,
+          6000
+        ],
+        "slope_deg": [
+          0,
+          42
+        ],
+        "blend_m": 220
+      }
+    },
+    {
+      "id": "alpine-rock",
+      "role": "terrain:rock",
+      "rules": {
+        "height_m": [
+          1500,
+          9000
+        ],
+        "blend_m": 150
+      }
+    }
+  ]
+}

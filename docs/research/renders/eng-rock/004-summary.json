@@ -1,0 +1,92 @@
+{
+  "request": "004",
+  "comparison": {
+    "host": "amax",
+    "backend": "vulkan",
+    "base_commit": "25e5087ac56f9ff81b98ac4d4abaa2443aabae74",
+    "commit": "bc524ac6f0095025846194c0174f86c17666aa75",
+    "cameras": {
+      "concept_castle": {
+        "size": [
+          640,
+          480
+        ],
+        "changed_pixels": 276001,
+        "max_abs": 175,
+        "mean_abs": 10.18722
+      },
+      "road_approach": {
+        "size": [
+          640,
+          480
+        ],
+        "changed_pixels": 256517,
+        "max_abs": 194,
+        "mean_abs": 14.03962
+      },
+      "aerial_three_quarter": {
+        "size": [
+          640,
+          480
+        ],
+        "changed_pixels": 235828,
+        "max_abs": 166,
+        "mean_abs": 8.48241
+      },
+      "dragon_orbit": {
+        "size": [
+          640,
+          480
+        ],
+        "changed_pixels": 307192,
+        "max_abs": 169,
+        "mean_abs": 12.49909
+      }
+    },
+    "gpu": 1,
+    "gpu_uuid": "GPU-33941e64-0e3e-4c36-15c1-c9c4b2b87463",
+    "encoding": "decoded PNG"
+  },
+  "jobs": {
+    "base": {
+      "commit": "25e5087ac56f9ff81b98ac4d4abaa2443aabae74",
+      "job_id": "20261127-003811-14173-pixel-twin-eng-rock-ec0952bcd7eb",
+      "exit_code": 20,
+      "pixel_twin_assets_absent": true,
+      "gpu": 1,
+      "gpu_uuid": "GPU-33941e64-0e3e-4c36-15c1-c9c4b2b87463",
+      "remote_exit": 0
+    },
+    "candidate": {
+      "commit": "bc524ac6f0095025846194c0174f86c17666aa75",
+      "job_id": "20261127-005233-7702-pixel-twin-eng-rock-ec0952bcd7eb",
+      "exit_code": null,
+      "pixel_twin_assets_absent": true,
+      "gpu": 1,
+      "gpu_uuid": "GPU-33941e64-0e3e-4c36-15c1-c9c4b2b87463",
+      "remote_exit": 0
+    }
+  },
+  "source_sha256": {
+    "base/concept_castle.png": "baecd6b52665e24c060271ea53737ea4013b0a00e32d1229862cd10dc2e06186",
+    "candidate/concept_castle.png": "caa1f374bcd3113b87cf2517c56ed993cc47cc040c32550bcc2ce5591a475b36",
+    "base/road_approach.png": "43ed7dad6af754ceddbd565a6629569689bd1a7c7728a96905ceba93c69ad845",
+    "candidate/road_approach.png": "7ce9a47858e81cdf69340a8f3765a06c27c6a499f440705fd6ed0d5d7ada861c",
+    "base/aerial_three_quarter.png": "b10d60ddd2be2c4d1cd519ce175dce5b140f06347eb4eb19fa8ff7f6cddf4516",
+    "candidate/aerial_three_quarter.png": "55184e60bdaf3e478253c57865774a0cbd2ae35e86c25ff8d5797d9667173393",
+    "base/dragon_orbit.png": "b12a53d73a8203b5225995bc70b4b2dbe2a1695c2479b67e253299bd826c5c8b",
+    "candidate/dragon_orbit.png": "69ceb2622c92c73302f72554a61ae99f624db30a0b7e436e684663a1bad2a246"
+  },
+  "review_sha256": {
+    "004-concept_castle-base.jpg": "8fdc2a1d82f15c9fa115cde0cd3b397e36eab199ae2440b2bad124452de30e95",
+    "004-concept_castle-candidate.jpg": "574fb2414eb09ac8fd4f59ea8b0f46ed5b6d647f8410d128a37b01a854131b74",
+    "004-road_approach-base.jpg": "2419acf0794dc6b276823b4655f1c230227f59f7c7d9bf225b4737ff385514b8",
+    "004-road_approach-candidate.jpg": "c40876d5ed3beeee9ab5153440f3192909ce8735985abd9e47551c4dfeea83d3",
+    "004-aerial_three_quarter-base.jpg": "0931fda18154ec0ee6ef2162f6feeda94eee2114a0c4e2c2d44b9444ab9f9786",
+    "004-aerial_three_quarter-candidate.jpg": "dc170f858d3a921bb7c0dbcc6613591c3c0a5be1ef7f2c32882610605c094672",
+    "004-dragon_orbit-base.jpg": "73bbbbc47ad039c6a20411d22f87b31b3d8d40ff507cdc93b2a2859edd3de1f5",
+    "004-dragon_orbit-candidate.jpg": "d0ecf44a6380ff10de9467a19f431fa048f7840028ac0e4dd35856453bac31f5",
+    "004-comparison.jpg": "9421a50c422a488a7ffb24457e142af0f5fea52de2991d02cb275f2685d9bb4c"
+  },
+  "desk_status": "failed"
+}

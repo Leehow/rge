@@ -1,0 +1,373 @@
+{
+  "candidate_commit": "a8b60cc8aad979a96c026a539b877ca17e81cbbf",
+  "base_commit": "25e5087ac56f9ff81b98ac4d4abaa2443aabae74",
+  "test_runs": [
+    {
+      "request": "001",
+      "status": "failed",
+      "exit_code": 101,
+      "job_id": "20261126-232818-92197-eng-ground-3c0e88",
+      "elapsed_seconds": 3324.843,
+      "result": {
+        "path_relative_to_desk": "lanes/eng-ground/submit-results/001.json",
+        "sha256": "7ced77f0ec807f689b9b019dadddb7acdcefaf51f5a784d8aa5543e0b69530c1"
+      },
+      "host": "amax",
+      "execution_backend": "cpu",
+      "totals": {
+        "passed": 481,
+        "failed": 2,
+        "ignored": 10
+      },
+      "failures": [
+        "agf-assets-lib asset_resolve::tests::default_catalog_lists_every_library",
+        "agf-bin assets::tests::resolve_reports_every_world_role_with_missing_advice"
+      ],
+      "desk_failure_baseline": "pc-failures-baseline.txt",
+      "desk_raw_added": [],
+      "desk_raw_removed": [
+        "agf-client-lib live_hall::tests::content_authored_in_an_empty_project_is_clickable_in_both_modes",
+        "agf-client-lib live_hall::tests::draft_precedes_final_log_in_normal_player_panel",
+        "agf-client-lib live_hall::tests::failed_live_reload_retains_authority_until_repaired",
+        "agf-client-lib live_hall::tests::inbound_burst_resynchronizes_and_accepts_next_action_once",
+        "agf-client-lib live_hall::tests::incompatible_content_never_opens_event_stream",
+        "agf-client-lib live_hall::tests::live_input_resume_and_exact_text",
+        "agf-client-lib live_hall::tests::locked_door_rejects_3d_input",
+        "agf-client-lib live_hall::tests::loopback_handshake_can_wait_for_the_transport_to_start_listening",
+        "agf-client-lib live_hall::tests::narrative_claim_does_not_open_door_or_publish_hidden_witness",
+        "agf-client-lib live_hall::tests::negotiated_patch_limit_forces_one_coherent_snapshot",
+        "agf-client-lib live_hall::tests::pending_is_painted_before_the_remote_command_returns",
+        "agf-client-lib live_hall::tests::removing_selected_object_in_replay_clears_player_selection",
+        "agf-client-lib live_hall::tests::replay_of_captured_socket_messages_matches_live_commands_and_effects",
+        "agf-client-lib live_hall::tests::second_external_project_owns_grid_prefab_and_action_target",
+        "agf-client-lib live_hall::tests::sequence_gap_recovers_with_snapshot",
+        "agf-client-lib live_hall::tests::unknown_post_is_queried_by_original_id_without_resubmission",
+        "agf-client-lib live_ui::tests::live_ui_connects_clicks_3d_door_runs_action_and_sends_chinese_text"
+      ],
+      "same_name_with_target_prefix": [],
+      "added_vs_desk_baseline_after_label_reconciliation": [],
+      "baseline_failures_verified_passing": [
+        "agf-client-lib live_hall::tests::content_authored_in_an_empty_project_is_clickable_in_both_modes",
+        "agf-client-lib live_hall::tests::draft_precedes_final_log_in_normal_player_panel",
+        "agf-client-lib live_hall::tests::failed_live_reload_retains_authority_until_repaired",
+        "agf-client-lib live_hall::tests::inbound_burst_resynchronizes_and_accepts_next_action_once",
+        "agf-client-lib live_hall::tests::incompatible_content_never_opens_event_stream",
+        "agf-client-lib live_hall::tests::live_input_resume_and_exact_text",
+        "agf-client-lib live_hall::tests::locked_door_rejects_3d_input",
+        "agf-client-lib live_hall::tests::loopback_handshake_can_wait_for_the_transport_to_start_listening",
+        "agf-client-lib live_hall::tests::narrative_claim_does_not_open_door_or_publish_hidden_witness",
+        "agf-client-lib live_hall::tests::negotiated_patch_limit_forces_one_coherent_snapshot",
+        "agf-client-lib live_hall::tests::pending_is_painted_before_the_remote_command_returns",
+        "agf-client-lib live_hall::tests::removing_selected_object_in_replay_clears_player_selection",
+        "agf-client-lib live_hall::tests::replay_of_captured_socket_messages_matches_live_commands_and_effects",
+        "agf-client-lib live_hall::tests::second_external_project_owns_grid_prefab_and_action_target",
+        "agf-client-lib live_hall::tests::sequence_gap_recovers_with_snapshot",
+        "agf-client-lib live_hall::tests::unknown_post_is_queried_by_original_id_without_resubmission",
+        "agf-client-lib live_ui::tests::live_ui_connects_clicks_3d_door_runs_action_and_sends_chinese_text"
+      ],
+      "other_not_observed_failing": [],
+      "scene_gate_regression_passed": true,
+      "gpu_tests_excluded": [
+        "mcp::tests::mcp_jsonrpc_handshake_and_headless_self_iteration_loop",
+        "agent_session::tests::headless_agent_self_iteration_loop_detects_fixes_verifies_and_undoes",
+        "ui_gpu_sdf_quad_shadow_glyph_custom_shader_and_viewport",
+        "benchmark_showcase_frame_latency"
+      ],
+      "record": {
+        "path_relative_to_desk": "../lpc-out/20261126-232818-92197-eng-ground-3c0e88/lpc-run.json",
+        "sha256": "bd0383f3085926db3563a27da3e80e8d76c2c72de3ddd63b4fd4be38532ca06d"
+      },
+      "run_log": {
+        "path_relative_to_desk": "../lpc-out/20261126-232818-92197-eng-ground-3c0e88/run.log",
+        "sha256": "ffec7e97761daa056c7be12ab2e7fda7373262085f141c3f6382104818c0173d"
+      }
+    },
+    {
+      "request": "950",
+      "status": "failed",
+      "exit_code": 101,
+      "job_id": "20261127-031614-67826-eng-ground-3c0e88",
+      "elapsed_seconds": 4391.109,
+      "result": {
+        "path_relative_to_desk": "lanes/eng-ground/submit-results/950.json",
+        "sha256": "4d7f4f80404fb0eb9c2d5f950a99ea4593d69135ce51a196bd028ae0f79f8d2b"
+      },
+      "host": "amax",
+      "execution_backend": "cpu",
+      "totals": {
+        "passed": 481,
+        "failed": 2,
+        "ignored": 10
+      },
+      "failures": [
+        "agf-assets-lib asset_resolve::tests::default_catalog_lists_every_library",
+        "agf-bin assets::tests::resolve_reports_every_world_role_with_missing_advice"
+      ],
+      "desk_failure_baseline": "amax-failures-baseline.txt",
+      "desk_raw_added": [
+        "agf-assets-lib asset_resolve::tests::default_catalog_lists_every_library",
+        "agf-bin assets::tests::resolve_reports_every_world_role_with_missing_advice"
+      ],
+      "desk_raw_removed": [
+        "asset_resolve::tests::default_catalog_lists_every_library",
+        "assets::tests::resolve_reports_every_world_role_with_missing_advice"
+      ],
+      "same_name_with_target_prefix": [
+        "agf-assets-lib asset_resolve::tests::default_catalog_lists_every_library",
+        "agf-bin assets::tests::resolve_reports_every_world_role_with_missing_advice"
+      ],
+      "added_vs_desk_baseline_after_label_reconciliation": [],
+      "baseline_failures_verified_passing": [],
+      "other_not_observed_failing": [],
+      "scene_gate_regression_passed": true,
+      "gpu_tests_excluded": [
+        "mcp::tests::mcp_jsonrpc_handshake_and_headless_self_iteration_loop",
+        "agent_session::tests::headless_agent_self_iteration_loop_detects_fixes_verifies_and_undoes",
+        "ui_gpu_sdf_quad_shadow_glyph_custom_shader_and_viewport",
+        "benchmark_showcase_frame_latency"
+      ],
+      "record": {
+        "path_relative_to_desk": "../lpc-out/20261127-031614-67826-eng-ground-3c0e88/lpc-run.json",
+        "sha256": "b7ce2afddc90294a9193d304c2b5c519a91b63f0f59ee178a5d7ffee9085b354"
+      },
+      "run_log": {
+        "path_relative_to_desk": "../lpc-out/20261127-031614-67826-eng-ground-3c0e88/run.log",
+        "sha256": "60b1cb776afa8ee2d2294b07b053079693fc39501deab2b469b7427e8a296ade"
+      }
+    }
+  ],
+  "pixel_comparisons": [
+    {
+      "request": "002",
+      "world": "examples/worlds/rivervale.world.json",
+      "camera_table": "examples/scene-gate/showcase-sky-review.cameras.json",
+      "capture_size": [
+        640,
+        480
+      ],
+      "samples": 1,
+      "desk_base_exit_code": 20,
+      "baseline": {
+        "host": "amax",
+        "backend": "vulkan",
+        "gpu": 1,
+        "gpu_uuid": "GPU-33941e64-0e3e-4c36-15c1-c9c4b2b87463",
+        "pack_free": true,
+        "job": "20261127-002359-19423-pixel-twin-eng-ground-a486e06979be",
+        "exit": 0,
+        "record": {
+          "path_relative_to_desk": "lanes/eng-ground/submit-results/002-recovered-base/.lpc/lpc-run.json",
+          "sha256": "e2126e397f1b6ea71b8e67415b06e4911cffbed5d9adf576125bb6da385c69df"
+        },
+        "gate": {
+          "path_relative_to_desk": "lanes/eng-ground/submit-results/002-recovered-base/gate.json",
+          "sha256": "1485f01d6f61549a5192d3a05aaf4396b7cb2dec6d24f4f890e61d1fc8d91889"
+        },
+        "png": {
+          "concept_castle": {
+            "path_relative_to_desk": "lanes/eng-ground/submit-results/002-recovered-base/concept_castle.png",
+            "sha256": "baecd6b52665e24c060271ea53737ea4013b0a00e32d1229862cd10dc2e06186"
+          },
+          "road_approach": {
+            "path_relative_to_desk": "lanes/eng-ground/submit-results/002-recovered-base/road_approach.png",
+            "sha256": "43ed7dad6af754ceddbd565a6629569689bd1a7c7728a96905ceba93c69ad845"
+          },
+          "aerial_three_quarter": {
+            "path_relative_to_desk": "lanes/eng-ground/submit-results/002-recovered-base/aerial_three_quarter.png",
+            "sha256": "b10d60ddd2be2c4d1cd519ce175dce5b140f06347eb4eb19fa8ff7f6cddf4516"
+          },
+          "dragon_orbit": {
+            "path_relative_to_desk": "lanes/eng-ground/submit-results/002-recovered-base/dragon_orbit.png",
+            "sha256": "b12a53d73a8203b5225995bc70b4b2dbe2a1695c2479b67e253299bd826c5c8b"
+          }
+        }
+      },
+      "candidate": {
+        "host": "amax",
+        "backend": "vulkan",
+        "gpu": 1,
+        "gpu_uuid": "GPU-33941e64-0e3e-4c36-15c1-c9c4b2b87463",
+        "pack_free": true,
+        "job": "20261127-032717-22573-pixel-twin-eng-ground-a486e06979be",
+        "exit": 0,
+        "record": {
+          "path_relative_to_desk": "lanes/eng-ground/submit-results/002-recovered-candidate/.lpc/lpc-run.json",
+          "sha256": "9ac4b176358e5be94f9bdd4898b818de00eccad9817aba103dbffced8f02a77d"
+        },
+        "gate": {
+          "path_relative_to_desk": "lanes/eng-ground/submit-results/002-recovered-candidate/gate.json",
+          "sha256": "f87d610f6ff17170beb74f49934416707497ac85642b6470e339e99d7d43378c"
+        },
+        "png": {
+          "concept_castle": {
+            "path_relative_to_desk": "lanes/eng-ground/submit-results/002-recovered-candidate/concept_castle.png",
+            "sha256": "cce4d8bdfa44279548052df00261c3d6149650f6c6a22e9dc817af86475dc1cd"
+          },
+          "road_approach": {
+            "path_relative_to_desk": "lanes/eng-ground/submit-results/002-recovered-candidate/road_approach.png",
+            "sha256": "85ac3b351274dd9575af8422f7929dac37d6c5ab4f0ba588982bfc2e58e42665"
+          },
+          "aerial_three_quarter": {
+            "path_relative_to_desk": "lanes/eng-ground/submit-results/002-recovered-candidate/aerial_three_quarter.png",
+            "sha256": "e37e65d8cd49c3d4fbe5bcdc3d3a96f3e9abafaccbf0f5cd6834e888498aa665"
+          },
+          "dragon_orbit": {
+            "path_relative_to_desk": "lanes/eng-ground/submit-results/002-recovered-candidate/dragon_orbit.png",
+            "sha256": "fe3d229aecfd6d70612fe2607f92f03a4e8f8e2f388eac6c078ab0954b35c18a"
+          }
+        }
+      },
+      "status": "matched",
+      "pixel_diff": {
+        "concept_castle": {
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        },
+        "road_approach": {
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        },
+        "aerial_three_quarter": {
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        },
+        "dragon_orbit": {
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        }
+      },
+      "review_omitted": {},
+      "review_jpegs_sha256": {
+        "002-concept_castle-base.jpg": "556b52af9604a497958f1f3026df9cfa1c463da544bcbc3cabc1d42252f2e61c",
+        "002-concept_castle-candidate.jpg": "556b52af9604a497958f1f3026df9cfa1c463da544bcbc3cabc1d42252f2e61c",
+        "002-road_approach-base.jpg": "354d893d507feeb42a231f811b497f6d0eaa1ee66dae9b51013e1303f423c770",
+        "002-road_approach-candidate.jpg": "354d893d507feeb42a231f811b497f6d0eaa1ee66dae9b51013e1303f423c770",
+        "002-aerial_three_quarter-base.jpg": "feb90ea3133aeb126405e15a5b159849cb985028a8329ae097670024fb538880",
+        "002-aerial_three_quarter-candidate.jpg": "feb90ea3133aeb126405e15a5b159849cb985028a8329ae097670024fb538880",
+        "002-dragon_orbit-base.jpg": "633dc38adc29d1a2c87302d3c227de186bd6708abd7bd1665d2230f5ba7518e1",
+        "002-dragon_orbit-candidate.jpg": "633dc38adc29d1a2c87302d3c227de186bd6708abd7bd1665d2230f5ba7518e1",
+        "002-comparison.jpg": "8ef59c9dc59ddcb112076b00201e09996ab1f5838141f7b0cdee344b2c8a8143"
+      }
+    },
+    {
+      "request": "003",
+      "world": "examples/worlds/castle-dragon.world.json",
+      "camera_table": null,
+      "capture_size": [
+        640,
+        480
+      ],
+      "samples": 1,
+      "desk_base_exit_code": 20,
+      "baseline": {
+        "host": "amax",
+        "backend": "vulkan",
+        "gpu": 1,
+        "gpu_uuid": "GPU-33941e64-0e3e-4c36-15c1-c9c4b2b87463",
+        "pack_free": true,
+        "job": "20261127-003838-20497-pixel-twin-eng-ground-a486e06979be",
+        "exit": 0,
+        "record": {
+          "path_relative_to_desk": "lanes/eng-ground/submit-results/003-recovered-base/.lpc/lpc-run.json",
+          "sha256": "2c4a8f02546a9fc9b5b62652b87673a1989812ee658ea706748a3e5d124e52a5"
+        },
+        "gate": {
+          "path_relative_to_desk": "lanes/eng-ground/submit-results/003-recovered-base/gate.json",
+          "sha256": "f0502992b49f31ab4af3a0c7cf82362ac455c2d02ddcbf1cfec2682d9c94d340"
+        },
+        "png": {
+          "castle_road": {
+            "path_relative_to_desk": "lanes/eng-ground/submit-results/003-recovered-base/castle_road.png",
+            "sha256": "d9b98ac36ef235286033df32c31536ab729430a79d8a8db10cf96baa75ffb276"
+          },
+          "dragon_orbit": {
+            "path_relative_to_desk": "lanes/eng-ground/submit-results/003-recovered-base/dragon_orbit.png",
+            "sha256": "f5803f165364b340a51fbb7deafa4a2931890d8612591aead64d01c67006657f"
+          },
+          "dragon_chase": {
+            "path_relative_to_desk": "lanes/eng-ground/submit-results/003-recovered-base/dragon_chase.png",
+            "sha256": "f5803f165364b340a51fbb7deafa4a2931890d8612591aead64d01c67006657f"
+          },
+          "road_lookup": {
+            "path_relative_to_desk": "lanes/eng-ground/submit-results/003-recovered-base/road_lookup.png",
+            "sha256": "673f4d3d5db2b484bdda784589a7c5fb7c4923968cd6df94e1560782da51dabd"
+          }
+        }
+      },
+      "candidate": {
+        "host": "amax",
+        "backend": "vulkan",
+        "gpu": 1,
+        "gpu_uuid": "GPU-33941e64-0e3e-4c36-15c1-c9c4b2b87463",
+        "pack_free": true,
+        "job": "20261127-035615-2594-pixel-twin-eng-ground-a486e06979be",
+        "exit": 0,
+        "record": {
+          "path_relative_to_desk": "lanes/eng-ground/submit-results/003-recovered-candidate/.lpc/lpc-run.json",
+          "sha256": "cba29de0540854a347c57f89b6b1c165090c0d7945b9342da494de0513722678"
+        },
+        "gate": {
+          "path_relative_to_desk": "lanes/eng-ground/submit-results/003-recovered-candidate/gate.json",
+          "sha256": "f2ef5e45da87c8f52e2dcc0ab2e2cfac80f6f82c202cc3d2ec6731d6a92e8822"
+        },
+        "png": {
+          "castle_road": {
+            "path_relative_to_desk": "lanes/eng-ground/submit-results/003-recovered-candidate/castle_road.png",
+            "sha256": "1ea80b439669f9895d0f3c2d2f4d5e77c211d2d3f4b65feacdbd939e1a89be03"
+          },
+          "dragon_orbit": {
+            "path_relative_to_desk": "lanes/eng-ground/submit-results/003-recovered-candidate/dragon_orbit.png",
+            "sha256": "0c9a120832169341746603a43ff876254ce0464a4e79319ed603458e3272845c"
+          },
+          "dragon_chase": {
+            "path_relative_to_desk": "lanes/eng-ground/submit-results/003-recovered-candidate/dragon_chase.png",
+            "sha256": "0c9a120832169341746603a43ff876254ce0464a4e79319ed603458e3272845c"
+          },
+          "road_lookup": {
+            "path_relative_to_desk": "lanes/eng-ground/submit-results/003-recovered-candidate/road_lookup.png",
+            "sha256": "2d9c8e7f06a87d392284e0880f57ffa6215868a34fc7f949ea20b5aa87db2b70"
+          }
+        }
+      },
+      "status": "matched",
+      "pixel_diff": {
+        "castle_road": {
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        },
+        "dragon_orbit": {
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        },
+        "dragon_chase": {
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        },
+        "road_lookup": {
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        }
+      },
+      "review_omitted": {
+        "road_lookup": "castle below the frame; retained in the pixel gate"
+      },
+      "review_jpegs_sha256": {
+        "003-castle_road-base.jpg": "2ca9a27fb4bd17c069424036352e4864288c282c915c72c8f2bd1ee53578910b",
+        "003-castle_road-candidate.jpg": "2ca9a27fb4bd17c069424036352e4864288c282c915c72c8f2bd1ee53578910b",
+        "003-dragon_orbit-base.jpg": "be8c60e85e68d266742e6b94b5e364c0ef31f0f25b14a1717f5d8108d1a999d2",
+        "003-dragon_orbit-candidate.jpg": "be8c60e85e68d266742e6b94b5e364c0ef31f0f25b14a1717f5d8108d1a999d2",
+        "003-dragon_chase-base.jpg": "be8c60e85e68d266742e6b94b5e364c0ef31f0f25b14a1717f5d8108d1a999d2",
+        "003-dragon_chase-candidate.jpg": "be8c60e85e68d266742e6b94b5e364c0ef31f0f25b14a1717f5d8108d1a999d2",
+        "003-comparison.jpg": "bd2dfa5e85be1764c59e0c9b61c0eaa2d7430eda1eced8655a5f9b0d4efa0b83"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "agf-blender-job/0.1",
+  "job": "arch-kit",
+  "_note": "Every piece the rivervale castle plan needs (`agf arch assemble ... --needs runs/v3/castle.needs.json`, run on the lane first). Materials per CC0-FIRST's material assignment (claude/cc0-first 6b2d0fa): wall stone castle_wall_varriation (bundled castle_stone, 2 m tile) to their albedo target; reed thatch band (packs/medieval-cc0) on lower-ward service buildings; timber. DEMO-ONLY (Fab Standard License, never in the repo or a public pack): dressed trim Roman Limestone Wall and the roof Fab Slate Roof; the CC0 fallbacks are medieval_wall_01 and the installed roof_slate.",
+  "inputs": {
+    "plan.json": "../../../examples/arch/rivervale-castle.arch.json",
+    "needs.json": "../../../runs/v3/castle.needs.json",
+    "pbr_stone": "../../../assets/pbr/castle_stone",
+    "pbr_trim": "../../../.assets/fab/roman_limestone_wall_thzldg2qx_4k",
+    "pbr_roof": "../../../.assets/fab/slate_roof_tbjjcgor_4k",
+    "pbr_timber": "../../../assets/pbr/timber",
+    "pbr_thatch": "../rge-support/packs/medieval-cc0/pbr/ph_reed_roof_04_band"
+  },
+  "params": {
+    "device": "CPU",
+    "lods": 3,
+    "materials": {
+      "stone": "pbr_stone",
+      "trim": "pbr_trim",
+      "roof": "pbr_roof",
+      "timber": "pbr_timber",
+      "thatch": "pbr_thatch"
+    }
+  }
+}

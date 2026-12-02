@@ -1,0 +1,25 @@
+{
+  "left": {
+    "planted_fraction": 0.5427509546279907,
+    "planted_mean_m_s": 0.27799278497695923,
+    "planted_peak_m_s": 2.0209290981292725
+  },
+  "note": "look-at target set per frame as a constant (smoothing restarts); see unit tests for the smoothed path",
+  "right": {
+    "planted_fraction": 0.3345724940299988,
+    "planted_mean_m_s": 0.4249608814716339,
+    "planted_peak_m_s": 6.099106311798096
+  },
+  "run_clip": true,
+  "run_speed_m_s": 4.322686672210693,
+  "soft": {
+    "cpu_pose_palette_soft_ms_median": 0.026583,
+    "extra_palette": 27,
+    "last_max_displacement_m": 0.2602803707122803,
+    "vertices_per_region": [
+      1740,
+      892
+    ]
+  },
+  "walk_speed_m_s": 1.2032889127731323
+}

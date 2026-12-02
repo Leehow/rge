@@ -1,0 +1,1286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agf:content:0.1",
+  "title": "AGF 0.1 content contract",
+  "description": "Portable content formats. Paths resolve inside project root; semantic checks remain mandatory.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Project"
+    },
+    {
+      "$ref": "#/$defs/AssetManifest"
+    },
+    {
+      "$ref": "#/$defs/PrefabCatalog"
+    },
+    {
+      "$ref": "#/$defs/SceneDefinition"
+    },
+    {
+      "$ref": "#/$defs/Recipe"
+    }
+  ],
+  "$defs": {
+    "RelativePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)(?![A-Za-z]:).+$"
+    },
+    "Positive": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1000000
+    },
+    "Vec3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "Bounds2": {
+      "type": "object",
+      "properties": {
+        "min_u": {
+          "type": "number"
+        },
+        "min_v": {
+          "type": "number"
+        },
+        "max_u": {
+          "type": "number"
+        },
+        "max_v": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "min_u",
+        "min_v",
+        "max_u",
+        "max_v"
+      ],
+      "additionalProperties": false
+    },
+    "Grid": {
+      "type": "object",
+      "properties": {
+        "cell_size": {
+          "$ref": "#/$defs/Positive"
+        },
+        "origin": {
+          "type": "object",
+          "properties": {
+            "u": {
+              "type": "number"
+            },
+            "v": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "u",
+            "v"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "cell_size",
+        "origin"
+      ],
+      "additionalProperties": false
+    },
+    "Project": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "agf-content/0.1"
+        },
+        "kind": {
+          "const": "project"
+        },
+        "project_id": {
+          "$ref": "urn:agf:wire:0.1#/$defs/Id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "locale": {
+          "const": "zh-CN"
+        },
+        "asset_manifest": {
+          "$ref": "#/$defs/RelativePath"
+        },
+        "prefab_catalog": {
+          "$ref": "#/$defs/RelativePath"
+        },
+        "scene_files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RelativePath"
+          },
+          "minItems": 1,
+          "maxItems": 128
+        },
+        "default_scene_id": {
+          "$ref": "urn:agf:wire:0.1#/$defs/Id"
+        },
+        "default_profile": {
+          "enum": [
+            "2d",
+            "3d"
+          ]
+        },
+        "backend": {
+          "type": "object",
+          "properties": {
+            "transport": {
+              "const": "http_sse"
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            "token_env": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]+$"
+            }
+          },
+          "required": [
+            "transport",
+            "url",
+            "token_env"
+          ],
+          "additionalProperties": false
+        },
+        "ui": {
+          "type": "object",
+          "properties": {
+            "font_asset_ids": {
+              "type": "array",
+              "items": {
+                "$ref": "urn:agf:wire:0.1#/$defs/Id"
+              },
+              "minItems": 0,
+              "maxItems": 8,
+              "uniqueItems": true
+            },
+            "scale": {
+              "type": "number",
+              "minimum": 0.75,
+              "maximum": 2.5
+            },
+            "theme": {
+              "enum": [
+                "light",
+                "dark"
+              ]
+            }
+          },
+          "required": [
+            "font_asset_ids",
+            "scale",
+            "theme"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "project_id",
+        "title",
+        "locale",
+        "asset_manifest",
+        "prefab_catalog",
+        "scene_files",
+        "default_scene_id",
+        "default_profile",
+        "backend"
+      ],
+      "additionalProperties": false
+    },
+    "Source": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "file"
+            },
+            "path": {
+              "$ref": "#/$defs/RelativePath"
+            },
+            "sha256": {
+              "$ref": "urn:agf:wire:0.1#/$defs/Hash"
+            }
+          },
+          "required": [
+            "kind",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "builtin"
+            },
+            "name": {
+              "enum": [
+                "token",
+                "cube",
+                "plane",
+                "house"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Provenance": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "enum": [
+            "original",
+            "public",
+            "generated"
+          ]
+        },
+        "source_url": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2048
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "author": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 256
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1024
+        }
+      },
+      "required": [
+        "origin",
+        "source_url",
+        "license",
+        "author",
+        "attribution"
+      ],
+      "additionalProperties": false
+    },
+    "Asset": {
+      "type": "object",
+      "properties": {
+        "asset_id": {
+          "$ref": "urn:agf:wire:0.1#/$defs/Id"
+        },
+        "asset_type": {
+          "enum": [
+            "image",
+            "gltf",
+            "tilemap",
+            "font",
+            "audio",
+            "builtin"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "minItems": 0,
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "image": {
+          "$ref": "#/$defs/ImageImport"
+        },
+        "gltf": {
+          "$ref": "#/$defs/GltfImport"
+        }
+      },
+      "required": [
+        "asset_id",
+        "asset_type",
+        "source",
+        "provenance",
+        "tags"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "asset_type": {
+                "const": "image"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "image"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "asset_type": {
+                "const": "gltf"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "gltf"
+            ]
+          }
+        }
+      ]
+    },
+    "Frame": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "urn:agf:wire:0.1#/$defs/Id"
+        },
+        "rect_px": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "pivot_px": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60000
+        }
+      },
+      "required": [
+        "id",
+        "rect_px",
+        "duration_ms"
+      ],
+      "additionalProperties": false
+    },
+    "SpriteClip": {
+      "type": "object",
+      "properties": {
+        "frame_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:agf:wire:0.1#/$defs/Id"
+          },
+          "minItems": 1,
+          "maxItems": 4096
+        }
+      },
+      "required": [
+        "frame_ids"
+      ],
+      "additionalProperties": false
+    },
+    "ImageImport": {
+      "type": "object",
+      "properties": {
+        "sampler": {
+          "enum": [
+            "nearest",
+            "linear"
+          ]
+        },
+        "frames": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Frame"
+          },
+          "minItems": 0,
+          "maxItems": 4096
+        },
+        "clips": {
+          "type": "object",
+          "maxProperties": 256,
+          "propertyNames": {
+            "$ref": "urn:agf:wire:0.1#/$defs/Id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/SpriteClip"
+          }
+        }
+      },
+      "required": [
+        "sampler",
+        "frames",
+        "clips"
+      ],
+      "additionalProperties": false
+    },
+    "GltfImport": {
+      "type": "object",
+      "properties": {
+        "scene_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "clips": {
+          "type": "object",
+          "maxProperties": 256,
+          "propertyNames": {
+            "$ref": "urn:agf:wire:0.1#/$defs/Id"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "animation_index": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 65535
+              }
+            },
+            "required": [
+              "animation_index"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "scene_index",
+        "clips"
+      ],
+      "additionalProperties": false
+    },
+    "AssetManifest": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "agf-content/0.1"
+        },
+        "kind": {
+          "const": "asset_manifest"
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Asset"
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "assets"
+      ],
+      "additionalProperties": false
+    },
+    "PickShape": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "ignore"
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "alpha"
+            },
+            "behavior": {
+              "enum": [
+                "target",
+                "block",
+                "passthrough"
+              ]
+            },
+            "offset": {
+              "$ref": "#/$defs/Vec3"
+            },
+            "alpha_threshold": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "mode",
+            "behavior",
+            "offset",
+            "alpha_threshold"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "proxy"
+            },
+            "behavior": {
+              "enum": [
+                "target",
+                "block",
+                "passthrough"
+              ]
+            },
+            "shape": {
+              "const": "rect"
+            },
+            "size": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Positive"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "offset": {
+              "$ref": "#/$defs/Vec3"
+            }
+          },
+          "required": [
+            "mode",
+            "behavior",
+            "shape",
+            "size",
+            "offset"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "proxy"
+            },
+            "behavior": {
+              "enum": [
+                "target",
+                "block",
+                "passthrough"
+              ]
+            },
+            "shape": {
+              "const": "circle"
+            },
+            "size": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Positive"
+              },
+              "minItems": 1,
+              "maxItems": 1
+            },
+            "offset": {
+              "$ref": "#/$defs/Vec3"
+            }
+          },
+          "required": [
+            "mode",
+            "behavior",
+            "shape",
+            "size",
+            "offset"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "proxy"
+            },
+            "behavior": {
+              "enum": [
+                "target",
+                "block",
+                "passthrough"
+              ]
+            },
+            "shape": {
+              "const": "box"
+            },
+            "size": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Positive"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "offset": {
+              "$ref": "#/$defs/Vec3"
+            }
+          },
+          "required": [
+            "mode",
+            "behavior",
+            "shape",
+            "size",
+            "offset"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "proxy"
+            },
+            "behavior": {
+              "enum": [
+                "target",
+                "block",
+                "passthrough"
+              ]
+            },
+            "shape": {
+              "const": "capsule"
+            },
+            "size": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Positive"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "offset": {
+              "$ref": "#/$defs/Vec3"
+            }
+          },
+          "required": [
+            "mode",
+            "behavior",
+            "shape",
+            "size",
+            "offset"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "VisualState": {
+      "type": "object",
+      "properties": {
+        "asset_id": {
+          "$ref": "urn:agf:wire:0.1#/$defs/Id"
+        },
+        "clip": {
+          "$ref": "urn:agf:wire:0.1#/$defs/Id"
+        },
+        "tint": {
+          "$ref": "urn:agf:wire:0.1#/$defs/Rgba"
+        },
+        "rotation_offset_rad": {
+          "type": "number",
+          "minimum": -1000,
+          "maximum": 1000
+        },
+        "loop": {
+          "type": "boolean"
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 10
+        },
+        "fallback_state": {
+          "$ref": "urn:agf:wire:0.1#/$defs/Id"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "VisualBinding": {
+      "type": "object",
+      "properties": {
+        "asset_id": {
+          "$ref": "urn:agf:wire:0.1#/$defs/Id"
+        },
+        "size": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "root_rotation_rad": {
+          "$ref": "#/$defs/Vec3"
+        },
+        "pivot": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "layer": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "pick": {
+          "$ref": "#/$defs/PickShape"
+        },
+        "states": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 64,
+          "propertyNames": {
+            "$ref": "urn:agf:wire:0.1#/$defs/Id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/VisualState"
+          }
+        }
+      },
+      "required": [
+        "asset_id",
+        "size",
+        "root_rotation_rad",
+        "pivot",
+        "layer",
+        "pick",
+        "states"
+      ],
+      "additionalProperties": false
+    },
+    "Prefab": {
+      "type": "object",
+      "properties": {
+        "prefab_id": {
+          "$ref": "urn:agf:wire:0.1#/$defs/Id"
+        },
+        "profiles": {
+          "type": "object",
+          "properties": {
+            "2d": {
+              "$ref": "#/$defs/VisualBinding"
+            },
+            "3d": {
+              "$ref": "#/$defs/VisualBinding"
+            }
+          },
+          "required": [
+            "2d",
+            "3d"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "prefab_id",
+        "profiles"
+      ],
+      "additionalProperties": false
+    },
+    "PrefabCatalog": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "agf-content/0.1"
+        },
+        "kind": {
+          "const": "prefab_catalog"
+        },
+        "prefabs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Prefab"
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "prefabs"
+      ],
+      "additionalProperties": false
+    },
+    "Decoration": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "urn:agf:wire:0.1#/$defs/Id"
+        },
+        "prefab": {
+          "$ref": "urn:agf:wire:0.1#/$defs/Id"
+        },
+        "pose": {
+          "$ref": "urn:agf:wire:0.1#/$defs/MapPose"
+        }
+      },
+      "required": [
+        "id",
+        "prefab",
+        "pose"
+      ],
+      "additionalProperties": false
+    },
+    "Camera": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "urn:agf:wire:0.1#/$defs/Id"
+        },
+        "profile": {
+          "enum": [
+            "2d",
+            "3d"
+          ]
+        },
+        "projection": {
+          "enum": [
+            "orthographic",
+            "perspective"
+          ]
+        },
+        "focus": {
+          "$ref": "urn:agf:wire:0.1#/$defs/MapPosition"
+        },
+        "distance": {
+          "$ref": "#/$defs/Positive"
+        },
+        "yaw_rad": {
+          "type": "number"
+        },
+        "pitch_rad": {
+          "type": "number",
+          "minimum": -1.5708,
+          "maximum": 1.5708
+        },
+        "ortho_height": {
+          "$ref": "#/$defs/Positive"
+        },
+        "fov_y_rad": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 2.5
+        },
+        "near": {
+          "$ref": "#/$defs/Positive"
+        },
+        "far": {
+          "$ref": "#/$defs/Positive"
+        },
+        "controls": {
+          "type": "object",
+          "properties": {
+            "min_distance": {
+              "$ref": "#/$defs/Positive"
+            },
+            "max_distance": {
+              "$ref": "#/$defs/Positive"
+            },
+            "min_ortho_height": {
+              "$ref": "#/$defs/Positive"
+            },
+            "max_ortho_height": {
+              "$ref": "#/$defs/Positive"
+            },
+            "min_pitch_rad": {
+              "type": "number",
+              "minimum": -1.5708,
+              "maximum": 0
+            },
+            "max_pitch_rad": {
+              "type": "number",
+              "minimum": -1.5708,
+              "maximum": 0
+            }
+          },
+          "required": [
+            "min_distance",
+            "max_distance",
+            "min_ortho_height",
+            "max_ortho_height",
+            "min_pitch_rad",
+            "max_pitch_rad"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "profile",
+        "projection",
+        "focus",
+        "distance",
+        "yaw_rad",
+        "pitch_rad",
+        "ortho_height",
+        "fov_y_rad",
+        "near",
+        "far",
+        "controls"
+      ],
+      "additionalProperties": false
+    },
+    "SceneDefinition": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "agf-content/0.1"
+        },
+        "kind": {
+          "const": "scene"
+        },
+        "scene_id": {
+          "$ref": "urn:agf:wire:0.1#/$defs/Id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "meters_per_map_unit": {
+          "$ref": "#/$defs/Positive"
+        },
+        "pixels_per_map_unit": {
+          "$ref": "#/$defs/Positive"
+        },
+        "bounds": {
+          "$ref": "#/$defs/Bounds2"
+        },
+        "grid": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Grid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "map_asset_id": {
+          "anyOf": [
+            {
+              "$ref": "urn:agf:wire:0.1#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decorations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Decoration"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "cameras": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Camera"
+          },
+          "minItems": 2,
+          "maxItems": 32
+        },
+        "environment": {
+          "type": "object",
+          "properties": {
+            "clear_rgba": {
+              "$ref": "urn:agf:wire:0.1#/$defs/Rgba"
+            },
+            "ambient_brightness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "sun_illuminance_lux": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 150000
+            },
+            "sun_yaw_rad": {
+              "type": "number",
+              "minimum": -1000,
+              "maximum": 1000
+            },
+            "sun_pitch_rad": {
+              "type": "number",
+              "minimum": -1.5708,
+              "maximum": 0
+            },
+            "shadows_enabled": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "clear_rgba",
+            "ambient_brightness",
+            "sun_illuminance_lux",
+            "sun_yaw_rad",
+            "sun_pitch_rad",
+            "shadows_enabled"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "scene_id",
+        "title",
+        "meters_per_map_unit",
+        "pixels_per_map_unit",
+        "bounds",
+        "grid",
+        "map_asset_id",
+        "decorations",
+        "cameras"
+      ],
+      "additionalProperties": false
+    },
+    "ColorHex": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "TokenParameters": {
+      "type": "object",
+      "properties": {
+        "size_px": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 2048
+        },
+        "shape": {
+          "enum": [
+            "circle",
+            "square"
+          ]
+        },
+        "fill_color": {
+          "$ref": "#/$defs/ColorHex"
+        },
+        "border_color": {
+          "$ref": "#/$defs/ColorHex"
+        },
+        "border_px": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 128
+        }
+      },
+      "required": [
+        "size_px",
+        "shape",
+        "fill_color",
+        "border_color",
+        "border_px"
+      ],
+      "additionalProperties": false
+    },
+    "HouseParameters": {
+      "type": "object",
+      "properties": {
+        "width_m": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1000
+        },
+        "depth_m": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1000
+        },
+        "wall_height_m": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1000
+        },
+        "roof_height_m": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1000
+        },
+        "wall_color": {
+          "$ref": "#/$defs/ColorHex"
+        },
+        "roof_color": {
+          "$ref": "#/$defs/ColorHex"
+        }
+      },
+      "required": [
+        "width_m",
+        "depth_m",
+        "wall_height_m",
+        "roof_height_m",
+        "wall_color",
+        "roof_color"
+      ],
+      "additionalProperties": false
+    },
+    "Recipe": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": "agf-content/0.1"
+            },
+            "kind": {
+              "const": "recipe"
+            },
+            "recipe_id": {
+              "$ref": "urn:agf:wire:0.1#/$defs/Id"
+            },
+            "generator_version": {
+              "const": "1"
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "output_asset_id": {
+              "$ref": "urn:agf:wire:0.1#/$defs/Id"
+            },
+            "output_path": {
+              "$ref": "#/$defs/RelativePath"
+            },
+            "provenance": {
+              "$ref": "#/$defs/Provenance"
+            },
+            "generator": {
+              "const": "builtin.token"
+            },
+            "parameters": {
+              "$ref": "#/$defs/TokenParameters"
+            }
+          },
+          "required": [
+            "schema_version",
+            "kind",
+            "recipe_id",
+            "generator_version",
+            "seed",
+            "output_asset_id",
+            "output_path",
+            "provenance",
+            "generator",
+            "parameters"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": "agf-content/0.1"
+            },
+            "kind": {
+              "const": "recipe"
+            },
+            "recipe_id": {
+              "$ref": "urn:agf:wire:0.1#/$defs/Id"
+            },
+            "generator_version": {
+              "const": "1"
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "output_asset_id": {
+              "$ref": "urn:agf:wire:0.1#/$defs/Id"
+            },
+            "output_path": {
+              "$ref": "#/$defs/RelativePath"
+            },
+            "provenance": {
+              "$ref": "#/$defs/Provenance"
+            },
+            "generator": {
+              "const": "builtin.house"
+            },
+            "parameters": {
+              "$ref": "#/$defs/HouseParameters"
+            }
+          },
+          "required": [
+            "schema_version",
+            "kind",
+            "recipe_id",
+            "generator_version",
+            "seed",
+            "output_asset_id",
+            "output_path",
+            "provenance",
+            "generator",
+            "parameters"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

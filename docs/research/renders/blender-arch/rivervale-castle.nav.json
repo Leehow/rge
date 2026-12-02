@@ -1,0 +1,978 @@
+{
+  "schema": "rge-arch-nav/0.1",
+  "plan": "rivervale-castle",
+  "surfaces": [
+    {
+      "id": "outer-curtain#0",
+      "kind": "walk",
+      "element": "outer-curtain#0",
+      "polygon_m": [
+        [
+          68.603,
+          31.5,
+          -16.29
+        ],
+        [
+          77.048,
+          31.5,
+          -2.701
+        ],
+        [
+          75.519,
+          31.5,
+          -1.75
+        ],
+        [
+          67.074,
+          31.5,
+          -15.34
+        ]
+      ]
+    },
+    {
+      "id": "outer-curtain#1",
+      "kind": "walk",
+      "element": "outer-curtain#1",
+      "polygon_m": [
+        [
+          77.021,
+          28.5,
+          -0.726
+        ],
+        [
+          71.078,
+          28.5,
+          6.034
+        ],
+        [
+          69.726,
+          28.5,
+          4.845
+        ],
+        [
+          75.669,
+          28.5,
+          -1.914
+        ]
+      ]
+    },
+    {
+      "id": "outer-curtain#2",
+      "kind": "walk",
+      "element": "outer-curtain#2",
+      "polygon_m": [
+        [
+          69.365,
+          28.5,
+          6.374
+        ],
+        [
+          47.145,
+          28.5,
+          -4.548
+        ],
+        [
+          47.939,
+          28.5,
+          -6.164
+        ],
+        [
+          70.159,
+          28.5,
+          4.758
+        ]
+      ]
+    },
+    {
+      "id": "outer-curtain#3",
+      "kind": "walk",
+      "element": "outer-curtain#3",
+      "polygon_m": [
+        [
+          46.862,
+          29.25,
+          -4.61
+        ],
+        [
+          33.522,
+          29.25,
+          -4.2
+        ],
+        [
+          33.466,
+          29.25,
+          -5.999
+        ],
+        [
+          46.806,
+          29.25,
+          -6.409
+        ]
+      ]
+    },
+    {
+      "id": "outer-curtain#4",
+      "kind": "walk",
+      "element": "outer-curtain#4",
+      "polygon_m": [
+        [
+          33.824,
+          31.0,
+          -4.128
+        ],
+        [
+          12.72,
+          31.0,
+          -15.474
+        ],
+        [
+          13.573,
+          31.0,
+          -17.059
+        ],
+        [
+          34.676,
+          31.0,
+          -5.714
+        ]
+      ]
+    },
+    {
+      "id": "outer-curtain#5",
+      "kind": "walk",
+      "element": "outer-curtain#5",
+      "polygon_m": [
+        [
+          12.43,
+          25.75,
+          -16.379
+        ],
+        [
+          21.828,
+          25.75,
+          -30.545
+        ],
+        [
+          23.328,
+          25.75,
+          -29.55
+        ],
+        [
+          13.93,
+          25.75,
+          -15.384
+        ]
+      ]
+    },
+    {
+      "id": "outer-curtain#6",
+      "kind": "walk",
+      "element": "outer-curtain#6",
+      "polygon_m": [
+        [
+          21.889,
+          28.0,
+          -30.545
+        ],
+        [
+          37.481,
+          28.0,
+          -34.135
+        ],
+        [
+          37.885,
+          28.0,
+          -32.381
+        ],
+        [
+          22.292,
+          28.0,
+          -28.791
+        ]
+      ]
+    },
+    {
+      "id": "outer-curtain#7",
+      "kind": "walk",
+      "element": "outer-curtain#7",
+      "polygon_m": [
+        [
+          37.674,
+          31.25,
+          -34.087
+        ],
+        [
+          68.135,
+          31.25,
+          -16.849
+        ],
+        [
+          67.248,
+          31.25,
+          -15.282
+        ],
+        [
+          36.788,
+          31.25,
+          -32.52
+        ]
+      ]
+    },
+    {
+      "id": "inner-curtain#0",
+      "kind": "walk",
+      "element": "inner-curtain#0",
+      "polygon_m": [
+        [
+          45.005,
+          41.25,
+          -21.339
+        ],
+        [
+          38.505,
+          41.25,
+          -11.839
+        ],
+        [
+          36.854,
+          41.25,
+          -12.968
+        ],
+        [
+          43.354,
+          41.25,
+          -22.468
+        ]
+      ]
+    },
+    {
+      "id": "inner-curtain#1",
+      "kind": "walk",
+      "element": "inner-curtain#1",
+      "polygon_m": [
+        [
+          39.114,
+          41.0,
+          -12.089
+        ],
+        [
+          24.735,
+          41.0,
+          -14.872
+        ],
+        [
+          25.115,
+          41.0,
+          -16.836
+        ],
+        [
+          39.494,
+          41.0,
+          -14.053
+        ]
+      ]
+    },
+    {
+      "id": "inner-curtain#2",
+      "kind": "walk",
+      "element": "inner-curtain#2",
+      "polygon_m": [
+        [
+          24.708,
+          41.0,
+          -15.082
+        ],
+        [
+          32.475,
+          41.0,
+          -25.133
+        ],
+        [
+          34.057,
+          41.0,
+          -23.91
+        ],
+        [
+          26.29,
+          41.0,
+          -13.859
+        ]
+      ]
+    },
+    {
+      "id": "inner-curtain#3",
+      "kind": "walk",
+      "element": "inner-curtain#3",
+      "polygon_m": [
+        [
+          31.81,
+          41.25,
+          -24.931
+        ],
+        [
+          45.31,
+          41.25,
+          -20.431
+        ],
+        [
+          44.678,
+          41.25,
+          -18.533
+        ],
+        [
+          31.178,
+          41.25,
+          -23.033
+        ]
+      ]
+    },
+    {
+      "id": "yard:outer",
+      "kind": "yard",
+      "element": "outer",
+      "polygon_m": [
+        [
+          68.75,
+          22.159,
+          -17.19
+        ],
+        [
+          78.5,
+          18.615,
+          -1.5
+        ],
+        [
+          70.5,
+          18.495,
+          7.6
+        ],
+        [
+          46.88,
+          15.711,
+          -4.01
+        ],
+        [
+          33.54,
+          15.79,
+          -3.6
+        ],
+        [
+          11.2,
+          16.522,
+          -15.61
+        ],
+        [
+          21.45,
+          15.658,
+          -31.06
+        ],
+        [
+          37.65,
+          15.72,
+          -34.79
+        ]
+      ]
+    },
+    {
+      "id": "yard:inner",
+      "kind": "yard",
+      "element": "inner",
+      "polygon_m": [
+        [
+          45.5,
+          30.001,
+          -21.0
+        ],
+        [
+          39.0,
+          29.927,
+          -11.5
+        ],
+        [
+          23.5,
+          29.229,
+          -14.5
+        ],
+        [
+          32.0,
+          29.64,
+          -25.5
+        ]
+      ]
+    },
+    {
+      "id": "road:approach",
+      "kind": "road",
+      "element": "approach",
+      "polygon_m": [
+        [
+          60.0,
+          0.0,
+          64.0
+        ],
+        [
+          60.6,
+          0.0,
+          40.0
+        ],
+        [
+          62.6,
+          0.0,
+          24.0
+        ],
+        [
+          59.7,
+          0.0,
+          8.0
+        ],
+        [
+          55.6,
+          0.0,
+          1.9
+        ]
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "outer-curtain#0/door-outer-se",
+      "kind": "door",
+      "from": "outer-curtain#0",
+      "to": "tower:outer-se",
+      "a_m": [
+        67.838,
+        31.5,
+        -15.815
+      ],
+      "b_m": [
+        68.75,
+        31.5,
+        -17.19
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "outer-curtain#0/door-outer-e",
+      "kind": "door",
+      "from": "outer-curtain#0",
+      "to": "tower:outer-e",
+      "a_m": [
+        76.283,
+        31.5,
+        -2.226
+      ],
+      "b_m": [
+        78.5,
+        31.5,
+        -1.5
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "outer-curtain#1/door-outer-e",
+      "kind": "door",
+      "from": "outer-curtain#1",
+      "to": "tower:outer-e",
+      "a_m": [
+        76.345,
+        28.5,
+        -1.32
+      ],
+      "b_m": [
+        78.5,
+        28.5,
+        -1.5
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "outer-curtain#1/door-outer-ne",
+      "kind": "door",
+      "from": "outer-curtain#1",
+      "to": "tower:outer-ne",
+      "a_m": [
+        70.402,
+        28.5,
+        5.439
+      ],
+      "b_m": [
+        70.5,
+        28.5,
+        7.6
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "outer-curtain#2/door-outer-ne",
+      "kind": "door",
+      "from": "outer-curtain#2",
+      "to": "tower:outer-ne",
+      "a_m": [
+        69.762,
+        28.5,
+        5.566
+      ],
+      "b_m": [
+        70.5,
+        28.5,
+        7.6
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "outer-curtain#2/door-outer-n",
+      "kind": "door",
+      "from": "outer-curtain#2",
+      "to": "tower:outer-n",
+      "a_m": [
+        47.542,
+        28.5,
+        -5.356
+      ],
+      "b_m": [
+        46.88,
+        28.5,
+        -4.01
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "outer-curtain#3/door-outer-n",
+      "kind": "door",
+      "from": "outer-curtain#3",
+      "to": "tower:outer-n",
+      "a_m": [
+        46.834,
+        29.25,
+        -5.509
+      ],
+      "b_m": [
+        46.88,
+        29.25,
+        -4.01
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "outer-curtain#4/door-outer-w",
+      "kind": "door",
+      "from": "outer-curtain#4",
+      "to": "tower:outer-w",
+      "a_m": [
+        13.147,
+        31.0,
+        -16.267
+      ],
+      "b_m": [
+        11.2,
+        31.0,
+        -15.61
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "outer-curtain#5/door-outer-w",
+      "kind": "door",
+      "from": "outer-curtain#5",
+      "to": "tower:outer-w",
+      "a_m": [
+        13.18,
+        25.75,
+        -15.881
+      ],
+      "b_m": [
+        11.2,
+        25.75,
+        -15.61
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "outer-curtain#5/door-outer-sw",
+      "kind": "door",
+      "from": "outer-curtain#5",
+      "to": "tower:outer-sw",
+      "a_m": [
+        22.578,
+        25.75,
+        -30.047
+      ],
+      "b_m": [
+        21.45,
+        25.75,
+        -31.06
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "outer-curtain#6/door-outer-sw",
+      "kind": "door",
+      "from": "outer-curtain#6",
+      "to": "tower:outer-sw",
+      "a_m": [
+        22.091,
+        28.0,
+        -29.668
+      ],
+      "b_m": [
+        21.45,
+        28.0,
+        -31.06
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "outer-curtain#6/door-outer-s",
+      "kind": "door",
+      "from": "outer-curtain#6",
+      "to": "tower:outer-s",
+      "a_m": [
+        37.683,
+        28.0,
+        -33.258
+      ],
+      "b_m": [
+        37.65,
+        28.0,
+        -34.79
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "outer-curtain#6/stair@6.5",
+      "kind": "stair",
+      "from": "yard:outer",
+      "to": "outer-curtain#6",
+      "a_m": [
+        22.258,
+        15.658,
+        -27.552
+      ],
+      "b_m": [
+        30.089,
+        28.0,
+        -30.586
+      ],
+      "width_m": 1.2,
+      "toggle": false
+    },
+    {
+      "id": "outer-curtain#7/door-outer-s",
+      "kind": "door",
+      "from": "outer-curtain#7",
+      "to": "tower:outer-s",
+      "a_m": [
+        37.231,
+        31.25,
+        -33.304
+      ],
+      "b_m": [
+        37.65,
+        31.25,
+        -34.79
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "outer-curtain#7/door-outer-se",
+      "kind": "door",
+      "from": "outer-curtain#7",
+      "to": "tower:outer-se",
+      "a_m": [
+        67.692,
+        31.25,
+        -16.065
+      ],
+      "b_m": [
+        68.75,
+        31.25,
+        -17.19
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "inner-curtain#0/door-inner-e",
+      "kind": "door",
+      "from": "inner-curtain#0",
+      "to": "tower:inner-e",
+      "a_m": [
+        44.18,
+        41.25,
+        -21.903
+      ],
+      "b_m": [
+        45.5,
+        41.25,
+        -21.0
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "inner-curtain#0/door-inner-n",
+      "kind": "door",
+      "from": "inner-curtain#0",
+      "to": "tower:inner-n",
+      "a_m": [
+        37.68,
+        41.25,
+        -12.403
+      ],
+      "b_m": [
+        39.0,
+        41.25,
+        -11.5
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "inner-curtain#1/door-inner-n",
+      "kind": "door",
+      "from": "inner-curtain#1",
+      "to": "tower:inner-n",
+      "a_m": [
+        39.304,
+        41.0,
+        -13.071
+      ],
+      "b_m": [
+        39.0,
+        41.0,
+        -11.5
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "inner-curtain#1/door-inner-w",
+      "kind": "door",
+      "from": "inner-curtain#1",
+      "to": "tower:inner-w",
+      "a_m": [
+        24.925,
+        41.0,
+        -15.854
+      ],
+      "b_m": [
+        23.5,
+        41.0,
+        -14.5
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "inner-curtain#1/stair@1.5",
+      "kind": "stair",
+      "from": "yard:inner",
+      "to": "inner-curtain#1",
+      "a_m": [
+        39.722,
+        29.229,
+        -15.231
+      ],
+      "b_m": [
+        31.744,
+        41.0,
+        -15.553
+      ],
+      "width_m": 1.2,
+      "toggle": false
+    },
+    {
+      "id": "inner-curtain#2/door-inner-w",
+      "kind": "door",
+      "from": "inner-curtain#2",
+      "to": "tower:inner-w",
+      "a_m": [
+        25.499,
+        41.0,
+        -14.47
+      ],
+      "b_m": [
+        23.5,
+        41.0,
+        -14.5
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "inner-curtain#2/door-inner-s",
+      "kind": "door",
+      "from": "inner-curtain#2",
+      "to": "tower:inner-s",
+      "a_m": [
+        33.266,
+        41.0,
+        -24.522
+      ],
+      "b_m": [
+        31.854,
+        41.0,
+        -25.978
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "inner-curtain#3/door-inner-s",
+      "kind": "door",
+      "from": "inner-curtain#3",
+      "to": "tower:inner-s",
+      "a_m": [
+        31.494,
+        41.25,
+        -23.982
+      ],
+      "b_m": [
+        31.854,
+        41.25,
+        -25.978
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "inner-curtain#3/door-inner-e",
+      "kind": "door",
+      "from": "inner-curtain#3",
+      "to": "tower:inner-e",
+      "a_m": [
+        44.994,
+        41.25,
+        -19.482
+      ],
+      "b_m": [
+        45.5,
+        41.25,
+        -21.0
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "outer-curtain@v4",
+      "kind": "stair",
+      "from": "outer-curtain#3",
+      "to": "outer-curtain#4",
+      "a_m": [
+        33.54,
+        29.25,
+        -3.6
+      ],
+      "b_m": [
+        33.54,
+        29.25,
+        -3.6
+      ],
+      "width_m": 1.0,
+      "toggle": false
+    },
+    {
+      "id": "outer-e/ward-door",
+      "kind": "door",
+      "from": "tower:outer-e",
+      "to": "yard:outer",
+      "a_m": [
+        78.5,
+        17.608,
+        -1.5
+      ],
+      "b_m": [
+        75.51,
+        17.608,
+        -1.747
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "outer-w/ward-door",
+      "kind": "door",
+      "from": "tower:outer-w",
+      "to": "yard:outer",
+      "a_m": [
+        11.2,
+        3.758,
+        -15.61
+      ],
+      "b_m": [
+        14.11,
+        3.758,
+        -16.34
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "inner-n/ward-door",
+      "kind": "door",
+      "from": "tower:inner-n",
+      "to": "yard:inner",
+      "a_m": [
+        39.0,
+        29.713,
+        -11.5
+      ],
+      "b_m": [
+        38.24,
+        29.713,
+        -13.35
+      ],
+      "width_m": 1.1,
+      "toggle": true
+    },
+    {
+      "id": "main-gate/passage",
+      "kind": "gate",
+      "from": "road:approach",
+      "to": "yard:outer",
+      "a_m": [
+        54.918,
+        18.495,
+        1.055
+      ],
+      "b_m": [
+        56.859,
+        18.495,
+        -2.893
+      ],
+      "width_m": 3.2,
+      "toggle": true
+    },
+    {
+      "id": "inner-gate/passage",
+      "kind": "gate",
+      "from": "yard:outer",
+      "to": "yard:inner",
+      "a_m": [
+        31.835,
+        29.927,
+        -11.868
+      ],
+      "b_m": [
+        32.709,
+        29.927,
+        -16.384
+      ],
+      "width_m": 3.2,
+      "toggle": true
+    }
+  ]
+}

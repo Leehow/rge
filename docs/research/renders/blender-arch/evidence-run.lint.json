@@ -1,0 +1,104 @@
+{
+  "checks": [
+    {
+      "detail": "0 ward(s) closed and simple",
+      "items": [],
+      "rule": "closed_loops",
+      "status": "pass"
+    },
+    {
+      "detail": "1 wall tower(s) straddle their line",
+      "items": [],
+      "rule": "towers_on_wall_line",
+      "status": "pass"
+    },
+    {
+      "detail": "longest unflanked run 14.2 m",
+      "items": [],
+      "rule": "corner_and_run_flanking",
+      "status": "pass"
+    },
+    {
+      "detail": "closest tower bodies 0.0 m apart",
+      "items": [],
+      "rule": "tower_clearance",
+      "status": "pass"
+    },
+    {
+      "detail": "1 tower(s) on tiers [2.0, 2.5, 3.0, 3.5, 4.0]",
+      "items": [],
+      "rule": "tower_tiers",
+      "status": "pass"
+    },
+    {
+      "detail": "0 gate(s) on their roads",
+      "items": [],
+      "rule": "gate_on_road",
+      "status": "pass"
+    },
+    {
+      "detail": "0 building(s) inside wards, no overlaps",
+      "items": [],
+      "rule": "buildings_placed",
+      "status": "pass"
+    },
+    {
+      "detail": "3 opening type(s), 2 profile(s), course 0.3 m",
+      "items": [],
+      "rule": "human_scale",
+      "status": "pass"
+    },
+    {
+      "detail": "1 walk edge(s) continuous and reachable",
+      "items": [],
+      "rule": "walk_continuous_reachable",
+      "status": "pass"
+    },
+    {
+      "detail": "no building marked high_point",
+      "items": [],
+      "rule": "keep_on_high_point",
+      "status": "not_run"
+    },
+    {
+      "detail": "plan has no road",
+      "items": [],
+      "rule": "reachable_from_road",
+      "status": "not_run"
+    },
+    {
+      "detail": "navmesh is the NAV lane's (claude/tactical-nav); it consumes rge-arch-nav/0.1",
+      "items": [],
+      "rule": "navmesh_reachable_from_road",
+      "status": "not_run"
+    },
+    {
+      "detail": "14 placement(s) of 13 piece kind(s)",
+      "items": [],
+      "rule": "kit_covers_plan",
+      "status": "pass"
+    },
+    {
+      "detail": "worst gap -0.164 m, deepest embed 1.49 m",
+      "items": [],
+      "rule": "seams",
+      "status": "pass"
+    },
+    {
+      "detail": "roof 682 px/m (p5 682, p95 683); stone 293 px/m (p5 283, p95 293); trim 512 px/m (p5 510, p95 512)",
+      "items": [],
+      "rule": "texel_density_uniform",
+      "status": "pass"
+    },
+    {
+      "detail": "highest base above ground -2.06 m (negative = footing below ground)",
+      "items": [],
+      "rule": "grounded",
+      "status": "pass"
+    }
+  ],
+  "kind": "arch_lint",
+  "pass": true,
+  "pending": [],
+  "plan": "evidence-run"
+}

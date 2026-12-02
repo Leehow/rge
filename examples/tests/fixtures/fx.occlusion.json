@@ -1,0 +1,17 @@
+{
+  "schema_version": "agf-test/0.1",
+  "kind": "fixture",
+  "fixture_id": "fx.occlusion",
+  "provider": "occlusion_pick",
+  "provider_version": 1,
+  "implementation_status": "planned",
+  "supported_modes": [
+    "offscreen_gpu",
+    "window"
+  ],
+  "supported_profiles": [
+    "3d"
+  ],
+  "description": "固定透视相机对准屏幕中心两个同轴 box；前方 obj-wall 为 block，后方 obj-hidden 为 target；中心点击不选中背后对象。",
+  "sources": []
+}

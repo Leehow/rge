@@ -1,0 +1,80 @@
+{
+  "protocol": "agf/0.1",
+  "session_id": "session-demo-001",
+  "epoch": "2b65442c-2d8d-4d16-9916-2bbac7f10001",
+  "seq": 1,
+  "delivery": "live",
+  "type": "view.snapshot",
+  "payload": {
+    "revision": 0,
+    "view": {
+      "scene_id": "haunted-house-hall",
+      "entities": [
+        {
+          "id": "view-investigator",
+          "object_id": "actor-investigator",
+          "prefab": "actor.investigator",
+          "pose": {
+            "u": 2.5,
+            "v": 3.5,
+            "h": 0,
+            "yaw_rad": 0
+          },
+          "state": "idle",
+          "label": "调查员",
+          "pickable": true,
+          "actions": []
+        },
+        {
+          "id": "view-door",
+          "object_id": "door-study",
+          "prefab": "prop.door",
+          "pose": {
+            "u": 5.0,
+            "v": 2.5,
+            "h": 0,
+            "yaw_rad": 0
+          },
+          "state": "closed",
+          "label": "书房门",
+          "pickable": true,
+          "actions": [
+            {
+              "action_id": "door.open",
+              "label": "打开",
+              "target_kind": "object",
+              "enabled": true,
+              "fields": []
+            }
+          ]
+        }
+      ],
+      "ui": {
+        "log": [
+          {
+            "message_id": "msg-start",
+            "kind": "narration",
+            "text": "你站在宅邸的走廊里，书房门紧闭。"
+          }
+        ],
+        "inspection": null,
+        "inventory": [],
+        "actions": [
+          {
+            "action_id": "actor.move",
+            "label": "移动",
+            "target_kind": "point",
+            "enabled": true,
+            "fields": []
+          }
+        ],
+        "status_text": "请选择目标或输入你的行动",
+        "input_enabled": true
+      },
+      "visibility": {
+        "mode": "all"
+      },
+      "overlays": []
+    }
+  }
+}

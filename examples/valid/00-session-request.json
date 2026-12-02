@@ -1,0 +1,18 @@
+{
+  "type": "session.request",
+  "protocols": [
+    "agf/0.1"
+  ],
+  "client_id": "client-demo-001",
+  "client": {
+    "name": "agf",
+    "version": "0.1.0"
+  },
+  "project_id": "agf-demo",
+  "content_hash": "sha256:00607242974a96c9c67ac5a90ee9bb91bae55e9a388a9201fe0c5804ab83050f",
+  "capabilities": [
+    "text_intent",
+    "stream_text",
+    "fog_grid"
+  ]
+}

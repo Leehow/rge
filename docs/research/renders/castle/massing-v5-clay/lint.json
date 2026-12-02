@@ -1,0 +1,366 @@
+{
+  "checks": [
+    {
+      "detail": "3 ward(s) closed and simple",
+      "items": [],
+      "rule": "closed_loops",
+      "status": "pass"
+    },
+    {
+      "detail": "16 wall tower(s) straddle their line",
+      "items": [],
+      "rule": "towers_on_wall_line",
+      "status": "pass"
+    },
+    {
+      "detail": "longest unflanked run 22.6 m",
+      "items": [],
+      "rule": "corner_and_run_flanking",
+      "status": "pass"
+    },
+    {
+      "detail": "closest tower bodies 5.6 m apart",
+      "items": [],
+      "rule": "tower_clearance",
+      "status": "pass"
+    },
+    {
+      "detail": "every open run ends in a tower or a gate",
+      "items": [],
+      "rule": "no_exposed_ends",
+      "status": "pass"
+    },
+    {
+      "detail": "every wall end lies inside its tower",
+      "items": [],
+      "rule": "towers_swallow_walls",
+      "status": "pass"
+    },
+    {
+      "detail": "16 tower(s) on tiers [2.0, 2.5, 3.0, 3.5, 4.0]",
+      "items": [],
+      "rule": "tower_tiers",
+      "status": "pass"
+    },
+    {
+      "detail": "5 gate(s) on their roads",
+      "items": [],
+      "rule": "gate_on_road",
+      "status": "pass"
+    },
+    {
+      "detail": "7 building(s) inside wards, no overlaps",
+      "items": [],
+      "rule": "buildings_placed",
+      "status": "pass"
+    },
+    {
+      "detail": "4 opening type(s), 5 profile(s), course 0.3 m",
+      "items": [],
+      "rule": "human_scale",
+      "status": "pass"
+    },
+    {
+      "detail": "3 tier(s) rising 13 < 22 < 31",
+      "items": [],
+      "rule": "tiers_step_up",
+      "status": "pass"
+    },
+    {
+      "detail": "keep in the far part of the site from the main gate",
+      "items": [],
+      "rule": "keep_far_from_gate",
+      "status": "pass"
+    },
+    {
+      "detail": "inner gates off the line of the main gate",
+      "items": [],
+      "rule": "gates_staggered",
+      "status": "pass"
+    },
+    {
+      "detail": "road climbs under the walls and through an outer gate",
+      "items": [],
+      "rule": "approach_under_walls",
+      "status": "pass"
+    },
+    {
+      "detail": "16 wall towers project and rise; median radius 2.5 m",
+      "items": [],
+      "rule": "towers_flank",
+      "status": "pass"
+    },
+    {
+      "detail": "curtains 8-12 m x 2-3 m, towers 15-25 m, keep 25-35 m",
+      "items": [],
+      "rule": "proportions",
+      "status": "pass"
+    },
+    {
+      "detail": "walk 1.5-2.5 m stated and matching the section, parapet ~0.5 m, merlons 1.8-2 x 1.5-2 m, crenels 0.6-1.0 m",
+      "items": [],
+      "rule": "curtain_section",
+      "status": "pass"
+    },
+    {
+      "detail": "hall and chapel against the inner curtain; kitchen, stable, well in the lower ward; a postern",
+      "items": [],
+      "rule": "functional_buildings",
+      "status": "pass"
+    },
+    {
+      "detail": "cones on round towers, pyramids on square ones, pitched roofs on halls",
+      "items": [],
+      "rule": "roof_by_type",
+      "status": "pass"
+    },
+    {
+      "detail": "twin-tower gatehouse with portcullis and drawbridge pit",
+      "items": [],
+      "rule": "gatehouse_defences",
+      "status": "pass"
+    },
+    {
+      "detail": "unbuilt edges are taken by another wall",
+      "items": [],
+      "rule": "open_edges_on_walls",
+      "status": "pass"
+    },
+    {
+      "detail": "5 radii, 11 height profiles, 3 roof kinds, apex spread 31.5 m",
+      "items": [],
+      "rule": "tower_variety",
+      "status": "pass"
+    },
+    {
+      "detail": "18 walk edge(s) continuous and reachable",
+      "items": [],
+      "rule": "walk_continuous_reachable",
+      "status": "pass"
+    },
+    {
+      "detail": "high-point building on the ward's highest ground",
+      "items": [],
+      "rule": "keep_on_high_point",
+      "status": "pass"
+    },
+    {
+      "detail": "25 surface(s) reachable from the road through 54 link(s) (graph; toggles open)",
+      "items": [],
+      "rule": "reachable_from_road",
+      "status": "pass"
+    },
+    {
+      "detail": "navmesh is the NAV lane's (claude/tactical-nav); it consumes rge-arch-nav/0.1",
+      "items": [],
+      "rule": "navmesh_reachable_from_road",
+      "status": "not_run"
+    },
+    {
+      "detail": "no kit given (--kit)",
+      "items": [],
+      "rule": "kit_covers_plan",
+      "status": "not_run"
+    },
+    {
+      "detail": "no kit given (--kit)",
+      "items": [],
+      "rule": "seams",
+      "status": "not_run"
+    },
+    {
+      "detail": "no kit given (--kit)",
+      "items": [],
+      "rule": "texel_density_uniform",
+      "status": "not_run"
+    },
+    {
+      "detail": "no kit given (--kit)",
+      "items": [],
+      "rule": "grounded",
+      "status": "not_run"
+    },
+    {
+      "detail": "1 problem(s)",
+      "items": [
+        "hero `mid-se` (tripo_castle_aged_round_tower) at scale 0.64 is 7.0 x 16.7 x 7.0 m (w x h x d) for a plan element of 7.0 x 27.0 x 7.0 m: footprint x1.00, height x0.62"
+      ],
+      "rule": "heroes_fit",
+      "status": "fail"
+    },
+    {
+      "detail": "4 camera(s), min 4 visible height tiers (want >= 4)",
+      "items": [],
+      "rule": "silhouette_tiers",
+      "status": "pass"
+    },
+    {
+      "detail": "worst front curtain 33.6% of height, min behind median visible 54.2%",
+      "items": [],
+      "rule": "silhouette_front_wall_share",
+      "status": "pass"
+    },
+    {
+      "detail": "worst flat skyline run 11.9% of width, min std 0.146",
+      "items": [],
+      "rule": "silhouette_skyline_variation",
+      "status": "pass"
+    },
+    {
+      "detail": "worst single wall 12.4% of castle screen area (max 50.0%)",
+      "items": [],
+      "rule": "silhouette_single_wall_area",
+      "status": "pass"
+    },
+    {
+      "detail": "keep highest on all 4 camera(s), off-centre on 4",
+      "items": [],
+      "rule": "silhouette_keep_dominance",
+      "status": "pass"
+    }
+  ],
+  "kind": "arch_lint",
+  "pass": false,
+  "pending": [],
+  "plan": "rivervale-castle",
+  "silhouette": {
+    "cameras": [
+      {
+        "behind_visible_median": 0.612,
+        "behind_visible_min": 0.1139,
+        "camera": "concept_castle",
+        "castle_bbox_frac": [
+          0.2778,
+          0.0594,
+          0.7639,
+          0.6832
+        ],
+        "castle_pixels": 15470,
+        "front_wall_height_p75": 0.2778,
+        "front_wall_height_share": 0.2778,
+        "keep_is_highest": true,
+        "keep_x_frac": 0.3829,
+        "max_flat_skyline_share": 0.0743,
+        "max_single_wall_area_share": 0.0973,
+        "max_single_wall_id": "outer-curtain#1",
+        "max_unbroken_facing_curtain_m": 22.5656,
+        "skyline_height_std": 0.1756,
+        "tier_peak_y_frac": {
+          "tier0:outer": 0.3317,
+          "tier1:middle": 0.203,
+          "tier2:inner": 0.1139,
+          "tier3:keep": 0.0594
+        },
+        "tier_pixel_shares": {
+          "tier0:outer": 0.4505,
+          "tier1:middle": 0.3107,
+          "tier2:inner": 0.125,
+          "tier3:keep": 0.1138
+        },
+        "visible_tiers": 4
+      },
+      {
+        "behind_visible_median": 0.5422,
+        "behind_visible_min": 0.2074,
+        "camera": "road_approach",
+        "castle_bbox_frac": [
+          0.2861,
+          0.1386,
+          0.8694,
+          0.8465
+        ],
+        "castle_pixels": 22003,
+        "front_wall_height_p75": 0.3357,
+        "front_wall_height_share": 0.3357,
+        "keep_is_highest": true,
+        "keep_x_frac": 0.3762,
+        "max_flat_skyline_share": 0.0762,
+        "max_single_wall_area_share": 0.1236,
+        "max_single_wall_id": "outer-curtain#1",
+        "max_unbroken_facing_curtain_m": 22.5656,
+        "skyline_height_std": 0.1461,
+        "tier_peak_y_frac": {
+          "tier0:outer": 0.3713,
+          "tier1:middle": 0.2871,
+          "tier2:inner": 0.2228,
+          "tier3:keep": 0.1386
+        },
+        "tier_pixel_shares": {
+          "tier0:outer": 0.5635,
+          "tier1:middle": 0.2615,
+          "tier2:inner": 0.0849,
+          "tier3:keep": 0.0902
+        },
+        "visible_tiers": 4
+      },
+      {
+        "behind_visible_median": 0.9133,
+        "behind_visible_min": 0.328,
+        "camera": "aerial_three_quarter",
+        "castle_bbox_frac": [
+          0.3194,
+          0.1535,
+          0.7167,
+          0.8663
+        ],
+        "castle_pixels": 10860,
+        "front_wall_height_p75": 0.3472,
+        "front_wall_height_share": 0.2431,
+        "keep_is_highest": true,
+        "keep_x_frac": 0.6014,
+        "max_flat_skyline_share": 0.1189,
+        "max_single_wall_area_share": 0.0529,
+        "max_single_wall_id": "inner-curtain#2",
+        "max_unbroken_facing_curtain_m": 22.5656,
+        "skyline_height_std": 0.1824,
+        "tier_peak_y_frac": {
+          "tier0:outer": 0.495,
+          "tier1:middle": 0.2772,
+          "tier2:inner": 0.2178,
+          "tier3:keep": 0.1535
+        },
+        "tier_pixel_shares": {
+          "tier0:outer": 0.2948,
+          "tier1:middle": 0.3382,
+          "tier2:inner": 0.2546,
+          "tier3:keep": 0.1123
+        },
+        "visible_tiers": 4
+      },
+      {
+        "behind_visible_median": 0.9028,
+        "behind_visible_min": 0.4165,
+        "camera": "dragon_orbit",
+        "castle_bbox_frac": [
+          0.225,
+          0.1089,
+          0.8167,
+          0.9158
+        ],
+        "castle_pixels": 19232,
+        "front_wall_height_p75": 0.2883,
+        "front_wall_height_share": 0.2699,
+        "keep_is_highest": true,
+        "keep_x_frac": 0.3146,
+        "max_flat_skyline_share": 0.0751,
+        "max_single_wall_area_share": 0.067,
+        "max_single_wall_id": "outer-curtain#0",
+        "max_unbroken_facing_curtain_m": 22.5656,
+        "skyline_height_std": 0.1804,
+        "tier_peak_y_frac": {
+          "tier0:outer": 0.4802,
+          "tier1:middle": 0.3069,
+          "tier2:inner": 0.1535,
+          "tier3:keep": 0.1089
+        },
+        "tier_pixel_shares": {
+          "tier0:outer": 0.3525,
+          "tier1:middle": 0.3473,
+          "tier2:inner": 0.2043,
+          "tier3:keep": 0.0958
+        },
+        "visible_tiers": 4
+      }
+    ]
+  }
+}

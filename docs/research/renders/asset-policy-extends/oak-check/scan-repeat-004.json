@@ -1,0 +1,56 @@
+{
+  "request": "004",
+  "job_id": "20261128-003024-65607-asset-policy-extends-fd80a5",
+  "exit_code": 0,
+  "desk_status": "failed",
+  "desk_reason": "render: ASSET FALLBACK, image not usable as evidence; missing: tree:birch",
+  "host": "leehowpc",
+  "adapter": {
+    "backend": "Dx12",
+    "driver": "",
+    "name": "NVIDIA GeForce RTX 5080"
+  },
+  "build": {
+    "commit": "7cb56a55a1e618ced39691e45878e96d73232529",
+    "dirty": false,
+    "tree": "f0b8ac050506a36cbfa0c33a859fcaa868170fab"
+  },
+  "build_profile": "release",
+  "build_seconds": 476,
+  "engine_tree": "091cce2c3d35eaa51a03c7bb16dace58062c3f62267ef81d2bbded2a5f9516c3",
+  "size": [
+    1280,
+    720
+  ],
+  "samples": 4,
+  "gate_sha256": "ae827dba8b43469c1a0340223d0cf6fcc7116723e750314c05d8dc0b5768304f",
+  "raw_jpeg_sha256": {
+    "castle_road": "b8d2bb0e9e1f2cee1678097341c7bcb7cc9a7990973f2ab2ececbc166e7c4032",
+    "dragon_orbit": "326f5940674d10f121494d99b8a93f948a3a29fc2c5febea189030ee1dbfb866",
+    "dragon_chase": "261f0f8a2f89c2aefbf2c8d05b697ff0393236e607dd6bf025eb080fc519c87e",
+    "road_lookup": "ce71f612171046d36659dbd1d51d58b3661dcaf98ed4d97a0b3ace14f9cf8257"
+  },
+  "matches_historical_scanned_gate_exactly": [
+    "forest.species",
+    "forest.impostor_atlas_stats",
+    "forest.density_rings",
+    "forest.canopy.stats"
+  ],
+  "scanned_oak_choice_count": 8,
+  "forest_scatter_counts": {
+    "eave-cloth": 32,
+    "lakeside-willows": 1,
+    "lane-fences": 18,
+    "meadow-grass": 5583,
+    "shore-reeds": 455,
+    "wall-clutter": 81
+  },
+  "not_installed_project_assets": [
+    "picke_dirty_01",
+    "rusted_spade_01",
+    "wooden_broom",
+    "wooden_bucket_02",
+    "wooden_lantern_01",
+    "wooden_stool_02"
+  ]
+}

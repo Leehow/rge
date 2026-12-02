@@ -1,0 +1,30 @@
+{
+  "adapter": "NVIDIA GeForce RTX 5080",
+  "backend": "dx12",
+  "camera": "hero_three_quarter",
+  "clouds": false,
+  "fps": 24.0,
+  "frames": 192,
+  "mp4": null,
+  "msaa_samples": 4,
+  "note": "offline capture: wall time includes readback and JPEG encoding, not a frame-time measurement",
+  "path": "hero_three_quarter",
+  "render_seconds": 22.4,
+  "size": [
+    1920,
+    1080
+  ],
+  "start_s": 8.0,
+  "subject_visible": null,
+  "temporal": {
+    "backend": "wgsl",
+    "enabled": false,
+    "render_scale": 1.0
+  },
+  "timing": {
+    "renderer_create_s": 20.3,
+    "world_load_s": 0.8
+  },
+  "tool": "agf capture",
+  "warmup_frames_first": 0
+}

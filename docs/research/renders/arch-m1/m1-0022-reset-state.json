@@ -1,0 +1,307 @@
+{
+  "commit": "9948422e4ffd0ea6c90f65f3ba5ae62696b8936c",
+  "branch": "claude/arch-m1-hot",
+  "host": "leehowpc",
+  "backend": "dx12",
+  "jobs": {
+    "008_prebuilt": {
+      "job_id": "20261126-180543-20164-arch-m1-fb483d",
+      "exit_code": 0,
+      "elapsed_s": 139.606
+    },
+    "009_gpu_aba": {
+      "job_id": "20261126-180839-50345-arch-m1-fb483d",
+      "exit_code": 0,
+      "elapsed_s": 189.071
+    },
+    "009_gpu_auto_exposure": {
+      "job_id": "20261126-181148-83109-arch-m1-fb483d",
+      "exit_code": 0,
+      "elapsed_s": 131.4
+    },
+    "010_shader_hot_test": {
+      "job_id": "20261126-181425-11796-arch-m1-fb483d",
+      "exit_code": 0,
+      "elapsed_s": 65.04
+    },
+    "011_workspace_test": {
+      "job_id": "20261126-181608-31199-arch-m1-fb483d",
+      "exit_code": 101,
+      "elapsed_s": 3183.213,
+      "totals": {
+        "passed": 396,
+        "failed": 19,
+        "ignored": 11
+      },
+      "added": [],
+      "removed": []
+    },
+    "012_e2e_plain_render": {
+      "job_id": "20261126-190943-43505-arch-m1-fb483d",
+      "exit_code": 0,
+      "elapsed_s": 223.341,
+      "jpeg_sha256": "4833b33276e013533b4d1c1d6fe33210a999fd71150c8a7a88d92374d9650245",
+      "jpeg_bytes": 309235
+    },
+    "013_e2e_resident_cold": {
+      "job_id": "20261126-191331-90056-arch-m1-fb483d",
+      "exit_code": 0,
+      "elapsed_s": 287.561,
+      "resident": {
+        "ok": true,
+        "warm": false,
+        "worker_pid": 13924,
+        "captures": [
+          {
+            "pixel_sha256": "cd281541d3b5d0a73ee35b38881f26368c10e0bae6d812c4bc7311c9aca2e47b",
+            "camera": "monastery-close",
+            "captures_done": 1,
+            "gpu_ticket_held": false,
+            "total_ms": 47444.9
+          }
+        ],
+        "remote_ms": 61447,
+        "prebuilt_id": "390d09430acf66aa7e4685129e4d8be136ee3c57566539a0faf8933519601562-default-d94d1ee8511038175122de8503baccf32ff57ee2beb1f10474e6747fc8992daf",
+        "source_commit": "9948422e4ffd0ea6c90f65f3ba5ae62696b8936c",
+        "host": "leehowpc",
+        "backend": "dx12"
+      },
+      "jpeg_sha256": "4833b33276e013533b4d1c1d6fe33210a999fd71150c8a7a88d92374d9650245",
+      "jpeg_bytes": 309235
+    },
+    "014_e2e_resident_warm": {
+      "job_id": "20261126-191826-47505-arch-m1-fb483d",
+      "exit_code": 0,
+      "elapsed_s": 43.423,
+      "resident": {
+        "ok": true,
+        "warm": true,
+        "worker_pid": 13924,
+        "captures": [
+          {
+            "pixel_sha256": "cd281541d3b5d0a73ee35b38881f26368c10e0bae6d812c4bc7311c9aca2e47b",
+            "camera": "monastery-close",
+            "captures_done": 2,
+            "gpu_ticket_held": false,
+            "total_ms": 3870.3
+          }
+        ],
+        "remote_ms": 4246,
+        "prebuilt_id": "390d09430acf66aa7e4685129e4d8be136ee3c57566539a0faf8933519601562-default-d94d1ee8511038175122de8503baccf32ff57ee2beb1f10474e6747fc8992daf",
+        "source_commit": "9948422e4ffd0ea6c90f65f3ba5ae62696b8936c",
+        "host": "leehowpc",
+        "backend": "dx12"
+      },
+      "jpeg_sha256": "4833b33276e013533b4d1c1d6fe33210a999fd71150c8a7a88d92374d9650245",
+      "jpeg_bytes": 309235
+    }
+  },
+  "aba_parity": {
+    "asset_fallback_hits": [],
+    "fresh_a_s": 17.065,
+    "fresh_b_s": 20.599,
+    "ok": true,
+    "parity": [
+      {
+        "changed_pixels": 0,
+        "exact_zero_diff": true,
+        "fresh_rgb_sha256": "df5399740d4e854d59450b0c93632536f0a5582a49094f8b2412a4dea774b5f8",
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "pair": "A1/monastery-close vs fresh_A",
+        "resident_rgb_sha256": "df5399740d4e854d59450b0c93632536f0a5582a49094f8b2412a4dea774b5f8",
+        "total_pixels": 921600
+      },
+      {
+        "changed_pixels": 0,
+        "exact_zero_diff": true,
+        "fresh_rgb_sha256": "79065e2fbb551ec9443dbca0d1b76819204646ca0e6e3474e5dbc7dd1f3ec9d4",
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "pair": "A1/monastery-kit vs fresh_A",
+        "resident_rgb_sha256": "79065e2fbb551ec9443dbca0d1b76819204646ca0e6e3474e5dbc7dd1f3ec9d4",
+        "total_pixels": 921600
+      },
+      {
+        "changed_pixels": 0,
+        "exact_zero_diff": true,
+        "fresh_rgb_sha256": "9f807886c854667e4d30992c5f61948cd077130974e3dba0cb318cd8cfa8d70b",
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "pair": "B/deck_wide vs fresh_B",
+        "resident_rgb_sha256": "9f807886c854667e4d30992c5f61948cd077130974e3dba0cb318cd8cfa8d70b",
+        "total_pixels": 921600
+      },
+      {
+        "changed_pixels": 0,
+        "exact_zero_diff": true,
+        "fresh_rgb_sha256": "28bdc4be07118c7da73b8d5501f749ee06bdedad3103376967c3e22335fa8391",
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "pair": "B/hero_dragon vs fresh_B",
+        "resident_rgb_sha256": "28bdc4be07118c7da73b8d5501f749ee06bdedad3103376967c3e22335fa8391",
+        "total_pixels": 921600
+      },
+      {
+        "changed_pixels": 0,
+        "exact_zero_diff": true,
+        "fresh_rgb_sha256": "df5399740d4e854d59450b0c93632536f0a5582a49094f8b2412a4dea774b5f8",
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "pair": "A2_after_B/monastery-close vs fresh_A",
+        "resident_rgb_sha256": "df5399740d4e854d59450b0c93632536f0a5582a49094f8b2412a4dea774b5f8",
+        "total_pixels": 921600
+      },
+      {
+        "changed_pixels": 0,
+        "exact_zero_diff": true,
+        "fresh_rgb_sha256": "79065e2fbb551ec9443dbca0d1b76819204646ca0e6e3474e5dbc7dd1f3ec9d4",
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "pair": "A2_after_B/monastery-kit vs fresh_A",
+        "resident_rgb_sha256": "79065e2fbb551ec9443dbca0d1b76819204646ca0e6e3474e5dbc7dd1f3ec9d4",
+        "total_pixels": 921600
+      }
+    ],
+    "resident_a1_s": 21.913,
+    "resident_a2_s": 2.425,
+    "resident_b_s": 4.988,
+    "test": "resident_alternating_worlds_aba_zero_px_parity",
+    "world_a": "examples/worlds/snow-monastery.world.json",
+    "world_b": "examples/worlds/skyreach.world.json",
+    "yield_count": 0
+  },
+  "auto_exposure_parity": {
+    "asset_fallback_hits": [],
+    "fresh_s": 17.528,
+    "fresh_shots_auto_exposure": [
+      {
+        "average_luminance": 0.3344499468803406,
+        "factor": 0.5381971597671509,
+        "key": 0.18000000715255737
+      },
+      {
+        "average_luminance": 0.3303455114364624,
+        "factor": 0.5448840856552124,
+        "key": 0.18000000715255737
+      }
+    ],
+    "ok": true,
+    "resident_dirty_monastery_factor": 3.7444908618927,
+    "resident_dirty_monastery_s": 22.154,
+    "resident_req1_s": 5.429,
+    "resident_req1_shots_auto_exposure": [
+      {
+        "average_luminance": 0.3344499468803406,
+        "factor": 0.5381971597671509,
+        "key": 0.18000000715255737
+      },
+      {
+        "average_luminance": 0.3303455114364624,
+        "factor": 0.5448840856552124,
+        "key": 0.18000000715255737
+      }
+    ],
+    "resident_req2_s": 0.341,
+    "smooth_auto_exposure_reset": {
+      "changed_pixels": 0,
+      "dirty_bright_exposure": [
+        0.09366894513368607,
+        1.9216619729995728
+      ],
+      "fresh_dark_exposure": [
+        5.2421770095825195,
+        0.0343368798494339
+      ],
+      "post_reset_exposure": [
+        1.0,
+        0.18000000715255737
+      ],
+      "resident_dark_exposure": [
+        5.2421770095825195,
+        0.0343368798494339
+      ],
+      "total_pixels": 36864
+    },
+    "test": "resident_auto_exposure_world_zero_px_parity",
+    "world": "examples/worlds/skyreach.world.json",
+    "world_parity": [
+      {
+        "changed_pixels": 0,
+        "exact_zero_diff": true,
+        "fresh_rgb_sha256": "9f807886c854667e4d30992c5f61948cd077130974e3dba0cb318cd8cfa8d70b",
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "pair": "skyreach_req1/deck_wide vs fresh",
+        "resident_rgb_sha256": "9f807886c854667e4d30992c5f61948cd077130974e3dba0cb318cd8cfa8d70b",
+        "total_pixels": 921600
+      },
+      {
+        "changed_pixels": 0,
+        "exact_zero_diff": true,
+        "fresh_rgb_sha256": "28bdc4be07118c7da73b8d5501f749ee06bdedad3103376967c3e22335fa8391",
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "pair": "skyreach_req1/hero_dragon vs fresh",
+        "resident_rgb_sha256": "28bdc4be07118c7da73b8d5501f749ee06bdedad3103376967c3e22335fa8391",
+        "total_pixels": 921600
+      },
+      {
+        "changed_pixels": 0,
+        "exact_zero_diff": true,
+        "fresh_rgb_sha256": "9f807886c854667e4d30992c5f61948cd077130974e3dba0cb318cd8cfa8d70b",
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "pair": "skyreach_req2/deck_wide vs fresh",
+        "resident_rgb_sha256": "9f807886c854667e4d30992c5f61948cd077130974e3dba0cb318cd8cfa8d70b",
+        "total_pixels": 921600
+      },
+      {
+        "changed_pixels": 0,
+        "exact_zero_diff": true,
+        "fresh_rgb_sha256": "28bdc4be07118c7da73b8d5501f749ee06bdedad3103376967c3e22335fa8391",
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "pair": "skyreach_req2/hero_dragon vs fresh",
+        "resident_rgb_sha256": "28bdc4be07118c7da73b8d5501f749ee06bdedad3103376967c3e22335fa8391",
+        "total_pixels": 921600
+      }
+    ]
+  },
+  "e2e_diffs": {
+    "012_vs_013": {
+      "changed_pixels": 0,
+      "total_pixels": 921600,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "bytes_identical": true
+    },
+    "012_vs_014": {
+      "changed_pixels": 0,
+      "total_pixels": 921600,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "bytes_identical": true
+    },
+    "013_vs_014": {
+      "changed_pixels": 0,
+      "total_pixels": 921600,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "bytes_identical": true
+    }
+  },
+  "e2e_asset_fallback_hits": {
+    "012": 0,
+    "013": 0,
+    "014": 0,
+    "desk_asset_fallback_gate": "passed"
+  },
+  "review_images": [
+    "docs/research/renders/arch-m1/comparison-arch-m1-0022-reset-state.jpg",
+    "docs/research/renders/arch-m1/m1-0022-aba-a2-monastery-close.jpg",
+    "docs/research/renders/arch-m1/m1-0022-aba-b-hero-dragon.jpg",
+    "docs/research/renders/arch-m1/m1-0022-ae-skyreach-deck-wide.jpg",
+    "docs/research/renders/arch-m1/m1-0022-e2e-resident-warm-monastery-close.jpg"
+  ]
+}

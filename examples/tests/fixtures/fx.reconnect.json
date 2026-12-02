@@ -1,0 +1,22 @@
+{
+  "schema_version": "agf-test/0.1",
+  "kind": "fixture",
+  "fixture_id": "fx.reconnect",
+  "provider": "reconnect_duplicate",
+  "provider_version": 1,
+  "implementation_status": "planned",
+  "supported_modes": [
+    "cpu_replay"
+  ],
+  "supported_profiles": [
+    "2d",
+    "3d"
+  ],
+  "description": "预载完整 happy trace 到 seq=7 revision=2；断线后重复补发 seq=3..7（delivery=replay）和新 live sync_complete seq=8；最终无重复日志或瞬时效果。",
+  "sources": [
+    {
+      "path": "examples/happy-path.trace.jsonl",
+      "sha256": "sha256:9a681afcb7928f4a479426a416a852a322b0e3630a7e276a8ce4b1e6dec0234f"
+    }
+  ]
+}

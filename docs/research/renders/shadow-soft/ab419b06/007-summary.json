@@ -1,0 +1,50 @@
+{
+  "request": "007",
+  "receipt": "lanes/shadow-soft/submit-results/007.json",
+  "job": {
+    "stage": "test-1",
+    "commit": "ab419b06dbd891e187d5a9d2b3296ae16e054fba",
+    "job_id": "20261127-021320-78722-shadow-soft-8bb51e",
+    "exit_code": 0,
+    "host": "amax",
+    "os": "linux",
+    "backend": "vulkan",
+    "log": "lanes/shadow-soft/submit-results/007-41g4dv9e/test-1.log",
+    "record": "../lpc-out/20261127-021320-78722-shadow-soft-8bb51e/lpc-run.json",
+    "elapsed_seconds": 102.71
+  },
+  "command": [
+    "cargo",
+    "test",
+    "--offline",
+    "--locked",
+    "-p",
+    "agf-render",
+    "--release",
+    "--features",
+    "gpu-tests,shader-hot",
+    "--test",
+    "soft_shadows",
+    "--test",
+    "terrain_chunks_gpu",
+    "--",
+    "--nocapture"
+  ],
+  "test_record_sha256": "e49f1091a990f8e607858fcf57837deef5aef27183d5e2be1b65c2ddf2c39fd0",
+  "gpu": 0,
+  "gpu_uuid": "GPU-ab46d8c9-81e2-d3c8-d250-4db008ebb98d",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "test_counts": {
+    "passed": 4,
+    "failed": 0,
+    "ignored": 1
+  },
+  "inside_changed_rgb_pixels": 0,
+  "seam_center_rgb_sum": {
+    "shadow": 178,
+    "far_shadow_disabled": 359
+  },
+  "hot_discard_disabled_darker_pixels": 16384,
+  "synthetic_pixels": 16384,
+  "restored_hot_equals_cold_rgba": true
+}

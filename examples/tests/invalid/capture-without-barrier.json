@@ -1,0 +1,176 @@
+{
+  "schema_version": "agf-test/0.1",
+  "kind": "suite",
+  "suite_id": "TS-COLOR-READBACK",
+  "execution": {
+    "mode": "offscreen_gpu",
+    "profile": "2d",
+    "render_profile": "reference_v1",
+    "execution_path": "reference",
+    "viewport": {
+      "width": 257,
+      "height": 257,
+      "scale_factor": 1
+    },
+    "seed": 42,
+    "tick_hz": 60
+  },
+  "requires": [
+    "cpu_core",
+    "gpu_render"
+  ],
+  "cases": [
+    {
+      "id": "TC-GRAY-257",
+      "required": true,
+      "fixture": {
+        "id": "fx.gray",
+        "path": "examples/tests/fixtures/fx.gray.json",
+        "sha256": "sha256:3e519dddd2627938d41dacd21f67a1d75a67fcf375099eb0183e295f222e686d"
+      },
+      "requires": [
+        "capture_rgba8"
+      ],
+      "purpose": "宽257 RGBA8行未对齐：GPU copy行1280字节，编码PNG前剔除至1028；同时核对线性色彩。",
+      "automation": "automatic",
+      "steps": [
+        {
+          "op": "capture",
+          "capture_id": "color",
+          "target": "final_sdr"
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "pixel_rgba8",
+            "capture": "color",
+            "x": 128,
+            "y": 128,
+            "expected": [
+              188,
+              188,
+              188,
+              255
+            ],
+            "channel_tolerance": 1
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/render/readback/width",
+            "expected": 257
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/render/readback/padded_bytes_per_row",
+            "expected": 1280
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/render/readback/png_bytes_per_row",
+            "expected": 1028
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/render/uncaptured_gpu_error_count",
+            "expected": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC-ALPHA-257",
+      "required": true,
+      "fixture": {
+        "id": "fx.alpha",
+        "path": "examples/tests/fixtures/fx.alpha.json",
+        "sha256": "sha256:43a8823b16994607f0ed9d78dbf50f05cf97417f238e97a7ad79cedcccffc356"
+      },
+      "requires": [
+        "capture_rgba8"
+      ],
+      "purpose": "宽257 RGBA8行未对齐：GPU copy行1280字节，编码PNG前剔除至1028；同时核对线性色彩。",
+      "automation": "automatic",
+      "steps": [
+        {
+          "op": "await",
+          "barrier": {
+            "kind": "scene_ready"
+          },
+          "deadline_ms": 10000
+        },
+        {
+          "op": "await",
+          "barrier": {
+            "kind": "gpu_idle"
+          },
+          "deadline_ms": 10000
+        },
+        {
+          "op": "capture",
+          "capture_id": "color",
+          "target": "final_sdr"
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "pixel_rgba8",
+            "capture": "color",
+            "x": 128,
+            "y": 128,
+            "expected": [
+              188,
+              0,
+              188,
+              255
+            ],
+            "channel_tolerance": 1
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/render/readback/width",
+            "expected": 257
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/render/readback/padded_bytes_per_row",
+            "expected": 1280
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/render/readback/png_bytes_per_row",
+            "expected": 1028
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/render/uncaptured_gpu_error_count",
+            "expected": 0
+          }
+        }
+      ]
+    }
+  ]
+}

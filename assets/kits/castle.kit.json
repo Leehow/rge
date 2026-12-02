@@ -1,0 +1,386 @@
+{
+  "schema": "rge-kit/0.1",
+  "id": "castle",
+  "description": "Cliff-top castle: ashlar courses with corner quoins, stepped buttresses, crenellated parapets on corbel tables, round tower drums with arrow slits and conical slate roofs or crenellated tops, curtain walls with a plank gate, mullioned keep windows, crimson banners.",
+  "materials": {
+    "ashlar": {
+      "role": "mat:fieldstone_wall",
+      "color": [
+        0.34,
+        0.32,
+        0.29
+      ],
+      "tint": [
+        0.9,
+        0.87,
+        0.82
+      ],
+      "roughness": 0.88,
+      "variants": 6,
+      "tint_jitter": 0.2
+    },
+    "ashlar_dark": {
+      "role": "mat:fieldstone_wall",
+      "color": [
+        0.26,
+        0.25,
+        0.23
+      ],
+      "tint": [
+        0.66,
+        0.64,
+        0.62
+      ],
+      "roughness": 0.9,
+      "variants": 3,
+      "tint_jitter": 0.15
+    },
+    "mortar": {
+      "role": "mat:fieldstone_wall",
+      "color": [
+        0.2,
+        0.19,
+        0.17
+      ],
+      "tint": [
+        0.45,
+        0.43,
+        0.4
+      ],
+      "roughness": 0.95
+    },
+    "slate": {
+      "role": "mat:slate_roof",
+      "color": [
+        0.16,
+        0.16,
+        0.18
+      ],
+      "tint": [
+        0.86,
+        0.78,
+        0.7
+      ],
+      "roughness": 0.7,
+      "variants": 4,
+      "tint_jitter": 0.2
+    },
+    "timber": {
+      "role": "mat:dark_timber",
+      "color": [
+        0.085,
+        0.058,
+        0.038
+      ],
+      "tint": [
+        0.62,
+        0.55,
+        0.5
+      ],
+      "roughness": 0.8,
+      "variants": 4,
+      "tint_jitter": 0.18
+    },
+    "door_timber": {
+      "role": "mat:dark_timber",
+      "color": [
+        0.11,
+        0.075,
+        0.05
+      ],
+      "tint": [
+        0.78,
+        0.66,
+        0.56
+      ],
+      "roughness": 0.75,
+      "variants": 3,
+      "tint_jitter": 0.15
+    },
+    "glass": {
+      "color": [
+        0.03,
+        0.035,
+        0.04
+      ],
+      "roughness": 0.06
+    },
+    "iron": {
+      "color": [
+        0.045,
+        0.042,
+        0.04
+      ],
+      "roughness": 0.55,
+      "metallic": 0.85
+    },
+    "void": {
+      "color": [
+        0.008,
+        0.007,
+        0.006
+      ],
+      "roughness": 1.0
+    },
+    "crimson": {
+      "role": "mat:cloth",
+      "color": [
+        0.39,
+        0.04,
+        0.04
+      ],
+      "tint": [
+        0.89,
+        0.15,
+        0.13
+      ],
+      "roughness": 0.85
+    },
+    "moss": {
+      "role": "terrain:grass",
+      "color": [
+        0.1,
+        0.16,
+        0.04
+      ],
+      "tint": [
+        0.42,
+        0.5,
+        0.24
+      ],
+      "roughness": 0.95,
+      "variants": 2,
+      "tint_jitter": 0.2
+    },
+    "room_lit": {
+      "color": [
+        0.45,
+        0.3,
+        0.16
+      ],
+      "roughness": 0.9,
+      "emissive": [
+        2.6,
+        1.45,
+        0.55
+      ]
+    },
+    "room_dark": {
+      "color": [
+        0.035,
+        0.028,
+        0.022
+      ],
+      "roughness": 0.95
+    }
+  },
+  "pieces": {
+    "ashlar": {
+      "type": "ashlar_course",
+      "material": "ashlar",
+      "mortar_material": "mortar",
+      "course_height_m": [
+        0.22,
+        0.34
+      ],
+      "stone_length_m": [
+        0.36,
+        0.68
+      ],
+      "depth_m": 0.42,
+      "mortar_width_m": 0.02,
+      "mortar_depth_m": 0.025,
+      "roundness": 0.12,
+      "displacement_m": 0.0,
+      "proud_jitter_m": 0.012,
+      "rotate_jitter_deg": 0.6,
+      "uv_offset_m": 1.5,
+      "quoin_scale": 1.45
+    },
+    "tower_ashlar": {
+      "type": "ashlar_course",
+      "material": "ashlar",
+      "mortar_material": "mortar",
+      "course_height_m": [
+        0.24,
+        0.34
+      ],
+      "stone_length_m": [
+        0.36,
+        0.6
+      ],
+      "depth_m": 0.4,
+      "mortar_width_m": 0.02,
+      "mortar_depth_m": 0.025,
+      "roundness": 0.12,
+      "displacement_m": 0.0,
+      "proud_jitter_m": 0.014,
+      "rotate_jitter_deg": 0.5,
+      "uv_offset_m": 1.5
+    },
+    "parapet": {
+      "type": "crenellation",
+      "course": "ashlar",
+      "parapet_height_m": 0.85,
+      "merlon_height_m": 0.8,
+      "merlon_width_m": 0.8,
+      "crenel_width_m": 0.55,
+      "thickness_m": 0.45,
+      "coping_material": "ashlar_dark",
+      "corbel_projection_m": 0.3,
+      "corbel_spacing_m": 0.85
+    },
+    "buttress": {
+      "type": "buttress",
+      "material": "ashlar_dark",
+      "width_m": 0.85,
+      "depth_m": 0.75,
+      "spacing_m": 3.6,
+      "steps": 2,
+      "height_fraction": 0.5
+    },
+    "slit": {
+      "type": "opening",
+      "kind": "slit",
+      "size_m": [
+        0.13,
+        0.95
+      ],
+      "void_material": "void",
+      "splay_m": 0.16,
+      "lintel_material": "ashlar_dark",
+      "lintel_height_m": 0.2,
+      "sill_material": "ashlar_dark",
+      "sill_m": [
+        0.12,
+        0.03
+      ]
+    },
+    "window": {
+      "type": "opening",
+      "kind": "window",
+      "size_m": [
+        0.62,
+        1.25
+      ],
+      "sill_height_m": 0.9,
+      "frame_material": "timber",
+      "frame_section_m": [
+        0.06,
+        0.08
+      ],
+      "inset_m": 0.3,
+      "mullions": 1,
+      "transoms": 1,
+      "glass_material": "glass",
+      "lintel_material": "ashlar_dark",
+      "lintel_height_m": 0.28,
+      "sill_material": "ashlar_dark",
+      "sill_m": [
+        0.12,
+        0.08
+      ],
+      "interior": {
+        "lit_material": "room_lit",
+        "dark_material": "room_dark",
+        "depth_m": 0.9,
+        "lit_fraction": 0.45,
+        "lit_below_sun_deg": 22,
+        "spill": {
+          "color": [
+            1.0,
+            0.62,
+            0.28
+          ],
+          "intensity": 7.0,
+          "range_m": 6.5,
+          "per_building": 2
+        }
+      }
+    },
+    "gate": {
+      "type": "opening",
+      "kind": "door",
+      "size_m": [
+        2.2,
+        3.0
+      ],
+      "frame_material": "timber",
+      "frame_section_m": [
+        0.14,
+        0.16
+      ],
+      "inset_m": 0.32,
+      "lintel_material": "ashlar_dark",
+      "lintel_height_m": 0.42,
+      "leaf": {
+        "material": "door_timber",
+        "planks": 9,
+        "plank_gap_m": 0.01,
+        "thickness_m": 0.09,
+        "ledges": 3,
+        "hardware_material": "iron"
+      }
+    },
+    "slate_tiles": {
+      "type": "roof_tiles",
+      "material": "slate",
+      "tile_size_m": [
+        0.26,
+        0.4
+      ],
+      "thickness_m": 0.024,
+      "overlap": 0.42,
+      "jitter_m": 0.01,
+      "jitter_deg": 2.0,
+      "ridge_radius_m": 0.1,
+      "deck_material": "timber"
+    },
+    "banner": {
+      "type": "banner",
+      "material": "crimson",
+      "size_m": [
+        1.1,
+        3.4
+      ],
+      "folds": 2.5,
+      "fold_depth_m": 0.06,
+      "rod_material": "iron"
+    }
+  },
+  "assembly": {
+    "wall": "masonry",
+    "masonry": "ashlar",
+    "tower": "tower_ashlar",
+    "tower_roof": "slate_tiles",
+    "roof": "slate_tiles",
+    "crenellation": "parapet",
+    "buttress": "buttress",
+    "slit": "slit",
+    "window": "window",
+    "door": "gate",
+    "banner": "banner",
+    "moss": "moss"
+  },
+  "defaults": {
+    "footprint_m": [
+      7.0,
+      6.0
+    ],
+    "floors": 3,
+    "storey_height_m": 4.0,
+    "plinth_height_m": 0.0,
+    "foundation_depth_m": 3.0,
+    "roof": "flat",
+    "window_spacing_m": 3.0,
+    "slits_per_wall": 2,
+    "banners": 1,
+    "buttresses": true
+  },
+  "lod": {
+    "switch_m": [
+      75,
+      190
+    ]
+  }
+}

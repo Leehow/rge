@@ -1,0 +1,18 @@
+{
+  "content_hash": "sha256:00607242974a96c9c67ac5a90ee9bb91bae55e9a388a9201fe0c5804ab83050f",
+  "files": [
+    {
+      "path": "assets.json",
+      "sha256": "ad0e819cb99c704c89641402727ef02bd9bd420e79ac94888322e8434148ef89"
+    },
+    {
+      "path": "hall.scene.json",
+      "sha256": "8ae265bc07202d371798045d02d5218de0b4c32be130eaa6afcf8971af0441e0"
+    },
+    {
+      "path": "prefabs.json",
+      "sha256": "2f2d6d01da5ca8bb1a97e2140c80157bf0326769f7ecef9158a86b8bf479e4d1"
+    }
+  ],
+  "algorithm": "agf-content-sha256-v1"
+}

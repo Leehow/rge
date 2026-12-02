@@ -1,0 +1,143 @@
+{
+  "render": {
+    "request": "032",
+    "job_id": "20261128-074745-7616-eng-rock-c1cfa4",
+    "status": "ok",
+    "exit_code": 0,
+    "host": "leehowpc",
+    "os": "windows",
+    "backend": "dx12",
+    "adapter": "NVIDIA GeForce RTX 5080",
+    "commit": "f4a1ce02526385ec51257917b5844e2df4afa4a0",
+    "dirty": false,
+    "tree": "91115d96c9da9a75f8c4634eea1b565ff8e1031c",
+    "world_file": "examples/worlds/castle-dragon-r41.world.json",
+    "camera_file": "examples/scene-gate/eng-rock-review.cameras.json",
+    "camera": "castle_road",
+    "eye": [
+      4.0,
+      14.0,
+      40.0
+    ],
+    "target": [
+      33.0,
+      22.0,
+      -17.0
+    ],
+    "fov_y_rad": 0.5829399824142456,
+    "size": [
+      1280,
+      720
+    ],
+    "msaa_samples": 4,
+    "build_profile": "release",
+    "render_profile": "standard_v1 (4x MSAA, no temporal AA)",
+    "execution_path": "optimized",
+    "auto_exposure": false,
+    "time_s": 4,
+    "module_library": "target/showcase-kit/library",
+    "build_seconds": 51,
+    "run_seconds": 278,
+    "desk_elapsed_seconds": 403.337
+  },
+  "merge_build": {
+    "request": "031",
+    "job_id": "20261128-073315-3376-eng-rock-c1cfa4",
+    "commit": "f4a1ce02526385ec51257917b5844e2df4afa4a0",
+    "exit_code": 0,
+    "profile": "dev-opt",
+    "crates": [
+      "agf-client",
+      "agf-cli"
+    ]
+  },
+  "checks": {
+    "atlas": "examples/worlds/castle-dragon.decals.json",
+    "decals_status": "ok",
+    "atlas_layers": 9,
+    "placed_decals": 151,
+    "castle_front_apron_moss_placed": 10,
+    "decal_overlap": {
+      "covered_fraction": 0.7177000045776367,
+      "pixel_max": 15,
+      "pixel_mean_all": 3.434999942779541,
+      "pixel_mean_covered": 4.784999847412109,
+      "tile_max": 15,
+      "tile_mean": 3.5299999713897705,
+      "visible_decals": 100
+    },
+    "rock_albedo": {
+      "limit": [
+        0.25,
+        0.4000000059604645
+      ],
+      "name": "rock_mean_luminance",
+      "note": "graded rock-slot albedo, linear, before crack darkening and lighting",
+      "pass": true,
+      "status": "pass",
+      "value": 0.31946465373039246
+    },
+    "firewood": {
+      "source": "procedural",
+      "order": [
+        "procedural"
+      ],
+      "chosen": [
+        "firewood-stack"
+      ]
+    },
+    "procedural_no_model_roles": [
+      "ground:meadow",
+      "ground:reed",
+      "prop:cloth",
+      "prop:fence",
+      "prop:firewood",
+      "prop:leaning",
+      "prop:plank"
+    ],
+    "scatter_total": 11604,
+    "scatter_rule_counts": {
+      "wall-clutter": 81,
+      "meadow-grass": 5641,
+      "shore-reeds": 455,
+      "eave-cloth": 32,
+      "lane-fences": 18
+    },
+    "default_off_eight_camera_pixel_gate": "not_run"
+  },
+  "historical_reference": {
+    "archive_commit": "26c13546",
+    "engine_commit": "7480e123",
+    "world_commit": "1f94cd42",
+    "host": "leehowpc",
+    "backend": "dx12",
+    "job_id": "20261127-135424-47321-ground-46e091",
+    "placed_decals": 151,
+    "camera_visible_decals": 100,
+    "original_size": [
+      854,
+      480
+    ],
+    "reference_only": true
+  },
+  "raw_evidence": {
+    "pc_job_id": "20261128-074745-7616-eng-rock-c1cfa4",
+    "pc_job_relative_output": "result",
+    "desk_paths": [
+      "lanes/eng-rock/submit-results/032-h7vhii7q/render.log",
+      "lanes/eng-rock/submit-results/032-h7vhii7q/render/.lpc/lpc-run.json",
+      "lanes/eng-rock/submit-results/032-h7vhii7q/render/gate.json",
+      "lanes/eng-rock/submit-results/032-h7vhii7q/render/castle_road.png"
+    ],
+    "sha256": {
+      "castle_road.png": "1cc2d514a5ce2bd20d3394ee17c82618147100e0c277f54fa6e23e97f86b1387",
+      "gate.json": "64d21a861fd8fd4d1766b222959d9aaa954476e91cc57c7b89d9d2f510277b30",
+      ".lpc/lpc-run.json": "a64a11d606322765fe2362f944c842441d25145551ddff38eb92fdfaf8310eaf"
+    }
+  },
+  "review_jpeg_sha256": {
+    "docs/research/renders/eng-rock/026/castle-road-ground-r41.jpg": "f55f9bdbd150bd39dd737f216d41074df500157f7e12e7b2dde45984c9625bc9",
+    "docs/research/renders/eng-rock/032/castle-road.jpg": "9ffc14ab6d3fa619cb303b4e65bf0d1c05fa8a5fb08d37c2bc29097b422f6d97",
+    "docs/research/renders/eng-rock/032/castle-road-comparison.jpg": "6b7715c3fd3ee82bfaab1126d5e4fbade0571d5d7584c02f0fec9e9525d943df"
+  }
+}

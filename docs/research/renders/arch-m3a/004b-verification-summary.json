@@ -1,0 +1,182 @@
+{
+  "item": "134022-autocollect",
+  "branch": "claude/arch-m3a-play",
+  "verified_commit": "1efb5cb4a95e852151b5a37d630c6269a53fc816",
+  "host": "leehowpc",
+  "evidence_paths_relative_to": "RGE support logs directory",
+  "requests": {
+    "011": {
+      "kind": "luau-analyze",
+      "job_id": "20261126-134049-3561-arch-m3a-0947bc",
+      "exit_code": 0,
+      "elapsed_seconds": 27.558,
+      "desk_result": {
+        "path": "desk/lanes/ARCH-M3A/submit-results/011.json",
+        "sha256": "db682d597d2eb8aab895ff3270242633d4e139b1823725ef0822533c75f01853"
+      },
+      "desk_transcript": {
+        "path": "desk/lanes/ARCH-M3A/submit-results/011-5imkigb2/luau-analyze.log",
+        "sha256": "4909a5de9f4246fe2778c7082d8726d82f8b6bae2dbf578d9b2b494ae4148b82"
+      },
+      "job_record": {
+        "path": "lpc-out/20261126-134049-3561-arch-m3a-0947bc/lpc-run.json",
+        "sha256": "79dc0c6e66404613e4993126ace0dcdec5c62f2bd0466938ddc130693f4be1cf"
+      },
+      "run_log": {
+        "path": "lpc-out/20261126-134049-3561-arch-m3a-0947bc/run.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "analyzer_version": "0.748",
+      "diagnostics": 0
+    },
+    "012": {
+      "kind": "luau-defs-check",
+      "job_id": "20261126-134049-3584-arch-m3a-0947bc",
+      "exit_code": 0,
+      "elapsed_seconds": 195.52,
+      "desk_result": {
+        "path": "desk/lanes/ARCH-M3A/submit-results/012.json",
+        "sha256": "7cb0b34304948b1da88d4b313cb5550ce545297dfe96bd58efe836f357e3d15a"
+      },
+      "desk_transcript": {
+        "path": "desk/lanes/ARCH-M3A/submit-results/012-yy08xvhk/luau-defs-check.log",
+        "sha256": "9e5f2af7d00a27f8a051a0ed4682574503d695ca1ecf155b272c007aef87f968"
+      },
+      "job_record": {
+        "path": "lpc-out/20261126-134049-3584-arch-m3a-0947bc/lpc-run.json",
+        "sha256": "8138a353dc01738a558745e71088f7ed5a9a309dcc5a3563cddd9d92eacad888"
+      },
+      "run_log": {
+        "path": "lpc-out/20261126-134049-3584-arch-m3a-0947bc/run.log",
+        "sha256": "68e89525758350c745eda9c50c7fb658f78e899bcd2aaf0073496d0a1420c3a7"
+      },
+      "definition_bytes": 13939,
+      "definitions_in_sync": true
+    },
+    "013": {
+      "kind": "test-filter",
+      "job_id": "20261126-134049-3568-arch-m3a-0947bc",
+      "exit_code": 0,
+      "elapsed_seconds": 114.042,
+      "desk_result": {
+        "path": "desk/lanes/ARCH-M3A/submit-results/013.json",
+        "sha256": "46c72d6027af1386a85b19c78604bf7e91443fb34dcdddb9ad65b39475284d1e"
+      },
+      "desk_transcript": {
+        "path": "desk/lanes/ARCH-M3A/submit-results/013-p4bj7ak2/test-1.log",
+        "sha256": "86609a50f7dae3274f2cf4c24fa718dc5cbc0ad52f5a5ccc816f08f956157773"
+      },
+      "job_record": {
+        "path": "lpc-out/20261126-134049-3568-arch-m3a-0947bc/lpc-run.json",
+        "sha256": "fbbeb694941102ac9799a18daffa09cfff33576ca1bd1fb0f7a3011eb5457e0d"
+      },
+      "run_log": {
+        "path": "lpc-out/20261126-134049-3568-arch-m3a-0947bc/run.log",
+        "sha256": "1458ee5a65cb278c3e89b95ca05cd37e4dbf8dd3f6c47148b4d381a249333db2"
+      },
+      "test_targets": {
+        "play_camera_baseline": {
+          "passed": 6,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 0
+        },
+        "play_script_bridge": {
+          "passed": 4,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 0
+        }
+      },
+      "camera_director_vs_native": {
+        "exact_trace_and_sha256_match": true,
+        "cases": {
+          "synthetic-fixed1": {
+            "batches": 64,
+            "digest_sha256": "db0bc0f146f4e3fd8822cb7b2fd3b7aa5be9e80970788bf80a55f10f9509c2fe"
+          },
+          "synthetic-fixed2": {
+            "batches": 32,
+            "digest_sha256": "7d15f3dacf68280e1465d85a2573dc96782422d28e0b85993940a6adfcb2140e"
+          },
+          "synthetic-fixed4": {
+            "batches": 16,
+            "digest_sha256": "13aa5c80ddd444fdf39022b18d8a8f157ba25625dd502f9172570747250cf075"
+          },
+          "synthetic-mixed-zero-multi": {
+            "batches": 35,
+            "digest_sha256": "6bc179973d50421464731ff7d70bbe6c30e6f71f68cc42a6fd4298dedb4cdc98"
+          },
+          "synthetic-live-dt": {
+            "batches": 7,
+            "digest_sha256": "1c6774ce9a2f375fbef999783eb00dca2c9b088a7911647e8a29628be2b383c8"
+          },
+          "negative-partial-missing": {
+            "batches": 64,
+            "digest_sha256": "6ab008955d8596bf7dab22dc7d062a099a1ffa1c412ad5cd3aae606c503ee11c"
+          },
+          "negative-no-follow": {
+            "batches": 64,
+            "digest_sha256": "443e4b23d654c7901f717e973f523760838b90fbce9622a7751992637c075d62"
+          },
+          "negative-no-cinematic": {
+            "batches": 64,
+            "digest_sha256": "cd2b0e23fc5f8c0ebd784f694e5b9f4285744ffb9659ec359f2c5f55338330ea"
+          },
+          "negative-no-cameras": {
+            "batches": 64,
+            "digest_sha256": "538eae42c1927d8a6268978ce3f0cc5f7838a23d9c3fd7fec36f63c1006c2bb6"
+          }
+        }
+      },
+      "script_bridge_alignment": {
+        "frames": 2820,
+        "seconds": 94,
+        "reported_maxima": {
+          "max_pos_err": "0.000000m",
+          "max_centre_err": "0.000004m",
+          "max_matrix_err": "0.000002",
+          "max_orbit_eye_err": "0.000000m",
+          "max_chase_eye_err": "0.000000m",
+          "max_chase_target_err": "0.000000m"
+        }
+      }
+    },
+    "014": {
+      "kind": "test-filter",
+      "job_id": "20261126-134049-3713-arch-m3a-0947bc",
+      "exit_code": 0,
+      "elapsed_seconds": 263.062,
+      "desk_result": {
+        "path": "desk/lanes/ARCH-M3A/submit-results/014.json",
+        "sha256": "121e32b98df5ab93480b8d548552f43d5cfd92f61f4b791ce4da2f7ef82f79a3"
+      },
+      "desk_transcript": {
+        "path": "desk/lanes/ARCH-M3A/submit-results/014-8uroos6d/test-1.log",
+        "sha256": "e9a00cf8fa33edba78f1295b5b14102195adf1e961e7778ba601adc742a2f185"
+      },
+      "job_record": {
+        "path": "lpc-out/20261126-134049-3713-arch-m3a-0947bc/lpc-run.json",
+        "sha256": "441a1a577894fbcbe622be6411987137c5dd5c78cf539af43f9146d1daf6ac05"
+      },
+      "run_log": {
+        "path": "lpc-out/20261126-134049-3713-arch-m3a-0947bc/run.log",
+        "sha256": "e276daec2ba7090bb80fb28369c9849a5695b4bf0cc6d8a1b235559456d3ad6a"
+      },
+      "library_test": {
+        "name": "play::camera_director::tests::bundled_choices_have_exact_json_shape",
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered_out": 67
+      }
+    }
+  },
+  "not_run": [
+    "A3 castle_dragon_real_play_full_loop",
+    "A3 GPU wrap capture and comparison"
+  ]
+}

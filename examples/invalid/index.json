@@ -1,0 +1,58 @@
+{
+  "base_messages": [
+    "../valid/01-snapshot.json",
+    "../valid/01b-sync-complete.json"
+  ],
+  "cases": [
+    {
+      "file": "invalid/empty-intent.json",
+      "level": "schema",
+      "expected_code": "SCHEMA_INVALID"
+    },
+    {
+      "file": "invalid/unsafe-counter.json",
+      "level": "schema",
+      "expected_code": "SCHEMA_INVALID"
+    },
+    {
+      "file": "invalid/counter-float-lexeme.json",
+      "level": "lexical",
+      "expected_code": "COUNTER_INTEGER_ENCODING"
+    },
+    {
+      "file": "invalid/after-revision-float.json",
+      "level": "lexical",
+      "expected_code": "COUNTER_INTEGER_ENCODING"
+    },
+    {
+      "file": "invalid/unknown-pose-field.json",
+      "level": "schema",
+      "expected_code": "SCHEMA_INVALID"
+    },
+    {
+      "file": "invalid/revision-jump.json",
+      "level": "semantic",
+      "expected_code": "REVISION_MISMATCH"
+    },
+    {
+      "file": "invalid/stream-gap.json",
+      "level": "semantic",
+      "expected_code": "STREAM_GAP"
+    },
+    {
+      "file": "invalid/atomic-invalid-remove.json",
+      "level": "semantic",
+      "expected_code": "UNKNOWN_VIEW_ENTITY"
+    },
+    {
+      "file": "invalid/duplicate-view-id.json",
+      "level": "semantic",
+      "expected_code": "DUPLICATE_VIEW_ENTITY"
+    },
+    {
+      "file": "invalid/invalid-fog-subset.json",
+      "level": "semantic",
+      "expected_code": "VISIBILITY_INVALID"
+    }
+  ]
+}

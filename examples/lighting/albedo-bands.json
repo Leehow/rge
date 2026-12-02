@@ -1,0 +1,19 @@
+{
+ "_note": "Albedo lint bands (linear luminance of the base colour) for tools/albedo_lint.py; machine copy of docs/09 §7.5. Families and models map to bands by exact name (data, no name guessing).",
+ "floor": 0.03,
+ "below_floor_share_max": 0.02,
+ "baked_shading_ev_max": 1.5,
+ "bands": {
+  "stone": [0.30, 0.50],
+  "roof_slate": [0.10, 0.25],
+  "timber": [0.08, 0.25],
+  "grass": [0.10, 0.20],
+  "rock": [0.20, 0.45]
+ },
+ "families": {
+  "castle_stone": "stone",
+  "castle_slate": "roof_slate",
+  "castle_timber": "timber",
+  "(whole texture)": null
+ }
+}

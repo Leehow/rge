@@ -1,0 +1,37 @@
+{
+  "schema": "rge-asset-policy/0.1",
+  "note": "Castle-dragon R4.1 terraces review: ready-made first and CC0 only, with firewood intentionally procedural.",
+  "allow_licenses": [
+    "CC0-1.0"
+  ],
+  "roles": {
+    "tree:oak": {
+      "accept": [
+        "tree:broadleaf"
+      ]
+    },
+    "tree:birch": {
+      "accept": [
+        "tree:broadleaf"
+      ]
+    },
+    "tree:willow": {
+      "accept": [
+        "tree:broadleaf"
+      ]
+    },
+    "prop:weed": {
+      "also": [
+        "ground:flower"
+      ]
+    },
+    "prop:fern": {
+      "also": [
+        "ground:moss"
+      ]
+    },
+    "prop:firewood": {
+      "order": ["procedural"]
+    }
+  }
+}

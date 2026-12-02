@@ -1,0 +1,32 @@
+{
+  "schema": "rge-pbr-library/0.1",
+  "note": "CC0 meadow scan; stage the four locked JPEGs under acg_grass005/ in this PBR directory.",
+  "sets": {
+    "acg_grass005": {
+      "source": "ambientcg",
+      "source_url": "https://ambientcg.com/view?id=Grass005",
+      "license": "CC0-1.0",
+      "author": "",
+      "world_size_m": 2.0,
+      "roles": [],
+      "files": {
+        "albedo": {
+          "path": "albedo.jpg",
+          "sha256": "5fd8edc1a04e2b9b093229dd0ec41f29668dda9fc698f6610b12cdd83b7690cb"
+        },
+        "normal": {
+          "path": "normal.jpg",
+          "sha256": "f89e3a1701511d379a9772774ec6b9d7b7ccf3e944fdcc2b98c09dee4cfd804f"
+        },
+        "ao": {
+          "path": "ao.jpg",
+          "sha256": "1e574ee1aebfeb797e115f579454a317faa770d15169baf4cfe91371074ccffd"
+        },
+        "roughness": {
+          "path": "roughness.jpg",
+          "sha256": "04ca3a66eee6105cac9754ac773ffd4ee63ca2222984554c4c04b0cdca80da26"
+        }
+      }
+    }
+  }
+}

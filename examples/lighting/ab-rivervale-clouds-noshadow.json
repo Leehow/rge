@@ -1,0 +1,51 @@
+{
+ "altitude_m": [
+  1100,
+  1800
+ ],
+ "coverage": 0.5,
+ "density_per_km": 40,
+ "cloud_type": 0.8,
+ "type_variation": 0.5,
+ "weather": {
+  "scale_m": 20000,
+  "cells": 12
+ },
+ "shape_scale_m": 1600,
+ "detail_scale_m": 220,
+ "detail_strength": 0.55,
+ "dome_relief": 0.6,
+ "domain_warp": 0.15,
+ "wind_m_s": [
+  6,
+  2
+ ],
+ "seed": 3,
+ "actor_shadow": 2.0,
+ "lighting": {
+  "phase_g": [
+   0.8,
+   -0.3
+  ],
+  "phase_back_weight": 0.3,
+  "multi_scatter": [
+   0.75,
+   0.45,
+   0.35
+  ],
+  "powder": 0.6,
+  "ambient": 0.4,
+  "ms_octaves": 6
+ },
+ "quality": {
+  "march_steps": 64,
+  "light_steps": 6,
+  "max_distance_m": 60000,
+  "march_scale": 0.5,
+  "temporal_blend": 0.1,
+  "near_fade_m": 80
+ },
+ "shadows": {
+  "enabled": false
+ }
+}

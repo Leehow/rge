@@ -1,0 +1,177 @@
+{
+  "columns": [
+    "LOD0 yaw 0",
+    "LOD0 yaw 90",
+    "LOD0 yaw 180",
+    "LOD0 yaw 270",
+    "LOD0 yaw 45 (raised)",
+    "LOD1 yaw 45",
+    "LOD2 crown proxy yaw 45",
+    "impostor yaw 45"
+  ],
+  "image": "docs/research/renders/d5-tree-presets/tree-sheet-before.jpg",
+  "lod": {
+    "cull_m": 1500.0,
+    "distances_m": [
+      20.0,
+      45.0,
+      70.0
+    ],
+    "fade_m": 8.0,
+    "impostor_frame_px": 160,
+    "impostor_frames": 8
+  },
+  "note": "Bare outdoor world (generated terrain, day sky, sun), 4x MSAA, no temporal AA, 1 variant per species. Columns 5-8 share one camera so LOD silhouettes compare directly; the impostor column is magnified far beyond its working distance.",
+  "rows": [
+    {
+      "crown_width_m": 10.055968284606934,
+      "height_m": 9.69058895111084,
+      "row": 0,
+      "species": {
+        "build_ms": 817.1,
+        "id": "summer-oak",
+        "impostor_bake_ms": 85.7,
+        "variants": [
+          {
+            "cards_per_lod": [
+              5351,
+              887,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 4248,
+            "seed": 9167412889607795876,
+            "tips": 1408,
+            "triangles_per_lod": [
+              43746,
+              6250,
+              1500,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "crown_width_m": 7.6068572998046875,
+      "height_m": 9.157835006713867,
+      "row": 1,
+      "species": {
+        "build_ms": 309.8,
+        "id": "autumn-maple",
+        "impostor_bake_ms": 88.7,
+        "variants": [
+          {
+            "cards_per_lod": [
+              3955,
+              643,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 3075,
+            "seed": 15720052618696173319,
+            "tips": 1045,
+            "triangles_per_lod": [
+              31322,
+              4432,
+              1558,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "crown_width_m": 5.643088340759277,
+      "height_m": 11.505781173706055,
+      "row": 2,
+      "species": {
+        "build_ms": 283.4,
+        "id": "birch",
+        "impostor_bake_ms": 215.1,
+        "variants": [
+          {
+            "cards_per_lod": [
+              2281,
+              356,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 1806,
+            "seed": 11865217844726754913,
+            "tips": 585,
+            "triangles_per_lod": [
+              18080,
+              2252,
+              1250,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "crown_width_m": 5.779140472412109,
+      "height_m": 12.799973487854004,
+      "row": 3,
+      "species": {
+        "build_ms": 400.9,
+        "id": "shore-pine",
+        "impostor_bake_ms": 189.3,
+        "variants": [
+          {
+            "cards_per_lod": [
+              1735,
+              304,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 1255,
+            "seed": 5513939564237450987,
+            "tips": 518,
+            "triangles_per_lod": [
+              15226,
+              1594,
+              1152,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "crown_width_m": 10.653642654418945,
+      "height_m": 9.92699909210205,
+      "row": 4,
+      "species": {
+        "build_ms": 5044.2,
+        "id": "willow",
+        "impostor_bake_ms": 4936.1,
+        "variants": [
+          {
+            "cards_per_lod": [
+              6603,
+              2209,
+              8
+            ],
+            "impostor_cached": false,
+            "nodes": 7550,
+            "seed": 5531072183749760771,
+            "tips": 650,
+            "triangles_per_lod": [
+              32426,
+              7258,
+              1544,
+              2
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "tile": [
+    400,
+    450
+  ],
+  "tool": "agf tree-sheet"
+}

@@ -1,0 +1,95 @@
+{
+  "host": "leehowpc (Windows 11, native)",
+  "backend": "dx12 (native Windows, WGPU_BACKEND override)",
+  "profile": "release (both sides)",
+  "asset_set": "pack-free (pixel_twin_assets_absent: true)",
+  "base_commit": "7480e123c321c0b3ff937c2c5f8d1af9da5ff4f9",
+  "commit": "3ef3bb7afb6e20926abe2c479d2e274eb450418d",
+  "encoding": "decoded PNG",
+  "worlds": {
+    "rivervale": {
+      "base_job_id": "20261127-175855-13254-pixel-twin-arch-m1-packfp-b56c7c5d4baf",
+      "candidate_job_id": "20261127-180205-67971-pixel-twin-arch-m1-packfp-b56c7c5d4baf",
+      "cameras": {
+        "concept_castle": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        },
+        "road_approach": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        },
+        "aerial_three_quarter": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        },
+        "dragon_orbit": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        }
+      }
+    },
+    "castle-dragon": {
+      "base_job_id": "20261127-181127-36761-pixel-twin-arch-m1-packfp-b56c7c5d4baf",
+      "candidate_job_id": "20261127-181422-91689-pixel-twin-arch-m1-packfp-b56c7c5d4baf",
+      "cameras": {
+        "castle_road": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        },
+        "dragon_orbit": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        },
+        "dragon_chase": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        },
+        "road_lookup": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        }
+      }
+    }
+  }
+}

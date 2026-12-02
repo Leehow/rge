@@ -1,0 +1,20 @@
+{
+  "schema": "agf-blender-job/0.1",
+  "job": "install-verify",
+  "inputs": {
+    "wyvern.glb": "../../../.assets/blender-verify/wyvern.glb",
+    "fighter.glb": "../../../.assets/blender-verify/fighter.glb"
+  },
+  "params": {
+    "device": "GPU",
+    "assets": ["wyvern.glb", "fighter.glb"],
+    "tolerances": {
+      "position_m_rel": 1e-4,
+      "bind_matrix_abs": 1e-3,
+      "weight_l1": 0.02,
+      "weight_match_share": 0.999,
+      "material_factor_abs": 1e-3
+    },
+    "cycles_frame": {"asset": "wyvern.glb", "size": [640, 360], "samples": 64}
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "agf-tactical-bindings/0.1",
+  "run_distance_threshold_m": 6.0,
+  "tooltip_delay_secs": 0.3,
+  "show_controls_on_start": true,
+  "bindings": {
+    "party_select": ["1", "2", "3", "4"],
+    "hotbar_slots": ["Z", "X", "C", "V", "B", "N"],
+    "walk_run_toggle": "R",
+    "highlight_interactables": "Alt",
+    "controls_card_toggle": "F1",
+    "cancel": "Escape",
+    "end_turn": "Space",
+    "camera_pan": "W / A / S / D",
+    "camera_rotate": "Q / E",
+    "camera_recenter": "Home",
+    "focus_free_text": "Enter"
+  }
+}

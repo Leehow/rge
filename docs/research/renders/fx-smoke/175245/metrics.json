@@ -1,0 +1,136 @@
+{
+  "014": {
+    "world": "castle-dragon",
+    "camera_file": null,
+    "twin": "pixel-twin-fx-smoke-994e55a6a8cf",
+    "jobs": [
+      {
+        "stage": "base",
+        "commit": "835994c40f6e277d878788beba668b83c9c67093",
+        "job_id": "20261126-175344-33169-pixel-twin-fx-smoke-994e55a6a8cf",
+        "exit_code": 0,
+        "pixel_twin_assets_absent": true
+      },
+      {
+        "stage": "candidate",
+        "commit": "b31074101e7054f7530c9a58dfa66c4dbb90e543",
+        "job_id": "20261126-183756-76712-pixel-twin-fx-smoke-994e55a6a8cf",
+        "exit_code": 0,
+        "pixel_twin_assets_absent": true
+      }
+    ],
+    "metrics": {
+      "host": "leehowpc (Windows 11, native)",
+      "backend": "dx12 (native Windows, WGPU_BACKEND override)",
+      "base_commit": "835994c40f6e277d878788beba668b83c9c67093",
+      "commit": "b31074101e7054f7530c9a58dfa66c4dbb90e543",
+      "cameras": {
+        "castle_road": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        },
+        "dragon_orbit": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        },
+        "dragon_chase": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        },
+        "road_lookup": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        }
+      },
+      "encoding": "decoded PNG"
+    },
+    "output": "lanes/fx-smoke/submit-results/014-wk2ey7co/pixel-diff.json"
+  },
+  "015": {
+    "world": "rivervale",
+    "camera_file": "examples/scene-gate/showcase-sky-review.cameras.json",
+    "twin": "pixel-twin-fx-smoke-994e55a6a8cf",
+    "jobs": [
+      {
+        "stage": "base",
+        "commit": "835994c40f6e277d878788beba668b83c9c67093",
+        "job_id": "20261126-184420-47763-pixel-twin-fx-smoke-994e55a6a8cf",
+        "exit_code": 0,
+        "pixel_twin_assets_absent": true
+      },
+      {
+        "stage": "candidate",
+        "commit": "b31074101e7054f7530c9a58dfa66c4dbb90e543",
+        "job_id": "20261126-185143-32009-pixel-twin-fx-smoke-994e55a6a8cf",
+        "exit_code": 0,
+        "pixel_twin_assets_absent": true
+      }
+    ],
+    "metrics": {
+      "host": "leehowpc (Windows 11, native)",
+      "backend": "dx12 (native Windows, WGPU_BACKEND override)",
+      "base_commit": "835994c40f6e277d878788beba668b83c9c67093",
+      "commit": "b31074101e7054f7530c9a58dfa66c4dbb90e543",
+      "cameras": {
+        "concept_castle": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        },
+        "road_approach": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        },
+        "aerial_three_quarter": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        },
+        "dragon_orbit": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 0,
+          "max_abs": 0,
+          "mean_abs": 0.0
+        }
+      },
+      "encoding": "decoded PNG"
+    },
+    "output": "lanes/fx-smoke/submit-results/015-rj_6zrwr/pixel-diff.json"
+  }
+}

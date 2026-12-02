@@ -1,0 +1,68 @@
+{
+  "schema_version": "agf-test/0.1",
+  "kind": "suite",
+  "suite_id": "TS-PICK-3D",
+  "execution": {
+    "mode": "offscreen_gpu",
+    "profile": "3d",
+    "render_profile": "reference_v1",
+    "execution_path": "reference",
+    "viewport": {
+      "width": 640,
+      "height": 480,
+      "scale_factor": 1
+    },
+    "seed": 42,
+    "tick_hz": 60
+  },
+  "requires": [
+    "cpu_core",
+    "gpu_render"
+  ],
+  "cases": [
+    {
+      "id": "TC-PICK-3D",
+      "required": true,
+      "fixture": {
+        "id": "fx.occlusion",
+        "path": "tests/runtime/fixtures/fx.occlusion.json",
+        "sha256": "sha256:298b91226d07c296eb4df85e334a09ba39e12ab612122fb773ecf1aaef12a35f"
+      },
+      "requires": [
+        "input_router"
+      ],
+      "purpose": "3D阻挡代理不允许点选后方目标。",
+      "automation": "automatic",
+      "steps": [
+        {
+          "op": "await",
+          "barrier": {
+            "kind": "scene_ready"
+          },
+          "deadline_ms": 10000
+        },
+        {
+          "op": "input",
+          "event": {
+            "kind": "pointer_click",
+            "button": "left",
+            "position": {
+              "kind": "pixel",
+              "x": 320,
+              "y": 240
+            },
+            "shift": false
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/semantic/selection",
+            "expected": []
+          }
+        }
+      ]
+    }
+  ]
+}

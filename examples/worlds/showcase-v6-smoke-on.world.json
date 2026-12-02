@@ -1,0 +1,11 @@
+{
+  "extends": "showcase-v6.world.json",
+  "particles": {
+    "files": ["../fx/showcase-smoke.particles.json"],
+    "seed": 6103,
+    "emitters": [
+      {"id": "castle-kitchen-chimney", "effect": "chimney_smoke", "at": {"position": [31.36, 39.93, -4.93]}},
+      {"id": "castle-tower-brazier", "effect": "chimney_smoke", "at": {"position": [49.641, 44.2, 10.694]}, "rate_scale": 0.75}
+    ]
+  }
+}

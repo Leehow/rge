@@ -1,0 +1,230 @@
+{
+  "011": {
+    "job_id": "20261129-030209-75237-integ-atmos-3-37fda3",
+    "commit": "0d8110adcdc5f83e61388a2d908ca9e918dbe2af",
+    "command": "cargo build --locked -p agf-client -p agf-cli --profile dev-opt",
+    "job_elapsed_seconds": 163.979,
+    "exit_code": 0,
+    "host": "leehowpc (Windows 11, native)",
+    "backend": "dx12 (native Windows, agf-render default)",
+    "adapter": "NVIDIA GeForce RTX 5080",
+    "driver": "621.40",
+    "request": {
+      "path_from_logs": "desk/lanes/ATMOS-3/submit-requests/011.json",
+      "sha256": "d0cc89027e2ab5b31c5ad88c2c3d074c9c14e6e6598cf9e58c15b1a415a0c53b"
+    },
+    "receipt": {
+      "path_from_logs": "desk/lanes/ATMOS-3/submit-results/011.json",
+      "sha256": "311c7ba4e1ebe70b60d58b654c82e75941aab498dffa76b7c44381645befc30e"
+    },
+    "log": {
+      "path_from_logs": "desk/lanes/ATMOS-3/submit-results/011-ri1h9xh8/build.log",
+      "sha256": "aa941d417e4ad00c005681737043c907982d9cdc2bb1c140bc3f2505aeb5be7a"
+    },
+    "host_record": {
+      "path_from_logs": "lpc-out/20261129-030209-75237-integ-atmos-3-37fda3/lpc-run.json",
+      "sha256": "a9859aba5f105b0d427de0ffabe250302b47af7361fe2a308bc4f76f8e97728d"
+    },
+    "outcome": "agf-client and agf-cli built under dev-opt"
+  },
+  "012": {
+    "job_id": "20261129-030209-75236-integ-atmos-3-37fda3",
+    "commit": "0d8110adcdc5f83e61388a2d908ca9e918dbe2af",
+    "command": "cargo test --offline --locked -p agf-render --profile dev-opt --lib",
+    "job_elapsed_seconds": 1085.44,
+    "exit_code": 0,
+    "host": "leehowpc (Windows 11, native)",
+    "backend": "dx12 (native Windows, agf-render default)",
+    "adapter": "NVIDIA GeForce RTX 5080",
+    "driver": "621.40",
+    "request": {
+      "path_from_logs": "desk/lanes/ATMOS-3/submit-requests/012.json",
+      "sha256": "04a068e5704f95c3bc8f2f57b3ad9a8220f19a4c6370f6d0a3f8a9226e322bde"
+    },
+    "receipt": {
+      "path_from_logs": "desk/lanes/ATMOS-3/submit-results/012.json",
+      "sha256": "84ca44eb51d6a4b783af90e37b12901e78ade9d20b4f182419526c6ca7324ad0"
+    },
+    "log": {
+      "path_from_logs": "desk/lanes/ATMOS-3/submit-results/012-zgqg4ik6/test-1.log",
+      "sha256": "bb234907b2aca4a5689840c45db97071bc2998d10ad9063738c4e8c0232fa3dd"
+    },
+    "host_record": {
+      "path_from_logs": "lpc-out/20261129-030209-75236-integ-atmos-3-37fda3/lpc-run.json",
+      "sha256": "92fee0120eb23e681b12c4de59a0de768fd0b259fd156318b1df89690721b8f1"
+    },
+    "outcome": {
+      "passed": 73,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0
+    }
+  },
+  "013": {
+    "job_id": "20261129-030209-75293-integ-atmos-3-37fda3",
+    "commit": "0d8110adcdc5f83e61388a2d908ca9e918dbe2af",
+    "command": "cmd /c \"set AGF_HOT_RELOAD_EVIDENCE_DIR=runs/ATMOS-3-013-test-1&& cargo test --offline --locked -p agf-client --profile dev-opt --test hot_reload_gpu resident_sky_hdri_aba_matches_cold -- --ignored --nocapture\"",
+    "job_elapsed_seconds": 1914.073,
+    "exit_code": 0,
+    "host": "leehowpc (Windows 11, native)",
+    "backend": "dx12 (native Windows, WGPU_BACKEND override)",
+    "adapter": "NVIDIA GeForce RTX 5080",
+    "driver": "621.40",
+    "request": {
+      "path_from_logs": "desk/lanes/ATMOS-3/submit-requests/013.json",
+      "sha256": "132c4af16cc6b615aaff37a4581dd4504dc188b7c93f462af1d0e0ef868ef67e"
+    },
+    "receipt": {
+      "path_from_logs": "desk/lanes/ATMOS-3/submit-results/013.json",
+      "sha256": "95a32b7e6c39a583eb5708a108646112b3a2196400b1cf9103208b90e9b060c4"
+    },
+    "log": {
+      "path_from_logs": "desk/lanes/ATMOS-3/submit-results/013-xty6z735/test-1.log",
+      "sha256": "02ad13be6e9aa272198b4ca0bc20dcfc6bd1a0876a680154959b366205a033c2"
+    },
+    "host_record": {
+      "path_from_logs": "desk/lanes/ATMOS-3/submit-results/013-xty6z735/test-1/.lpc/lpc-run.json",
+      "sha256": "417af96a1b454a4695e74a3502d5d1241722507fde35b169408629a51a9190bc"
+    },
+    "outcome": {
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 4
+    },
+    "capture": {
+      "camera": "horizon",
+      "size": [
+        320,
+        180
+      ],
+      "samples": 1,
+      "time_seconds": 4,
+      "yield_count": 0
+    },
+    "parity": {
+      "path_from_logs": "desk/lanes/ATMOS-3/submit-results/013-xty6z735/test-1/parity.json",
+      "sha256": "14571910c4d024d9c61dd111e85b6b47b5d0d6f00d68e00d39a4a6c6c73d8965"
+    },
+    "png": {
+      "cold_a": {
+        "path_from_logs": "desk/lanes/ATMOS-3/submit-results/013-xty6z735/test-1/cold_a.png",
+        "sha256": "d0d7b9327137f3b0e96560d9f244ffa6379b7504a3c2bd5611a4db81419d79b3"
+      },
+      "cold_b": {
+        "path_from_logs": "desk/lanes/ATMOS-3/submit-results/013-xty6z735/test-1/cold_b.png",
+        "sha256": "a48f88d4c190cdf3b793a957c776b92e7df11c3e8d45736eb164458c11d210d1"
+      },
+      "resident_a1": {
+        "path_from_logs": "desk/lanes/ATMOS-3/submit-results/013-xty6z735/test-1/resident_a1.png",
+        "sha256": "d0d7b9327137f3b0e96560d9f244ffa6379b7504a3c2bd5611a4db81419d79b3"
+      },
+      "resident_b": {
+        "path_from_logs": "desk/lanes/ATMOS-3/submit-results/013-xty6z735/test-1/resident_b.png",
+        "sha256": "a48f88d4c190cdf3b793a957c776b92e7df11c3e8d45736eb164458c11d210d1"
+      },
+      "resident_a2": {
+        "path_from_logs": "desk/lanes/ATMOS-3/submit-results/013-xty6z735/test-1/resident_a2.png",
+        "sha256": "d0d7b9327137f3b0e96560d9f244ffa6379b7504a3c2bd5611a4db81419d79b3"
+      }
+    },
+    "rgb_diffs": {
+      "resident_a1_vs_cold_a": {
+        "changed_pixels": 0,
+        "max_rgb_channel_delta": 0
+      },
+      "resident_b_vs_cold_b": {
+        "changed_pixels": 0,
+        "max_rgb_channel_delta": 0
+      },
+      "resident_a2_vs_cold_a": {
+        "changed_pixels": 0,
+        "max_rgb_channel_delta": 0
+      },
+      "cold_a_vs_cold_b": {
+        "changed_pixels": 34280,
+        "max_rgb_channel_delta": 92
+      }
+    }
+  },
+  "009_comparison_source": {
+    "job_id": "20261128-195559-85679-integ-atmos-3-37fda3",
+    "commit": "df46f87f05bc3f003d7abcaabe1af74569e6c875",
+    "command": "cmd /c \"set AGF_HOT_RELOAD_EVIDENCE_DIR=runs/ATMOS-3-009-test-1&& cargo test --offline --locked -p agf-client --profile dev-opt --test hot_reload_gpu resident_sky_hdri_aba_matches_cold -- --ignored --nocapture\"",
+    "job_elapsed_seconds": 5777.152,
+    "exit_code": 0,
+    "host": "leehowpc (Windows 11, native)",
+    "backend": "dx12 (native Windows, WGPU_BACKEND override)",
+    "adapter": "NVIDIA GeForce RTX 5080",
+    "driver": "621.40",
+    "request": {
+      "path_from_logs": "desk/lanes/ATMOS-3/submit-requests/009.json",
+      "sha256": "9b4645827f40da0b60ce844d2f78fbd9e797d045918f2eab3d6fcc2ecc306057"
+    },
+    "receipt": {
+      "path_from_logs": "desk/lanes/ATMOS-3/submit-results/009.json",
+      "sha256": "8ffd1f2be7d37817c86e30923adebae13ff35f1fe81d9bf375736bed285af29a"
+    },
+    "log": {
+      "path_from_logs": "desk/lanes/ATMOS-3/submit-results/009-zuora4i3/test-1.log",
+      "sha256": "f0dc4fe1cfbc25280b6ccbffda572944c7b6b0fb29a04bfdfcaea0a614736302"
+    },
+    "host_record": {
+      "path_from_logs": "desk/lanes/ATMOS-3/submit-results/009-zuora4i3/test-1/.lpc/lpc-run.json",
+      "sha256": "2ab69a435afa1e0d9932ec6e2f03a200cc91839f0b54e19e7f293ed83824153f"
+    },
+    "png": {
+      "cold_a": {
+        "path_from_logs": "desk/lanes/ATMOS-3/submit-results/009-zuora4i3/test-1/cold_a.png",
+        "sha256": "d0d7b9327137f3b0e96560d9f244ffa6379b7504a3c2bd5611a4db81419d79b3"
+      },
+      "cold_b": {
+        "path_from_logs": "desk/lanes/ATMOS-3/submit-results/009-zuora4i3/test-1/cold_b.png",
+        "sha256": "a48f88d4c190cdf3b793a957c776b92e7df11c3e8d45736eb164458c11d210d1"
+      },
+      "resident_a1": {
+        "path_from_logs": "desk/lanes/ATMOS-3/submit-results/009-zuora4i3/test-1/resident_a1.png",
+        "sha256": "d0d7b9327137f3b0e96560d9f244ffa6379b7504a3c2bd5611a4db81419d79b3"
+      },
+      "resident_b": {
+        "path_from_logs": "desk/lanes/ATMOS-3/submit-results/009-zuora4i3/test-1/resident_b.png",
+        "sha256": "a48f88d4c190cdf3b793a957c776b92e7df11c3e8d45736eb164458c11d210d1"
+      },
+      "resident_a2": {
+        "path_from_logs": "desk/lanes/ATMOS-3/submit-results/009-zuora4i3/test-1/resident_a2.png",
+        "sha256": "d0d7b9327137f3b0e96560d9f244ffa6379b7504a3c2bd5611a4db81419d79b3"
+      }
+    }
+  },
+  "009_vs_013_same_fixture_rgb_diffs": {
+    "cold_a": {
+      "changed_pixels": 0,
+      "max_rgb_channel_delta": 0
+    },
+    "cold_b": {
+      "changed_pixels": 0,
+      "max_rgb_channel_delta": 0
+    },
+    "resident_a1": {
+      "changed_pixels": 0,
+      "max_rgb_channel_delta": 0
+    },
+    "resident_b": {
+      "changed_pixels": 0,
+      "max_rgb_channel_delta": 0
+    },
+    "resident_a2": {
+      "changed_pixels": 0,
+      "max_rgb_channel_delta": 0
+    }
+  },
+  "review_jpeg_sha256": {
+    "cold_a.jpg": "df035d31b3c69f545745d8a720962859ab7b80bcf9f2a22e43b91378d116cbaa",
+    "cold_b.jpg": "68bad75a3163da9a6e486bd4df73845931e9aaad66a8a612f2a15f063beed8fe",
+    "horizon-before-after.jpg": "4b2c2d07a9c6ba8d2c319aa04a26be94d9e2a38515f25627f5f9006142bff8fe",
+    "resident_a1.jpg": "df035d31b3c69f545745d8a720962859ab7b80bcf9f2a22e43b91378d116cbaa",
+    "resident_a2.jpg": "df035d31b3c69f545745d8a720962859ab7b80bcf9f2a22e43b91378d116cbaa",
+    "resident_b.jpg": "68bad75a3163da9a6e486bd4df73845931e9aaad66a8a612f2a15f063beed8fe"
+  },
+  "formal_c2_vs_candidate_4x_no_hdri_gate": "not_run_in_this_collection"
+}

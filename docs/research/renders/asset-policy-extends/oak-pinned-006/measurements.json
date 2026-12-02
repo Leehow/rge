@@ -1,0 +1,1802 @@
+{
+  "result_sha256": "46c58643e189c867fab73cc519f166af50df946b005f3b95a39b2cc173e107c8",
+  "twin": "pixel-twin-asset-policy-extends-a784f2750f45",
+  "capture": {
+    "adapter": {
+      "backend": "Dx12",
+      "driver": "",
+      "name": "NVIDIA GeForce RTX 5080"
+    },
+    "build_profile": "release",
+    "execution_path": "optimized",
+    "render_profile": "standard_v1 (1x MSAA, no temporal AA)",
+    "msaa_samples": 1,
+    "capture_skip_mask": 0,
+    "capture_surface_skip_mask": 0,
+    "auto_exposure": {
+      "enabled": true,
+      "high_fraction": 0.550000011920929,
+      "instant": true,
+      "key": 0.18000000715255737,
+      "low_fraction": 0.44999998807907104,
+      "max_ev": 3.0,
+      "min_ev": -3.0,
+      "target_display": 0.115
+    },
+    "size": [
+      640,
+      480
+    ]
+  },
+  "source": [
+    {
+      "commit": "7480e123c321c0b3ff937c2c5f8d1af9da5ff4f9",
+      "job_id": "20261128-010102-27157-pixel-twin-asset-policy-extends-a784f2750f45",
+      "build": {
+        "commit": "7480e123c321c0b3ff937c2c5f8d1af9da5ff4f9",
+        "tree": "e81a2baed9b711cbcb045a9a11712a249d9c5797",
+        "dirty": false
+      },
+      "gate_sha256": "9584058e00f528fb68c9a78cd2423952777387131fbce7535c326837ffade853",
+      "lpc_record_sha256": "0dab65aa992d42e537b43f873edfbeeef048e219149bd43c1d5e5ba0f35c5991",
+      "prebuilt": {
+        "producer": "7480e123c321c0b3ff937c2c5f8d1af9da5ff4f9",
+        "files": [],
+        "verdict": "normal",
+        "pinned": false,
+        "actual_prebuilt_commit": "7480e123c321c0b3ff937c2c5f8d1af9da5ff4f9",
+        "actual_shader_hot": false,
+        "needs_build": false,
+        "build_slot": null,
+        "build_seconds": 0,
+        "remote_total_seconds": 166
+      }
+    },
+    {
+      "commit": "504e702789afba84a471f08bda3bc1d6e4f8c42a",
+      "job_id": "20261128-010417-91886-pixel-twin-asset-policy-extends-a784f2750f45",
+      "build": {
+        "commit": "504e702789afba84a471f08bda3bc1d6e4f8c42a",
+        "tree": "29be51445222dab6ed312855d74a5fc8b4d09d78",
+        "dirty": false
+      },
+      "gate_sha256": "e2c2921d640f97ccbe59bf1d8928719059bbeb4643f4881061f4362186d2ef13",
+      "lpc_record_sha256": "46eda3d47bc1e8058e98af9d96b3253a2ab300d5dbe8515d21f2fdc586ab48e4",
+      "prebuilt": {
+        "producer": "7480e123c321c0b3ff937c2c5f8d1af9da5ff4f9",
+        "files": [
+          "crates/agf-assets/src/asset_resolve.rs",
+          "crates/agf-assets/src/world.rs",
+          "crates/agf-cli/src/assets.rs",
+          "crates/agf-client/src/world_assets.rs",
+          "crates/agf-client/src/world_builder.rs",
+          "crates/agf-client/src/world_hot.rs",
+          "docs/progress.md",
+          "docs/research/asset-policy-extends/README.md",
+          "docs/research/asset-policy-extends/baseline-proposal/README.md",
+          "docs/research/asset-policy-extends/baseline-proposal/castle_road.jpg",
+          "docs/research/asset-policy-extends/baseline-proposal/compare.py",
+          "docs/research/asset-policy-extends/baseline-proposal/dragon_chase.jpg",
+          "docs/research/asset-policy-extends/baseline-proposal/dragon_orbit.jpg",
+          "docs/research/asset-policy-extends/baseline-proposal/measurements.json",
+          "docs/research/asset-policy-extends/baseline-proposal/road_lookup.jpg",
+          "docs/research/renders/asset-policy-extends/oak-check/README.md",
+          "docs/research/renders/asset-policy-extends/oak-check/compare.py",
+          "docs/research/renders/asset-policy-extends/oak-check/dragon_chase.jpg",
+          "docs/research/renders/asset-policy-extends/oak-check/oak-close.jpg",
+          "docs/research/renders/asset-policy-extends/oak-check/oak-measurements.json",
+          "docs/research/renders/asset-policy-extends/oak-check/scan-repeat-004.json",
+          "docs/research/renders/asset-policy-extends/oak-only-004-005/README.md",
+          "docs/research/renders/asset-policy-extends/oak-only-004-005/diagnostic.json",
+          "examples/worlds/castle-dragon.asset-policy.json"
+        ],
+        "verdict": "build",
+        "reason": "build inputs or unsupported shader changed",
+        "pinned": false,
+        "actual_prebuilt_commit": null,
+        "actual_shader_hot": null,
+        "needs_build": true,
+        "build_slot": "build.lock",
+        "build_seconds": 645,
+        "remote_total_seconds": 868
+      }
+    }
+  ],
+  "asset_inventory": [
+    {
+      "lock_assets": 6,
+      "missing_project_assets": {
+        "picke_dirty_01": "picke_dirty_01.bin not installed",
+        "rusted_spade_01": "rusted_spade_01.bin not installed",
+        "wooden_broom": "textures/wooden_broom_arm_1k.jpg not installed",
+        "wooden_bucket_02": "textures/wooden_bucket_02_arm_1k.jpg not installed",
+        "wooden_lantern_01": "textures/wooden_lantern_01_arm_1k.jpg not installed",
+        "wooden_stool_02": "textures/wooden_stool_02_arm_1k.jpg not installed"
+      },
+      "pack_problems": {},
+      "packs": [
+        {
+          "ref": "pack:vegetation@0.1.0",
+          "assets": 23,
+          "missing": {}
+        }
+      ]
+    },
+    {
+      "lock_assets": 6,
+      "missing_project_assets": {
+        "picke_dirty_01": "picke_dirty_01.bin not installed",
+        "rusted_spade_01": "rusted_spade_01.bin not installed",
+        "wooden_broom": "textures/wooden_broom_arm_1k.jpg not installed",
+        "wooden_bucket_02": "textures/wooden_bucket_02_arm_1k.jpg not installed",
+        "wooden_lantern_01": "textures/wooden_lantern_01_arm_1k.jpg not installed",
+        "wooden_stool_02": "textures/wooden_stool_02_arm_1k.jpg not installed"
+      },
+      "pack_problems": {},
+      "packs": [
+        {
+          "ref": "pack:vegetation@0.1.0",
+          "assets": 23,
+          "missing": {}
+        }
+      ]
+    }
+  ],
+  "policy": [
+    "default",
+    "examples/worlds/rivervale.asset-policy.json -> examples/worlds/castle-dragon.asset-policy.json"
+  ],
+  "resolution_rows": [
+    {
+      "role": "ground:meadow",
+      "context": "scatter `meadow-grass`",
+      "before": {
+        "source": "procedural",
+        "chosen": [
+          "meadow"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "ground:meadow"
+      },
+      "after": {
+        "source": "procedural",
+        "chosen": [
+          "meadow"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "ground:meadow"
+      }
+    },
+    {
+      "role": "ground:reed",
+      "context": "scatter `shore-reeds`",
+      "before": {
+        "source": "procedural",
+        "chosen": [
+          "reed"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "ground:reed"
+      },
+      "after": {
+        "source": "procedural",
+        "chosen": [
+          "reed"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "ground:reed"
+      }
+    },
+    {
+      "role": "prop:barrel",
+      "context": "scatter `wall-clutter` tag `barrel`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "scan-barrel-01",
+          "scan-barrel-02",
+          "scan-wine-barrel"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:barrel"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "scan-barrel-01",
+          "scan-barrel-02",
+          "scan-wine-barrel"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:barrel"
+      }
+    },
+    {
+      "role": "prop:bench",
+      "context": "scatter `benches` tag `bench`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "scan-bench"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:bench"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "scan-bench"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:bench"
+      }
+    },
+    {
+      "role": "prop:boulder",
+      "context": "scatter `castle-cliff-rubble` tag `boulder`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "scan-boulder-01"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:boulder"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "scan-boulder-01"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:boulder"
+      }
+    },
+    {
+      "role": "prop:boulder",
+      "context": "scatter `castle-face-rocks` tag `boulder`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "scan-boulder-01"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:boulder"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "scan-boulder-01"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:boulder"
+      }
+    },
+    {
+      "role": "prop:bucket",
+      "context": "scatter `door-clutter` tag `bucket`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "scan-bucket"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:bucket"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "scan-bucket"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:bucket"
+      }
+    },
+    {
+      "role": "prop:cart",
+      "context": "scatter `wall-carts` tag `cart`",
+      "before": {
+        "source": "procedural",
+        "chosen": [
+          "cart"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:cart"
+      },
+      "after": {
+        "source": "procedural",
+        "chosen": [
+          "cart"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:cart"
+      }
+    },
+    {
+      "role": "prop:cliff_large",
+      "context": "scatter `castle-cliff-faces` tag `cliff_large`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "scan-mountainside"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:cliff_large"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "scan-mountainside"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:cliff_large"
+      }
+    },
+    {
+      "role": "prop:cliff_large",
+      "context": "scatter `castle-face-rocks` tag `cliff_large`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "scan-mountainside"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:cliff_large"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "scan-mountainside"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:cliff_large"
+      }
+    },
+    {
+      "role": "prop:cloth",
+      "context": "scatter `eave-cloth` tag `cloth`",
+      "before": {
+        "source": "procedural",
+        "chosen": [
+          "cloth-line-a",
+          "cloth-line-b",
+          "cloth-line-c"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:cloth"
+      },
+      "after": {
+        "source": "procedural",
+        "chosen": [
+          "cloth-line-a",
+          "cloth-line-b",
+          "cloth-line-c"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:cloth"
+      }
+    },
+    {
+      "role": "prop:crate",
+      "context": "scatter `wall-clutter` tag `crate`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "scan-crate-01",
+          "scan-crate-02"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:crate"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "scan-crate-01",
+          "scan-crate-02"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:crate"
+      }
+    },
+    {
+      "role": "prop:fence",
+      "context": "scatter `lane-fences` tag `fence`",
+      "before": {
+        "source": "procedural",
+        "chosen": [
+          "fence"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:fence"
+      },
+      "after": {
+        "source": "procedural",
+        "chosen": [
+          "fence"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:fence"
+      }
+    },
+    {
+      "role": "prop:fern",
+      "context": "scatter `crag-ledge-shrubs` tag `fern`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "scan-fern-02a",
+          "scan-fern-02b",
+          "scan-fern-02c",
+          "scan-fern-02d"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:fern"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "scan-fern-02a",
+          "scan-fern-02b",
+          "scan-fern-02c",
+          "scan-fern-02d",
+          "moss_01"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:fern"
+      }
+    },
+    {
+      "role": "prop:fern",
+      "context": "scatter `meadow-undergrowth` tag `fern`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "scan-fern-02a",
+          "scan-fern-02b",
+          "scan-fern-02c",
+          "scan-fern-02d"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:fern"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "scan-fern-02a",
+          "scan-fern-02b",
+          "scan-fern-02c",
+          "scan-fern-02d",
+          "moss_01"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:fern"
+      }
+    },
+    {
+      "role": "prop:fern",
+      "context": "scatter `wall-undergrowth` tag `fern`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "scan-fern-02a",
+          "scan-fern-02b",
+          "scan-fern-02c",
+          "scan-fern-02d"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:fern"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "scan-fern-02a",
+          "scan-fern-02b",
+          "scan-fern-02c",
+          "scan-fern-02d",
+          "moss_01"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:fern"
+      }
+    },
+    {
+      "role": "prop:firewood",
+      "context": "scatter `wall-clutter` tag `firewood`",
+      "before": {
+        "source": "procedural",
+        "chosen": [
+          "firewood-stack"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:firewood"
+      },
+      "after": {
+        "source": "procedural",
+        "chosen": [
+          "firewood-stack"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:firewood"
+      }
+    },
+    {
+      "role": "prop:hay",
+      "context": "scatter `wall-clutter` tag `hay`",
+      "before": {
+        "source": "procedural",
+        "chosen": [
+          "hay-bale"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:hay"
+      },
+      "after": {
+        "source": "procedural",
+        "chosen": [
+          "hay-bale"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:hay"
+      }
+    },
+    {
+      "role": "prop:ladder",
+      "context": "scatter `wall-ladders` tag `ladder`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "scan-step-ladder"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:ladder"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "scan-step-ladder"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:ladder"
+      }
+    },
+    {
+      "role": "prop:leaning",
+      "context": "scatter `wall-clutter` tag `leaning`",
+      "before": {
+        "source": "procedural",
+        "chosen": [
+          "planks-leaning"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:leaning"
+      },
+      "after": {
+        "source": "procedural",
+        "chosen": [
+          "planks-leaning"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:leaning"
+      }
+    },
+    {
+      "role": "prop:log",
+      "context": "scatter `deadwood` tag `log`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "dead_tree_trunk_02",
+          "scan-dead-log"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:log"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "dead_tree_trunk_02",
+          "scan-dead-log"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:log"
+      }
+    },
+    {
+      "role": "prop:plank",
+      "context": "scatter `wall-clutter` tag `plank`",
+      "before": {
+        "source": "procedural",
+        "chosen": [
+          "plank-pile",
+          "planks-leaning"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:plank"
+      },
+      "after": {
+        "source": "procedural",
+        "chosen": [
+          "plank-pile",
+          "planks-leaning"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:plank"
+      }
+    },
+    {
+      "role": "prop:pot",
+      "context": "scatter `door-clutter` tag `pot`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "scan-ceramic-pot",
+          "scan-jug",
+          "scan-wicker-basket"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:pot"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "scan-ceramic-pot",
+          "scan-jug",
+          "scan-wicker-basket"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:pot"
+      }
+    },
+    {
+      "role": "prop:rock_face",
+      "context": "scatter `castle-cliff-faces` tag `rock_face`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "scan-rock-face-01",
+          "scan-rock-face-02"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:rock_face"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "scan-rock-face-01",
+          "scan-rock-face-02"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:rock_face"
+      }
+    },
+    {
+      "role": "prop:rock_face",
+      "context": "scatter `castle-face-rocks` tag `rock_face`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "scan-rock-face-01",
+          "scan-rock-face-02"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:rock_face"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "scan-rock-face-01",
+          "scan-rock-face-02"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:rock_face"
+      }
+    },
+    {
+      "role": "prop:rubble",
+      "context": "scatter `castle-cliff-rubble` tag `rubble`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "scan-mossy-rock-01",
+          "scan-mossy-rock-02",
+          "scan-mossy-rock-03",
+          "scan-mossy-rock-04",
+          "scan-mossy-rock-05",
+          "scan-mossy-rock-06",
+          "scan-mossy-rock-07",
+          "scan-mossy-rock-08",
+          "scan-mossy-rock-09",
+          "scan-mossy-rock-10",
+          "scan-mossy-rock-11",
+          "scan-mossy-rock-12",
+          "scan-mossy-rock-13"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:rubble"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "scan-mossy-rock-01",
+          "scan-mossy-rock-02",
+          "scan-mossy-rock-03",
+          "scan-mossy-rock-04",
+          "scan-mossy-rock-05",
+          "scan-mossy-rock-06",
+          "scan-mossy-rock-07",
+          "scan-mossy-rock-08",
+          "scan-mossy-rock-09",
+          "scan-mossy-rock-10",
+          "scan-mossy-rock-11",
+          "scan-mossy-rock-12",
+          "scan-mossy-rock-13"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:rubble"
+      }
+    },
+    {
+      "role": "prop:rubble",
+      "context": "scatter `wall-base-stones` tag `rubble`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "scan-mossy-rock-01",
+          "scan-mossy-rock-02",
+          "scan-mossy-rock-03",
+          "scan-mossy-rock-04",
+          "scan-mossy-rock-05",
+          "scan-mossy-rock-06",
+          "scan-mossy-rock-07",
+          "scan-mossy-rock-08",
+          "scan-mossy-rock-09",
+          "scan-mossy-rock-10",
+          "scan-mossy-rock-11",
+          "scan-mossy-rock-12",
+          "scan-mossy-rock-13"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:rubble"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "scan-mossy-rock-01",
+          "scan-mossy-rock-02",
+          "scan-mossy-rock-03",
+          "scan-mossy-rock-04",
+          "scan-mossy-rock-05",
+          "scan-mossy-rock-06",
+          "scan-mossy-rock-07",
+          "scan-mossy-rock-08",
+          "scan-mossy-rock-09",
+          "scan-mossy-rock-10",
+          "scan-mossy-rock-11",
+          "scan-mossy-rock-12",
+          "scan-mossy-rock-13"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:rubble"
+      }
+    },
+    {
+      "role": "prop:sack",
+      "context": "scatter `door-clutter` tag `sack`",
+      "before": {
+        "source": "procedural",
+        "chosen": [
+          "sack",
+          "sack-pile"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:sack"
+      },
+      "after": {
+        "source": "procedural",
+        "chosen": [
+          "sack",
+          "sack-pile"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:sack"
+      }
+    },
+    {
+      "role": "prop:shrub",
+      "context": "scatter `crag-ledge-shrubs` tag `shrub`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "shrub_01",
+          "scan-shrub-02a",
+          "scan-shrub-02b",
+          "scan-shrub-02c",
+          "scan-shrub-02d",
+          "scan-shrub-03a",
+          "scan-shrub-03b",
+          "scan-shrub-03c",
+          "scan-shrub-03d",
+          "scan-shrub-04"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:shrub"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "shrub_01",
+          "scan-shrub-02a",
+          "scan-shrub-02b",
+          "scan-shrub-02c",
+          "scan-shrub-02d",
+          "scan-shrub-03a",
+          "scan-shrub-03b",
+          "scan-shrub-03c",
+          "scan-shrub-03d",
+          "scan-shrub-04"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:shrub"
+      }
+    },
+    {
+      "role": "prop:shrub",
+      "context": "scatter `meadow-undergrowth` tag `shrub`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "shrub_01",
+          "scan-shrub-02a",
+          "scan-shrub-02b",
+          "scan-shrub-02c",
+          "scan-shrub-02d",
+          "scan-shrub-03a",
+          "scan-shrub-03b",
+          "scan-shrub-03c",
+          "scan-shrub-03d",
+          "scan-shrub-04"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:shrub"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "shrub_01",
+          "scan-shrub-02a",
+          "scan-shrub-02b",
+          "scan-shrub-02c",
+          "scan-shrub-02d",
+          "scan-shrub-03a",
+          "scan-shrub-03b",
+          "scan-shrub-03c",
+          "scan-shrub-03d",
+          "scan-shrub-04"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:shrub"
+      }
+    },
+    {
+      "role": "prop:stone",
+      "context": "scatter `wall-base-stones` tag `stone`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "rock_09",
+          "stone_01",
+          "scan-stone-07"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:stone"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "rock_09",
+          "stone_01",
+          "scan-stone-07"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:stone"
+      }
+    },
+    {
+      "role": "prop:stump",
+      "context": "scatter `deadwood` tag `stump`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "tree_stump_02",
+          "scan-tree-stump"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:stump"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "tree_stump_02",
+          "scan-tree-stump"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:stump"
+      }
+    },
+    {
+      "role": "prop:weed",
+      "context": "scatter `meadow-undergrowth` tag `weed`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "weed_plant_02",
+          "scan-nettle-medium-a",
+          "scan-nettle-medium-b",
+          "scan-nettle-small-a",
+          "scan-nettle-small-b",
+          "scan-nettle-tall-a",
+          "scan-nettle-tall-b"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:weed"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "weed_plant_02",
+          "scan-nettle-medium-a",
+          "scan-nettle-medium-b",
+          "scan-nettle-small-a",
+          "scan-nettle-small-b",
+          "scan-nettle-tall-a",
+          "scan-nettle-tall-b",
+          "celandine_01",
+          "dandelion_01",
+          "periwinkle_plant",
+          "shrub_sorrel_01"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:weed"
+      }
+    },
+    {
+      "role": "prop:weed",
+      "context": "scatter `wall-undergrowth` tag `weed`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "weed_plant_02",
+          "scan-nettle-medium-a",
+          "scan-nettle-medium-b",
+          "scan-nettle-small-a",
+          "scan-nettle-small-b",
+          "scan-nettle-tall-a",
+          "scan-nettle-tall-b"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:weed"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "weed_plant_02",
+          "scan-nettle-medium-a",
+          "scan-nettle-medium-b",
+          "scan-nettle-small-a",
+          "scan-nettle-small-b",
+          "scan-nettle-tall-a",
+          "scan-nettle-tall-b",
+          "celandine_01",
+          "dandelion_01",
+          "periwinkle_plant",
+          "shrub_sorrel_01"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "prop:weed"
+      }
+    },
+    {
+      "role": "tree:birch",
+      "context": "forest species `birch` species `birch`",
+      "before": {
+        "source": "procedural",
+        "chosen": [
+          "birch"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "tree:birch"
+      },
+      "after": {
+        "source": "procedural",
+        "chosen": [
+          "birch"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "tree:birch"
+      }
+    },
+    {
+      "role": "tree:birch",
+      "context": "patch tree slot `birch` species `birch`",
+      "before": {
+        "source": "procedural",
+        "chosen": [
+          "birch"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "tree:birch"
+      },
+      "after": {
+        "source": "procedural",
+        "chosen": [
+          "birch"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "tree:birch"
+      }
+    },
+    {
+      "role": "tree:oak",
+      "context": "forest species `autumn-amber` species `autumn-amber`",
+      "before": {
+        "source": "procedural",
+        "chosen": [
+          "oak"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "tree:oak"
+      },
+      "after": {
+        "source": "procedural",
+        "chosen": [
+          "oak"
+        ],
+        "order": [
+          "procedural"
+        ],
+        "matched_role": "tree:oak"
+      }
+    },
+    {
+      "role": "tree:oak",
+      "context": "forest species `autumn-maple` species `autumn-maple`",
+      "before": {
+        "source": "procedural",
+        "chosen": [
+          "oak"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "tree:oak"
+      },
+      "after": {
+        "source": "procedural",
+        "chosen": [
+          "oak"
+        ],
+        "order": [
+          "procedural"
+        ],
+        "matched_role": "tree:oak"
+      }
+    },
+    {
+      "role": "tree:oak",
+      "context": "forest species `summer-oak` species `summer-oak`",
+      "before": {
+        "source": "procedural",
+        "chosen": [
+          "oak"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "tree:oak"
+      },
+      "after": {
+        "source": "procedural",
+        "chosen": [
+          "oak"
+        ],
+        "order": [
+          "procedural"
+        ],
+        "matched_role": "tree:oak"
+      }
+    },
+    {
+      "role": "tree:oak",
+      "context": "frame dressing `framing-oak` species `summer-oak`",
+      "before": {
+        "source": "procedural",
+        "chosen": [
+          "oak"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "tree:oak"
+      },
+      "after": {
+        "source": "procedural",
+        "chosen": [
+          "oak"
+        ],
+        "order": [
+          "procedural"
+        ],
+        "matched_role": "tree:oak"
+      }
+    },
+    {
+      "role": "tree:oak",
+      "context": "patch tree slot `autumn` species `autumn-maple`",
+      "before": {
+        "source": "procedural",
+        "chosen": [
+          "oak"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "tree:oak"
+      },
+      "after": {
+        "source": "procedural",
+        "chosen": [
+          "oak"
+        ],
+        "order": [
+          "procedural"
+        ],
+        "matched_role": "tree:oak"
+      }
+    },
+    {
+      "role": "tree:oak",
+      "context": "patch tree slot `summer` species `summer-oak`",
+      "before": {
+        "source": "procedural",
+        "chosen": [
+          "oak"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "tree:oak"
+      },
+      "after": {
+        "source": "procedural",
+        "chosen": [
+          "oak"
+        ],
+        "order": [
+          "procedural"
+        ],
+        "matched_role": "tree:oak"
+      }
+    },
+    {
+      "role": "tree:oak",
+      "context": "scatter `castle-hillside-amber` species `summer-oak`",
+      "before": {
+        "source": "procedural",
+        "chosen": [
+          "oak"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "tree:oak"
+      },
+      "after": {
+        "source": "procedural",
+        "chosen": [
+          "oak"
+        ],
+        "order": [
+          "procedural"
+        ],
+        "matched_role": "tree:oak"
+      }
+    },
+    {
+      "role": "tree:oak",
+      "context": "scatter `castle-hillside-late-green` species `summer-oak`",
+      "before": {
+        "source": "procedural",
+        "chosen": [
+          "oak"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "tree:oak"
+      },
+      "after": {
+        "source": "procedural",
+        "chosen": [
+          "oak"
+        ],
+        "order": [
+          "procedural"
+        ],
+        "matched_role": "tree:oak"
+      }
+    },
+    {
+      "role": "tree:pine",
+      "context": "forest species `shore-pine` species `shore-pine`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "pine_tree_01"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "tree:pine"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "pine_tree_01"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "tree:pine"
+      }
+    },
+    {
+      "role": "tree:pine",
+      "context": "patch tree slot `conifer` species `shore-pine`",
+      "before": {
+        "source": "scanned",
+        "chosen": [
+          "pine_tree_01"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "tree:pine"
+      },
+      "after": {
+        "source": "scanned",
+        "chosen": [
+          "pine_tree_01"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "tree:pine"
+      }
+    },
+    {
+      "role": "tree:willow",
+      "context": "forest species `lakeside-willow` species `lakeside-willow`",
+      "before": {
+        "source": "procedural",
+        "chosen": [
+          "willow"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "tree:willow"
+      },
+      "after": {
+        "source": "procedural",
+        "chosen": [
+          "willow"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "tree:willow"
+      }
+    },
+    {
+      "role": "tree:willow",
+      "context": "scatter `lakeside-willows` species `lakeside-willow`",
+      "before": {
+        "source": "procedural",
+        "chosen": [
+          "willow"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "tree:willow"
+      },
+      "after": {
+        "source": "procedural",
+        "chosen": [
+          "willow"
+        ],
+        "order": [
+          "scanned",
+          "generated",
+          "procedural"
+        ],
+        "matched_role": "tree:willow"
+      }
+    }
+  ],
+  "selected_role_changes": {
+    "prop:fern": 3,
+    "prop:weed": 2
+  },
+  "scatter_instances": [
+    7033,
+    7192
+  ],
+  "scatter_rule_instances": [
+    {
+      "benches": 34,
+      "castle-cliff-faces": 14,
+      "castle-cliff-rubble": 37,
+      "castle-face-rocks": 5,
+      "castle-hillside-amber": 0,
+      "castle-hillside-late-green": 0,
+      "crag-ledge-shrubs": 69,
+      "deadwood": 7,
+      "door-clutter": 42,
+      "eave-cloth": 32,
+      "lakeside-willows": 0,
+      "lane-fences": 18,
+      "meadow-grass": 5541,
+      "meadow-undergrowth": 563,
+      "shore-reeds": 450,
+      "wall-base-stones": 40,
+      "wall-carts": 3,
+      "wall-clutter": 81,
+      "wall-ladders": 3,
+      "wall-undergrowth": 94
+    },
+    {
+      "benches": 34,
+      "castle-cliff-faces": 14,
+      "castle-cliff-rubble": 37,
+      "castle-face-rocks": 5,
+      "castle-hillside-amber": 0,
+      "castle-hillside-late-green": 0,
+      "crag-ledge-shrubs": 78,
+      "deadwood": 7,
+      "door-clutter": 42,
+      "eave-cloth": 32,
+      "lakeside-willows": 1,
+      "lane-fences": 18,
+      "meadow-grass": 5583,
+      "meadow-undergrowth": 647,
+      "shore-reeds": 455,
+      "wall-base-stones": 39,
+      "wall-carts": 3,
+      "wall-clutter": 81,
+      "wall-ladders": 3,
+      "wall-undergrowth": 113
+    }
+  ],
+  "cameras": {
+    "castle_road": {
+      "size": [
+        640,
+        480
+      ],
+      "changed_pixels": 12,
+      "max_abs": 1,
+      "mean_abs": 2.0616319444444445e-05,
+      "png_sha256": [
+        "5f6819f0341d5c2ac052adf33f210bdd67161b171db5d40f97f429f9a4d55eca",
+        "bbe88936371a58023b34cd1d8e26417fcbd41709ea7b4770c8882609dfaefd10"
+      ],
+      "exposure": [
+        {
+          "average_luminance": 0.28402653336524963,
+          "factor": 0.3773934245109558,
+          "key": 0.07395295798778534
+        },
+        {
+          "average_luminance": 0.28402653336524963,
+          "factor": 0.3773934245109558,
+          "key": 0.07395295798778534
+        }
+      ]
+    },
+    "dragon_chase": {
+      "size": [
+        640,
+        480
+      ],
+      "changed_pixels": 846,
+      "max_abs": 97,
+      "mean_abs": 0.005170355902777778,
+      "png_sha256": [
+        "eb023e1089ad54b4aba6a4994d18dea75709b57f78e97936ce685890874dca51",
+        "6cf88b0676870cf7a6e425a007a3f84cf894752330d62bf43106db10cda79716"
+      ],
+      "exposure": [
+        {
+          "average_luminance": 0.06085789576172829,
+          "factor": 0.5337148904800415,
+          "key": 0.07395295798778534
+        },
+        {
+          "average_luminance": 0.06085745245218277,
+          "factor": 0.5337148904800415,
+          "key": 0.07395295798778534
+        }
+      ]
+    },
+    "dragon_orbit": {
+      "size": [
+        640,
+        480
+      ],
+      "changed_pixels": 8,
+      "max_abs": 13,
+      "mean_abs": 3.0381944444444444e-05,
+      "png_sha256": [
+        "833a35feaa9f9de0f37dd1b382487d8b0cddc2c1adbeeea53cd1d4965ad257dd",
+        "86b7d6e655eff25bba3177ce967816c6cc70337a299b45cb4b528dd9b6d207b3"
+      ],
+      "exposure": [
+        {
+          "average_luminance": 0.18457765877246857,
+          "factor": 0.40066036581993103,
+          "key": 0.07395295798778534
+        },
+        {
+          "average_luminance": 0.18457765877246857,
+          "factor": 0.40066036581993103,
+          "key": 0.07395295798778534
+        }
+      ]
+    },
+    "road_lookup": {
+      "size": [
+        640,
+        480
+      ],
+      "changed_pixels": 63,
+      "max_abs": 89,
+      "mean_abs": 0.0006966145833333334,
+      "png_sha256": [
+        "f55d5933f029804e10e7b2d4ae3e91c6ccb9db7c174560f1aa2e35d7dec0d2a4",
+        "30f95a50cd63b07e1f0f1895a21a1061f72674d7006ccac7ff39005de07b0323"
+      ],
+      "exposure": [
+        {
+          "average_luminance": 0.32677796483039856,
+          "factor": 0.3773934245109558,
+          "key": 0.07395295798778534
+        },
+        {
+          "average_luminance": 0.3267827332019806,
+          "factor": 0.3773934245109558,
+          "key": 0.07395295798778534
+        }
+      ]
+    }
+  }
+}

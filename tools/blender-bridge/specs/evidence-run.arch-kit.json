@@ -1,0 +1,23 @@
+{
+  "schema": "agf-blender-job/0.1",
+  "job": "arch-kit",
+  "_note": "First evidence of the plan-driven kit (BLENDER-ARCH): the pieces examples/arch/evidence-run.arch.json needs (`agf arch assemble ... --needs`). Stone castle_wall_slates and trim medieval_wall_01 come from the CC0 free-asset batch (records/free-assets, copied into the worktree's .assets/free-assets for the lane); roof and timber are bundled CC0 sets. Outputs stay out of git.",
+  "inputs": {
+    "plan.json": "../../../examples/arch/evidence-run.arch.json",
+    "needs.json": "../../../examples/arch/evidence-run.needs.json",
+    "pbr_stone": "../../../.assets/free-assets/castle_wall_slates_2k",
+    "pbr_trim": "../../../.assets/free-assets/medieval_wall_01_2k",
+    "pbr_roof": "../../../assets/pbr/roof_slate",
+    "pbr_timber": "../../../assets/pbr/timber"
+  },
+  "params": {
+    "device": "CPU",
+    "lods": 3,
+    "materials": {
+      "stone": "pbr_stone",
+      "trim": "pbr_trim",
+      "roof": "pbr_roof",
+      "timber": "pbr_timber"
+    }
+  }
+}

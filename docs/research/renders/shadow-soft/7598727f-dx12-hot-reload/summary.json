@@ -1,0 +1,273 @@
+{
+  "commit": "7598727f7717c3ee36685c5a9328152794eb56aa",
+  "tree": "ca9e8f582136df276a74c8fe9ffb8b03ee90855f",
+  "host": "leehowpc",
+  "os": "Windows 11",
+  "backend": "DX12",
+  "profile": "dev-opt",
+  "request": "040",
+  "job_id": "20261128-143754-8946-shadow-soft-8bb51e",
+  "adapter": "NVIDIA GeForce RTX 5080",
+  "pc_evidence_relative_path": "runs/shadow-soft-040-test-1",
+  "viewport": [
+    640,
+    360
+  ],
+  "coordinates": "same fixed synthetic scene camera; no showcase asset pack",
+  "test_evidence_json": {
+    "sha256": "19cb5e6d025cbdff930e29306d19e91b15c050cab1debd68b7dbfd641671d40f"
+  },
+  "frames": {
+    "01_base.png": {
+      "png_sha256": "b3cd160664f60400b3502c46aa5bfda62d8d11f0ec7ba68de328ef4fa99d2187",
+      "rgba_sha256": "70042863a9b901384fd17e75eb301c14efc592f4dcf804007a67d30b092abfc7",
+      "review_jpeg": "01_base.jpg",
+      "jpeg_sha256": "070caba7ae5c09aa640eb6ac582ee425ed49a629f881efe97fcf72ec03efb31c"
+    },
+    "02_hot_shadows.png": {
+      "png_sha256": "6334d9a758eebc4087aad1732b3e97b416348ab0d0d31d2e3d9634a2fdbe3264",
+      "rgba_sha256": "8ea523f814d4dea8535d04b3c5ecdba8d2d0f0b916ad58d1a299b333a17a3948",
+      "review_jpeg": "02_hot_shadows.jpg",
+      "jpeg_sha256": "0d40ab2474e519f6c0ec9da95b132403a1d2ef43df4c3f3ec3f0b20974508475"
+    },
+    "03_restored.png": {
+      "png_sha256": "b3cd160664f60400b3502c46aa5bfda62d8d11f0ec7ba68de328ef4fa99d2187",
+      "rgba_sha256": "70042863a9b901384fd17e75eb301c14efc592f4dcf804007a67d30b092abfc7",
+      "review_jpeg": "03_restored.jpg",
+      "jpeg_sha256": "070caba7ae5c09aa640eb6ac582ee425ed49a629f881efe97fcf72ec03efb31c"
+    },
+    "04_cold_shadows.png": {
+      "png_sha256": "6334d9a758eebc4087aad1732b3e97b416348ab0d0d31d2e3d9634a2fdbe3264",
+      "rgba_sha256": "8ea523f814d4dea8535d04b3c5ecdba8d2d0f0b916ad58d1a299b333a17a3948",
+      "review_jpeg": "04_cold_shadows.jpg",
+      "jpeg_sha256": "0d40ab2474e519f6c0ec9da95b132403a1d2ef43df4c3f3ec3f0b20974508475"
+    }
+  },
+  "pixel_comparisons": {
+    "01_base_to_02_hot_shadows": {
+      "changed_pixels": 47802,
+      "max_channel_delta": 49
+    },
+    "01_base_to_03_restored": {
+      "changed_pixels": 0,
+      "max_channel_delta": 0
+    },
+    "02_hot_shadows_to_04_cold_shadows": {
+      "changed_pixels": 0,
+      "max_channel_delta": 0
+    }
+  },
+  "comparison_jpeg": {
+    "sha256": "74d266eddae784ead475982e8c0a1187db240eedb514590b9b2a25779145d47e"
+  },
+  "requests": [
+    {
+      "request": "035",
+      "receipt": {
+        "sha256": "91794c11e5ec75973baaa9bfe688e9f4ae37cdbd6a8dd526435dd09e88df18d7"
+      },
+      "stages": [
+        {
+          "stage": "build",
+          "job_id": "20261128-143753-8727-shadow-soft-8bb51e",
+          "exit_code": 0,
+          "command": "cargo build --locked -p agf-client -p agf-cli --profile dev-opt",
+          "test_counts": [],
+          "log": {
+            "sha256": "bf99ebb02bed5ccf1e1e435e931e708358b8c2ad598987b5cc5358c55aef3a6d"
+          },
+          "record": {
+            "sha256": "95edcd07b1dd2cdd0997abb2f7028834937de38bfe475dbf8b80517130fc08a4"
+          }
+        }
+      ]
+    },
+    {
+      "request": "036",
+      "receipt": {
+        "sha256": "bb30db63ccc9c1fc818efd159355d9c80feb2d2f6ad98d69ee93a859bcf7e994"
+      },
+      "stages": [
+        {
+          "stage": "test-1",
+          "job_id": "20261128-143753-8726-shadow-soft-8bb51e",
+          "exit_code": 0,
+          "command": "cargo test --offline --locked -p agf-render --profile dev-opt --features shader-hot --lib --test soft_shadows -- --nocapture",
+          "test_counts": [
+            {
+              "passed": 72,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 0
+            },
+            {
+              "passed": 2,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 0
+            }
+          ],
+          "log": {
+            "sha256": "e74766f24826988685898a5757e446056f0a9de9ce962dd716fb585cc071581c"
+          },
+          "record": {
+            "sha256": "7525f2f4e76f26a51902bc4966abd3b88b6835192a4e39e062641597e9b1f805"
+          }
+        }
+      ]
+    },
+    {
+      "request": "037",
+      "receipt": {
+        "sha256": "d53cea22e5671640409042c85afd05be8d84140539a9c3e8b9edf507c2eca5fc"
+      },
+      "stages": [
+        {
+          "stage": "test-1",
+          "job_id": "20261128-143753-8728-shadow-soft-8bb51e",
+          "exit_code": 0,
+          "command": "cargo test --offline --locked -p agf-client --profile dev-opt --features shader-hot --lib --test soft_shadows_hot_reload_gpu world_hot -- --nocapture",
+          "test_counts": [
+            {
+              "passed": 15,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 123
+            },
+            {
+              "passed": 0,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 2
+            }
+          ],
+          "log": {
+            "sha256": "5686e77fad616fa35f3628d6e4d06dada05fc8f1f136a6530db0ef2299c0f6c1"
+          },
+          "record": {
+            "sha256": "15e6b37067ec7cda30e20f13074bd0e49a7cb086a7a1f8d71a10bc59f24c720d"
+          }
+        },
+        {
+          "stage": "test-2",
+          "job_id": "20261128-154932-83999-shadow-soft-8bb51e",
+          "exit_code": 0,
+          "command": "cargo test --offline --locked -p agf-client --profile dev-opt --features shader-hot --lib --test soft_shadows_hot_reload_gpu render_shadows -- --nocapture",
+          "test_counts": [
+            {
+              "passed": 0,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 138
+            },
+            {
+              "passed": 1,
+              "failed": 0,
+              "ignored": 1,
+              "measured": 0,
+              "filtered_out": 0
+            }
+          ],
+          "log": {
+            "sha256": "3f31363d400b2568f6beb4e177436acc72d551839810d7c7caf97e9e9cdb966d"
+          },
+          "record": {
+            "sha256": "d1cd025b96420b87b2f2e4cab7f034e2c093d5720f296dfd9bbf8f347247c736"
+          }
+        }
+      ]
+    },
+    {
+      "request": "038",
+      "receipt": {
+        "sha256": "517160051fc7d5806811c1ace5e50af09cc81dd9678f1f00e0bfce917522c101"
+      },
+      "stages": [
+        {
+          "stage": "test-1",
+          "job_id": "20261128-143754-8918-shadow-soft-8bb51e",
+          "exit_code": 0,
+          "command": "cargo test --offline --locked -p agf-render --profile dev-opt --features gpu-tests,shader-hot --test soft_shadows_gpu -- --nocapture",
+          "test_counts": [
+            {
+              "passed": 5,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 0
+            }
+          ],
+          "log": {
+            "sha256": "2701ea88f7332d509da3858a9fadc370679068b8d190ee3e46244bb9216c43d6"
+          },
+          "record": {
+            "sha256": "f329c71ea5905fb6a24875ff2cb636b327734e3f3dd30498b16b33264584950c"
+          }
+        }
+      ]
+    },
+    {
+      "request": "039",
+      "receipt": {
+        "sha256": "25ef3649409d8444f87847db4ceddb7b1b33fbe697fc13476a3fd0284ab4ea12"
+      },
+      "stages": [
+        {
+          "stage": "test-1",
+          "job_id": "20261128-143754-8897-shadow-soft-8bb51e",
+          "exit_code": 0,
+          "command": "cargo test --offline --locked -p agf-render --profile dev-opt --features gpu-tests,shader-hot --test terrain_chunks_gpu coarse_far_ring_casts_outside_but_not_inside_near_field_hole -- --nocapture",
+          "test_counts": [
+            {
+              "passed": 1,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 2
+            }
+          ],
+          "log": {
+            "sha256": "fb73c6c69bf5ff23fc58565a470377eef04a25bd3354f8d1211ab786fe5099a7"
+          },
+          "record": {
+            "sha256": "014953fc2c8ba8c6f30657658b3d1dff3c685b11a6c120b1e5a51fb9945090ee"
+          }
+        }
+      ]
+    },
+    {
+      "request": "040",
+      "receipt": {
+        "sha256": "7d82f2e3101407fd9671f1709a5fedd4afce88a1f412f5d29e50bfcef103f344"
+      },
+      "stages": [
+        {
+          "stage": "test-1",
+          "job_id": "20261128-143754-8946-shadow-soft-8bb51e",
+          "exit_code": 0,
+          "command": "cmd /c \"set AGF_HOT_RELOAD_EVIDENCE_DIR=runs/shadow-soft-040-test-1&& cargo test --offline --locked -p agf-client --profile dev-opt --features shader-hot --test soft_shadows_hot_reload_gpu render_shadows_hot_edit_matches_cold_start_gpu -- --ignored --nocapture\"",
+          "test_counts": [
+            {
+              "passed": 1,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 1
+            }
+          ],
+          "log": {
+            "sha256": "196071a49d9f75aaba5b913e2527eab2b99024760e0b2d0035a07362171902d4"
+          },
+          "record": {
+            "sha256": "3295f5218473484ae2054736b61a31cb5952ba147dd63f655182576e491fce08"
+          }
+        }
+      ]
+    }
+  ]
+}

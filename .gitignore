@@ -1,0 +1,11 @@
+/target/
+/runs/
+__pycache__/
+.DS_Store
+/reports/
+
+# Project-owned imported assets (ADR-023): installed by `agf assets import/fetch`, described by assets.lock.json
+.assets/
+
+# user-supplied private audio (unknown licence; never commit)
+music/

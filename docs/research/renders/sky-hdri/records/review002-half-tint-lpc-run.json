@@ -1,0 +1,45 @@
+{
+  "job": "20261126-054243-87114-sky-hdri-fb6990",
+  "name": "sky-hdri-fb6990",
+  "prio": 0,
+  "head": "branch=claude/sky-hdri commit=d4b2eb77 dirty_files=0 full_commit=d4b2eb77cb8e4a36da71f19ffba1af051e6a113a tree=08364d030731efe2bc54b283d425a3a8cc38174e dirty=0",
+  "mode": "agf",
+  "command": "scene-gate --world examples/worlds/rivervale.world.json --cameras examples/scene-gate/showcase-sky-review.cameras.json --only concept_castle,road_approach,aerial_three_quarter,dragon_orbit,concept_castle_v2,hero_castle --profile-cams concept_castle_v2 --size 1664x936 --samples 4 --calibrate on --no-ablation --profile-frames 0 --out <job-result>",
+  "host": "leehowpc (Windows 11, native)",
+  "backend": "dx12 (native Windows, agf-render default)",
+  "adapter": "NVIDIA GeForce RTX 5080 driver  621.40",
+  "gpu_name": "NVIDIA GeForce RTX 5080",
+  "gpu_driver": "621.40",
+  "gpu_lock": true,
+  "gpu_at_start": "",
+  "gpu_sharing": null,
+  "gpu_reserved_mib": 5985,
+  "gpu_hooks": true,
+  "watchdog_revokes": 0,
+  "gpu_ticket_seconds": 101,
+  "build_slot": "build2.lock",
+  "changed_files": 1341,
+  "cpu_slot": null,
+  "lpc_threads": null,
+  "cargo_jobs": 2,
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "source": {
+    "dirty": "0",
+    "tree": "08364d030731efe2bc54b283d425a3a8cc38174e",
+    "commit": "d4b2eb77cb8e4a36da71f19ffba1af051e6a113a"
+  },
+  "evidence": true,
+  "stamp_check": {
+    "evidence": true,
+    "stamp": {
+      "commit": "d4b2eb77cb8e4a36da71f19ffba1af051e6a113a",
+      "dirty": false,
+      "dx12_shader_compiler": "dxc C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\dxcompiler.dll",
+      "tree": "08364d030731efe2bc54b283d425a3a8cc38174e"
+    }
+  },
+  "exit": 0,
+  "build_seconds": 1735,
+  "run_seconds": 116,
+  "total_seconds": 2486
+}

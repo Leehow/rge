@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rge:asset-policy:0.1",
+  "title": "rge-asset-policy/0.1: per-project asset resolution policy (ADR-023, docs/12 §8)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema"],
+  "$defs": {
+    "Source": { "enum": ["scanned", "generated", "procedural"], "description": "scanned = installed ready-made assets (project imports and bundled scans); generated = provider output with generated_from provenance; procedural = engine generators." },
+    "Sources": { "type": "array", "items": { "$ref": "#/$defs/Source" }, "uniqueItems": true },
+    "Role": { "type": "string", "pattern": "^[a-z_]+:[A-Za-z0-9_-]+$" },
+    "Roles": { "type": "array", "items": { "$ref": "#/$defs/Role" } },
+    "Ids": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+  },
+  "properties": {
+    "schema": { "const": "rge-asset-policy/0.1" },
+    "note": { "type": "string" },
+    "order": { "$ref": "#/$defs/Sources", "description": "Source order; default [scanned, generated, procedural]." },
+    "forbid_sources": { "$ref": "#/$defs/Sources" },
+    "cc0_sources": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9_-]+$" }, "uniqueItems": true, "description": "ADR-023 CC0-first acquisition: live CC0 source adapters of the import tool (agf assets search/fetch), searched in this order before any generation. Project data; the engine names none." },
+    "generators": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true, "description": "Generation providers tried after cc0_sources, in order; paid providers follow the project's spend rules (approve each batch). Procedural generators come last." },
+    "allow_licenses": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "Licence allow-list (ids as declared at import) for scanned and generated candidates; empty or absent = any. Procedural candidates are always allowed." },
+    "roles": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/Role" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "order": { "$ref": "#/$defs/Sources" },
+          "forbid_sources": { "$ref": "#/$defs/Sources" },
+          "accept": { "$ref": "#/$defs/Roles", "description": "Substitute roles tried after the role itself, within each source." },
+          "also": { "$ref": "#/$defs/Roles", "description": "Extra roles whose candidates join the chosen set from the same source." },
+          "prefer": { "$ref": "#/$defs/Ids" },
+          "forbid": { "$ref": "#/$defs/Ids" },
+          "match_height": { "type": "boolean", "description": "Trees: scale a ready-made tree to the requested species height (default true)." }
+        }
+      }
+    }
+  }
+}

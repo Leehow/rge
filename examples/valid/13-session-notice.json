@@ -1,0 +1,13 @@
+{
+  "protocol": "agf/0.1",
+  "session_id": "session-demo-001",
+  "epoch": "2b65442c-2d8d-4d16-9916-2bbac7f10001",
+  "seq": 8,
+  "delivery": "live",
+  "type": "session.notice",
+  "payload": {
+    "code": "backend.slow",
+    "message": "后端仍在处理行动",
+    "retryable": false
+  }
+}

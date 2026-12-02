@@ -1,0 +1,46 @@
+{
+  "extends": "rivervale.world.json",
+  "layers": [
+    {
+      "id": "meadow",
+      "role": "terrain:grass"
+    },
+    {
+      "id": "shore",
+      "role": "terrain:sand",
+      "rules": {
+        "height_m": [
+          -2,
+          1.2
+        ],
+        "blend_m": 0.8
+      }
+    },
+    {
+      "id": "cliff",
+      "role": "terrain:bedrock",
+      "rules": {
+        "slope_deg": [
+          30,
+          90
+        ],
+        "blend_m": 10
+      }
+    },
+    {
+      "id": "snow",
+      "role": "terrain:snow",
+      "rules": {
+        "height_m": [
+          1000,
+          6000
+        ],
+        "slope_deg": [
+          0,
+          42
+        ],
+        "blend_m": 220
+      }
+    }
+  ]
+}

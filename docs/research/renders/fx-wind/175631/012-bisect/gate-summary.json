@@ -1,0 +1,66 @@
+{
+  "scope": "Pack-free wind-off midpoint bisect; one-camera reproduction, not a separate eight-camera gate.",
+  "requests": {
+    "012": {
+      "world": "examples/worlds/rivervale.world.json",
+      "cameras_file": "examples/scene-gate/showcase-sky-review.cameras.json",
+      "reported_asset_fallbacks_match": true,
+      "jobs": [
+        {
+          "stage": "base",
+          "job_id": "20261126-201453-14747-pixel-twin-fx-wind-f18daf721400",
+          "commit": "53cee6dd5086af0a3bf8716dcb010bec86142620",
+          "exit_code": 0,
+          "pixel_twin_assets_absent": true
+        },
+        {
+          "stage": "candidate",
+          "job_id": "20261126-202150-96334-pixel-twin-fx-wind-f18daf721400",
+          "commit": "b1a97b561badb3aada758492a2e83a9c80c60e36",
+          "exit_code": 0,
+          "pixel_twin_assets_absent": true
+        }
+      ],
+      "host": "leehowpc (Windows 11, native)",
+      "backend": "dx12 (native Windows, WGPU_BACKEND override)",
+      "base_commit": "53cee6dd5086af0a3bf8716dcb010bec86142620",
+      "commit": "b1a97b561badb3aada758492a2e83a9c80c60e36",
+      "cameras": {
+        "dragon_orbit": {
+          "size": [
+            640,
+            480
+          ],
+          "changed_pixels": 1,
+          "max_abs": 1,
+          "mean_abs": 0.0,
+          "png_sha256": {
+            "base": "d323252d4d78ad5638c069bd393e1546c4bb0039ecd8b42e23343bbb9d2e274f",
+            "candidate": "e3944d42da85f1726c02e5b689ab858a4125ffa435e9a8ae6550d7cf5a43bb32"
+          }
+        }
+      },
+      "encoding": "decoded PNG"
+    }
+  },
+  "bisect_result": {
+    "first_changed_commit": "1a96946afaca937119c3f80f87c98a4ccb129490",
+    "c1_repeat_009_vs_011_changed_pixels": 0,
+    "midpoint_012_vs_c1_011_changed_pixels": 0,
+    "candidate_012_vs_011_changed_pixels": 0,
+    "changed_pixel_xy": [
+      197,
+      260
+    ],
+    "before_rgb": [
+      77,
+      76,
+      51
+    ],
+    "after_rgb": [
+      77,
+      77,
+      51
+    ]
+  }
+}

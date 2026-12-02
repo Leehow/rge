@@ -1,0 +1,138 @@
+{
+  "schema": "rge-arch-needs/0.1",
+  "plan": "evidence-run",
+  "pieces": [
+    {
+      "id": "footing-curtain-l1-h2",
+      "kind": "footing",
+      "params": {
+        "height_m": 2,
+        "length_m": 1,
+        "profile": "curtain"
+      }
+    },
+    {
+      "id": "footing-curtain-l4-h2",
+      "kind": "footing",
+      "params": {
+        "height_m": 2,
+        "length_m": 4,
+        "profile": "curtain"
+      }
+    },
+    {
+      "id": "footing-curtain-l8-h2",
+      "kind": "footing",
+      "params": {
+        "height_m": 2,
+        "length_m": 8,
+        "profile": "curtain"
+      }
+    },
+    {
+      "id": "tower-round-r3-tower-base-h2",
+      "kind": "tower_base",
+      "params": {
+        "height_m": 2,
+        "profile": "tower",
+        "radius_m": 3.0,
+        "shape": "round"
+      }
+    },
+    {
+      "id": "tower-round-r3-tower-body-h0p5-s0",
+      "kind": "tower_body",
+      "params": {
+        "height_m": 0.5,
+        "profile": "tower",
+        "radius_m": 3.0,
+        "shape": "round",
+        "slits": 0
+      }
+    },
+    {
+      "id": "tower-round-r3-tower-body-h1-s0",
+      "kind": "tower_body",
+      "params": {
+        "height_m": 1.0,
+        "profile": "tower",
+        "radius_m": 3.0,
+        "shape": "round",
+        "slits": 0
+      }
+    },
+    {
+      "id": "tower-round-r3-tower-body-h4-s1",
+      "kind": "tower_body",
+      "params": {
+        "height_m": 4.0,
+        "profile": "tower",
+        "radius_m": 3.0,
+        "shape": "round",
+        "slits": 1
+      }
+    },
+    {
+      "id": "tower-round-r3-tower-footing-h2",
+      "kind": "tower_footing",
+      "params": {
+        "height_m": 2,
+        "profile": "tower",
+        "radius_m": 3.0,
+        "shape": "round"
+      }
+    },
+    {
+      "id": "tower-round-r3-tower-roof-cone-h7p5-o0p35",
+      "kind": "tower_roof",
+      "params": {
+        "material": "roof",
+        "overhang_m": 0.35,
+        "profile": "tower",
+        "radius_m": 3.0,
+        "roof": "cone",
+        "roof_height_m": 7.5,
+        "shape": "round"
+      }
+    },
+    {
+      "id": "tower-round-r3-tower-top-cone-h1",
+      "kind": "tower_top",
+      "params": {
+        "height_m": 1,
+        "profile": "tower",
+        "radius_m": 3.0,
+        "roof": "cone",
+        "shape": "round"
+      }
+    },
+    {
+      "id": "wall-curtain-l1-h9",
+      "kind": "wall",
+      "params": {
+        "height_m": 9.0,
+        "length_m": 1,
+        "profile": "curtain"
+      }
+    },
+    {
+      "id": "wall-curtain-l4-h9",
+      "kind": "wall",
+      "params": {
+        "height_m": 9.0,
+        "length_m": 4,
+        "profile": "curtain"
+      }
+    },
+    {
+      "id": "wall-curtain-l8-h9",
+      "kind": "wall",
+      "params": {
+        "height_m": 9.0,
+        "length_m": 8,
+        "profile": "curtain"
+      }
+    }
+  ],
+  "pending": []
+}

@@ -1,0 +1,421 @@
+{
+  "ruling": "TICKETS 08:25Z (2026-11-27) \u2014 ab419b06 APPROVED with baseline move; new baseline taken from merged head",
+  "source_request": "008",
+  "world": "examples/worlds/rivervale.world.json",
+  "cameras_file": "examples/scene-gate/showcase-sky-review.cameras.json",
+  "host": "amax",
+  "backend": "vulkan",
+  "gpu": "GPU1 NVIDIA GeForce RTX 3090 (GPU-33941e64-0e3e-4c36-15c1-c9c4b2b87463)",
+  "pack_free": true,
+  "dimensions": [
+    640,
+    480
+  ],
+  "samples": 1,
+  "base": {
+    "commit": "b4eabd2a0ce28e551f73871a5532adb615db6fd5",
+    "job_id": "20261127-021533-3699-pixel-twin-shadow-soft-7ef93858881e",
+    "source_dir": "lanes/shadow-soft/submit-results/008-3q47cbk0/recovered-base/result"
+  },
+  "candidate": {
+    "commit": "ab419b06dbd891e187d5a9d2b3296ae16e054fba",
+    "job_id": "20261127-022455-36062-pixel-twin-shadow-soft-7ef93858881e",
+    "source_dir": "lanes/shadow-soft/submit-results/008-3q47cbk0/recovered-candidate"
+  },
+  "mask_definition": {
+    "binary_mask_png": "8-bit grayscale PNG (640x480), value 255 iff any RGBA channel differs (|cand - base| > 0), 0 iff identical; zero threshold.",
+    "overlay_sheet_jpg": "Q88 JPEG <= 2000 px long edge; dimmed grayscale candidate + magenta (#FF2A85) mask fill + yellow (#FFE040) 1px outer boundary."
+  },
+  "cameras": {
+    "concept_castle": {
+      "source_png": {
+        "base_sha256": "d6c3916011627bfec3b7a9e3940249874c71fd4ca056ec3c01dcd2cb3f258cdf",
+        "candidate_sha256": "7ccc997a28f3d8f1722aedb93dd82b889643d19cc2f6d7bdd76b879d7f1565e2"
+      },
+      "changed_pixels": 7283,
+      "unchanged_pixels": 299917,
+      "total_pixels": 307200,
+      "changed_percent": 2.3708,
+      "alpha_changed": 0,
+      "max_abs_delta": 86,
+      "mean_rgb_abs_delta": 1.0704459635416668,
+      "luma_brighter": 7283,
+      "luma_darker": 0,
+      "bbox_xyxy_exclusive": [
+        299,
+        423,
+        640,
+        480
+      ],
+      "exposure_factor": {
+        "base": 0.3773934245109558,
+        "candidate": 0.3773934245109558,
+        "delta": 0.0
+      },
+      "composition_exact_grid_overlap": {
+        "Sky": {
+          "changed": 0,
+          "total": 9102
+        },
+        "Terrain": {
+          "changed": 457,
+          "total": 5379
+        },
+        "Subject": {
+          "changed": 0,
+          "total": 2636
+        },
+        "Anchor": {
+          "changed": 0,
+          "total": 0
+        },
+        "Foliage": {
+          "changed": 2,
+          "total": 1953
+        },
+        "Water": {
+          "changed": 0,
+          "total": 1
+        },
+        "Other": {
+          "changed": 7,
+          "total": 129
+        }
+      },
+      "composition_4x_block_overlap": {
+        "Sky": {
+          "changed": 0,
+          "total": 145632
+        },
+        "Terrain": {
+          "changed": 7188,
+          "total": 86064
+        },
+        "Subject": {
+          "changed": 0,
+          "total": 42176
+        },
+        "Anchor": {
+          "changed": 0,
+          "total": 0
+        },
+        "Foliage": {
+          "changed": 17,
+          "total": 31248
+        },
+        "Water": {
+          "changed": 0,
+          "total": 16
+        },
+        "Other": {
+          "changed": 78,
+          "total": 2064
+        }
+      },
+      "interior_subject_4x_overlap": {
+        "changed": 0,
+        "total": 35616
+      },
+      "mask_png": "008-concept_castle-diff-mask.png",
+      "mask_png_white_pixels_verified": 7283,
+      "mask_sheet_jpg": "008-concept_castle-mask-sheet.jpg"
+    },
+    "road_approach": {
+      "source_png": {
+        "base_sha256": "b8971f18bbcfd4089632f134653f34bf02b94d57711dd301ec156ac0052dfa9c",
+        "candidate_sha256": "2f0ba52a18181db8e35664b54da7c3fa5b9b7b5180db769742906e8deceddd80"
+      },
+      "changed_pixels": 81463,
+      "unchanged_pixels": 225737,
+      "total_pixels": 307200,
+      "changed_percent": 26.5179,
+      "alpha_changed": 0,
+      "max_abs_delta": 117,
+      "mean_rgb_abs_delta": 13.145450303819445,
+      "luma_brighter": 81461,
+      "luma_darker": 2,
+      "bbox_xyxy_exclusive": [
+        119,
+        125,
+        640,
+        480
+      ],
+      "exposure_factor": {
+        "base": 0.3773934245109558,
+        "candidate": 0.3773934245109558,
+        "delta": 0.0
+      },
+      "composition_exact_grid_overlap": {
+        "Sky": {
+          "changed": 0,
+          "total": 8387
+        },
+        "Terrain": {
+          "changed": 4153,
+          "total": 5000
+        },
+        "Subject": {
+          "changed": 0,
+          "total": 1933
+        },
+        "Anchor": {
+          "changed": 0,
+          "total": 0
+        },
+        "Foliage": {
+          "changed": 979,
+          "total": 3854
+        },
+        "Water": {
+          "changed": 0,
+          "total": 0
+        },
+        "Other": {
+          "changed": 0,
+          "total": 26
+        }
+      },
+      "composition_4x_block_overlap": {
+        "Sky": {
+          "changed": 0,
+          "total": 134192
+        },
+        "Terrain": {
+          "changed": 66044,
+          "total": 80000
+        },
+        "Subject": {
+          "changed": 192,
+          "total": 30928
+        },
+        "Anchor": {
+          "changed": 0,
+          "total": 0
+        },
+        "Foliage": {
+          "changed": 15227,
+          "total": 61664
+        },
+        "Water": {
+          "changed": 0,
+          "total": 0
+        },
+        "Other": {
+          "changed": 0,
+          "total": 416
+        }
+      },
+      "interior_subject_4x_overlap": {
+        "changed": 0,
+        "total": 24288
+      },
+      "mask_png": "008-road_approach-diff-mask.png",
+      "mask_png_white_pixels_verified": 81463,
+      "mask_sheet_jpg": "008-road_approach-mask-sheet.jpg",
+      "preserved_real_cast_shadows": {
+        "largest_enclosed_zero_diff_shadow_on_slope": {
+          "pixels": 1556,
+          "bbox_xyxy_exclusive": [
+            410,
+            383,
+            489,
+            435
+          ]
+        },
+        "lower_right_edge_zero_diff_shadow_roi_580_390_640_445": {
+          "unchanged_pixels": 1238
+        },
+        "anchor_5x5_zero_diff_xy_464_389": {
+          "changed_pixels": 0,
+          "center_rgb": [
+            46,
+            30,
+            10
+          ]
+        }
+      }
+    },
+    "aerial_three_quarter": {
+      "source_png": {
+        "base_sha256": "ee7b130ddfb690d4af206011bf8f684d97131c9ce49bcac7ea64a5133d9203fe",
+        "candidate_sha256": "f3e9718050279f9ee04afdf1966b398fd24899617f14960285051cfedeb8b938"
+      },
+      "changed_pixels": 0,
+      "unchanged_pixels": 307200,
+      "total_pixels": 307200,
+      "changed_percent": 0.0,
+      "alpha_changed": 0,
+      "max_abs_delta": 0,
+      "mean_rgb_abs_delta": 0.0,
+      "luma_brighter": 0,
+      "luma_darker": 0,
+      "bbox_xyxy_exclusive": null,
+      "exposure_factor": {
+        "base": 0.41555076837539673,
+        "candidate": 0.41555076837539673,
+        "delta": 0.0
+      },
+      "composition_exact_grid_overlap": {
+        "Sky": {
+          "changed": 0,
+          "total": 0
+        },
+        "Terrain": {
+          "changed": 0,
+          "total": 14746
+        },
+        "Subject": {
+          "changed": 0,
+          "total": 1068
+        },
+        "Anchor": {
+          "changed": 0,
+          "total": 0
+        },
+        "Foliage": {
+          "changed": 0,
+          "total": 2436
+        },
+        "Water": {
+          "changed": 0,
+          "total": 484
+        },
+        "Other": {
+          "changed": 0,
+          "total": 466
+        }
+      },
+      "composition_4x_block_overlap": {
+        "Sky": {
+          "changed": 0,
+          "total": 0
+        },
+        "Terrain": {
+          "changed": 0,
+          "total": 235936
+        },
+        "Subject": {
+          "changed": 0,
+          "total": 17088
+        },
+        "Anchor": {
+          "changed": 0,
+          "total": 0
+        },
+        "Foliage": {
+          "changed": 0,
+          "total": 38976
+        },
+        "Water": {
+          "changed": 0,
+          "total": 7744
+        },
+        "Other": {
+          "changed": 0,
+          "total": 7456
+        }
+      },
+      "interior_subject_4x_overlap": {
+        "changed": 0,
+        "total": 13360
+      },
+      "mask_png": "008-aerial_three_quarter-diff-mask.png",
+      "mask_png_white_pixels_verified": 0,
+      "mask_sheet_jpg": "008-aerial_three_quarter-mask-sheet.jpg"
+    },
+    "dragon_orbit": {
+      "source_png": {
+        "base_sha256": "22f150c76a0eda0d3d9436b5248ed874bd8f366d8e6f0d70b5797f72f2c4c385",
+        "candidate_sha256": "d92a563b6b246d86d16314886717933814d4862dde622525f6bf080f10b3b1e3"
+      },
+      "changed_pixels": 2092,
+      "unchanged_pixels": 305108,
+      "total_pixels": 307200,
+      "changed_percent": 0.681,
+      "alpha_changed": 0,
+      "max_abs_delta": 27,
+      "mean_rgb_abs_delta": 0.020814887152777777,
+      "luma_brighter": 2087,
+      "luma_darker": 5,
+      "bbox_xyxy_exclusive": [
+        408,
+        440,
+        616,
+        480
+      ],
+      "exposure_factor": {
+        "base": 0.3773934245109558,
+        "candidate": 0.3773934245109558,
+        "delta": 0.0
+      },
+      "composition_exact_grid_overlap": {
+        "Sky": {
+          "changed": 0,
+          "total": 0
+        },
+        "Terrain": {
+          "changed": 136,
+          "total": 15324
+        },
+        "Subject": {
+          "changed": 0,
+          "total": 2359
+        },
+        "Anchor": {
+          "changed": 0,
+          "total": 0
+        },
+        "Foliage": {
+          "changed": 0,
+          "total": 949
+        },
+        "Water": {
+          "changed": 0,
+          "total": 396
+        },
+        "Other": {
+          "changed": 1,
+          "total": 172
+        }
+      },
+      "composition_4x_block_overlap": {
+        "Sky": {
+          "changed": 0,
+          "total": 0
+        },
+        "Terrain": {
+          "changed": 2079,
+          "total": 245184
+        },
+        "Subject": {
+          "changed": 0,
+          "total": 37744
+        },
+        "Anchor": {
+          "changed": 0,
+          "total": 0
+        },
+        "Foliage": {
+          "changed": 0,
+          "total": 15184
+        },
+        "Water": {
+          "changed": 0,
+          "total": 6336
+        },
+        "Other": {
+          "changed": 13,
+          "total": 2752
+        }
+      },
+      "interior_subject_4x_overlap": {
+        "changed": 0,
+        "total": 32176
+      },
+      "mask_png": "008-dragon_orbit-diff-mask.png",
+      "mask_png_white_pixels_verified": 2092,
+      "mask_sheet_jpg": "008-dragon_orbit-mask-sheet.jpg"
+    }
+  },
+  "overview_sheet": "008-rivervale-4cam-masks-overview.jpg"
+}

@@ -1,0 +1,1046 @@
+{
+ "library": "library",
+ "materials": {
+  "roof": {
+   "pbr": "roof_slate",
+   "texel_density_px_per_m": 682.7,
+   "texture_px": 1024,
+   "world_size_m": 1.5
+  },
+  "stone": {
+   "pbr": "ph_castle_wall_slates",
+   "texel_density_px_per_m": 292.6,
+   "texture_px": 2048,
+   "world_size_m": 7.0
+  },
+  "timber": {
+   "pbr": "timber",
+   "texel_density_px_per_m": 682.7,
+   "texture_px": 2048,
+   "world_size_m": 3.0
+  },
+  "trim": {
+   "pbr": "ph_medieval_wall_01",
+   "texel_density_px_per_m": 512.0,
+   "texture_px": 2048,
+   "world_size_m": 4.0
+  }
+ },
+ "pieces": {
+  "footing-curtain-l1-h2": {
+   "bounds_m": [
+    [
+     0.0,
+     0.0,
+     -0.5
+    ],
+    [
+     1.0,
+     2.0,
+     2.4
+    ]
+   ],
+   "files": {
+    "collision": "arch_evidence-run_footing-curtain-l1-h2_col.glb",
+    "lod0": "arch_evidence-run_footing-curtain-l1-h2.glb",
+    "lod1": "arch_evidence-run_footing-curtain-l1-h2_lod1.glb",
+    "lod2": "arch_evidence-run_footing-curtain-l1-h2_lod2.glb"
+   },
+   "hulls": [
+    {
+     "box": {
+      "max": [
+       1.0,
+       2.0,
+       2.4
+      ],
+      "min": [
+       0.0,
+       0.0,
+       -0.5
+      ]
+     },
+     "role": "footing"
+    }
+   ],
+   "kind": "footing",
+   "model": "arch_evidence-run_footing-curtain-l1-h2",
+   "params": {
+    "height_m": 2,
+    "length_m": 1,
+    "profile": "curtain"
+   },
+   "section": {
+    "top_y_m": 2.0,
+    "z_m": [
+     -0.5,
+     2.4
+    ]
+   },
+   "texel_density": {
+    "stone": [
+     292.6,
+     292.6,
+     292.6
+    ]
+   },
+   "triangles": [
+    12,
+    12,
+    12
+   ],
+   "walkable": []
+  },
+  "footing-curtain-l4-h2": {
+   "bounds_m": [
+    [
+     0.0,
+     0.0,
+     -0.5
+    ],
+    [
+     4.0,
+     2.0,
+     2.4
+    ]
+   ],
+   "files": {
+    "collision": "arch_evidence-run_footing-curtain-l4-h2_col.glb",
+    "lod0": "arch_evidence-run_footing-curtain-l4-h2.glb",
+    "lod1": "arch_evidence-run_footing-curtain-l4-h2_lod1.glb",
+    "lod2": "arch_evidence-run_footing-curtain-l4-h2_lod2.glb"
+   },
+   "hulls": [
+    {
+     "box": {
+      "max": [
+       4.0,
+       2.0,
+       2.4
+      ],
+      "min": [
+       0.0,
+       0.0,
+       -0.5
+      ]
+     },
+     "role": "footing"
+    }
+   ],
+   "kind": "footing",
+   "model": "arch_evidence-run_footing-curtain-l4-h2",
+   "params": {
+    "height_m": 2,
+    "length_m": 4,
+    "profile": "curtain"
+   },
+   "section": {
+    "top_y_m": 2.0,
+    "z_m": [
+     -0.5,
+     2.4
+    ]
+   },
+   "texel_density": {
+    "stone": [
+     292.6,
+     292.6,
+     292.6
+    ]
+   },
+   "triangles": [
+    12,
+    12,
+    12
+   ],
+   "walkable": []
+  },
+  "footing-curtain-l8-h2": {
+   "bounds_m": [
+    [
+     0.0,
+     0.0,
+     -0.5
+    ],
+    [
+     8.0,
+     2.0,
+     2.4
+    ]
+   ],
+   "files": {
+    "collision": "arch_evidence-run_footing-curtain-l8-h2_col.glb",
+    "lod0": "arch_evidence-run_footing-curtain-l8-h2.glb",
+    "lod1": "arch_evidence-run_footing-curtain-l8-h2_lod1.glb",
+    "lod2": "arch_evidence-run_footing-curtain-l8-h2_lod2.glb"
+   },
+   "hulls": [
+    {
+     "box": {
+      "max": [
+       8.0,
+       2.0,
+       2.4
+      ],
+      "min": [
+       0.0,
+       0.0,
+       -0.5
+      ]
+     },
+     "role": "footing"
+    }
+   ],
+   "kind": "footing",
+   "model": "arch_evidence-run_footing-curtain-l8-h2",
+   "params": {
+    "height_m": 2,
+    "length_m": 8,
+    "profile": "curtain"
+   },
+   "section": {
+    "top_y_m": 2.0,
+    "z_m": [
+     -0.5,
+     2.4
+    ]
+   },
+   "texel_density": {
+    "stone": [
+     292.6,
+     292.6,
+     292.6
+    ]
+   },
+   "triangles": [
+    12,
+    12,
+    12
+   ],
+   "walkable": []
+  },
+  "tower-round-r3-tower-base-h2": {
+   "bounds_m": [
+    [
+     -3.6,
+     0.0,
+     -3.6
+    ],
+    [
+     3.6,
+     2.0,
+     3.6
+    ]
+   ],
+   "files": {
+    "collision": "arch_evidence-run_tower-round-r3-tower-base-h2_col.glb",
+    "lod0": "arch_evidence-run_tower-round-r3-tower-base-h2.glb",
+    "lod1": "arch_evidence-run_tower-round-r3-tower-base-h2_lod1.glb",
+    "lod2": "arch_evidence-run_tower-round-r3-tower-base-h2_lod2.glb"
+   },
+   "hulls": [
+    {
+     "cylinder": {
+      "center_xz": [
+       0.0,
+       0.0
+      ],
+      "radius": 3.6,
+      "y": [
+       0.0,
+       2.0
+      ]
+     },
+     "role": "tower_base"
+    }
+   ],
+   "kind": "tower_base",
+   "model": "arch_evidence-run_tower-round-r3-tower-base-h2",
+   "params": {
+    "height_m": 2,
+    "profile": "tower",
+    "radius_m": 3.0,
+    "shape": "round"
+   },
+   "section": {
+    "radius_m": 3.0
+   },
+   "texel_density": {
+    "stone": [
+     282.9,
+     292.4,
+     292.6
+    ],
+    "trim": [
+     510.1,
+     511.7,
+     512.0
+    ]
+   },
+   "triangles": [
+    758,
+    166,
+    82
+   ],
+   "walkable": []
+  },
+  "tower-round-r3-tower-body-h0p5-s0": {
+   "bounds_m": [
+    [
+     -3.0,
+     0.0,
+     -3.0
+    ],
+    [
+     3.0,
+     0.5,
+     3.0
+    ]
+   ],
+   "files": {
+    "collision": "arch_evidence-run_tower-round-r3-tower-body-h0p5-s0_col.glb",
+    "lod0": "arch_evidence-run_tower-round-r3-tower-body-h0p5-s0.glb",
+    "lod1": "arch_evidence-run_tower-round-r3-tower-body-h0p5-s0_lod1.glb",
+    "lod2": "arch_evidence-run_tower-round-r3-tower-body-h0p5-s0_lod2.glb"
+   },
+   "hulls": [
+    {
+     "cylinder": {
+      "center_xz": [
+       0.0,
+       0.0
+      ],
+      "radius": 3.0,
+      "y": [
+       0.0,
+       0.5
+      ]
+     },
+     "role": "tower_body"
+    }
+   ],
+   "kind": "tower_body",
+   "model": "arch_evidence-run_tower-round-r3-tower-body-h0p5-s0",
+   "params": {
+    "height_m": 0.5,
+    "profile": "tower",
+    "radius_m": 3.0,
+    "shape": "round",
+    "slits": 0
+   },
+   "section": {
+    "radius_m": 3.0
+   },
+   "texel_density": {
+    "stone": [
+     292.4,
+     292.4,
+     292.4
+    ]
+   },
+   "triangles": [
+    96,
+    48,
+    24
+   ],
+   "walkable": []
+  },
+  "tower-round-r3-tower-body-h1-s0": {
+   "bounds_m": [
+    [
+     -3.0,
+     0.0,
+     -3.0
+    ],
+    [
+     3.0,
+     1.0,
+     3.0
+    ]
+   ],
+   "files": {
+    "collision": "arch_evidence-run_tower-round-r3-tower-body-h1-s0_col.glb",
+    "lod0": "arch_evidence-run_tower-round-r3-tower-body-h1-s0.glb",
+    "lod1": "arch_evidence-run_tower-round-r3-tower-body-h1-s0_lod1.glb",
+    "lod2": "arch_evidence-run_tower-round-r3-tower-body-h1-s0_lod2.glb"
+   },
+   "hulls": [
+    {
+     "cylinder": {
+      "center_xz": [
+       0.0,
+       0.0
+      ],
+      "radius": 3.0,
+      "y": [
+       0.0,
+       1.0
+      ]
+     },
+     "role": "tower_body"
+    }
+   ],
+   "kind": "tower_body",
+   "model": "arch_evidence-run_tower-round-r3-tower-body-h1-s0",
+   "params": {
+    "height_m": 1.0,
+    "profile": "tower",
+    "radius_m": 3.0,
+    "shape": "round",
+    "slits": 0
+   },
+   "section": {
+    "radius_m": 3.0
+   },
+   "texel_density": {
+    "stone": [
+     292.4,
+     292.4,
+     292.4
+    ]
+   },
+   "triangles": [
+    96,
+    48,
+    24
+   ],
+   "walkable": []
+  },
+  "tower-round-r3-tower-body-h4-s1": {
+   "bounds_m": [
+    [
+     -2.9936,
+     0.0,
+     -3.0386
+    ],
+    [
+     2.9936,
+     4.0,
+     2.9936
+    ]
+   ],
+   "files": {
+    "collision": "arch_evidence-run_tower-round-r3-tower-body-h4-s1_col.glb",
+    "lod0": "arch_evidence-run_tower-round-r3-tower-body-h4-s1.glb",
+    "lod1": "arch_evidence-run_tower-round-r3-tower-body-h4-s1_lod1.glb",
+    "lod2": "arch_evidence-run_tower-round-r3-tower-body-h4-s1_lod2.glb"
+   },
+   "hulls": [
+    {
+     "cylinder": {
+      "center_xz": [
+       0.0,
+       0.0
+      ],
+      "radius": 3.0,
+      "y": [
+       0.0,
+       4.0
+      ]
+     },
+     "role": "tower_body"
+    }
+   ],
+   "kind": "tower_body",
+   "model": "arch_evidence-run_tower-round-r3-tower-body-h4-s1",
+   "params": {
+    "height_m": 4.0,
+    "profile": "tower",
+    "radius_m": 3.0,
+    "shape": "round",
+    "slits": 1
+   },
+   "section": {
+    "radius_m": 3.0
+   },
+   "texel_density": {
+    "stone": [
+     292.4,
+     292.4,
+     292.4
+    ],
+    "trim": [
+     512.0,
+     512.0,
+     512.0
+    ]
+   },
+   "triangles": [
+    160,
+    64,
+    24
+   ],
+   "walkable": []
+  },
+  "tower-round-r3-tower-footing-h2": {
+   "bounds_m": [
+    [
+     -3.6,
+     0.0,
+     -3.6
+    ],
+    [
+     3.6,
+     2.0,
+     3.6
+    ]
+   ],
+   "files": {
+    "collision": "arch_evidence-run_tower-round-r3-tower-footing-h2_col.glb",
+    "lod0": "arch_evidence-run_tower-round-r3-tower-footing-h2.glb",
+    "lod1": "arch_evidence-run_tower-round-r3-tower-footing-h2_lod1.glb",
+    "lod2": "arch_evidence-run_tower-round-r3-tower-footing-h2_lod2.glb"
+   },
+   "hulls": [
+    {
+     "cylinder": {
+      "center_xz": [
+       0.0,
+       0.0
+      ],
+      "radius": 3.6,
+      "y": [
+       0.0,
+       2.0
+      ]
+     },
+     "role": "tower_footing"
+    }
+   ],
+   "kind": "tower_footing",
+   "model": "arch_evidence-run_tower-round-r3-tower-footing-h2",
+   "params": {
+    "height_m": 2,
+    "profile": "tower",
+    "radius_m": 3.0,
+    "shape": "round"
+   },
+   "section": {
+    "radius_m": 3.0
+   },
+   "texel_density": {
+    "stone": [
+     292.4,
+     292.6,
+     292.6
+    ]
+   },
+   "triangles": [
+    188,
+    92,
+    44
+   ],
+   "walkable": []
+  },
+  "tower-round-r3-tower-roof-cone-h7p5-o0p35": {
+   "bounds_m": [
+    [
+     -3.35,
+     0.0,
+     -3.35
+    ],
+    [
+     3.35,
+     7.5,
+     3.35
+    ]
+   ],
+   "files": {
+    "collision": "arch_evidence-run_tower-round-r3-tower-roof-cone-h7p5-o0p35_col.glb",
+    "lod0": "arch_evidence-run_tower-round-r3-tower-roof-cone-h7p5-o0p35.glb",
+    "lod1": "arch_evidence-run_tower-round-r3-tower-roof-cone-h7p5-o0p35_lod1.glb",
+    "lod2": "arch_evidence-run_tower-round-r3-tower-roof-cone-h7p5-o0p35_lod2.glb"
+   },
+   "hulls": [
+    {
+     "cone": {
+      "center_xz": [
+       0.0,
+       0.0
+      ],
+      "radius": 3.35,
+      "y": [
+       0.0,
+       7.5
+      ]
+     },
+     "role": "roof"
+    }
+   ],
+   "kind": "tower_roof",
+   "model": "arch_evidence-run_tower-round-r3-tower-roof-cone-h7p5-o0p35",
+   "params": {
+    "material": "roof",
+    "overhang_m": 0.35,
+    "profile": "tower",
+    "radius_m": 3.0,
+    "roof": "cone",
+    "roof_height_m": 7.5,
+    "shape": "round"
+   },
+   "section": {
+    "radius_m": 3.0
+   },
+   "texel_density": {
+    "roof": [
+     682.3,
+     682.3,
+     682.7
+    ]
+   },
+   "triangles": [
+    766,
+    190,
+    22
+   ],
+   "walkable": []
+  },
+  "tower-round-r3-tower-top-cone-h1": {
+   "bounds_m": [
+    [
+     -3.12,
+     0.0,
+     -3.12
+    ],
+    [
+     3.12,
+     1.0,
+     3.12
+    ]
+   ],
+   "files": {
+    "collision": "arch_evidence-run_tower-round-r3-tower-top-cone-h1_col.glb",
+    "lod0": "arch_evidence-run_tower-round-r3-tower-top-cone-h1.glb",
+    "lod1": "arch_evidence-run_tower-round-r3-tower-top-cone-h1_lod1.glb",
+    "lod2": "arch_evidence-run_tower-round-r3-tower-top-cone-h1_lod2.glb"
+   },
+   "hulls": [
+    {
+     "cylinder": {
+      "center_xz": [
+       0.0,
+       0.0
+      ],
+      "radius": 3.0,
+      "y": [
+       0.0,
+       1.0
+      ]
+     },
+     "role": "tower_top"
+    }
+   ],
+   "kind": "tower_top",
+   "model": "arch_evidence-run_tower-round-r3-tower-top-cone-h1",
+   "params": {
+    "height_m": 1,
+    "profile": "tower",
+    "radius_m": 3.0,
+    "roof": "cone",
+    "shape": "round"
+   },
+   "section": {
+    "radius_m": 3.0
+   },
+   "texel_density": {
+    "stone": [
+     292.4,
+     292.6,
+     292.6
+    ],
+    "trim": [
+     511.6,
+     512.0,
+     512.0
+    ]
+   },
+   "triangles": [
+    330,
+    162,
+    78
+   ],
+   "walkable": []
+  },
+  "wall-curtain-l1-h9": {
+   "bounds_m": [
+    [
+     0.0,
+     0.0,
+     -0.5
+    ],
+    [
+     1.0,
+     10.8974,
+     2.4
+    ]
+   ],
+   "files": {
+    "collision": "arch_evidence-run_wall-curtain-l1-h9_col.glb",
+    "lod0": "arch_evidence-run_wall-curtain-l1-h9.glb",
+    "lod1": "arch_evidence-run_wall-curtain-l1-h9_lod1.glb",
+    "lod2": "arch_evidence-run_wall-curtain-l1-h9_lod2.glb"
+   },
+   "hulls": [
+    {
+     "box": {
+      "max": [
+       1.0,
+       1.6,
+       2.4
+      ],
+      "min": [
+       0.0,
+       0.0,
+       -0.5
+      ]
+     },
+     "role": "batter"
+    },
+    {
+     "box": {
+      "max": [
+       1.0,
+       9.0,
+       2.4
+      ],
+      "min": [
+       0.0,
+       1.6,
+       0.0
+      ]
+     },
+     "role": "body"
+    },
+    {
+     "box": {
+      "max": [
+       1.0,
+       10.9,
+       0.6
+      ],
+      "min": [
+       0.0,
+       9.0,
+       0.0
+      ]
+     },
+     "role": "parapet"
+    }
+   ],
+   "kind": "wall",
+   "model": "arch_evidence-run_wall-curtain-l1-h9",
+   "params": {
+    "height_m": 9.0,
+    "length_m": 1,
+    "profile": "curtain"
+   },
+   "section": {
+    "top_y_m": 10.8974,
+    "z_m": [
+     -0.5,
+     2.4
+    ]
+   },
+   "texel_density": {
+    "stone": [
+     292.6,
+     292.6,
+     292.6
+    ],
+    "trim": [
+     512.0,
+     512.0,
+     512.0
+    ]
+   },
+   "triangles": [
+    92,
+    78,
+    64
+   ],
+   "walkable": [
+    {
+     "kind": "walk",
+     "polygon_m": [
+      [
+       0.0,
+       9.0,
+       0.6
+      ],
+      [
+       1.0,
+       9.0,
+       0.6
+      ],
+      [
+       1.0,
+       9.0,
+       2.4
+      ],
+      [
+       0.0,
+       9.0,
+       2.4
+      ]
+     ]
+    }
+   ]
+  },
+  "wall-curtain-l4-h9": {
+   "bounds_m": [
+    [
+     0.0,
+     0.0,
+     -0.5
+    ],
+    [
+     4.0,
+     10.8999,
+     2.4
+    ]
+   ],
+   "files": {
+    "collision": "arch_evidence-run_wall-curtain-l4-h9_col.glb",
+    "lod0": "arch_evidence-run_wall-curtain-l4-h9.glb",
+    "lod1": "arch_evidence-run_wall-curtain-l4-h9_lod1.glb",
+    "lod2": "arch_evidence-run_wall-curtain-l4-h9_lod2.glb"
+   },
+   "hulls": [
+    {
+     "box": {
+      "max": [
+       4.0,
+       1.6,
+       2.4
+      ],
+      "min": [
+       0.0,
+       0.0,
+       -0.5
+      ]
+     },
+     "role": "batter"
+    },
+    {
+     "box": {
+      "max": [
+       4.0,
+       9.0,
+       2.4
+      ],
+      "min": [
+       0.0,
+       1.6,
+       0.0
+      ]
+     },
+     "role": "body"
+    },
+    {
+     "box": {
+      "max": [
+       4.0,
+       10.9,
+       0.6
+      ],
+      "min": [
+       0.0,
+       9.0,
+       0.0
+      ]
+     },
+     "role": "parapet"
+    }
+   ],
+   "kind": "wall",
+   "model": "arch_evidence-run_wall-curtain-l4-h9",
+   "params": {
+    "height_m": 9.0,
+    "length_m": 4,
+    "profile": "curtain"
+   },
+   "section": {
+    "top_y_m": 10.8999,
+    "z_m": [
+     -0.5,
+     2.4
+    ]
+   },
+   "texel_density": {
+    "stone": [
+     292.1,
+     292.6,
+     292.6
+    ],
+    "trim": [
+     512.0,
+     512.0,
+     512.0
+    ]
+   },
+   "triangles": [
+    384,
+    218,
+    112
+   ],
+   "walkable": [
+    {
+     "kind": "walk",
+     "polygon_m": [
+      [
+       0.0,
+       9.0,
+       0.6
+      ],
+      [
+       4.0,
+       9.0,
+       0.6
+      ],
+      [
+       4.0,
+       9.0,
+       2.4
+      ],
+      [
+       0.0,
+       9.0,
+       2.4
+      ]
+     ]
+    }
+   ]
+  },
+  "wall-curtain-l8-h9": {
+   "bounds_m": [
+    [
+     0.0,
+     0.0,
+     -0.5
+    ],
+    [
+     8.0,
+     10.8927,
+     2.4
+    ]
+   ],
+   "files": {
+    "collision": "arch_evidence-run_wall-curtain-l8-h9_col.glb",
+    "lod0": "arch_evidence-run_wall-curtain-l8-h9.glb",
+    "lod1": "arch_evidence-run_wall-curtain-l8-h9_lod1.glb",
+    "lod2": "arch_evidence-run_wall-curtain-l8-h9_lod2.glb"
+   },
+   "hulls": [
+    {
+     "box": {
+      "max": [
+       8.0,
+       1.6,
+       2.4
+      ],
+      "min": [
+       0.0,
+       0.0,
+       -0.5
+      ]
+     },
+     "role": "batter"
+    },
+    {
+     "box": {
+      "max": [
+       8.0,
+       9.0,
+       2.4
+      ],
+      "min": [
+       0.0,
+       1.6,
+       0.0
+      ]
+     },
+     "role": "body"
+    },
+    {
+     "box": {
+      "max": [
+       8.0,
+       10.9,
+       0.6
+      ],
+      "min": [
+       0.0,
+       9.0,
+       0.0
+      ]
+     },
+     "role": "parapet"
+    }
+   ],
+   "kind": "wall",
+   "model": "arch_evidence-run_wall-curtain-l8-h9",
+   "params": {
+    "height_m": 9.0,
+    "length_m": 8,
+    "profile": "curtain"
+   },
+   "section": {
+    "top_y_m": 10.8927,
+    "z_m": [
+     -0.5,
+     2.4
+    ]
+   },
+   "texel_density": {
+    "stone": [
+     292.1,
+     292.6,
+     292.6
+    ],
+    "trim": [
+     512.0,
+     512.0,
+     512.0
+    ]
+   },
+   "triangles": [
+    762,
+    426,
+    188
+   ],
+   "walkable": [
+    {
+     "kind": "walk",
+     "polygon_m": [
+      [
+       0.0,
+       9.0,
+       0.6
+      ],
+      [
+       8.0,
+       9.0,
+       0.6
+      ],
+      [
+       8.0,
+       9.0,
+       2.4
+      ],
+      [
+       0.0,
+       9.0,
+       2.4
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "plan": "evidence-run",
+ "schema": "rge-arch-kit/0.1",
+ "tool": {
+  "blender": "4.5.17 LTS",
+  "job": "arch-kit"
+ }
+}

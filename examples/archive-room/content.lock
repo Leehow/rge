@@ -1,0 +1,46 @@
+{
+  "algorithm": "agf-content-sha256-v1",
+  "files": [
+    {
+      "path": "assets.json",
+      "sha256": "e928472d9d4e82bea07d172b755422b381bd0de463f4a8abc152da1482c71d99"
+    },
+    {
+      "path": "courtyard.scene.json",
+      "sha256": "f9f768907e8e00f3084d3dd63b8fed467151ae3cb278f010a1cf9c60bc931a00"
+    },
+    {
+      "path": "courtyard/courtyard.tmj",
+      "sha256": "95fdab1346cff1a533377940bcddaa49899addf5ab5dc3bf9d342fd2b22ed721"
+    },
+    {
+      "path": "courtyard/tiles.png",
+      "sha256": "786809b74c674ec9b6dee5cc9d7ab004ec2f8f199c517b44cc03cc5380006e51"
+    },
+    {
+      "path": "courtyard/tiles.tsj",
+      "sha256": "9db382f4da4e6031e99176f45dd9f0346e7363304cf9062385e1739e510fea5c"
+    },
+    {
+      "path": "models/Knight.glb",
+      "sha256": "58148fd4de3c52acbfe703b1ee571eab4f8fc45d87e4c607332f52d130f8f21a"
+    },
+    {
+      "path": "models/knight_texture.png",
+      "sha256": "5d250ccc5da020e6126bfa3839f83bd9a465a951ed223e4d13c08b1925e154d4"
+    },
+    {
+      "path": "models/pine_sapling_small.glb",
+      "sha256": "b30a1d0428d484e06a0420089fc3d158562f3df083d7f051c9a7f5c6ba2146f8"
+    },
+    {
+      "path": "prefabs.json",
+      "sha256": "cb480ff2f44c5302da1a78cb1ebec03f03401650ff014a160e1869c25a8f6914"
+    },
+    {
+      "path": "room.scene.json",
+      "sha256": "44d567fabd4fb15969b2caefda3360097d85b3f58cbf257e074ccbab3d2cb631"
+    }
+  ],
+  "content_hash": "sha256:6a3ccdacdd0aa7ffaaf292aa92f37316d2e47cc1c818f3816413e339244a4207"
+}

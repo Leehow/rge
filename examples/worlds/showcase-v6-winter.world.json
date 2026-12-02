@@ -1,0 +1,8 @@
+{
+  "extends": "showcase-v6.world.json",
+  "id": "showcase-v6-winter",
+  "season_fx": {
+    "season": "winter",
+    "particles": true
+  }
+}

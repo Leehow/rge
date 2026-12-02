@@ -1,0 +1,177 @@
+{
+  "columns": [
+    "LOD0 yaw 0",
+    "LOD0 yaw 90",
+    "LOD0 yaw 180",
+    "LOD0 yaw 270",
+    "LOD0 yaw 45 (raised)",
+    "LOD1 yaw 45",
+    "LOD2 crown proxy yaw 45",
+    "impostor yaw 45"
+  ],
+  "image": "docs/research/renders/p8-trees/tree-sheet.jpg",
+  "lod": {
+    "cull_m": 1500.0,
+    "distances_m": [
+      18.0,
+      45.0,
+      80.0
+    ],
+    "fade_m": 8.0,
+    "impostor_frame_px": 128,
+    "impostor_frames": 8
+  },
+  "note": "Bare outdoor world (generated terrain, day sky, sun), 4x MSAA, no temporal AA, 1 variant per species. Columns 5-8 share one camera so LOD silhouettes compare directly; the impostor column is magnified far beyond its working distance.",
+  "rows": [
+    {
+      "crown_width_m": 10.088167190551758,
+      "height_m": 9.664161682128906,
+      "row": 0,
+      "species": {
+        "build_ms": 172.2,
+        "id": "oak",
+        "impostor_bake_ms": 25.8,
+        "variants": [
+          {
+            "cards_per_lod": [
+              5438,
+              917,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 4252,
+            "seed": 1890271702323402674,
+            "tips": 1450,
+            "triangles_per_lod": [
+              44218,
+              6584,
+              1652,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "crown_width_m": 5.643088340759277,
+      "height_m": 11.505781173706055,
+      "row": 1,
+      "species": {
+        "build_ms": 75.3,
+        "id": "birch",
+        "impostor_bake_ms": 22.0,
+        "variants": [
+          {
+            "cards_per_lod": [
+              2281,
+              356,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 1806,
+            "seed": 11865217844726754913,
+            "tips": 585,
+            "triangles_per_lod": [
+              18080,
+              2252,
+              1250,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "crown_width_m": 5.816925048828125,
+      "height_m": 14.298761367797852,
+      "row": 2,
+      "species": {
+        "build_ms": 80.5,
+        "id": "pine",
+        "impostor_bake_ms": 30.5,
+        "variants": [
+          {
+            "cards_per_lod": [
+              1774,
+              294,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 1306,
+            "seed": 13776755410850743363,
+            "tips": 510,
+            "triangles_per_lod": [
+              15886,
+              1740,
+              1172,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "crown_width_m": 10.653642654418945,
+      "height_m": 9.92699909210205,
+      "row": 3,
+      "species": {
+        "build_ms": 73.2,
+        "id": "willow",
+        "impostor_bake_ms": 24.2,
+        "variants": [
+          {
+            "cards_per_lod": [
+              6603,
+              2209,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 7550,
+            "seed": 5531072183749760771,
+            "tips": 650,
+            "triangles_per_lod": [
+              32426,
+              7258,
+              1544,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "crown_width_m": 7.682645797729492,
+      "height_m": 9.180792808532715,
+      "row": 4,
+      "species": {
+        "build_ms": 126.7,
+        "id": "autumn_broadleaf",
+        "impostor_bake_ms": 24.2,
+        "variants": [
+          {
+            "cards_per_lod": [
+              4145,
+              679,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 3188,
+            "seed": 10685016786543857536,
+            "tips": 1123,
+            "triangles_per_lod": [
+              33132,
+              4722,
+              1552,
+              2
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "tile": [
+    400,
+    450
+  ],
+  "tool": "agf tree-sheet"
+}

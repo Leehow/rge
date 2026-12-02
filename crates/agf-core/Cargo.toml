@@ -1,0 +1,20 @@
+[package]
+name = "agf-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+glam = { workspace = true, features = ["serde"] }
+serde = { workspace = true, features = ["rc"] }
+agf-protocol.workspace = true
+agf-geom.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+# Character controller and collision queries for the play demo (ADR-032).
+rapier3d = { version = "0.36.1", default-features = false, features = ["dim3", "f32", "std"] }
+# Tactical navigation (ADR-036): navmesh generator (pure-Rust Recast port) and pathfinder.
+rerecast = { version = "1.0.0", default-features = false, features = ["std"] }
+landmass = "0.9.3"
+glam33 = { package = "glam", version = "0.33" }
+

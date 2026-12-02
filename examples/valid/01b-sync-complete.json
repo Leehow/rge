@@ -1,0 +1,13 @@
+{
+  "protocol": "agf/0.1",
+  "session_id": "session-demo-001",
+  "epoch": "2b65442c-2d8d-4d16-9916-2bbac7f10001",
+  "seq": 2,
+  "delivery": "live",
+  "type": "session.notice",
+  "payload": {
+    "code": "sync_complete",
+    "message": "初始视图已同步",
+    "retryable": false
+  }
+}

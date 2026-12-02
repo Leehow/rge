@@ -1,0 +1,8 @@
+{
+  "schema": "agf-input-recording/0.1",
+  "tick_hz": 120.0,
+  "events": [
+    [3599, { "kind": "key", "code": "KeyC", "down": true }]
+  ],
+  "tail_ticks": 1
+}

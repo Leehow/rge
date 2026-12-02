@@ -1,0 +1,19 @@
+{
+  "schema_version": "rge-ui/0.2",
+  "title": "主菜单",
+  "theme": "kit:ink-dark",
+  "root": {
+    "use": "Menu",
+    "title": "灰烬王冠",
+    "subtitle": "第一章 · 雾港",
+    "scene": "main",
+    "items": [
+      { "text": "继续游戏", "action": "menu.continue" },
+      { "text": "新的征程", "action": "menu.new" },
+      { "text": "读取存档", "action": "menu.load" },
+      { "text": "设置", "action": "menu.settings" },
+      { "text": "退出", "action": "menu.quit", "variant": "ghost" }
+    ],
+    "footer": "v0.3.1 · 存档 3 个"
+  }
+}

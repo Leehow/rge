@@ -1,0 +1,7 @@
+{
+  "what": "wyvern 85,406 vertices, 56 joints, flapping (palette updated every frame) vs the same mesh with the rig removed, neutral studio, 2560x1440, 120 frames per pass, wall clock draw+wait, M1 Max shared with other agents",
+  "cpu_pose_palette_ms": 0.0061,
+  "frame_ms": {"static": 6.305, "skinned": 6.336, "static_again": 6.003, "skinned_again": 5.922},
+  "skinning_delta_ms": "within noise (+0.03 / -0.08 ms)",
+  "note": "GPU skinning runs in the vertex stage of the main, shadow and prepass draws; at this vertex count it is not measurable against frame noise."
+}

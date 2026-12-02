@@ -1,0 +1,1110 @@
+{
+  "castle-dragon": {
+    "gate_sha256": [
+      "bc2dafca9209facd06bd6a774a2346f12636a3d34491e31398913e916aacc057",
+      "3d59e1271c33ade936e7dd82ae423333f960491f394aed6dfdc7f0d5795a4304"
+    ],
+    "build": [
+      {
+        "commit": "ac13bff136a73e7bdca4d8e33a4dc22794627bcc",
+        "dirty": true,
+        "tree": "a9d5f94a66b528223e940f229b4d7dfc04561736"
+      },
+      {
+        "commit": "0e4867d3b3e81acbb5921fd523cd786295541dfb",
+        "dirty": true,
+        "tree": "793b9778cbbdf62b29503c04d3bc46641e804cc4"
+      }
+    ],
+    "role_rows": 48,
+    "decision_deltas": [
+      {
+        "role": "ground:meadow",
+        "context": "scatter `meadow-grass`",
+        "changed_fields": [
+          "missing"
+        ],
+        "before": {
+          "missing": "missing: ground:meadow; needs gltf/glb with base_color, alpha for cut-out foliage, height 0.01–3 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `meadow`"
+        },
+        "candidate": {
+          "missing": "missing: ground:meadow; needs gltf/glb with base_color, alpha for cut-out foliage, height 0.01–3 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `meadow`"
+        }
+      },
+      {
+        "role": "ground:reed",
+        "context": "scatter `shore-reeds`",
+        "changed_fields": [
+          "missing"
+        ],
+        "before": {
+          "missing": "missing: ground:reed; needs gltf/glb with base_color, alpha for cut-out foliage, height 0.01–3 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `reed`"
+        },
+        "candidate": {
+          "missing": "missing: ground:reed; needs gltf/glb with base_color, alpha for cut-out foliage, height 0.01–3 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `reed`"
+        }
+      },
+      {
+        "role": "prop:cart",
+        "context": "scatter `wall-carts` tag `cart`",
+        "changed_fields": [
+          "skipped"
+        ],
+        "before": {
+          "skipped": [
+            {
+              "id": "tripo_hand_cart",
+              "reason": "unavailable: library `assets/generated` cannot fill a scatter rule",
+              "source": "generated"
+            },
+            {
+              "id": "tripo_lowpoly_cart",
+              "reason": "unavailable: library `assets/generated` cannot fill a scatter rule",
+              "source": "generated"
+            }
+          ]
+        },
+        "candidate": {
+          "skipped": [
+            {
+              "id": "tripo_hand_cart",
+              "reason": "licence `tripo-paid-user-output` not in project allow-list [CC0-1.0]",
+              "source": "generated"
+            },
+            {
+              "id": "tripo_lowpoly_cart",
+              "reason": "licence `tripo-paid-user-output` not in project allow-list [CC0-1.0]",
+              "source": "generated"
+            }
+          ]
+        }
+      },
+      {
+        "role": "prop:cloth",
+        "context": "scatter `eave-cloth` tag `cloth`",
+        "changed_fields": [
+          "missing"
+        ],
+        "before": {
+          "missing": "missing: prop:cloth; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `cloth-line-a`, `cloth-line-b`, `cloth-line-c`"
+        },
+        "candidate": {
+          "missing": "missing: prop:cloth; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `cloth-line-a`, `cloth-line-b`, `cloth-line-c`"
+        }
+      },
+      {
+        "role": "prop:fence",
+        "context": "scatter `lane-fences` tag `fence`",
+        "changed_fields": [
+          "missing"
+        ],
+        "before": {
+          "missing": "missing: prop:fence; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `fence`"
+        },
+        "candidate": {
+          "missing": "missing: prop:fence; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `fence`"
+        }
+      },
+      {
+        "role": "prop:fern",
+        "context": "scatter `crag-ledge-shrubs` tag `fern`",
+        "changed_fields": [
+          "chosen"
+        ],
+        "before": {
+          "chosen": [
+            "scan-fern-02a",
+            "scan-fern-02b",
+            "scan-fern-02c",
+            "scan-fern-02d"
+          ]
+        },
+        "candidate": {
+          "chosen": [
+            "scan-fern-02a",
+            "scan-fern-02b",
+            "scan-fern-02c",
+            "scan-fern-02d",
+            "moss_01"
+          ]
+        }
+      },
+      {
+        "role": "prop:fern",
+        "context": "scatter `meadow-undergrowth` tag `fern`",
+        "changed_fields": [
+          "chosen"
+        ],
+        "before": {
+          "chosen": [
+            "scan-fern-02a",
+            "scan-fern-02b",
+            "scan-fern-02c",
+            "scan-fern-02d"
+          ]
+        },
+        "candidate": {
+          "chosen": [
+            "scan-fern-02a",
+            "scan-fern-02b",
+            "scan-fern-02c",
+            "scan-fern-02d",
+            "moss_01"
+          ]
+        }
+      },
+      {
+        "role": "prop:fern",
+        "context": "scatter `wall-undergrowth` tag `fern`",
+        "changed_fields": [
+          "chosen"
+        ],
+        "before": {
+          "chosen": [
+            "scan-fern-02a",
+            "scan-fern-02b",
+            "scan-fern-02c",
+            "scan-fern-02d"
+          ]
+        },
+        "candidate": {
+          "chosen": [
+            "scan-fern-02a",
+            "scan-fern-02b",
+            "scan-fern-02c",
+            "scan-fern-02d",
+            "moss_01"
+          ]
+        }
+      },
+      {
+        "role": "prop:firewood",
+        "context": "scatter `wall-clutter` tag `firewood`",
+        "changed_fields": [
+          "missing"
+        ],
+        "before": {
+          "missing": "missing: prop:firewood; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `firewood-stack`"
+        },
+        "candidate": {
+          "missing": "missing: prop:firewood; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `firewood-stack`"
+        }
+      },
+      {
+        "role": "prop:hay",
+        "context": "scatter `wall-clutter` tag `hay`",
+        "changed_fields": [
+          "skipped"
+        ],
+        "before": {
+          "skipped": [
+            {
+              "id": "tripo_hay_bale",
+              "reason": "unavailable: library `assets/generated` cannot fill a scatter rule",
+              "source": "generated"
+            }
+          ]
+        },
+        "candidate": {
+          "skipped": [
+            {
+              "id": "tripo_hay_bale",
+              "reason": "licence `tripo-paid-user-output` not in project allow-list [CC0-1.0]",
+              "source": "generated"
+            }
+          ]
+        }
+      },
+      {
+        "role": "prop:leaning",
+        "context": "scatter `wall-clutter` tag `leaning`",
+        "changed_fields": [
+          "missing"
+        ],
+        "before": {
+          "missing": "missing: prop:leaning; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `planks-leaning`"
+        },
+        "candidate": {
+          "missing": "missing: prop:leaning; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `planks-leaning`"
+        }
+      },
+      {
+        "role": "prop:plank",
+        "context": "scatter `wall-clutter` tag `plank`",
+        "changed_fields": [
+          "missing"
+        ],
+        "before": {
+          "missing": "missing: prop:plank; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `plank-pile`, `planks-leaning`"
+        },
+        "candidate": {
+          "missing": "missing: prop:plank; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `plank-pile`, `planks-leaning`"
+        }
+      },
+      {
+        "role": "prop:sack",
+        "context": "scatter `door-clutter` tag `sack`",
+        "changed_fields": [
+          "skipped"
+        ],
+        "before": {
+          "skipped": [
+            {
+              "id": "tripo_grain_sack",
+              "reason": "unavailable: library `assets/generated` cannot fill a scatter rule",
+              "source": "generated"
+            }
+          ]
+        },
+        "candidate": {
+          "skipped": [
+            {
+              "id": "tripo_grain_sack",
+              "reason": "licence `tripo-paid-user-output` not in project allow-list [CC0-1.0]",
+              "source": "generated"
+            }
+          ]
+        }
+      },
+      {
+        "role": "prop:weed",
+        "context": "scatter `meadow-undergrowth` tag `weed`",
+        "changed_fields": [
+          "chosen"
+        ],
+        "before": {
+          "chosen": [
+            "weed_plant_02",
+            "scan-nettle-medium-a",
+            "scan-nettle-medium-b",
+            "scan-nettle-small-a",
+            "scan-nettle-small-b",
+            "scan-nettle-tall-a",
+            "scan-nettle-tall-b"
+          ]
+        },
+        "candidate": {
+          "chosen": [
+            "weed_plant_02",
+            "scan-nettle-medium-a",
+            "scan-nettle-medium-b",
+            "scan-nettle-small-a",
+            "scan-nettle-small-b",
+            "scan-nettle-tall-a",
+            "scan-nettle-tall-b",
+            "celandine_01",
+            "dandelion_01",
+            "periwinkle_plant",
+            "shrub_sorrel_01"
+          ]
+        }
+      },
+      {
+        "role": "prop:weed",
+        "context": "scatter `wall-undergrowth` tag `weed`",
+        "changed_fields": [
+          "chosen"
+        ],
+        "before": {
+          "chosen": [
+            "weed_plant_02",
+            "scan-nettle-medium-a",
+            "scan-nettle-medium-b",
+            "scan-nettle-small-a",
+            "scan-nettle-small-b",
+            "scan-nettle-tall-a",
+            "scan-nettle-tall-b"
+          ]
+        },
+        "candidate": {
+          "chosen": [
+            "weed_plant_02",
+            "scan-nettle-medium-a",
+            "scan-nettle-medium-b",
+            "scan-nettle-small-a",
+            "scan-nettle-small-b",
+            "scan-nettle-tall-a",
+            "scan-nettle-tall-b",
+            "celandine_01",
+            "dandelion_01",
+            "periwinkle_plant",
+            "shrub_sorrel_01"
+          ]
+        }
+      },
+      {
+        "role": "tree:birch",
+        "context": "forest species `birch` species `birch`",
+        "changed_fields": [
+          "missing"
+        ],
+        "before": {
+          "missing": "missing: tree:birch; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `birch`"
+        },
+        "candidate": {
+          "missing": "missing: tree:birch; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `birch`"
+        }
+      },
+      {
+        "role": "tree:birch",
+        "context": "patch tree slot `birch` species `birch`",
+        "changed_fields": [
+          "missing"
+        ],
+        "before": {
+          "missing": "missing: tree:birch; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `birch`"
+        },
+        "candidate": {
+          "missing": "missing: tree:birch; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `birch`"
+        }
+      },
+      {
+        "role": "tree:oak",
+        "context": "forest species `autumn-amber` species `autumn-amber`",
+        "changed_fields": [
+          "chosen",
+          "matched_role",
+          "missing",
+          "reason",
+          "source"
+        ],
+        "before": {
+          "chosen": [
+            "oak"
+          ],
+          "matched_role": "tree:oak",
+          "missing": "missing: tree:oak; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `oak`",
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `tree:oak`",
+          "source": "procedural"
+        },
+        "candidate": {
+          "chosen": [
+            "island_tree_01",
+            "island_tree_02",
+            "tree_small_02"
+          ],
+          "matched_role": "tree:broadleaf",
+          "missing": null,
+          "reason": "no `tree:oak` candidate in scanned; policy accepts `tree:broadleaf`",
+          "source": "scanned"
+        }
+      },
+      {
+        "role": "tree:oak",
+        "context": "forest species `autumn-maple` species `autumn-maple`",
+        "changed_fields": [
+          "chosen",
+          "matched_role",
+          "missing",
+          "reason",
+          "source"
+        ],
+        "before": {
+          "chosen": [
+            "oak"
+          ],
+          "matched_role": "tree:oak",
+          "missing": "missing: tree:oak; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `oak`",
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `tree:oak`",
+          "source": "procedural"
+        },
+        "candidate": {
+          "chosen": [
+            "island_tree_01",
+            "island_tree_02",
+            "tree_small_02"
+          ],
+          "matched_role": "tree:broadleaf",
+          "missing": null,
+          "reason": "no `tree:oak` candidate in scanned; policy accepts `tree:broadleaf`",
+          "source": "scanned"
+        }
+      },
+      {
+        "role": "tree:oak",
+        "context": "forest species `summer-oak` species `summer-oak`",
+        "changed_fields": [
+          "chosen",
+          "matched_role",
+          "missing",
+          "reason",
+          "source"
+        ],
+        "before": {
+          "chosen": [
+            "oak"
+          ],
+          "matched_role": "tree:oak",
+          "missing": "missing: tree:oak; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `oak`",
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `tree:oak`",
+          "source": "procedural"
+        },
+        "candidate": {
+          "chosen": [
+            "island_tree_01",
+            "island_tree_02",
+            "tree_small_02"
+          ],
+          "matched_role": "tree:broadleaf",
+          "missing": null,
+          "reason": "no `tree:oak` candidate in scanned; policy accepts `tree:broadleaf`",
+          "source": "scanned"
+        }
+      },
+      {
+        "role": "tree:oak",
+        "context": "frame dressing `framing-oak` species `summer-oak`",
+        "changed_fields": [
+          "chosen",
+          "matched_role",
+          "missing",
+          "reason",
+          "source"
+        ],
+        "before": {
+          "chosen": [
+            "oak"
+          ],
+          "matched_role": "tree:oak",
+          "missing": "missing: tree:oak; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `oak`",
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `tree:oak`",
+          "source": "procedural"
+        },
+        "candidate": {
+          "chosen": [
+            "island_tree_01",
+            "island_tree_02",
+            "tree_small_02"
+          ],
+          "matched_role": "tree:broadleaf",
+          "missing": null,
+          "reason": "no `tree:oak` candidate in scanned; policy accepts `tree:broadleaf`",
+          "source": "scanned"
+        }
+      },
+      {
+        "role": "tree:oak",
+        "context": "patch tree slot `autumn` species `autumn-maple`",
+        "changed_fields": [
+          "chosen",
+          "matched_role",
+          "missing",
+          "reason",
+          "source"
+        ],
+        "before": {
+          "chosen": [
+            "oak"
+          ],
+          "matched_role": "tree:oak",
+          "missing": "missing: tree:oak; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `oak`",
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `tree:oak`",
+          "source": "procedural"
+        },
+        "candidate": {
+          "chosen": [
+            "island_tree_01",
+            "island_tree_02",
+            "tree_small_02"
+          ],
+          "matched_role": "tree:broadleaf",
+          "missing": null,
+          "reason": "no `tree:oak` candidate in scanned; policy accepts `tree:broadleaf`",
+          "source": "scanned"
+        }
+      },
+      {
+        "role": "tree:oak",
+        "context": "patch tree slot `summer` species `summer-oak`",
+        "changed_fields": [
+          "chosen",
+          "matched_role",
+          "missing",
+          "reason",
+          "source"
+        ],
+        "before": {
+          "chosen": [
+            "oak"
+          ],
+          "matched_role": "tree:oak",
+          "missing": "missing: tree:oak; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `oak`",
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `tree:oak`",
+          "source": "procedural"
+        },
+        "candidate": {
+          "chosen": [
+            "island_tree_01",
+            "island_tree_02",
+            "tree_small_02"
+          ],
+          "matched_role": "tree:broadleaf",
+          "missing": null,
+          "reason": "no `tree:oak` candidate in scanned; policy accepts `tree:broadleaf`",
+          "source": "scanned"
+        }
+      },
+      {
+        "role": "tree:oak",
+        "context": "scatter `castle-hillside-amber` species `summer-oak`",
+        "changed_fields": [
+          "chosen",
+          "matched_role",
+          "missing",
+          "reason",
+          "source"
+        ],
+        "before": {
+          "chosen": [
+            "oak"
+          ],
+          "matched_role": "tree:oak",
+          "missing": "missing: tree:oak; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `oak`",
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `tree:oak`",
+          "source": "procedural"
+        },
+        "candidate": {
+          "chosen": [
+            "island_tree_01",
+            "island_tree_02",
+            "tree_small_02"
+          ],
+          "matched_role": "tree:broadleaf",
+          "missing": null,
+          "reason": "no `tree:oak` candidate in scanned; policy accepts `tree:broadleaf`",
+          "source": "scanned"
+        }
+      },
+      {
+        "role": "tree:oak",
+        "context": "scatter `castle-hillside-late-green` species `summer-oak`",
+        "changed_fields": [
+          "chosen",
+          "matched_role",
+          "missing",
+          "reason",
+          "source"
+        ],
+        "before": {
+          "chosen": [
+            "oak"
+          ],
+          "matched_role": "tree:oak",
+          "missing": "missing: tree:oak; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `oak`",
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `tree:oak`",
+          "source": "procedural"
+        },
+        "candidate": {
+          "chosen": [
+            "island_tree_01",
+            "island_tree_02",
+            "tree_small_02"
+          ],
+          "matched_role": "tree:broadleaf",
+          "missing": null,
+          "reason": "no `tree:oak` candidate in scanned; policy accepts `tree:broadleaf`",
+          "source": "scanned"
+        }
+      },
+      {
+        "role": "tree:willow",
+        "context": "forest species `lakeside-willow` species `lakeside-willow`",
+        "changed_fields": [
+          "missing"
+        ],
+        "before": {
+          "missing": "missing: tree:willow; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `willow`"
+        },
+        "candidate": {
+          "missing": "missing: tree:willow; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `willow`"
+        }
+      },
+      {
+        "role": "tree:willow",
+        "context": "scatter `lakeside-willows` species `lakeside-willow`",
+        "changed_fields": [
+          "missing"
+        ],
+        "before": {
+          "missing": "missing: tree:willow; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `willow`"
+        },
+        "candidate": {
+          "missing": "missing: tree:willow; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `willow`"
+        }
+      }
+    ],
+    "scatter_rule_deltas": {
+      "crag-ledge-shrubs": [
+        {
+          "instances": 69,
+          "rejected": {
+            "building": 39,
+            "height_slope_layer": 232,
+            "occupied": 74
+          },
+          "variants": [
+            6,
+            1,
+            7,
+            1,
+            2,
+            10,
+            6,
+            8,
+            6,
+            5,
+            6,
+            3,
+            4,
+            4
+          ]
+        },
+        {
+          "instances": 78,
+          "rejected": {
+            "building": 33,
+            "height_slope_layer": 232,
+            "occupied": 71
+          },
+          "variants": [
+            3,
+            2,
+            4,
+            3,
+            4,
+            5,
+            6,
+            2,
+            9,
+            2,
+            4,
+            5,
+            2,
+            6,
+            3,
+            4,
+            8,
+            6
+          ]
+        }
+      ],
+      "lakeside-willows": [
+        {
+          "instances": 0,
+          "rejected": {
+            "height_slope_layer": 186,
+            "obstacle": 4,
+            "occupied": 5
+          },
+          "variants": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "instances": 1,
+          "rejected": {
+            "height_slope_layer": 186,
+            "obstacle": 3,
+            "occupied": 2,
+            "spacing": 3
+          },
+          "variants": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "meadow-grass": [
+        {
+          "instances": 5541,
+          "rejected": {
+            "building": 378,
+            "height_slope_layer": 3893,
+            "obstacle": 1489,
+            "occupied": 1209
+          },
+          "variants": [
+            1898,
+            1906,
+            1737
+          ]
+        },
+        {
+          "instances": 5583,
+          "rejected": {
+            "building": 378,
+            "height_slope_layer": 3893,
+            "obstacle": 1489,
+            "occupied": 1167
+          },
+          "variants": [
+            1910,
+            1916,
+            1757
+          ]
+        }
+      ],
+      "meadow-undergrowth": [
+        {
+          "instances": 563,
+          "rejected": {
+            "building": 38,
+            "height_slope_layer": 475,
+            "obstacle": 216,
+            "occupied": 130
+          },
+          "variants": [
+            25,
+            23,
+            25,
+            19,
+            15,
+            23,
+            21,
+            23,
+            17,
+            18,
+            28,
+            25,
+            27,
+            28,
+            39,
+            25,
+            33,
+            41,
+            17,
+            18,
+            21,
+            17,
+            15,
+            20
+          ]
+        },
+        {
+          "instances": 647,
+          "rejected": {
+            "building": 33,
+            "height_slope_layer": 475,
+            "obstacle": 202,
+            "occupied": 64
+          },
+          "variants": [
+            8,
+            15,
+            15,
+            7,
+            13,
+            10,
+            14,
+            9,
+            14,
+            19,
+            22,
+            8,
+            14,
+            15,
+            17,
+            21,
+            17,
+            13,
+            14,
+            14,
+            17,
+            16,
+            10,
+            11,
+            8,
+            8,
+            10,
+            10,
+            17,
+            15,
+            21,
+            21,
+            10,
+            12,
+            15,
+            20,
+            20,
+            17,
+            19,
+            18,
+            21,
+            17,
+            14,
+            21
+          ]
+        }
+      ],
+      "shore-reeds": [
+        {
+          "instances": 450,
+          "rejected": {
+            "height_slope_layer": 109404,
+            "obstacle": 348,
+            "occupied": 340
+          },
+          "variants": [
+            241,
+            209
+          ]
+        },
+        {
+          "instances": 455,
+          "rejected": {
+            "height_slope_layer": 109404,
+            "obstacle": 348,
+            "occupied": 335
+          },
+          "variants": [
+            244,
+            211
+          ]
+        }
+      ],
+      "wall-base-stones": [
+        {
+          "instances": 40,
+          "rejected": {
+            "building": 55,
+            "obstacle": 39,
+            "occupied": 16
+          },
+          "variants": [
+            1,
+            2,
+            1,
+            2,
+            2,
+            5,
+            2,
+            2,
+            1,
+            2,
+            1,
+            4,
+            4,
+            3,
+            5,
+            3
+          ]
+        },
+        {
+          "instances": 39,
+          "rejected": {
+            "building": 55,
+            "obstacle": 39,
+            "occupied": 17
+          },
+          "variants": [
+            1,
+            2,
+            1,
+            2,
+            2,
+            5,
+            2,
+            2,
+            0,
+            2,
+            1,
+            4,
+            4,
+            3,
+            5,
+            3
+          ]
+        }
+      ],
+      "wall-undergrowth": [
+        {
+          "instances": 94,
+          "rejected": {
+            "building": 128,
+            "obstacle": 88,
+            "occupied": 50
+          },
+          "variants": [
+            8,
+            15,
+            13,
+            9,
+            2,
+            2,
+            2,
+            3,
+            6,
+            5,
+            8,
+            8,
+            3,
+            10
+          ]
+        },
+        {
+          "instances": 113,
+          "rejected": {
+            "building": 120,
+            "obstacle": 91,
+            "occupied": 36
+          },
+          "variants": [
+            2,
+            6,
+            3,
+            4,
+            3,
+            5,
+            4,
+            5,
+            2,
+            4,
+            3,
+            3,
+            5,
+            3,
+            2,
+            1,
+            2,
+            3,
+            1,
+            3,
+            2,
+            6,
+            2,
+            3,
+            4,
+            5,
+            6,
+            2,
+            0,
+            3,
+            1,
+            4,
+            7,
+            4
+          ]
+        }
+      ]
+    },
+    "cameras": {
+      "castle_road": {
+        "changed_pixels": 56023,
+        "changed_pixels_delta_1": 1240,
+        "changed_pixels_delta_2_to_4": 1359,
+        "changed_pixels_delta_5_plus": 53424,
+        "max_abs_rgb": 175,
+        "mean_abs_rgb": 1.5459501591435185,
+        "bbox_xyxy_exclusive": [
+          0,
+          287,
+          1238,
+          720
+        ],
+        "before_png_sha256": "799a6209339e2eb8a57f771806d624dd2e2cca98c426368a7b6dd4fca1935f97",
+        "candidate_png_sha256": "192647b1cdc4ee485e56d34cbe6a291e9f02a6f41ca13eb8ccb70f658f3a9e4f",
+        "first_candidate_vs_retry_changed_pixels": 0,
+        "before_exposure": {
+          "average_luminance": 0.2910526692867279,
+          "factor": 0.3773934245109558,
+          "key": 0.07395295798778534
+        },
+        "candidate_exposure": {
+          "average_luminance": 0.29142290353775024,
+          "factor": 0.3773934245109558,
+          "key": 0.07395295798778534
+        }
+      },
+      "dragon_orbit": {
+        "changed_pixels": 912692,
+        "changed_pixels_delta_1": 638282,
+        "changed_pixels_delta_2_to_4": 176511,
+        "changed_pixels_delta_5_plus": 97899,
+        "max_abs_rgb": 138,
+        "mean_abs_rgb": 2.7488176359953704,
+        "bbox_xyxy_exclusive": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "before_png_sha256": "bc5dae61fcfa82b509bfd5c3b3b67b9d12c8ca1ecba3359f2de267a2409d6399",
+        "candidate_png_sha256": "b363fefd0901cc8ca37828d6cdfce224fa170c8abf0547ffa54fad8189703831",
+        "first_candidate_vs_retry_changed_pixels": 0,
+        "before_exposure": {
+          "average_luminance": 0.19116665422916412,
+          "factor": 0.3868507146835327,
+          "key": 0.07395295798778534
+        },
+        "candidate_exposure": {
+          "average_luminance": 0.18678191304206848,
+          "factor": 0.39593207836151123,
+          "key": 0.07395295798778534
+        }
+      },
+      "dragon_chase": {
+        "changed_pixels": 305614,
+        "changed_pixels_delta_1": 17290,
+        "changed_pixels_delta_2_to_4": 17541,
+        "changed_pixels_delta_5_plus": 270783,
+        "max_abs_rgb": 160,
+        "mean_abs_rgb": 5.855707826967593,
+        "bbox_xyxy_exclusive": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "before_png_sha256": "1aa1ff7f42640dd46593eb7fd5423a7d508d12af6d4864bad3431d5ec9d76b13",
+        "candidate_png_sha256": "8bed095f38f88344200f232521241174fdf8e56cef7939fb18c3605c98489a75",
+        "first_candidate_vs_retry_changed_pixels": null,
+        "before_exposure": {
+          "average_luminance": 0.06722326576709747,
+          "factor": 0.5337148904800415,
+          "key": 0.07395295798778534
+        },
+        "candidate_exposure": {
+          "average_luminance": 0.06419418007135391,
+          "factor": 0.5337148904800415,
+          "key": 0.07395295798778534
+        }
+      },
+      "road_lookup": {
+        "changed_pixels": 52487,
+        "changed_pixels_delta_1": 1633,
+        "changed_pixels_delta_2_to_4": 1488,
+        "changed_pixels_delta_5_plus": 49366,
+        "max_abs_rgb": 174,
+        "mean_abs_rgb": 1.424021629050926,
+        "bbox_xyxy_exclusive": [
+          0,
+          330,
+          1209,
+          720
+        ],
+        "before_png_sha256": "cb476786cdec8dc74499dd142763c7e66f66b342a6b118869a96bdcf23051e8a",
+        "candidate_png_sha256": "1494cd69613272890d768571259d8b3f3c651be2dc1d6ea9e290375b3080d1b0",
+        "first_candidate_vs_retry_changed_pixels": null,
+        "before_exposure": {
+          "average_luminance": 0.3362390995025635,
+          "factor": 0.3773934245109558,
+          "key": 0.07395295798778534
+        },
+        "candidate_exposure": {
+          "average_luminance": 0.33678770065307617,
+          "factor": 0.3773934245109558,
+          "key": 0.07395295798778534
+        }
+      }
+    }
+  },
+  "rivervale_changed_pixels": {
+    "aerial_three_quarter": 0,
+    "concept_castle": 0,
+    "dragon_orbit": 0,
+    "road_approach": 0
+  }
+}

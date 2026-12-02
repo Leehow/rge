@@ -1,0 +1,40 @@
+{
+  "schema": "agf-world/0.1",
+  "id": "smoke-chimney-close",
+  "terrain": {"size_m": 256, "resolution": 65, "seed": 1, "base_height_m": 29.5},
+  "sky": {
+    "preset": "day",
+    "light_rig": {
+      "camera": "chimney_close",
+      "key_azimuth_deg": 60,
+      "key_elevation_deg": 35,
+      "key_cct_k": 5164,
+      "key_illuminance_lux": 48000
+    }
+  },
+  "props": [
+    {
+      "id": "rivervale-castle.bldg-kitchen",
+      "model": "arch_rivervale-castle_bldg-kitchen",
+      "at_m": [30.5, -6.24],
+      "y_m": 29.5,
+      "yaw_deg": -56.9
+    }
+  ],
+  "cameras": [
+    {
+      "name": "chimney_close",
+      "eye": [20, 50, 12],
+      "target": [33.3, 41.3, -4.8],
+      "fov_deg": 44,
+      "time_of_day": 12,
+      "hero": true,
+      "exposure_bias_ev": -1.3,
+      "lut": "../luts/neutral_day.cube"
+    }
+  ],
+  "render": {
+    "auto_exposure": {"enabled": false},
+    "temporal": {"backend": "off", "render_scale": 1}
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "schema_version": "agf-test/0.1",
+  "kind": "suite",
+  "suite_id": "TS-PROTOCOL-FAULTS",
+  "execution": {
+    "mode": "cpu_replay",
+    "profile": "2d",
+    "render_profile": "reference_v1",
+    "execution_path": "reference",
+    "viewport": {
+      "width": 640,
+      "height": 480,
+      "scale_factor": 1
+    },
+    "seed": 42,
+    "tick_hz": 60
+  },
+  "requires": [
+    "cpu_core"
+  ],
+  "cases": [
+    {
+      "id": "TC-ATOMIC-01",
+      "required": true,
+      "fixture": {
+        "id": "fx.atomic",
+        "path": "tests/runtime/fixtures/fx.atomic.json",
+        "sha256": "sha256:10fb9cbb5eb8a4108ce75ee9e33eefd1878c9fee8381844171b3fb924f604b62"
+      },
+      "requires": [
+        "fault_injection"
+      ],
+      "purpose": "有一个坏op的patch不提交其前半部分。",
+      "automation": "automatic",
+      "steps": [
+        {
+          "op": "await",
+          "barrier": {
+            "kind": "stream_seq",
+            "at_least": 2
+          },
+          "deadline_ms": 10000
+        },
+        {
+          "op": "inject_fault",
+          "fault": "invalid_patch_unknown_remove",
+          "expected_diagnostic": "UNKNOWN_VIEW_ENTITY"
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/semantic/revision",
+            "expected": 0
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/semantic/entities_by_object/door-study/state",
+            "expected": "closed"
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/semantic/ready",
+            "expected": false
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "contains",
+            "pointer": "/diagnostics/codes",
+            "expected": "UNKNOWN_VIEW_ENTITY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC-RECONNECT-01",
+      "required": true,
+      "fixture": {
+        "id": "fx.reconnect",
+        "path": "tests/runtime/fixtures/fx.reconnect.json",
+        "sha256": "sha256:3327af76ed83137bb3816266562b432273cc53ff030e5f12b05e48df6331fbef"
+      },
+      "requires": [
+        "fault_injection"
+      ],
+      "purpose": "断线重放去重、旧sync_complete不提前Ready、新live同步标志后恢复。",
+      "automation": "automatic",
+      "steps": [
+        {
+          "op": "await",
+          "barrier": {
+            "kind": "stream_seq",
+            "at_least": 7
+          },
+          "deadline_ms": 10000
+        },
+        {
+          "op": "inject_fault",
+          "fault": "transport_disconnect_duplicate_replay",
+          "expected_diagnostic": "TRANSPORT_DISCONNECTED"
+        },
+        {
+          "op": "await",
+          "barrier": {
+            "kind": "stream_seq",
+            "at_least": 8
+          },
+          "deadline_ms": 10000
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/semantic/revision",
+            "expected": 2
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/semantic/ready",
+            "expected": true
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/semantic/presentation_effect_count",
+            "expected": 1
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "contains",
+            "pointer": "/diagnostics/codes",
+            "expected": "TRANSPORT_DISCONNECTED"
+          }
+        }
+      ]
+    }
+  ]
+}

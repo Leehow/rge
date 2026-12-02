@@ -1,0 +1,76 @@
+{
+ "reference": "/private/tmp/claude-501/-Users-haoli-leehow-code2-rge/f753ff4a-f902-48f1-932f-f2ffff421295/scratchpad/ssref",
+ "metric": "SSIM on luma (11x11 Gaussian, sigma 1.5); mean CIE76 dE in Lab",
+ "rounds": {
+  "msaa4_no_temporal": {
+   "hero_alley": {
+    "ssim": 0.9736,
+    "delta_e": 1.601
+   },
+   "hero_castle": {
+    "ssim": 0.9252,
+    "delta_e": 3.264
+   },
+   "hero_lakeside": {
+    "ssim": 0.8876,
+    "delta_e": 3.777
+   }
+  },
+  "msaa4_taa100": {
+   "hero_alley": {
+    "ssim": 0.9727,
+    "delta_e": 1.609
+   },
+   "hero_castle": {
+    "ssim": 0.9317,
+    "delta_e": 3.168
+   },
+   "hero_lakeside": {
+    "ssim": 0.917,
+    "delta_e": 3.408
+   }
+  },
+  "msaa4_taau67": {
+   "hero_alley": {
+    "ssim": 0.9578,
+    "delta_e": 1.767
+   },
+   "hero_castle": {
+    "ssim": 0.8902,
+    "delta_e": 3.705
+   },
+   "hero_lakeside": {
+    "ssim": 0.8704,
+    "delta_e": 3.892
+   }
+  },
+  "msaa1_hashed_taa100": {
+   "hero_alley": {
+    "ssim": 0.9374,
+    "delta_e": 2.352
+   },
+   "hero_castle": {
+    "ssim": 0.811,
+    "delta_e": 7.666
+   },
+   "hero_lakeside": {
+    "ssim": 0.818,
+    "delta_e": 6.203
+   }
+  },
+  "msaa1_hashed_taau67": {
+   "hero_alley": {
+    "ssim": 0.925,
+    "delta_e": 2.56
+   },
+   "hero_castle": {
+    "ssim": 0.7894,
+    "delta_e": 7.714
+   },
+   "hero_lakeside": {
+    "ssim": 0.7794,
+    "delta_e": 7.236
+   }
+  }
+ }
+}

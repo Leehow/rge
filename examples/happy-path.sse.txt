@@ -1,0 +1,28 @@
+id: 2b65442c-2d8d-4d16-9916-2bbac7f10001:1
+event: agf
+data: {"protocol":"agf/0.1","session_id":"session-demo-001","epoch":"2b65442c-2d8d-4d16-9916-2bbac7f10001","seq":1,"delivery":"live","type":"view.snapshot","payload":{"revision":0,"view":{"scene_id":"haunted-house-hall","entities":[{"id":"view-investigator","object_id":"actor-investigator","prefab":"actor.investigator","pose":{"u":2.5,"v":3.5,"h":0,"yaw_rad":0},"state":"idle","label":"调查员","pickable":true,"actions":[]},{"id":"view-door","object_id":"door-study","prefab":"prop.door","pose":{"u":5.0,"v":2.5,"h":0,"yaw_rad":0},"state":"closed","label":"书房门","pickable":true,"actions":[{"action_id":"door.open","label":"打开","target_kind":"object","enabled":true,"fields":[]}]}],"ui":{"log":[{"message_id":"msg-start","kind":"narration","text":"你站在宅邸的走廊里，书房门紧闭。"}],"inspection":null,"inventory":[],"actions":[{"action_id":"actor.move","label":"移动","target_kind":"point","enabled":true,"fields":[]}],"status_text":"请选择目标或输入你的行动","input_enabled":true},"visibility":{"mode":"all"},"overlays":[]}}}
+
+id: 2b65442c-2d8d-4d16-9916-2bbac7f10001:2
+event: agf
+data: {"protocol":"agf/0.1","session_id":"session-demo-001","epoch":"2b65442c-2d8d-4d16-9916-2bbac7f10001","seq":2,"delivery":"live","type":"session.notice","payload":{"code":"sync_complete","message":"初始视图已同步","retryable":false}}
+
+id: 2b65442c-2d8d-4d16-9916-2bbac7f10001:3
+event: agf
+data: {"protocol":"agf/0.1","session_id":"session-demo-001","epoch":"2b65442c-2d8d-4d16-9916-2bbac7f10001","seq":3,"delivery":"live","type":"view.patch","payload":{"base_revision":0,"revision":1,"ops":[{"op":"entity.upsert","entity":{"id":"view-door","object_id":"door-study","prefab":"prop.door","pose":{"u":5.0,"v":2.5,"h":0,"yaw_rad":0},"state":"open","label":"书房门","pickable":true,"actions":[]}},{"op":"ui.replace","ui":{"log":[{"message_id":"msg-start","kind":"narration","text":"你站在宅邸的走廊里，书房门紧闭。"},{"message_id":"msg-open","kind":"narration","text":"门缓缓打开。"}],"inspection":null,"inventory":[],"actions":[{"action_id":"actor.move","label":"移动","target_kind":"point","enabled":true,"fields":[]}],"status_text":"书房门已经打开","input_enabled":true}}]}}
+
+id: 2b65442c-2d8d-4d16-9916-2bbac7f10001:4
+event: agf
+data: {"protocol":"agf/0.1","session_id":"session-demo-001","epoch":"2b65442c-2d8d-4d16-9916-2bbac7f10001","seq":4,"delivery":"live","type":"command.result","payload":{"command_id":"cmd-open-001","status":"succeeded","code":"OK","message":"门已经打开","applied_revision":1}}
+
+id: 2b65442c-2d8d-4d16-9916-2bbac7f10001:5
+event: agf
+data: {"protocol":"agf/0.1","session_id":"session-demo-001","epoch":"2b65442c-2d8d-4d16-9916-2bbac7f10001","seq":5,"delivery":"live","type":"presentation","payload":{"event_id":"fx-open-001","after_revision":1,"kind":"float_text","target_view_id":"view-door","text":"门已打开","duration_ms":700,"ttl_ms":1500}}
+
+id: 2b65442c-2d8d-4d16-9916-2bbac7f10001:6
+event: agf
+data: {"protocol":"agf/0.1","session_id":"session-demo-001","epoch":"2b65442c-2d8d-4d16-9916-2bbac7f10001","seq":6,"delivery":"live","type":"narration.delta","payload":{"message_id":"msg-next","chunk_index":0,"text":"书房里传来"}}
+
+id: 2b65442c-2d8d-4d16-9916-2bbac7f10001:7
+event: agf
+data: {"protocol":"agf/0.1","session_id":"session-demo-001","epoch":"2b65442c-2d8d-4d16-9916-2bbac7f10001","seq":7,"delivery":"live","type":"view.patch","payload":{"base_revision":1,"revision":2,"ops":[{"op":"ui.replace","ui":{"log":[{"message_id":"msg-start","kind":"narration","text":"你站在宅邸的走廊里，书房门紧闭。"},{"message_id":"msg-open","kind":"narration","text":"门缓缓打开。"},{"message_id":"msg-next","kind":"narration","text":"书房里传来轻微的木板摩擦声。"}],"inspection":null,"inventory":[],"actions":[{"action_id":"actor.move","label":"移动","target_kind":"point","enabled":true,"fields":[]}],"status_text":"书房门已经打开","input_enabled":true}}]}}
+

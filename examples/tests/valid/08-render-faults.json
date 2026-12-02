@@ -1,0 +1,184 @@
+{
+  "schema_version": "agf-test/0.1",
+  "kind": "suite",
+  "suite_id": "TS-RENDER-FAULTS",
+  "execution": {
+    "mode": "offscreen_gpu",
+    "profile": "2d",
+    "render_profile": "reference_v1",
+    "execution_path": "reference",
+    "viewport": {
+      "width": 640,
+      "height": 480,
+      "scale_factor": 1
+    },
+    "seed": 42,
+    "tick_hz": 60
+  },
+  "requires": [
+    "cpu_core",
+    "gpu_render"
+  ],
+  "cases": [
+    {
+      "id": "TC-ASSET-RELOAD-01",
+      "required": true,
+      "fixture": {
+        "id": "fx.reload",
+        "path": "examples/tests/fixtures/fx.reload.json",
+        "sha256": "sha256:3a74709fec6b15de6dd6b2758cdb2352e780817d3765a00e03e7c43aae753a72"
+      },
+      "requires": [
+        "fault_injection",
+        "capture_rgba8"
+      ],
+      "purpose": "失败候选资源不替换已显示的资源generation。",
+      "automation": "automatic",
+      "steps": [
+        {
+          "op": "await",
+          "barrier": {
+            "kind": "scene_ready"
+          },
+          "deadline_ms": 10000
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/assets/active_generation",
+            "expected": 1
+          }
+        },
+        {
+          "op": "inject_fault",
+          "fault": "asset_reload_invalid",
+          "expected_diagnostic": "ASSET_RELOAD_FAILED"
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/assets/active_generation",
+            "expected": 1
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "contains",
+            "pointer": "/diagnostics/codes",
+            "expected": "ASSET_RELOAD_FAILED"
+          }
+        },
+        {
+          "op": "await",
+          "barrier": {
+            "kind": "scene_ready"
+          },
+          "deadline_ms": 10000
+        },
+        {
+          "op": "await",
+          "barrier": {
+            "kind": "gpu_idle"
+          },
+          "deadline_ms": 10000
+        },
+        {
+          "op": "capture",
+          "capture_id": "reload-kept",
+          "target": "final_sdr"
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/render/uncaptured_gpu_error_count",
+            "expected": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC-SHADER-FAIL-01",
+      "required": true,
+      "fixture": {
+        "id": "fx.shader",
+        "path": "examples/tests/fixtures/fx.shader.json",
+        "sha256": "sha256:d9d86890bb03c0a217c998af828e1590c87afeb39cb21e563e2d66751fe28c6a"
+      },
+      "requires": [
+        "fault_injection",
+        "capture_rgba8"
+      ],
+      "purpose": "shader校验错误可定位且不被吞；保留上一有效pipeline。",
+      "automation": "automatic",
+      "steps": [
+        {
+          "op": "await",
+          "barrier": {
+            "kind": "scene_ready"
+          },
+          "deadline_ms": 10000
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/render/pipeline_generation",
+            "expected": 1
+          }
+        },
+        {
+          "op": "inject_fault",
+          "fault": "shader_bad_binding",
+          "expected_diagnostic": "SHADER_VALIDATION_FAILED"
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/render/pipeline_generation",
+            "expected": 1
+          }
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "contains",
+            "pointer": "/diagnostics/codes",
+            "expected": "SHADER_VALIDATION_FAILED"
+          }
+        },
+        {
+          "op": "await",
+          "barrier": {
+            "kind": "scene_ready"
+          },
+          "deadline_ms": 10000
+        },
+        {
+          "op": "await",
+          "barrier": {
+            "kind": "gpu_idle"
+          },
+          "deadline_ms": 10000
+        },
+        {
+          "op": "capture",
+          "capture_id": "pipeline-kept",
+          "target": "final_sdr"
+        },
+        {
+          "op": "assert",
+          "assertion": {
+            "kind": "eq",
+            "pointer": "/render/uncaptured_gpu_error_count",
+            "expected": 0
+          }
+        }
+      ]
+    }
+  ]
+}

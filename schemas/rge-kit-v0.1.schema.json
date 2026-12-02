@@ -1,0 +1,1295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agf.local/schemas/rge-kit-v0.1.schema.json",
+  "title": "RGE modular building kit (rge-kit/0.1)",
+  "description": "Procedural building kit: piece profiles and sections referencing PBR library roles, an assembly table and timber framing rules. See docs/04-render-assets.md (building kits).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "materials",
+    "pieces",
+    "assembly"
+  ],
+  "properties": {
+    "schema": {
+      "const": "rge-kit/0.1"
+    },
+    "id": {
+      "$ref": "#/$defs/Id"
+    },
+    "description": {
+      "type": "string"
+    },
+    "materials": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/Id"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "color"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "pattern": "^[a-z]+:[a-z_]+$"
+          },
+          "color": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "tint": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "roughness": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "metallic": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "emissive": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "variants": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "tint_jitter": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.5
+          },
+          "end_grain_scale": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1,
+            "description": "UV scale on the end faces of lintels and sills cut from this material (wood end grain, e.g. 0.4). Unset = 1.0, as for stone."
+          },
+          "set": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+$",
+            "description": "PBR library set id; overrides role."
+          },
+          "alpha_cutoff": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "occlusion": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "pieces": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/Id"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/Beam"
+          },
+          {
+            "$ref": "#/$defs/InfillPanel"
+          },
+          {
+            "$ref": "#/$defs/Course"
+          },
+          {
+            "$ref": "#/$defs/Thatch"
+          },
+          {
+            "$ref": "#/$defs/RoofTiles"
+          },
+          {
+            "$ref": "#/$defs/Opening"
+          },
+          {
+            "$ref": "#/$defs/Jetty"
+          },
+          {
+            "$ref": "#/$defs/Chimney"
+          },
+          {
+            "$ref": "#/$defs/Crenellation"
+          },
+          {
+            "$ref": "#/$defs/Buttress"
+          },
+          {
+            "$ref": "#/$defs/Eave"
+          },
+          {
+            "$ref": "#/$defs/Banner"
+          }
+        ]
+      }
+    },
+    "assembly": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "post": {
+          "$ref": "#/$defs/Id"
+        },
+        "rail": {
+          "$ref": "#/$defs/Id"
+        },
+        "stud": {
+          "$ref": "#/$defs/Id"
+        },
+        "brace": {
+          "$ref": "#/$defs/Id"
+        },
+        "infill": {
+          "$ref": "#/$defs/Id"
+        },
+        "masonry": {
+          "$ref": "#/$defs/Id"
+        },
+        "plinth": {
+          "$ref": "#/$defs/Id"
+        },
+        "roof": {
+          "$ref": "#/$defs/Id"
+        },
+        "barge": {
+          "$ref": "#/$defs/Id"
+        },
+        "door": {
+          "$ref": "#/$defs/Id"
+        },
+        "window": {
+          "$ref": "#/$defs/Id"
+        },
+        "slit": {
+          "$ref": "#/$defs/Id"
+        },
+        "jetty": {
+          "$ref": "#/$defs/Id"
+        },
+        "chimney": {
+          "$ref": "#/$defs/Id"
+        },
+        "crenellation": {
+          "$ref": "#/$defs/Id"
+        },
+        "buttress": {
+          "$ref": "#/$defs/Id"
+        },
+        "eave": {
+          "$ref": "#/$defs/Id"
+        },
+        "banner": {
+          "$ref": "#/$defs/Id"
+        },
+        "tower": {
+          "$ref": "#/$defs/Id"
+        },
+        "tower_roof": {
+          "$ref": "#/$defs/Id"
+        },
+        "moss": {
+          "$ref": "#/$defs/Id"
+        },
+        "wall": {
+          "enum": [
+            "timber_frame",
+            "masonry"
+          ]
+        },
+        "upper_wall": {
+          "enum": [
+            "timber_frame",
+            "masonry"
+          ]
+        }
+      }
+    },
+    "framing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "post_spacing_m"
+      ],
+      "properties": {
+        "post_spacing_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "rail_levels": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "exclusiveMaximum": 1
+          }
+        },
+        "studs_per_bay": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "brace_patterns": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "none",
+              "rising",
+              "falling",
+              "chevron",
+              "cross",
+              "knee"
+            ]
+          }
+        },
+        "gable_stud_spacing_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "defaults": {
+      "$ref": "#/$defs/BuildingForm"
+    },
+    "lod": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "switch_m"
+      ],
+      "properties": {
+        "switch_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    "trim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "material",
+        "u_repeat_m",
+        "strips"
+      ],
+      "properties": {
+        "material": {
+          "$ref": "#/$defs/Id"
+        },
+        "u_repeat_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "strips": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "index",
+              "v",
+              "tag"
+            ],
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "v": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "Leaf": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "material",
+        "planks",
+        "thickness_m"
+      ],
+      "properties": {
+        "material": {
+          "$ref": "#/$defs/Id"
+        },
+        "planks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 24
+        },
+        "plank_gap_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "thickness_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "ledges": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "hardware_material": {
+          "$ref": "#/$defs/Id"
+        }
+      }
+    },
+    "BuildingForm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "footprint_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "floors": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "storey_height_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "plinth_height_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "foundation_depth_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "roof": {
+          "enum": [
+            "gable",
+            "hip",
+            "pyramid",
+            "flat"
+          ]
+        },
+        "roof_pitch_deg": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "eave_overhang_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "verge_overhang_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "jetty": {
+          "type": "boolean"
+        },
+        "door_offset_m": {
+          "type": "number"
+        },
+        "window_spacing_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "chimney": {
+          "type": "boolean"
+        },
+        "buttresses": {
+          "type": "boolean"
+        },
+        "banners": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "slits_per_wall": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "door": {
+          "type": "boolean",
+          "description": "Front door on the ground floor (default true)."
+        },
+        "towers": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "at_m",
+              "radius_m",
+              "height_m",
+              "roof"
+            ],
+            "properties": {
+              "at_m": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "radius_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "height_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "roof": {
+                "enum": [
+                  "cone",
+                  "crenellated"
+                ]
+              },
+              "cone_ratio": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        "bailey": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "footprint_m",
+            "wall_height_m",
+            "wall_thickness_m"
+          ],
+          "properties": {
+            "footprint_m": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "wall_height_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "wall_thickness_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "keep_offset_m": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "gate_m": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        }
+      }
+    },
+    "Beam": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "material",
+        "section_m"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "beam",
+            "brace"
+          ]
+        },
+        "material": {
+          "$ref": "#/$defs/Id"
+        },
+        "section_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "chamfer_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "uv_offset_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "uv_rotate_deg": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end_grain_scale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "trim": {
+          "type": "string",
+          "description": "Trim strip tag (trim.strips[].tag)."
+        }
+      }
+    },
+    "InfillPanel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "material",
+        "thickness_m",
+        "recess_m"
+      ],
+      "properties": {
+        "type": {
+          "const": "infill_panel"
+        },
+        "material": {
+          "$ref": "#/$defs/Id"
+        },
+        "thickness_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "recess_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "edge_noise_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "edge_band_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "bulge_m": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "Course": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "material",
+        "mortar_material",
+        "course_height_m",
+        "stone_length_m",
+        "depth_m",
+        "mortar_width_m",
+        "mortar_depth_m"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "plinth_course",
+            "ashlar_course"
+          ]
+        },
+        "material": {
+          "$ref": "#/$defs/Id"
+        },
+        "mortar_material": {
+          "$ref": "#/$defs/Id"
+        },
+        "course_height_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "stone_length_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "depth_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "mortar_width_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "mortar_depth_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "roundness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "displacement_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "proud_jitter_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rotate_jitter_deg": {
+          "type": "number",
+          "minimum": 0
+        },
+        "uv_offset_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "quoin_scale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "Thatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "material",
+        "thickness_m"
+      ],
+      "properties": {
+        "type": {
+          "const": "thatch"
+        },
+        "material": {
+          "$ref": "#/$defs/Id"
+        },
+        "thickness_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "layers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "eave_fringe_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "fringe_segment_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "ridge_roll_radius_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ridge_cap_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "bulge_m": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "RoofTiles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "material",
+        "tile_size_m",
+        "thickness_m",
+        "overlap"
+      ],
+      "properties": {
+        "type": {
+          "const": "roof_tiles"
+        },
+        "material": {
+          "$ref": "#/$defs/Id"
+        },
+        "tile_size_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "thickness_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "overlap": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 0.9
+        },
+        "jitter_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "jitter_deg": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ridge_radius_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "deck_material": {
+          "$ref": "#/$defs/Id"
+        }
+      }
+    },
+    "Opening": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "kind",
+        "size_m"
+      ],
+      "properties": {
+        "type": {
+          "const": "opening"
+        },
+        "kind": {
+          "enum": [
+            "door",
+            "window",
+            "slit"
+          ]
+        },
+        "size_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "sill_height_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "frame_material": {
+          "$ref": "#/$defs/Id"
+        },
+        "frame_section_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "inset_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "mullions": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "transoms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "came_spacing_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "glass_material": {
+          "$ref": "#/$defs/Id"
+        },
+        "lit_material": {
+          "$ref": "#/$defs/Id"
+        },
+        "lit_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "leaf": {
+          "$ref": "#/$defs/Leaf"
+        },
+        "shutters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "leaf",
+            "open_deg",
+            "probability"
+          ],
+          "properties": {
+            "leaf": {
+              "$ref": "#/$defs/Leaf"
+            },
+            "open_deg": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 180
+            },
+            "probability": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "sill_material": {
+          "$ref": "#/$defs/Id"
+        },
+        "sill_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "lintel_material": {
+          "$ref": "#/$defs/Id"
+        },
+        "lintel_height_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "splay_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "void_material": {
+          "$ref": "#/$defs/Id"
+        },
+        "frame_trim": {
+          "type": "string"
+        },
+        "sill_trim": {
+          "type": "string"
+        },
+        "lintel_trim": {
+          "type": "string"
+        },
+        "card": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "material",
+            "mode"
+          ],
+          "properties": {
+            "material": {
+              "$ref": "#/$defs/Id"
+            },
+            "mode": {
+              "enum": [
+                "alpha",
+                "parallax"
+              ]
+            },
+            "shutter_material": {
+              "$ref": "#/$defs/Id"
+            },
+            "shutter_halves": {
+              "type": "boolean"
+            },
+            "when_lit": {
+              "type": "boolean"
+            }
+          }
+        },
+        "interior": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lit_material",
+            "dark_material",
+            "lit_fraction"
+          ],
+          "properties": {
+            "lit_material": {
+              "$ref": "#/$defs/Id"
+            },
+            "dark_material": {
+              "$ref": "#/$defs/Id"
+            },
+            "depth_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "lit_fraction": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "lit_below_sun_deg": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "spill": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "color",
+                "intensity",
+                "range_m",
+                "per_building"
+              ],
+              "properties": {
+                "color": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "intensity": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "range_m": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "per_building": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Jetty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "overhang_m",
+        "joist",
+        "joist_spacing_m",
+        "soffit_material"
+      ],
+      "properties": {
+        "type": {
+          "const": "jetty"
+        },
+        "overhang_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "joist": {
+          "$ref": "#/$defs/Id"
+        },
+        "joist_spacing_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "soffit_material": {
+          "$ref": "#/$defs/Id"
+        },
+        "bracket": {
+          "$ref": "#/$defs/Id"
+        }
+      }
+    },
+    "Chimney": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "course",
+        "section_m",
+        "above_ridge_m",
+        "place",
+        "cap_material"
+      ],
+      "properties": {
+        "type": {
+          "const": "chimney"
+        },
+        "course": {
+          "$ref": "#/$defs/Id"
+        },
+        "section_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "above_ridge_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "place": {
+          "enum": [
+            "gable",
+            "ridge"
+          ]
+        },
+        "cap_material": {
+          "$ref": "#/$defs/Id"
+        },
+        "pot_height_m": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "Crenellation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "course",
+        "parapet_height_m",
+        "merlon_height_m",
+        "merlon_width_m",
+        "crenel_width_m",
+        "thickness_m"
+      ],
+      "properties": {
+        "type": {
+          "const": "crenellation"
+        },
+        "course": {
+          "$ref": "#/$defs/Id"
+        },
+        "parapet_height_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "merlon_height_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "merlon_width_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "crenel_width_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "thickness_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "coping_material": {
+          "$ref": "#/$defs/Id"
+        },
+        "corbel_projection_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "corbel_spacing_m": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "Buttress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "material",
+        "width_m",
+        "depth_m",
+        "spacing_m",
+        "steps",
+        "height_fraction"
+      ],
+      "properties": {
+        "type": {
+          "const": "buttress"
+        },
+        "material": {
+          "$ref": "#/$defs/Id"
+        },
+        "width_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "depth_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "spacing_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "height_fraction": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1
+        }
+      }
+    },
+    "Eave": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "rafter",
+        "spacing_m"
+      ],
+      "properties": {
+        "type": {
+          "const": "eave"
+        },
+        "rafter": {
+          "$ref": "#/$defs/Id"
+        },
+        "spacing_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "bracket": {
+          "$ref": "#/$defs/Id"
+        },
+        "bracket_every": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fascia": {
+          "$ref": "#/$defs/Id"
+        }
+      }
+    },
+    "Banner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "material",
+        "size_m"
+      ],
+      "properties": {
+        "type": {
+          "const": "banner"
+        },
+        "material": {
+          "$ref": "#/$defs/Id"
+        },
+        "size_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "folds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "fold_depth_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rod_material": {
+          "$ref": "#/$defs/Id"
+        }
+      }
+    }
+  }
+}

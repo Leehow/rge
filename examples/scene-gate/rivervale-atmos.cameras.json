@@ -1,0 +1,87 @@
+[
+  {
+    "name": "hero_castle",
+    "time_of_day": "day",
+    "eye": [
+      50.0,
+      17.005126953125,
+      42.0
+    ],
+    "target": [
+      32.0,
+      22.0,
+      -14.0
+    ],
+    "fov_deg": 58.0,
+    "hero": true,
+    "lut": "../luts/neutral_day.cube",
+    "composition": {
+      "subject": [
+        "rivervale-castle"
+      ],
+      "anchor": [
+        "castle-windmill"
+      ],
+      "foreground_max_m": 25,
+      "background_min_m": 400,
+      "foreground_share": [
+        0.2,
+        0.5
+      ],
+      "midground_share": [
+        0.25,
+        0.6
+      ],
+      "background_share": [
+        0.25,
+        0.6
+      ],
+      "subject_share": [
+        0.1,
+        0.35
+      ],
+      "subject_sky_edge": [
+        0.5,
+        1.0
+      ],
+      "horizon": [
+        0.5,
+        0.8
+      ],
+      "frame_edges": {
+        "min_edges": 2,
+        "min_cover": 0.35,
+        "edges": [
+          "left",
+          "bottom",
+          "right"
+        ]
+      },
+      "top_edge_anchor_only": true,
+      "bare_wall_base_max_px": 120,
+      "value_separation_min": 0.12
+    }
+  },
+  {
+    "name": "sunset_castle",
+    "time_of_day": "day",
+    "eye": [
+      50.0,
+      17.0,
+      42.0
+    ],
+    "target": [
+      32.0,
+      22.0,
+      -14.0
+    ],
+    "fov_deg": 58.0,
+    "hero": true,
+    "lut": "../luts/neutral_day.cube",
+    "light_rig": {
+      "key_azimuth_deg": 165,
+      "key_elevation_deg": 4,
+      "key_illuminance_lux": 12000
+    }
+  }
+]

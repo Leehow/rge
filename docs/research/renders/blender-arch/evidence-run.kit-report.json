@@ -1,0 +1,515 @@
+{
+ "blender": "4.5.17 LTS",
+ "checks": [],
+ "job": "arch-kit",
+ "materials": {
+  "roof": {
+   "albedo_median_srgb": {
+    "graded": [
+     124.0,
+     126.0,
+     127.0
+    ],
+    "linear_gain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "source": [
+     124.0,
+     126.0,
+     127.0
+    ]
+   },
+   "pbr": "roof_slate",
+   "sources": {
+    "albedo": "albedo.jpg",
+    "arm": "arm.jpg",
+    "normal": "normal.jpg"
+   },
+   "texel_density_px_per_m": 682.7,
+   "texture_px": 1024,
+   "world_size_m": 1.5
+  },
+  "stone": {
+   "albedo_median_srgb": {
+    "graded": [
+     108.0,
+     101.0,
+     89.0
+    ],
+    "linear_gain": [
+     0.5995,
+     0.6346,
+     0.7365
+    ],
+    "source": [
+     137.0,
+     125.0,
+     103.0
+    ]
+   },
+   "course": {
+    "course_m": 0.875,
+    "courses_per_tile": 8,
+    "measured_on": "castle_wall_slates_disp_2k.jpg",
+    "top3_course_m": [
+     0.875,
+     0.636,
+     0.778
+    ]
+   },
+   "pbr": "ph_castle_wall_slates",
+   "sources": {
+    "albedo": "castle_wall_slates_diff_2k.jpg",
+    "arm": "castle_wall_slates_arm_2k.jpg",
+    "normal": "castle_wall_slates_nor_gl_2k.jpg"
+   },
+   "texel_density_px_per_m": 292.6,
+   "texture_px": 2048,
+   "world_size_m": 7.0
+  },
+  "timber": {
+   "albedo_median_srgb": {
+    "graded": [
+     85.0,
+     72.0,
+     62.0
+    ],
+    "linear_gain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "source": [
+     85.0,
+     72.0,
+     62.0
+    ]
+   },
+   "pbr": "timber",
+   "sources": {
+    "albedo": "albedo.jpg",
+    "arm": "arm.jpg",
+    "normal": "normal.jpg"
+   },
+   "texel_density_px_per_m": 682.7,
+   "texture_px": 2048,
+   "world_size_m": 3.0
+  },
+  "trim": {
+   "albedo_median_srgb": {
+    "graded": [
+     150.0,
+     143.0,
+     128.0
+    ],
+    "linear_gain": [
+     0.5107,
+     0.6093,
+     0.7289
+    ],
+    "source": [
+     203.0,
+     179.0,
+     148.0
+    ]
+   },
+   "pbr": "ph_medieval_wall_01",
+   "sources": {
+    "albedo": "medieval_wall_01_diff_2k.jpg",
+    "arm": "medieval_wall_01_arm_2k.jpg",
+    "normal": "medieval_wall_01_nor_gl_2k.jpg"
+   },
+   "texel_density_px_per_m": 512.0,
+   "texture_px": 2048,
+   "world_size_m": 4.0
+  }
+ },
+ "ok": true,
+ "pieces": {
+  "footing-curtain-l1-h2": {
+   "bounds_m": [
+    [
+     0.0,
+     0.0,
+     -0.5
+    ],
+    [
+     1.0,
+     2.0,
+     2.4
+    ]
+   ],
+   "kind": "footing",
+   "texel_density": {
+    "stone": [
+     292.6,
+     292.6,
+     292.6
+    ]
+   },
+   "triangles": [
+    12,
+    12,
+    12
+   ]
+  },
+  "footing-curtain-l4-h2": {
+   "bounds_m": [
+    [
+     0.0,
+     0.0,
+     -0.5
+    ],
+    [
+     4.0,
+     2.0,
+     2.4
+    ]
+   ],
+   "kind": "footing",
+   "texel_density": {
+    "stone": [
+     292.6,
+     292.6,
+     292.6
+    ]
+   },
+   "triangles": [
+    12,
+    12,
+    12
+   ]
+  },
+  "footing-curtain-l8-h2": {
+   "bounds_m": [
+    [
+     0.0,
+     0.0,
+     -0.5
+    ],
+    [
+     8.0,
+     2.0,
+     2.4
+    ]
+   ],
+   "kind": "footing",
+   "texel_density": {
+    "stone": [
+     292.6,
+     292.6,
+     292.6
+    ]
+   },
+   "triangles": [
+    12,
+    12,
+    12
+   ]
+  },
+  "tower-round-r3-tower-base-h2": {
+   "bounds_m": [
+    [
+     -3.6,
+     0.0,
+     -3.6
+    ],
+    [
+     3.6,
+     2.0,
+     3.6
+    ]
+   ],
+   "kind": "tower_base",
+   "texel_density": {
+    "stone": [
+     282.9,
+     292.4,
+     292.6
+    ],
+    "trim": [
+     510.1,
+     511.7,
+     512.0
+    ]
+   },
+   "triangles": [
+    758,
+    166,
+    82
+   ]
+  },
+  "tower-round-r3-tower-body-h0p5-s0": {
+   "bounds_m": [
+    [
+     -3.0,
+     0.0,
+     -3.0
+    ],
+    [
+     3.0,
+     0.5,
+     3.0
+    ]
+   ],
+   "kind": "tower_body",
+   "texel_density": {
+    "stone": [
+     292.4,
+     292.4,
+     292.4
+    ]
+   },
+   "triangles": [
+    96,
+    48,
+    24
+   ]
+  },
+  "tower-round-r3-tower-body-h1-s0": {
+   "bounds_m": [
+    [
+     -3.0,
+     0.0,
+     -3.0
+    ],
+    [
+     3.0,
+     1.0,
+     3.0
+    ]
+   ],
+   "kind": "tower_body",
+   "texel_density": {
+    "stone": [
+     292.4,
+     292.4,
+     292.4
+    ]
+   },
+   "triangles": [
+    96,
+    48,
+    24
+   ]
+  },
+  "tower-round-r3-tower-body-h4-s1": {
+   "bounds_m": [
+    [
+     -2.9936,
+     0.0,
+     -3.0386
+    ],
+    [
+     2.9936,
+     4.0,
+     2.9936
+    ]
+   ],
+   "kind": "tower_body",
+   "texel_density": {
+    "stone": [
+     292.4,
+     292.4,
+     292.4
+    ],
+    "trim": [
+     512.0,
+     512.0,
+     512.0
+    ]
+   },
+   "triangles": [
+    160,
+    64,
+    24
+   ]
+  },
+  "tower-round-r3-tower-footing-h2": {
+   "bounds_m": [
+    [
+     -3.6,
+     0.0,
+     -3.6
+    ],
+    [
+     3.6,
+     2.0,
+     3.6
+    ]
+   ],
+   "kind": "tower_footing",
+   "texel_density": {
+    "stone": [
+     292.4,
+     292.6,
+     292.6
+    ]
+   },
+   "triangles": [
+    188,
+    92,
+    44
+   ]
+  },
+  "tower-round-r3-tower-roof-cone-h7p5-o0p35": {
+   "bounds_m": [
+    [
+     -3.35,
+     0.0,
+     -3.35
+    ],
+    [
+     3.35,
+     7.5,
+     3.35
+    ]
+   ],
+   "kind": "tower_roof",
+   "texel_density": {
+    "roof": [
+     682.3,
+     682.3,
+     682.7
+    ]
+   },
+   "triangles": [
+    766,
+    190,
+    22
+   ]
+  },
+  "tower-round-r3-tower-top-cone-h1": {
+   "bounds_m": [
+    [
+     -3.12,
+     0.0,
+     -3.12
+    ],
+    [
+     3.12,
+     1.0,
+     3.12
+    ]
+   ],
+   "kind": "tower_top",
+   "texel_density": {
+    "stone": [
+     292.4,
+     292.6,
+     292.6
+    ],
+    "trim": [
+     511.6,
+     512.0,
+     512.0
+    ]
+   },
+   "triangles": [
+    330,
+    162,
+    78
+   ]
+  },
+  "wall-curtain-l1-h9": {
+   "bounds_m": [
+    [
+     0.0,
+     0.0,
+     -0.5
+    ],
+    [
+     1.0,
+     10.8974,
+     2.4
+    ]
+   ],
+   "kind": "wall",
+   "texel_density": {
+    "stone": [
+     292.6,
+     292.6,
+     292.6
+    ],
+    "trim": [
+     512.0,
+     512.0,
+     512.0
+    ]
+   },
+   "triangles": [
+    92,
+    78,
+    64
+   ]
+  },
+  "wall-curtain-l4-h9": {
+   "bounds_m": [
+    [
+     0.0,
+     0.0,
+     -0.5
+    ],
+    [
+     4.0,
+     10.8999,
+     2.4
+    ]
+   ],
+   "kind": "wall",
+   "texel_density": {
+    "stone": [
+     292.1,
+     292.6,
+     292.6
+    ],
+    "trim": [
+     512.0,
+     512.0,
+     512.0
+    ]
+   },
+   "triangles": [
+    384,
+    218,
+    112
+   ]
+  },
+  "wall-curtain-l8-h9": {
+   "bounds_m": [
+    [
+     0.0,
+     0.0,
+     -0.5
+    ],
+    [
+     8.0,
+     10.8927,
+     2.4
+    ]
+   ],
+   "kind": "wall",
+   "texel_density": {
+    "stone": [
+     292.1,
+     292.6,
+     292.6
+    ],
+    "trim": [
+     512.0,
+     512.0,
+     512.0
+    ]
+   },
+   "triangles": [
+    762,
+    426,
+    188
+   ]
+  }
+ },
+ "plan": "evidence-run",
+ "seconds": 13.7
+}

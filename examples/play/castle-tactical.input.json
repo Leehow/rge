@@ -1,0 +1,25 @@
+{
+  "schema": "agf-input-map/0.1",
+  "buttons": {
+    "primary": ["mouse:Left"],
+    "secondary": ["mouse:Right"],
+    "add_select": ["key:ShiftLeft", "key:ShiftRight"],
+    "cancel": ["key:Escape"],
+    "toggle_walk": ["key:KeyZ"],
+    "highlight": ["key:AltLeft"],
+    "recenter": ["key:Home", "key:KeyF"],
+    "end_turn": ["key:Enter"],
+    "rotate_drag": ["mouse:Middle"],
+    "rotate_left": ["key:KeyQ"],
+    "rotate_right": ["key:KeyE"],
+    "pan_forward": ["key:KeyW", "key:ArrowUp"],
+    "pan_back": ["key:KeyS", "key:ArrowDown"],
+    "pan_left": ["key:KeyA", "key:ArrowLeft"],
+    "pan_right": ["key:KeyD", "key:ArrowRight"],
+    "select_1": ["key:Digit1"],
+    "select_2": ["key:Digit2"],
+    "select_3": ["key:Digit3"],
+    "select_4": ["key:Digit4"]
+  },
+  "mouse": {"look_button": "mouse:Middle", "look_deg_per_px": 0.25}
+}

@@ -1,0 +1,106 @@
+{
+ "blender": "4.5.17 LTS",
+ "checks": [],
+ "job": "arch-kit",
+ "materials": {
+  "roof": {
+   "pbr": "roof_slate",
+   "status": "not_used (no texture input)"
+  },
+  "stone": {
+   "pbr": "ph_medieval_wall_02",
+   "status": "not_used (no texture input)"
+  },
+  "timber": {
+   "albedo_median_srgb": {
+    "graded": [
+     85.0,
+     72.0,
+     62.0
+    ],
+    "linear_gain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "source": [
+     85.0,
+     72.0,
+     62.0
+    ]
+   },
+   "pbr": "timber",
+   "sources": {
+    "albedo": "albedo.jpg",
+    "arm": "arm.jpg",
+    "normal": "normal.jpg"
+   },
+   "texel_density_px_per_m": 682.7,
+   "texture_px": 2048,
+   "world_size_m": 3.0
+  },
+  "trim": {
+   "pbr": "plaster",
+   "status": "not_used (no texture input)"
+  }
+ },
+ "ok": true,
+ "pieces": {
+  "palisade-palisade-l2-h5": {
+   "bounds_m": [
+    [
+     0.0,
+     0.0,
+     0.0002
+    ],
+    [
+     2.0847,
+     5.0914,
+     0.4
+    ]
+   ],
+   "kind": "palisade",
+   "texel_density": {
+    "timber": [
+     632.9,
+     671.9,
+     693.4
+    ]
+   },
+   "triangles": [
+    204,
+    132,
+    72
+   ]
+  },
+  "palisade-palisade-l4-h5": {
+   "bounds_m": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     4.0,
+     5.1022,
+     0.4
+    ]
+   ],
+   "kind": "palisade",
+   "texel_density": {
+    "timber": [
+     630.8,
+     671.3,
+     701.1
+    ]
+   },
+   "triangles": [
+    384,
+    240,
+    144
+   ]
+  }
+ },
+ "plan": "rivervale-castle",
+ "seconds": 2.2
+}

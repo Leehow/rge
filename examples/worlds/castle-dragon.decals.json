@@ -1,0 +1,112 @@
+{
+  "schema": "rge-decal-atlas/0.1",
+  "layer_size": 512,
+  "entries": {
+    "meadow_turf_a": {
+      "pbr": "grass",
+      "mask": {
+        "kind": "blotch",
+        "coverage": 0.90,
+        "softness": 0.24,
+        "frequency": 4.0,
+        "seed": 101
+      },
+      "note": "Broad scanned leafy-grass turf patch for slope-blended meadow ground cover"
+    },
+    "meadow_turf_b": {
+      "pbr": "grass",
+      "mask": {
+        "kind": "blotch",
+        "coverage": 0.84,
+        "softness": 0.26,
+        "frequency": 6.0,
+        "seed": 202
+      },
+      "note": "Secondary organic meadow grass drift to break large-scale regularity"
+    },
+    "moist_turf": {
+      "pbr": "grass",
+      "mask": {
+        "kind": "blotch",
+        "coverage": 0.78,
+        "softness": 0.25,
+        "frequency": 5.0,
+        "seed": 303
+      },
+      "roughness": 0.84,
+      "note": "Damp mossy turf for concave hollows, swales, and riverbank moisture zones"
+    },
+    "damp_soil": {
+      "pbr": "forest_floor",
+      "mask": {
+        "kind": "blotch",
+        "coverage": 0.72,
+        "softness": 0.26,
+        "frequency": 5.5,
+        "seed": 404
+      },
+      "roughness": 0.90,
+      "note": "Moisture-darkened loam soil for swale bottoms, slope toes, and road verges"
+    },
+    "gravel_scree_a": {
+      "pbr": "shore",
+      "mask": {
+        "kind": "blotch",
+        "coverage": 0.82,
+        "softness": 0.24,
+        "frequency": 5.0,
+        "seed": 505
+      },
+      "roughness": 0.92,
+      "note": "Scanned gravelly sand re-tinted as cool alpine gravel and scree fans"
+    },
+    "gravel_scree_b": {
+      "pbr": "cobble",
+      "mask": {
+        "kind": "blotch",
+        "coverage": 0.74,
+        "softness": 0.26,
+        "frequency": 6.0,
+        "seed": 606
+      },
+      "roughness": 0.90,
+      "note": "Coarse angular stone talus texture for eroded terrace steps and scree aprons"
+    },
+    "cliff_rock_a": {
+      "pbr": "cliff",
+      "mask": {
+        "kind": "blotch",
+        "coverage": 0.88,
+        "softness": 0.22,
+        "frequency": 4.5,
+        "seed": 707
+      },
+      "roughness": 0.92,
+      "note": "Weathered rock strata for steep crag faces below the castle"
+    },
+    "cliff_stone_b": {
+      "pbr": "castle_stone",
+      "mask": {
+        "kind": "blotch",
+        "coverage": 0.76,
+        "softness": 0.26,
+        "frequency": 5.5,
+        "seed": 808
+      },
+      "roughness": 0.90,
+      "note": "Cool weathered limestone outcrop texture for crag faces and eroded rims"
+    },
+    "crevice_shadow": {
+      "color": [0.24, 0.25, 0.22],
+      "mask": {
+        "kind": "blotch",
+        "coverage": 0.62,
+        "softness": 0.28,
+        "frequency": 7.0,
+        "seed": 909
+      },
+      "roughness": 0.96,
+      "note": "Subtle multiply darkening for moist hollows, cliff crevices, and step undercuts"
+    }
+  }
+}

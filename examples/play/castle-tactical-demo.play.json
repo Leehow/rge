@@ -1,0 +1,163 @@
+{
+  "schema": "agf-play/0.1",
+  "world": "../worlds/castle-demo.world.json",
+  "input_map": "castle-tactical-demo.input.json",
+  "hero": {
+    "actor": "hero",
+    "spawn": [
+      48.0,
+      -56.0
+    ],
+    "yaw_deg": -20,
+    "look_at_actor": "dragon",
+    "look_at_range_m": 120,
+    "actions": {
+      "jump": "jump",
+      "attack": "slash"
+    },
+    "wind_m_s": [
+      1.2,
+      0.0,
+      0.6
+    ]
+  },
+  "controller": {
+    "walk_speed_m_s": 1.4,
+    "jog_speed_m_s": 3.2,
+    "run_speed_m_s": 5.5,
+    "accel_m_s2": 28.0,
+    "decel_m_s2": 37.0,
+    "turn_rate_deg_s": 720,
+    "radius_m": 0.32,
+    "height_m": 1.8,
+    "step_height_m": 0.4,
+    "slope_limit_deg": 45,
+    "gravity_m_s2": 19.6,
+    "snap_down_m": 0.35,
+    "wade_depth_m": 0.2,
+    "tick_hz": 120,
+    "jump_speed_m_s": 5.0
+  },
+  "camera": {
+    "fov_deg": 55,
+    "distance_m": 5.0,
+    "min_distance_m": 1.5,
+    "max_distance_m": 9,
+    "pivot_height_m": 1.55,
+    "shoulder_m": 0.3,
+    "min_pitch_deg": -70,
+    "max_pitch_deg": 50,
+    "start_pitch_deg": 2,
+    "follow_s": 0.06,
+    "recover_s": 0.3,
+    "clearance_m": 0.25,
+    "hide_character_within_m": 0.6
+  },
+  "camera_modes": {
+    "follow": [
+      "dragon_chase",
+      "dragon_orbit"
+    ],
+    "cinematic": [
+      "castle_road",
+      "cloud_top",
+      "hero_castle"
+    ]
+  },
+  "collision": {
+    "cell_m": 0.25,
+    "region": [
+      -80,
+      -80,
+      80,
+      80
+    ],
+    "exclude": [
+      "meadow-grass*",
+      "shore-reeds*",
+      "meadow-undergrowth*",
+      "wall-undergrowth*",
+      "castle-hillside-*",
+      "eave-cloth*",
+      "deadwood*"
+    ],
+    "min_footprint_m": 0.3,
+    "trunks": [
+      "tree*",
+      "lakeside-willows*"
+    ],
+    "trunk_radius_m": 0.3,
+    "overrides": []
+  },
+  "quality": {
+    "default": "high",
+    "presets": {
+      "high": {
+        "samples": 4,
+        "render_scale": 1.0,
+        "temporal": "off",
+        "clouds": true,
+        "gi": "world",
+        "shadow_cascades": 4
+      },
+      "balanced": {
+        "samples": 4,
+        "render_scale": 1.0,
+        "temporal": "off",
+        "clouds": true,
+        "cloud_march_steps": 48,
+        "cloud_light_steps": 4,
+        "cloud_march_scale": 0.5,
+        "gi": "off",
+        "shadow_cascades": 4
+      },
+      "fast": {
+        "samples": 1,
+        "render_scale": 0.67,
+        "temporal": "wgsl",
+        "clouds": true,
+        "cloud_march_steps": 32,
+        "cloud_light_steps": 3,
+        "cloud_march_scale": 0.35,
+        "cloud_shadows": false,
+        "gi": "off",
+        "shadow_cascades": 4
+      },
+      "metalfx": {
+        "samples": 1,
+        "render_scale": 0.5,
+        "temporal": "metalfx",
+        "clouds": true,
+        "cloud_march_steps": 48,
+        "cloud_light_steps": 4,
+        "gi": "off",
+        "shadow_cascades": 4
+      },
+      "play": {
+        "samples": 1,
+        "render_scale": 0.75,
+        "temporal": "wgsl",
+        "clouds": true,
+        "cloud_march_steps": 40,
+        "cloud_light_steps": 4,
+        "cloud_march_scale": 0.4,
+        "cloud_shadows": true,
+        "gi": "off",
+        "shadow_cascades": 4
+      }
+    }
+  },
+  "window": {
+    "size": [
+      2560,
+      1440
+    ],
+    "vsync": true,
+    "title": "AGF — 城堡与龙"
+  },
+  "bench_paths": {
+    "walk": "bench-walk.input.json",
+    "acceptance": "acceptance.input.json",
+    "rotate": "rotate.input.json"
+  }
+}

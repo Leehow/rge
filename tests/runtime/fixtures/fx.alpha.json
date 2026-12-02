@@ -1,0 +1,17 @@
+{
+  "schema_version": "agf-test/0.1",
+  "kind": "fixture",
+  "fixture_id": "fx.alpha",
+  "provider": "alpha_overlap_patch",
+  "provider_version": 1,
+  "implementation_status": "implemented",
+  "supported_modes": [
+    "offscreen_gpu",
+    "window"
+  ],
+  "supported_profiles": [
+    "2d"
+  ],
+  "description": "蓝色不透明背景上覆盖50%线性红色块，使用预乘 alpha；中心线性结果(0.5,0,0.5,1)，sRGB8约(188,0,188,255)。",
+  "sources": []
+}

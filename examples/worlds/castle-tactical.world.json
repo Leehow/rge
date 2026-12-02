@@ -1,0 +1,160 @@
+{
+ "extends": "castle-dragon-flightplan.world.json",
+ "id": "castle-tactical",
+ "append": {
+  "actors": [
+   {
+    "id": "hero",
+    "model": "fighter_hero_rig_4k.glb",
+    "position": [
+     20.0,
+     0.0,
+     -6.0
+    ],
+    "size_m": 1.8,
+    "pivot": "base",
+    "motion": {
+     "skeleton_map": "../../assets/rigs/fighter_hero_rig.skeleton.json",
+     "sockets": "../../assets/rigs/fighter_hero_rig.sockets.json",
+     "extra_clips": [
+      {
+       "name": "idle",
+       "model": "humanoid-anim-ual/assets/fighter_idle/idle.glb"
+      },
+      {
+       "name": "walk",
+       "model": "humanoid-anim-ual/assets/fighter_walk/walk.glb"
+      },
+      {
+       "name": "run",
+       "model": "humanoid-anim-ual/assets/fighter_run/run.glb"
+      },
+      {
+       "name": "sprint",
+       "model": "humanoid-anim-ual/assets/fighter_sprint/sprint.glb"
+      }
+     ],
+     "locomotion": {
+      "idle": "idle",
+      "walk": "walk",
+      "run": "run"
+     },
+     "look_at": {},
+     "soft": {}
+    },
+    "attach": [
+     {
+      "socket": "hip_l_sheath",
+      "model": "prop_sword.glb",
+      "grip": {
+       "translation": [
+        -0.005,
+        0.06,
+        0.4
+       ],
+       "rotation_deg": [
+        -62.784,
+        0.0,
+        -4.648
+       ],
+       "scale": 1.9
+      }
+     },
+     {
+      "socket": "back_shield",
+      "model": "prop_shield.glb",
+      "grip": {
+       "translation": [
+        -0.03,
+        0.42,
+        0.0
+       ],
+       "rotation_deg": [
+        -0.0,
+        90.0,
+        -0.0
+       ],
+       "scale": 2.4
+      }
+     }
+    ]
+   },
+   {
+    "id": "companion",
+    "model": "fighter_hero_rig_4k.glb",
+    "position": [
+     22.0,
+     0.0,
+     -7.0
+    ],
+    "size_m": 1.8,
+    "pivot": "base",
+    "motion": {
+     "skeleton_map": "../../assets/rigs/fighter_hero_rig.skeleton.json",
+     "sockets": "../../assets/rigs/fighter_hero_rig.sockets.json",
+     "extra_clips": [
+      {
+       "name": "idle",
+       "model": "humanoid-anim-ual/assets/fighter_idle/idle.glb"
+      },
+      {
+       "name": "walk",
+       "model": "humanoid-anim-ual/assets/fighter_walk/walk.glb"
+      },
+      {
+       "name": "run",
+       "model": "humanoid-anim-ual/assets/fighter_run/run.glb"
+      },
+      {
+       "name": "sprint",
+       "model": "humanoid-anim-ual/assets/fighter_sprint/sprint.glb"
+      }
+     ],
+     "locomotion": {
+      "idle": "idle",
+      "walk": "walk",
+      "run": "run"
+     },
+     "look_at": {},
+     "soft": {}
+    },
+    "attach": [
+     {
+      "socket": "hip_l_sheath",
+      "model": "prop_sword.glb",
+      "grip": {
+       "translation": [
+        -0.005,
+        0.06,
+        0.4
+       ],
+       "rotation_deg": [
+        -62.784,
+        0.0,
+        -4.648
+       ],
+       "scale": 1.9
+      }
+     },
+     {
+      "socket": "back_shield",
+      "model": "prop_shield.glb",
+      "grip": {
+       "translation": [
+        -0.03,
+        0.42,
+        0.0
+       ],
+       "rotation_deg": [
+        -0.0,
+        90.0,
+        -0.0
+       ],
+       "scale": 2.4
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

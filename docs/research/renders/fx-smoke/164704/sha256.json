@@ -1,0 +1,71 @@
+{
+  "jobs": {
+    "010": {
+      "desk_result": "8dd9933ff5369eecf0b3fdd1f97d90241f17a63cf01ff658037898e1e5e21e61",
+      "lpc_record": "3af61f3a32bee32fc6360131a2031883cbb2a25d78784eccb14a85aea5ded508",
+      "stage_log": "af91acbba4191b9716a70307484841d3951d136fbb74e65029fa7aaeee868fb2"
+    },
+    "011": {
+      "desk_result": "0bc06b187c57af65b7c9ce4b5809da6c791007f5b4f3e3e129e7f2b06d3cce72",
+      "lpc_record": "972af9b4b9d4a2413799bb797cc4c5059e1052000542f19df7fae63762eac7e0",
+      "stage_log": "82aec5501bcd0da2fe78c9cca1c4c2376aca5912e752ad71f55e797631fa967b"
+    },
+    "012": {
+      "desk_result": "aa5264152cd585942baaa2418f0728141b9a7d1b6322e647680b49efe3c43f40",
+      "lpc_record": "5a5a6253e866fac1c589ed7227bc93f3e817739f93759e237bbc182a1f3570be",
+      "stage_log": "0ca43da44e4f89ea1bd360ca3928ad7b2da485bbb77b9cf7d9836fd77bd0cf68"
+    },
+    "013": {
+      "desk_result": "c5aa1aa56f45b6a186d085eb21e6043ae630554bef2ef08584491118c6fb6531",
+      "lpc_record": "19023684774325532777b62ac072a74fc4729ecc9297e705d4940d0ee55c0dc0",
+      "stage_log": "66ebe9179c109e631914df9ea9b0fb534583ed03a4a82b82f0b7b4b0c2f05885"
+    }
+  },
+  "png_and_review": {
+    "rivervale/concept_castle": {
+      "baseline_png": "b0eac7a0553d15253838e413f2b985a0ad6316ae7fade4ae084f3b3e9ac71810",
+      "candidate_png": "2044f20196ff0aff451349b250c94340b10b91d0a3c114a6866f99aef72f5a24",
+      "review_jpeg": "427b724d4d0502d54a1240ae1c493d38d48edcb434301cd563f3961a0ff4f0ad"
+    },
+    "rivervale/road_approach": {
+      "baseline_png": "f88fd79dc17c5ca4dcca1e730e88981dd4319dbdefc153fe88ad5cf98936e569",
+      "candidate_png": "71f979e5835ac63e1a6a0d8b44c3dd0b326d2eb75b23393e7f3d633b33217f60",
+      "review_jpeg": "9ab9a86bf88dc868afff36df84da90f6d7430b1801dd53081d18d6880b3c4e7e"
+    },
+    "rivervale/aerial_three_quarter": {
+      "baseline_png": "7b319984a6b9ebe94d91009a8d9b425f26f2221ccb5cbb85477d8b13320909e6",
+      "candidate_png": "4bb517659cb84427fa724f7475243c8af6ce84279e14bdbe95298462833d7feb",
+      "review_jpeg": "2d13c7a784069d81c3d5ba65f2832b6859a66f873fb42c1d14b4beafe78ed277"
+    },
+    "rivervale/dragon_orbit": {
+      "baseline_png": "7fc11bd6654c187a68714f9f299cb8ce0d664470a8a43043fbcd03e0fa9fbf00",
+      "candidate_png": "4c61cbfa1547842b61e414c08475d011abf89949843bd145e0a7d8cab1796aba",
+      "review_jpeg": "9ff6da60bd727ec03e74f9808e45db9b132256f294f8c7d3f424dee3db1336f5"
+    },
+    "castle-dragon/castle_road": {
+      "baseline_png": "404e0fa2a067e1e4c2d95d1e6cc9bd3a94f84c3587a9fb6b1214b692acb8d412",
+      "candidate_png": "531ae456b12b866179d48706a02ce0dc2dabd763a3f38611461d59b08ab0855a",
+      "review_jpeg": "4e724f38c45d0eb0e2f5ac6b8ff0fd32c48cb386f7393017568542f432af99b0"
+    },
+    "castle-dragon/dragon_orbit": {
+      "baseline_png": "92458ce80f45e7c81a009125c3a328a6ec692e6afbfd0c49108119c0ac8fa5da",
+      "candidate_png": "b36d2d992d85da3b35a57ebe45911024a160266dc95f8e750f24c92bd425e1b1",
+      "review_jpeg": "698b96303b5529dbace55194672bacefcd66a64db9f83a6ce016c32a0587a8fa"
+    },
+    "castle-dragon/dragon_chase": {
+      "baseline_png": "f5599046b8897cbc5653fa3c8c24539957b7390f2fa9759e54f21762f704655d",
+      "candidate_png": "3a0a2ae6febb8858be0b4605adc7844d4513a42ee04954ae907b8594654361d2",
+      "review_jpeg": "6d95c1793ac31a50b1918beab18995352bbe52721bb11547c80697edc5e495ef"
+    },
+    "castle-dragon/road_lookup": {
+      "baseline_png": "f2d30f527be1747cc5f886fba2b24ad7db8dddafb82980b160ec2c34323cb926",
+      "candidate_png": "7d36d97904d2ac981e7de0c60a1f66c1477a6d50fca40dcb954c2ca631980186",
+      "review_jpeg": "c404cff9902f989d32143d5522cef32067b0978d328e14528fc3c3696b16dece"
+    }
+  },
+  "comparison_jpeg": "a4f87e28e1fb08d2a8aa94be25857072991c1641cad5e280febc21eb3304cb54",
+  "c1_control_lpc_records": {
+    "reg-new0": "be64fa07ea7940f76ed062be7f17892f47182e0fcb907c8eeda4e9031247f210",
+    "reg-new": "f7c58ae006e2810e4511a61625c75f434207208b1095dfa96d2e90b30e7abc5b"
+  }
+}

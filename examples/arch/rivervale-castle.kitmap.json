@@ -1,0 +1,56 @@
+{
+  "schema": "rge-arch-kitmap/0.1",
+  "_note": "Hero pieces placed by the plan (coordinator 2026-11-25: heroes carry the look, the plan places them, the kit supplies curtains, stairs, walks and footings). `elements` replace a whole plan element (its footings stay); sizes are the Tripo library entries' dimensions_m. `pieces` replace single kit pieces (the timber barbican in the palisade gate).",
+  "pieces": {
+    "gate-barbican": {
+      "model": "tripo_castle_aged_timber_barbican",
+      "scale": 0.5,
+      "yaw_offset_deg": 90.0,
+      "bounds_m": [
+        [
+          -5.345,
+          0.0,
+          -0.6
+        ],
+        [
+          5.345,
+          4.5,
+          1.7
+        ]
+      ],
+      "note": "model dims 4.59 x 9.0 x 21.38 m at scale 0.5, turned 90 deg so its length runs along the palisade"
+    }
+  },
+  "elements": {
+    "keep": {
+      "model": "tripo_castle_keep",
+      "model_size_m": [
+        18.792,
+        36.0,
+        19.613
+      ],
+      "fit": "footprint",
+      "note": "Square summit donjon (32+3 m) fitted cleanly within x1.15 footprint and 0.85 height ratio."
+    },
+    "outer-sw": {
+      "model": "tripo_castle_aged_round_tower",
+      "model_size_m": [
+        10.841,
+        26.0,
+        10.87
+      ],
+      "fit": "footprint",
+      "note": "SW cliff prow thick drum tower (r=4.0 m)."
+    },
+    "outer-s3": {
+      "model": "tripo_castle_aged_round_tower",
+      "model_size_m": [
+        10.841,
+        26.0,
+        10.87
+      ],
+      "fit": "footprint",
+      "note": "SE corner massive drum bastion by approach (r=4.5 m)."
+    }
+  }
+}

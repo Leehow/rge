@@ -1,0 +1,428 @@
+{
+  "schema": "agf-play-camera-baseline/0.1",
+  "world_id": "synthetic-camera-baseline",
+  "tick_hz": 120.0,
+  "aspect": 1.7777778,
+  "frame_grouping": "live_dt:subtick_and_multi",
+  "recording_sha256": "ee4e8676a1d962c4431aac62c0b35f366138fe673cee88a2d828387222896a97",
+  "recording_length_ticks": 8,
+  "configured_follow": [
+    "dragon_chase",
+    "dragon_orbit"
+  ],
+  "resolved_follow": [
+    "dragon_chase",
+    "dragon_orbit"
+  ],
+  "configured_cinematic": [
+    "castle_road",
+    "cloud_top",
+    "hero_castle"
+  ],
+  "resolved_cinematic": [
+    "castle_road",
+    "cloud_top",
+    "hero_castle"
+  ],
+  "camera_diagnostics": [],
+  "batches": [
+    {
+      "batch_index": 0,
+      "start_tick": 0,
+      "end_tick": 0,
+      "ticks_run": 0,
+      "dt_s": 0.002,
+      "world_t": 0.0,
+      "mode_before": "player",
+      "camera_input_during_batch": true,
+      "tick_edges": [],
+      "batch_applied_actions": [],
+      "mode_after": "player",
+      "active_camera_id": "player",
+      "next_camera_input": true,
+      "hero_hidden": false,
+      "player_orbit": {
+        "yaw_rad": 0.9599311,
+        "pitch_rad": -0.20943952,
+        "distance_m": 5.0,
+        "current_m": 5.0,
+        "eye": [
+          7.7929907,
+          2.5895586,
+          -36.51851
+        ]
+      },
+      "camera": {
+        "eye": [
+          7.7929907,
+          2.5895586,
+          -36.51851
+        ],
+        "target": [
+          11.799249,
+          1.5500001,
+          -33.713295
+        ],
+        "fov_y_rad": 0.9599311
+      },
+      "pose": {
+        "focus": [
+          11.799249,
+          -33.713295,
+          1.5500001
+        ],
+        "distance": 5.000001,
+        "yaw_rad": 0.9599308,
+        "pitch_rad": -0.20943949,
+        "fov_y_rad": 0.9599311,
+        "near": 0.1,
+        "far": 2000.0
+      }
+    },
+    {
+      "batch_index": 1,
+      "start_tick": 0,
+      "end_tick": 0,
+      "ticks_run": 0,
+      "dt_s": 0.003,
+      "world_t": 0.0,
+      "mode_before": "player",
+      "camera_input_during_batch": true,
+      "tick_edges": [],
+      "batch_applied_actions": [],
+      "mode_after": "player",
+      "active_camera_id": "player",
+      "next_camera_input": true,
+      "hero_hidden": false,
+      "player_orbit": {
+        "yaw_rad": 0.9599311,
+        "pitch_rad": -0.20943952,
+        "distance_m": 5.0,
+        "current_m": 5.0,
+        "eye": [
+          7.7929907,
+          2.5895586,
+          -36.51851
+        ]
+      },
+      "camera": {
+        "eye": [
+          7.7929907,
+          2.5895586,
+          -36.51851
+        ],
+        "target": [
+          11.799249,
+          1.5500001,
+          -33.713295
+        ],
+        "fov_y_rad": 0.9599311
+      },
+      "pose": {
+        "focus": [
+          11.799249,
+          -33.713295,
+          1.5500001
+        ],
+        "distance": 5.000001,
+        "yaw_rad": 0.9599308,
+        "pitch_rad": -0.20943949,
+        "fov_y_rad": 0.9599311,
+        "near": 0.1,
+        "far": 2000.0
+      }
+    },
+    {
+      "batch_index": 2,
+      "start_tick": 0,
+      "end_tick": 1,
+      "ticks_run": 1,
+      "dt_s": 0.004,
+      "world_t": 0.008333334,
+      "mode_before": "player",
+      "camera_input_during_batch": true,
+      "tick_edges": [
+        {
+          "tick": 0,
+          "action": "toggle_camera"
+        }
+      ],
+      "batch_applied_actions": [
+        "toggle_camera"
+      ],
+      "mode_after": "follow:dragon_chase",
+      "active_camera_id": "dragon_chase",
+      "next_camera_input": false,
+      "hero_hidden": false,
+      "player_orbit": {
+        "yaw_rad": 0.9599311,
+        "pitch_rad": -0.20943952,
+        "distance_m": 5.0,
+        "current_m": 5.0,
+        "eye": [
+          7.7929907,
+          2.5895586,
+          -36.51851
+        ]
+      },
+      "camera": {
+        "eye": [
+          -2.5183144,
+          28.938213,
+          -3.345977
+        ],
+        "target": [
+          34.5,
+          21.938213,
+          -18.5
+        ],
+        "fov_y_rad": 0.6981317
+      },
+      "pose": {
+        "focus": [
+          34.5,
+          -18.5,
+          21.938213
+        ],
+        "distance": 40.60788,
+        "yaw_rad": 1.9593503,
+        "pitch_rad": -0.17324568,
+        "fov_y_rad": 0.6981317,
+        "near": 0.1,
+        "far": 2000.0
+      }
+    },
+    {
+      "batch_index": 3,
+      "start_tick": 1,
+      "end_tick": 1,
+      "ticks_run": 0,
+      "dt_s": 0.002,
+      "world_t": 0.008333334,
+      "mode_before": "follow:dragon_chase",
+      "camera_input_during_batch": false,
+      "tick_edges": [],
+      "batch_applied_actions": [],
+      "mode_after": "follow:dragon_chase",
+      "active_camera_id": "dragon_chase",
+      "next_camera_input": false,
+      "hero_hidden": false,
+      "player_orbit": {
+        "yaw_rad": 0.9599311,
+        "pitch_rad": -0.20943952,
+        "distance_m": 5.0,
+        "current_m": 5.0,
+        "eye": [
+          7.7929907,
+          2.5895586,
+          -36.51851
+        ]
+      },
+      "camera": {
+        "eye": [
+          -2.5183144,
+          28.938213,
+          -3.345977
+        ],
+        "target": [
+          34.5,
+          21.938213,
+          -18.5
+        ],
+        "fov_y_rad": 0.6981317
+      },
+      "pose": {
+        "focus": [
+          34.5,
+          -18.5,
+          21.938213
+        ],
+        "distance": 40.60788,
+        "yaw_rad": 1.9593503,
+        "pitch_rad": -0.17324568,
+        "fov_y_rad": 0.6981317,
+        "near": 0.1,
+        "far": 2000.0
+      }
+    },
+    {
+      "batch_index": 4,
+      "start_tick": 1,
+      "end_tick": 4,
+      "ticks_run": 3,
+      "dt_s": 0.025,
+      "world_t": 0.033333335,
+      "mode_before": "follow:dragon_chase",
+      "camera_input_during_batch": false,
+      "tick_edges": [
+        {
+          "tick": 1,
+          "action": "cycle_cinematic"
+        }
+      ],
+      "batch_applied_actions": [
+        "cycle_cinematic"
+      ],
+      "mode_after": "cinematic:castle_road",
+      "active_camera_id": "castle_road",
+      "next_camera_input": false,
+      "hero_hidden": false,
+      "player_orbit": {
+        "yaw_rad": 0.9599311,
+        "pitch_rad": -0.20943952,
+        "distance_m": 5.0,
+        "current_m": 5.0,
+        "eye": [
+          7.7929907,
+          2.5895753,
+          -36.51851
+        ]
+      },
+      "camera": {
+        "eye": [
+          4.0,
+          14.0,
+          40.0
+        ],
+        "target": [
+          33.0,
+          22.0,
+          -17.0
+        ],
+        "fov_y_rad": 0.7853982
+      },
+      "pose": {
+        "focus": [
+          33.0,
+          -17.0,
+          22.0
+        ],
+        "distance": 64.45153,
+        "yaw_rad": 2.670952,
+        "pitch_rad": 0.12444524,
+        "fov_y_rad": 0.7853982,
+        "near": 0.1,
+        "far": 2000.0
+      }
+    },
+    {
+      "batch_index": 5,
+      "start_tick": 4,
+      "end_tick": 6,
+      "ticks_run": 2,
+      "dt_s": 0.017,
+      "world_t": 0.050000004,
+      "mode_before": "cinematic:castle_road",
+      "camera_input_during_batch": false,
+      "tick_edges": [],
+      "batch_applied_actions": [],
+      "mode_after": "cinematic:castle_road",
+      "active_camera_id": "castle_road",
+      "next_camera_input": false,
+      "hero_hidden": false,
+      "player_orbit": {
+        "yaw_rad": 0.9599311,
+        "pitch_rad": -0.20943952,
+        "distance_m": 5.0,
+        "current_m": 5.0,
+        "eye": [
+          7.7929907,
+          2.589581,
+          -36.51851
+        ]
+      },
+      "camera": {
+        "eye": [
+          4.0,
+          14.0,
+          40.0
+        ],
+        "target": [
+          33.0,
+          22.0,
+          -17.0
+        ],
+        "fov_y_rad": 0.7853982
+      },
+      "pose": {
+        "focus": [
+          33.0,
+          -17.0,
+          22.0
+        ],
+        "distance": 64.45153,
+        "yaw_rad": 2.670952,
+        "pitch_rad": 0.12444524,
+        "fov_y_rad": 0.7853982,
+        "near": 0.1,
+        "far": 2000.0
+      }
+    },
+    {
+      "batch_index": 6,
+      "start_tick": 6,
+      "end_tick": 8,
+      "ticks_run": 2,
+      "dt_s": 0.017,
+      "world_t": 0.06666667,
+      "mode_before": "cinematic:castle_road",
+      "camera_input_during_batch": false,
+      "tick_edges": [
+        {
+          "tick": 6,
+          "action": "cycle_cinematic"
+        },
+        {
+          "tick": 6,
+          "action": "toggle_camera"
+        }
+      ],
+      "batch_applied_actions": [
+        "cycle_cinematic",
+        "toggle_camera"
+      ],
+      "mode_after": "player",
+      "active_camera_id": "player",
+      "next_camera_input": true,
+      "hero_hidden": false,
+      "player_orbit": {
+        "yaw_rad": 0.9599311,
+        "pitch_rad": -0.20943952,
+        "distance_m": 5.0,
+        "current_m": 5.0,
+        "eye": [
+          7.7929907,
+          2.5895858,
+          -36.51851
+        ]
+      },
+      "camera": {
+        "eye": [
+          7.7929907,
+          2.5895858,
+          -36.51851
+        ],
+        "target": [
+          11.799249,
+          1.5500273,
+          -33.713295
+        ],
+        "fov_y_rad": 0.9599311
+      },
+      "pose": {
+        "focus": [
+          11.799249,
+          -33.713295,
+          1.5500273
+        ],
+        "distance": 5.000001,
+        "yaw_rad": 0.9599308,
+        "pitch_rad": -0.20943949,
+        "fov_y_rad": 0.9599311,
+        "near": 0.1,
+        "far": 2000.0
+      }
+    }
+  ],
+  "digest_sha256": "848aaf6fd4e4b44ba0c6f40c3e211e0a68d359435002fee78302667774ad5437"
+}

@@ -1,0 +1,256 @@
+{
+  "columns": [
+    "pieces (double width, left to right as listed)",
+    "variant 1 LOD0",
+    "variant 2 LOD0",
+    "variant 3 LOD0",
+    "variant 1 LOD1 (merged proxy)",
+    "variant 1 LOD2 (clustered proxy)"
+  ],
+  "image": "docs/research/renders/p7b/kit-sheet-golden.jpg",
+  "note": "Bare outdoor world (day sky, sun), 4x MSAA, no temporal AA. Variant forms from the world file's buildings using each kit, else the kit defaults; extra variants re-seed the style. LOD columns share variant 1's camera.",
+  "rows": [
+    {
+      "kit": "timber_village",
+      "pieces": [
+        "barge",
+        "brace",
+        "chimney",
+        "chimney_course",
+        "door",
+        "infill",
+        "joist",
+        "plinth",
+        "post",
+        "rafter",
+        "rail",
+        "slate_tiles",
+        "stud",
+        "window"
+      ],
+      "row": 0,
+      "variants": [
+        {
+          "building": "tudor-tavern",
+          "report": {
+            "assemble_ms": 316.6,
+            "cut_out_cards": 0,
+            "decal_anchors": {
+              "beam_plaster": 491,
+              "thresholds": 1,
+              "under_eave": 2,
+              "wall_base": 4
+            },
+            "kit": "timber_village",
+            "parallax_cards_not_run": 0,
+            "pieces": {
+              "beam": 136,
+              "brace": 30,
+              "chimney": 1,
+              "chimney_stone": 166,
+              "infill_panel": 132,
+              "jetty_joist": 32,
+              "opening": 13,
+              "plinth_stone": 127,
+              "roof_tile": 860
+            },
+            "triangles_per_lod": [
+              56874,
+              4315,
+              4106
+            ],
+            "trim_used": false
+          },
+          "seed": 101
+        },
+        {
+          "building": "tudor-smithy",
+          "report": {
+            "assemble_ms": 93.2,
+            "cut_out_cards": 0,
+            "decal_anchors": {
+              "beam_plaster": 469,
+              "thresholds": 1,
+              "under_eave": 2,
+              "wall_base": 4
+            },
+            "kit": "timber_village",
+            "parallax_cards_not_run": 0,
+            "pieces": {
+              "beam": 135,
+              "brace": 22,
+              "chimney": 1,
+              "chimney_stone": 167,
+              "infill_panel": 123,
+              "jetty_joist": 34,
+              "opening": 13,
+              "plinth_stone": 118,
+              "roof_tile": 920
+            },
+            "triangles_per_lod": [
+              56331,
+              4325,
+              4120
+            ],
+            "trim_used": false
+          },
+          "seed": 118
+        },
+        {
+          "building": "tudor-manor",
+          "report": {
+            "assemble_ms": 19.4,
+            "cut_out_cards": 0,
+            "decal_anchors": {
+              "beam_plaster": 466,
+              "thresholds": 1,
+              "under_eave": 2,
+              "wall_base": 4
+            },
+            "kit": "timber_village",
+            "parallax_cards_not_run": 0,
+            "pieces": {
+              "beam": 141,
+              "brace": 20,
+              "chimney": 1,
+              "chimney_stone": 182,
+              "infill_panel": 124,
+              "jetty_joist": 30,
+              "opening": 16,
+              "plinth_stone": 126,
+              "roof_tile": 902
+            },
+            "triangles_per_lod": [
+              58583,
+              4442,
+              4242
+            ],
+            "trim_used": false
+          },
+          "seed": 135
+        }
+      ]
+    },
+    {
+      "kit": "thatched_cottage",
+      "pieces": [
+        "brace",
+        "chimney",
+        "chimney_course",
+        "door",
+        "infill",
+        "plinth",
+        "post",
+        "rafter",
+        "rail",
+        "stud",
+        "thatch",
+        "window"
+      ],
+      "row": 1,
+      "variants": [
+        {
+          "building": "lakeside-cottage-south",
+          "report": {
+            "assemble_ms": 29.6,
+            "cut_out_cards": 0,
+            "decal_anchors": {
+              "beam_plaster": 182,
+              "thresholds": 1,
+              "under_eave": 2,
+              "wall_base": 4
+            },
+            "kit": "thatched_cottage",
+            "parallax_cards_not_run": 0,
+            "pieces": {
+              "beam": 55,
+              "brace": 9,
+              "chimney": 1,
+              "chimney_stone": 195,
+              "infill_panel": 51,
+              "opening": 6,
+              "plinth_stone": 90,
+              "thatch_layer": 6
+            },
+            "triangles_per_lod": [
+              31516,
+              1630,
+              1560
+            ],
+            "trim_used": false
+          },
+          "seed": 152
+        },
+        {
+          "building": "lakeside-cottage-north",
+          "report": {
+            "assemble_ms": 6.2,
+            "cut_out_cards": 0,
+            "decal_anchors": {
+              "beam_plaster": 170,
+              "thresholds": 1,
+              "under_eave": 2,
+              "wall_base": 4
+            },
+            "kit": "thatched_cottage",
+            "parallax_cards_not_run": 0,
+            "pieces": {
+              "beam": 54,
+              "brace": 7,
+              "chimney": 1,
+              "chimney_stone": 191,
+              "infill_panel": 47,
+              "opening": 6,
+              "plinth_stone": 75,
+              "thatch_layer": 6
+            },
+            "triangles_per_lod": [
+              30312,
+              1744,
+              1678
+            ],
+            "trim_used": false
+          },
+          "seed": 169
+        },
+        {
+          "building": "fisherman-cottage",
+          "report": {
+            "assemble_ms": 24.3,
+            "cut_out_cards": 0,
+            "decal_anchors": {
+              "beam_plaster": 164,
+              "thresholds": 1,
+              "under_eave": 2,
+              "wall_base": 4
+            },
+            "kit": "thatched_cottage",
+            "parallax_cards_not_run": 0,
+            "pieces": {
+              "beam": 47,
+              "brace": 10,
+              "chimney": 1,
+              "chimney_stone": 186,
+              "infill_panel": 47,
+              "opening": 4,
+              "plinth_stone": 85,
+              "thatch_layer": 6
+            },
+            "triangles_per_lod": [
+              27922,
+              1348,
+              1288
+            ],
+            "trim_used": false
+          },
+          "seed": 186
+        }
+      ]
+    }
+  ],
+  "tile": [
+    440,
+    400
+  ],
+  "tool": "agf kit-sheet"
+}

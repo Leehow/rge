@@ -1,0 +1,6 @@
+{
+  "extends": "showcase-v6.world.json",
+  "render": {
+    "auto_exposure": {"enabled": false}
+  }
+}

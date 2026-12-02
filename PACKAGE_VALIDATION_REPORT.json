@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "scope": "Design document package structure, JSON syntax, Markdown links, fences and validator reports",
+  "design_version": "0.2",
+  "wire_version": "agf/0.1",
+  "content_version": "agf-content/0.1",
+  "test_version": "agf-test/0.1",
+  "canonical_chapters": 10,
+  "json_schemas": 3,
+  "wire_content_positive_examples": 23,
+  "test_positive_documents": 23,
+  "negative_examples": 21,
+  "test_suite_definitions": 10,
+  "test_case_definitions": 13,
+  "wire_trace_messages": 7,
+  "checked_local_markdown_links": 209,
+  "engine_implemented": false,
+  "engine_tests_run": false,
+  "gpu_tests_run": false,
+  "real_trpg_backend_connected": false,
+  "approved_image_baselines": 0,
+  "reading_files": {
+    "AGF_FULL_SPEC.md": {
+      "bytes": 307038,
+      "sha256": "28c7a890b655b2a8a38fdab17a991b13b6d81ad2536edf6188022afb9d2f53fd"
+    },
+    "AGF_TEST_PLAN.md": {
+      "bytes": 89473,
+      "sha256": "1eaeb861196f04574c5006353f047d854dc46ca87ce3cc282e47fd3268a60ccc"
+    }
+  },
+  "issues": []
+}

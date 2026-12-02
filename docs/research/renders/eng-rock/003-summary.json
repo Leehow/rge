@@ -1,0 +1,90 @@
+{
+  "request": "003",
+  "comparison": {
+    "host": "amax",
+    "backend": "vulkan",
+    "base_commit": "25e5087ac56f9ff81b98ac4d4abaa2443aabae74",
+    "commit": "bc524ac6f0095025846194c0174f86c17666aa75",
+    "cameras": {
+      "castle_road": {
+        "size": [
+          640,
+          480
+        ],
+        "changed_pixels": 307161,
+        "max_abs": 201,
+        "mean_abs": 42.75382
+      },
+      "dragon_orbit": {
+        "size": [
+          640,
+          480
+        ],
+        "changed_pixels": 307186,
+        "max_abs": 163,
+        "mean_abs": 20.12653
+      },
+      "dragon_chase": {
+        "size": [
+          640,
+          480
+        ],
+        "changed_pixels": 307186,
+        "max_abs": 163,
+        "mean_abs": 20.12653
+      },
+      "road_lookup": {
+        "size": [
+          640,
+          480
+        ],
+        "changed_pixels": 298231,
+        "max_abs": 167,
+        "mean_abs": 6.07706
+      }
+    },
+    "encoding": "decoded PNG"
+  },
+  "jobs": {
+    "base": {
+      "commit": "25e5087ac56f9ff81b98ac4d4abaa2443aabae74",
+      "job_id": "20261127-002101-81018-pixel-twin-eng-rock-ec0952bcd7eb",
+      "exit_code": 0,
+      "pixel_twin_assets_absent": true,
+      "gpu": 1,
+      "gpu_uuid": "GPU-33941e64-0e3e-4c36-15c1-c9c4b2b87463",
+      "remote_exit": 0
+    },
+    "candidate": {
+      "commit": "bc524ac6f0095025846194c0174f86c17666aa75",
+      "job_id": "20261127-003018-98354-pixel-twin-eng-rock-ec0952bcd7eb",
+      "exit_code": 20,
+      "pixel_twin_assets_absent": true,
+      "gpu": 0,
+      "gpu_uuid": "GPU-ab46d8c9-81e2-d3c8-d250-4db008ebb98d",
+      "remote_exit": 0
+    }
+  },
+  "source_sha256": {
+    "base/castle_road.png": "d9b98ac36ef235286033df32c31536ab729430a79d8a8db10cf96baa75ffb276",
+    "candidate/castle_road.png": "86a825245b394f75250418833ee1f8f0ff63ded5295c2e7c63aea869699f5bb5",
+    "base/dragon_orbit.png": "f5803f165364b340a51fbb7deafa4a2931890d8612591aead64d01c67006657f",
+    "candidate/dragon_orbit.png": "508e3b0e90c4a26534023fef1eea524c75c85fc7d1a1036d0dd118ec3b4b680d",
+    "base/dragon_chase.png": "f5803f165364b340a51fbb7deafa4a2931890d8612591aead64d01c67006657f",
+    "candidate/dragon_chase.png": "508e3b0e90c4a26534023fef1eea524c75c85fc7d1a1036d0dd118ec3b4b680d",
+    "base/road_lookup.png": "673f4d3d5db2b484bdda784589a7c5fb7c4923968cd6df94e1560782da51dabd",
+    "candidate/road_lookup.png": "03c007c0bad7b3e31265947ebf869fa0130a92fa65eb98357b9626464db75fba"
+  },
+  "review_sha256": {
+    "003-castle_road-base.jpg": "a5ea68e510823336dc50fca2b832cc70d6f12a3ceeb754d5c2388b783797d52f",
+    "003-castle_road-candidate.jpg": "da8cf3cfa259f89f67f090f9e1cd539e1e55be74cba67268eb8e442c168543fa",
+    "003-dragon_orbit-base.jpg": "0f244ea7cbc65d344298e4c88d85e324bb50100c77c556d35d8f9768e4e834a4",
+    "003-dragon_orbit-candidate.jpg": "4c83bbabd80c5865efaddfd12d5dcee8c1ce9a75d17135d4cf95440ed665598e",
+    "003-dragon_chase-base.jpg": "0f244ea7cbc65d344298e4c88d85e324bb50100c77c556d35d8f9768e4e834a4",
+    "003-dragon_chase-candidate.jpg": "4c83bbabd80c5865efaddfd12d5dcee8c1ce9a75d17135d4cf95440ed665598e",
+    "003-road_lookup-base.jpg": "92ac5039b98644a1d059399471a99f205625788f9b83ba37c9e1c847e390d543",
+    "003-road_lookup-candidate.jpg": "5c14d404f7c68015f507995e329346b51842c87eb010592c26e2dbac36cb3c9b",
+    "003-comparison.jpg": "61a70015a456a2215ea8d3ab9fa24b082c851401b117537d78cfe372cf660183"
+  },
+  "desk_status": "failed"
+}

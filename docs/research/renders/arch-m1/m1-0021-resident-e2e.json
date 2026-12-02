@@ -1,0 +1,140 @@
+{
+  "commit": "45000276699dd67875907ef99f93839db3d3d9d8",
+  "host": "leehowpc",
+  "backend": "dx12",
+  "world": "examples/worlds/snow-monastery.world.json",
+  "camera": "monastery-close",
+  "size": "1280x720",
+  "samples": 4,
+  "requests": {
+    "003": {
+      "job_id": "20261126-174231-77157-arch-m1-fb483d",
+      "status": "ok",
+      "elapsed_seconds": 133.435,
+      "lpc_elapsed_seconds": 131.344,
+      "jpeg_bytes": 309235,
+      "jpeg_sha256": "4833b33276e013533b4d1c1d6fe33210a999fd71150c8a7a88d92374d9650245",
+      "desk_asset_fallback_hits": 0,
+      "lpc_asset_fallback_hits": 0
+    },
+    "004": {
+      "job_id": "20261126-174508-89201-arch-m1-fb483d",
+      "status": "ok",
+      "elapsed_seconds": 69.256,
+      "lpc_elapsed_seconds": 67.162,
+      "jpeg_bytes": 309235,
+      "jpeg_sha256": "4833b33276e013533b4d1c1d6fe33210a999fd71150c8a7a88d92374d9650245",
+      "desk_asset_fallback_hits": 0,
+      "lpc_asset_fallback_hits": 0,
+      "resident_json": {
+        "ok": true,
+        "warm": false,
+        "worker_pid": 64712,
+        "captures": [
+          {
+            "pixel_sha256": "cd281541d3b5d0a73ee35b38881f26368c10e0bae6d812c4bc7311c9aca2e47b",
+            "camera": "monastery-close",
+            "captures_done": 1,
+            "gpu_ticket_held": false,
+            "total_ms": 37879.8
+          }
+        ],
+        "remote_ms": 44530,
+        "prebuilt_id": "0a146fdecc3487f5c8085f09ae66944c935cc067d0299b667b074cac8e5c239e-default-d94d1ee8511038175122de8503baccf32ff57ee2beb1f10474e6747fc8992daf",
+        "source_commit": "45000276699dd67875907ef99f93839db3d3d9d8",
+        "host": "leehowpc",
+        "backend": "dx12"
+      }
+    },
+    "005": {
+      "job_id": "20261126-174637-97762-arch-m1-fb483d",
+      "status": "ok",
+      "elapsed_seconds": 66.827,
+      "lpc_elapsed_seconds": 64.755,
+      "jpeg_bytes": 309235,
+      "jpeg_sha256": "4833b33276e013533b4d1c1d6fe33210a999fd71150c8a7a88d92374d9650245",
+      "desk_asset_fallback_hits": 0,
+      "lpc_asset_fallback_hits": 0,
+      "resident_json": {
+        "ok": true,
+        "warm": false,
+        "worker_pid": 64712,
+        "captures": [
+          {
+            "pixel_sha256": "cd281541d3b5d0a73ee35b38881f26368c10e0bae6d812c4bc7311c9aca2e47b",
+            "camera": "monastery-close",
+            "captures_done": 1,
+            "gpu_ticket_held": false,
+            "total_ms": 28599.2
+          }
+        ],
+        "remote_ms": 36478,
+        "prebuilt_id": "0a146fdecc3487f5c8085f09ae66944c935cc067d0299b667b074cac8e5c239e-default-d94d1ee8511038175122de8503baccf32ff57ee2beb1f10474e6747fc8992daf",
+        "source_commit": "45000276699dd67875907ef99f93839db3d3d9d8",
+        "host": "leehowpc",
+        "backend": "dx12"
+      }
+    },
+    "007": {
+      "job_id": "20261126-175041-17898-arch-m1-fb483d",
+      "status": "ok",
+      "elapsed_seconds": 36.441,
+      "lpc_elapsed_seconds": 34.307,
+      "jpeg_bytes": 309235,
+      "jpeg_sha256": "4833b33276e013533b4d1c1d6fe33210a999fd71150c8a7a88d92374d9650245",
+      "desk_asset_fallback_hits": 0,
+      "lpc_asset_fallback_hits": 0,
+      "resident_json": {
+        "ok": true,
+        "warm": true,
+        "worker_pid": 64712,
+        "captures": [
+          {
+            "pixel_sha256": "cd281541d3b5d0a73ee35b38881f26368c10e0bae6d812c4bc7311c9aca2e47b",
+            "camera": "monastery-close",
+            "captures_done": 2,
+            "gpu_ticket_held": false,
+            "total_ms": 4734.1
+          }
+        ],
+        "remote_ms": 5027,
+        "prebuilt_id": "0a146fdecc3487f5c8085f09ae66944c935cc067d0299b667b074cac8e5c239e-default-d94d1ee8511038175122de8503baccf32ff57ee2beb1f10474e6747fc8992daf",
+        "source_commit": "45000276699dd67875907ef99f93839db3d3d9d8",
+        "host": "leehowpc",
+        "backend": "dx12"
+      }
+    }
+  },
+  "pairwise_rgb_diffs": {
+    "003_vs_004": {
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "jpeg_bytes_identical": true
+    },
+    "003_vs_005": {
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "jpeg_bytes_identical": true
+    },
+    "003_vs_007": {
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "jpeg_bytes_identical": true
+    },
+    "004_vs_005": {
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "jpeg_bytes_identical": true
+    },
+    "005_vs_007": {
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "jpeg_bytes_identical": true
+    }
+  }
+}

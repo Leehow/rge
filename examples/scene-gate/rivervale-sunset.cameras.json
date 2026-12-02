@@ -1,0 +1,16 @@
+[
+  {
+    "name": "sunset_castle",
+    "time_of_day": "day",
+    "eye": [50.0, 17.0, 42.0],
+    "target": [32.0, 22.0, -14.0],
+    "fov_deg": 58.0,
+    "hero": true,
+    "lut": "../luts/neutral_day.cube",
+    "light_rig": {
+      "key_azimuth_deg": 165,
+      "key_elevation_deg": 4,
+      "key_illuminance_lux": 12000
+    }
+  }
+]

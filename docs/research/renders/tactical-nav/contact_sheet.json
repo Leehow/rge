@@ -1,0 +1,114 @@
+[
+  {
+    "col": 0,
+    "label": "hover-companion",
+    "row": 0,
+    "tick": 41,
+    "tile": 0
+  },
+  {
+    "col": 1,
+    "label": "party-selected",
+    "row": 0,
+    "tick": 61,
+    "tile": 1
+  },
+  {
+    "col": 2,
+    "label": "path-preview-walk",
+    "row": 0,
+    "tick": 91,
+    "tile": 2
+  },
+  {
+    "col": 0,
+    "label": "path-preview-run",
+    "row": 1,
+    "tick": 121,
+    "tile": 3
+  },
+  {
+    "col": 1,
+    "label": "running-formation",
+    "row": 1,
+    "tick": 191,
+    "tile": 4
+  },
+  {
+    "col": 2,
+    "label": "arrived-formation",
+    "row": 1,
+    "tick": 521,
+    "tile": 5
+  },
+  {
+    "col": 0,
+    "label": "walking",
+    "row": 2,
+    "tick": 601,
+    "tile": 6
+  },
+  {
+    "col": 1,
+    "label": "target-jump-arc",
+    "row": 2,
+    "tick": 731,
+    "tile": 7
+  },
+  {
+    "col": 2,
+    "label": "leap",
+    "row": 2,
+    "tick": 771,
+    "tile": 8
+  },
+  {
+    "col": 0,
+    "label": "target-swing",
+    "row": 3,
+    "tick": 891,
+    "tile": 9
+  },
+  {
+    "col": 1,
+    "label": "hover-dragon-tooltip",
+    "row": 3,
+    "tick": 981,
+    "tile": 10
+  },
+  {
+    "col": 2,
+    "label": "approach-then-act",
+    "row": 3,
+    "tick": 1081,
+    "tile": 11
+  },
+  {
+    "col": 0,
+    "label": "acted",
+    "row": 4,
+    "tick": 1701,
+    "tile": 12
+  },
+  {
+    "col": 1,
+    "label": "tactical-zoom",
+    "row": 4,
+    "tick": 1831,
+    "tile": 13
+  },
+  {
+    "col": 2,
+    "label": "occluder-fade",
+    "row": 4,
+    "tick": 2101,
+    "tile": 14
+  },
+  {
+    "col": 0,
+    "label": "highlight-all",
+    "row": 5,
+    "tick": 2131,
+    "tile": 15
+  }
+]

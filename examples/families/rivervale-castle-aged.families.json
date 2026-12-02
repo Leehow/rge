@@ -1,0 +1,92 @@
+{
+ "families": [
+  {
+   "name": "castle_stone",
+   "albedo_hint": [
+    0.62,
+    0.57,
+    0.48
+   ],
+   "surface": "wall"
+  },
+  {
+   "name": "castle_slate",
+   "albedo_hint": [
+    0.24,
+    0.26,
+    0.3
+   ],
+   "surface": "roof"
+  },
+  {
+   "name": "castle_timber",
+   "albedo_hint": [
+    0.36,
+    0.26,
+    0.17
+   ],
+   "surface": "any"
+  }
+ ],
+ "overrides": {
+  "tripo_castle_aged_keep": {
+   "only": [
+    "castle_stone",
+    "castle_slate"
+   ]
+  },
+  "tripo_castle_aged_great_hall": {
+   "only": [
+    "castle_stone",
+    "castle_slate"
+   ]
+  },
+  "tripo_castle_aged_gatehouse": {
+   "only": [
+    "castle_stone",
+    "castle_slate"
+   ]
+  },
+  "tripo_castle_aged_round_tower": {
+   "only": [
+    "castle_stone",
+    "castle_slate"
+   ]
+  },
+  "tripo_castle_aged_square_tower": {
+   "only": [
+    "castle_stone",
+    "castle_slate"
+   ]
+  },
+  "tripo_castle_aged_far_castle": {
+   "only": [
+    "castle_stone",
+    "castle_slate"
+   ]
+  },
+  "tripo_castle_aged_windmill": {
+   "only": [
+    "castle_stone",
+    "castle_slate"
+   ]
+  },
+  "tripo_castle_aged_timber_barbican": {
+   "only": [
+    "castle_timber",
+    "castle_slate"
+   ]
+  },
+  "tripo_castle_aged_palisade_segment": {
+   "only": [
+    "castle_timber"
+   ]
+  },
+  "tripo_castle_aged_palisade_gate_post": {
+   "only": [
+    "castle_timber",
+    "castle_slate"
+   ]
+  }
+ }
+}

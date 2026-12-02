@@ -1,0 +1,165 @@
+{
+  "schema": "agf-pixel-baseline-bisect-summary/0.1",
+  "lane": "ARCH-M3T-MERGE",
+  "host": "leehowpc",
+  "backend": "dx12",
+  "baseline_commit": "15486f47d4f3a192c22e4293f2267262f6026ffc",
+  "baseline_migration": {
+    "ruling": "INTEG 0044e (refactor thread TICKETS 22:45Z; coordinator reviewed t2-diff-*.jpg and accepted)",
+    "from_commit": "15486f47d4f3a192c22e4293f2267262f6026ffc",
+    "to_branch": "claude/arch-m3t-t2-merge",
+    "to_target": "merge head (installed by desk under logs/desk/pixel-baseline/<head8>/ from final-head pixel-baseline request; 15486f47 kept)",
+    "accepted_t2_changes": [
+      "castle-dragon/dragon_chase: perched dragon wing slightly lower/closer to the ground (crates/agf-core/src/flight.rs:846,856,723-726)",
+      "castle-dragon (all 4 cameras): trunk occlusion-fade screen-door dither in LOD fade band (crates/agf-render/src/model.wgsl:91,157, ADR-035)"
+    ],
+    "engine_tree_note": "Engine and asset tree on final merge head is identical to 85ef30cd; only documentation and baseline notes were added after 85ef30cd."
+  },
+  "t2_bisect_commit": "f6cfd6b4ef020d566d2a8d5fbe9be1df0597f679",
+  "candidate_commit": "85ef30cd20795405dd861a5ed3a0d268fc343c25",
+  "jobs": {
+    "rivervale_85ef30cd": "20261126-171748-60751-arch-m3t-t2-merge-7b758b",
+    "castle_dragon_85ef30cd": "20261126-173045-21785-arch-m3t-t2-merge-7b758b",
+    "castle_dragon_t2_f6cfd6b4": "20261126-155845-29123-arch-m3t-t2-merge-7b758b"
+  },
+  "cameras": {
+    "rivervale/concept_castle": {
+      "size": [
+        1280,
+        720
+      ],
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "baseline_png_sha256": "b0eac7a0553d15253838e413f2b985a0ad6316ae7fade4ae084f3b3e9ac71810",
+      "candidate_png_sha256": "b0eac7a0553d15253838e413f2b985a0ad6316ae7fade4ae084f3b3e9ac71810",
+      "exact_sha256_match_baseline": true
+    },
+    "rivervale/road_approach": {
+      "size": [
+        1280,
+        720
+      ],
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "baseline_png_sha256": "f88fd79dc17c5ca4dcca1e730e88981dd4319dbdefc153fe88ad5cf98936e569",
+      "candidate_png_sha256": "f88fd79dc17c5ca4dcca1e730e88981dd4319dbdefc153fe88ad5cf98936e569",
+      "exact_sha256_match_baseline": true
+    },
+    "rivervale/aerial_three_quarter": {
+      "size": [
+        1280,
+        720
+      ],
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "baseline_png_sha256": "7b319984a6b9ebe94d91009a8d9b425f26f2221ccb5cbb85477d8b13320909e6",
+      "candidate_png_sha256": "7b319984a6b9ebe94d91009a8d9b425f26f2221ccb5cbb85477d8b13320909e6",
+      "exact_sha256_match_baseline": true
+    },
+    "rivervale/dragon_orbit": {
+      "size": [
+        1280,
+        720
+      ],
+      "changed_pixels": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "baseline_png_sha256": "7fc11bd6654c187a68714f9f299cb8ce0d664470a8a43043fbcd03e0fa9fbf00",
+      "candidate_png_sha256": "7fc11bd6654c187a68714f9f299cb8ce0d664470a8a43043fbcd03e0fa9fbf00",
+      "exact_sha256_match_baseline": true
+    },
+    "castle-dragon/castle_road": {
+      "size": [
+        1280,
+        720
+      ],
+      "changed_pixels_vs_15486f47": 1130,
+      "max_abs_vs_15486f47": 115,
+      "mean_abs_vs_15486f47": 0.00303,
+      "changed_pixels_vs_t2_f6cfd6b4": 0,
+      "exact_sha256_match_t2_f6cfd6b4": true,
+      "baseline_png_sha256": "404e0fa2a067e1e4c2d95d1e6cc9bd3a94f84c3587a9fb6b1214b692acb8d412",
+      "t2_f6cfd6b4_png_sha256": "6e5c3b881ab561ad48078379923d4bc4483db961a5207fd973d097bf6b9684ec",
+      "candidate_png_sha256": "6e5c3b881ab561ad48078379923d4bc4483db961a5207fd973d097bf6b9684ec"
+    },
+    "castle-dragon/dragon_orbit": {
+      "size": [
+        1280,
+        720
+      ],
+      "changed_pixels_vs_15486f47": 373,
+      "max_abs_vs_15486f47": 64,
+      "mean_abs_vs_15486f47": 0.00063,
+      "changed_pixels_vs_t2_f6cfd6b4": 0,
+      "exact_sha256_match_t2_f6cfd6b4": true,
+      "baseline_png_sha256": "92458ce80f45e7c81a009125c3a328a6ec692e6afbfd0c49108119c0ac8fa5da",
+      "t2_f6cfd6b4_png_sha256": "e1094dbde057d333de1e509cde131e45878228957441f2278bb3f44845694f77",
+      "candidate_png_sha256": "e1094dbde057d333de1e509cde131e45878228957441f2278bb3f44845694f77"
+    },
+    "castle-dragon/dragon_chase": {
+      "size": [
+        1280,
+        720
+      ],
+      "changed_pixels_vs_15486f47": 11531,
+      "max_abs_vs_15486f47": 147,
+      "mean_abs_vs_15486f47": 0.09995,
+      "changed_pixels_vs_t2_f6cfd6b4": 0,
+      "exact_sha256_match_t2_f6cfd6b4": true,
+      "baseline_png_sha256": "f5599046b8897cbc5653fa3c8c24539957b7390f2fa9759e54f21762f704655d",
+      "t2_f6cfd6b4_png_sha256": "e102f3dee7ebaeaf7422371900d52eb35c3f37fecaf9bd1ba40308d600dd0318",
+      "candidate_png_sha256": "e102f3dee7ebaeaf7422371900d52eb35c3f37fecaf9bd1ba40308d600dd0318"
+    },
+    "castle-dragon/road_lookup": {
+      "size": [
+        1280,
+        720
+      ],
+      "changed_pixels_vs_15486f47": 1770,
+      "max_abs_vs_15486f47": 100,
+      "mean_abs_vs_15486f47": 0.00303,
+      "changed_pixels_vs_t2_f6cfd6b4": 0,
+      "exact_sha256_match_t2_f6cfd6b4": true,
+      "baseline_png_sha256": "f2d30f527be1747cc5f886fba2b24ad7db8dddafb82980b160ec2c34323cb926",
+      "t2_f6cfd6b4_png_sha256": "74a38ef1f6bbda3a5e767abb6fbc50a9776bbe179fbff52532858f45377dc408",
+      "candidate_png_sha256": "74a38ef1f6bbda3a5e767abb6fbc50a9776bbe179fbff52532858f45377dc408"
+    }
+  },
+  "t2_side_by_side_jpegs": {
+    "castle_road": {
+      "file": "docs/research/renders/arch-m3t-merge/t2-diff-castle_road.jpg",
+      "size": [
+        1920,
+        840
+      ],
+      "sha256": "d36166b584b5ecb5b08f5087d4d1209c06470773c3ed0900288e4a318dbe947c"
+    },
+    "dragon_orbit": {
+      "file": "docs/research/renders/arch-m3t-merge/t2-diff-dragon_orbit.jpg",
+      "size": [
+        1920,
+        840
+      ],
+      "sha256": "138b2970204ad1cabc7b38b2ff43610a3102b82cd6f57f61b1e2d9ea959517ba"
+    },
+    "dragon_chase": {
+      "file": "docs/research/renders/arch-m3t-merge/t2-diff-dragon_chase.jpg",
+      "size": [
+        1920,
+        840
+      ],
+      "sha256": "7c8244fdc2df9e09d061d032ccaf7fe8150ea161f05315d6984f6384b95a84ee"
+    },
+    "road_lookup": {
+      "file": "docs/research/renders/arch-m3t-merge/t2-diff-road_lookup.jpg",
+      "size": [
+        1920,
+        840
+      ],
+      "sha256": "d8aa2558c80173936ee6afca3584d4f22b9b8c37a41e1b9866060ef240c6bd00"
+    }
+  }
+}

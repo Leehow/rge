@@ -1,0 +1,11 @@
+{
+  "schema": "agf-blender-job/0.1",
+  "job": "arch-kit",
+  "_note": "Timber palisade modules of the rivervale castle plan (coordinator: kit-built from the wood material as plan data; the Tripo palisade is a look reference only).",
+  "inputs": {
+    "plan.json": "../../../examples/arch/rivervale-castle.arch.json",
+    "needs.json": "../../../examples/arch/palisade-sample.needs.json",
+    "pbr_timber": "../../../assets/pbr/timber"
+  },
+  "params": {"device": "CPU", "lods": 3, "materials": {"timber": "pbr_timber"}}
+}

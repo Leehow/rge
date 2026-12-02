@@ -1,0 +1,18 @@
+{
+  "protocol": "agf/0.1",
+  "type": "player.command",
+  "session_id": "session-demo-001",
+  "epoch": "2b65442c-2d8d-4d16-9916-2bbac7f10001",
+  "command_id": "cmd-open-001",
+  "observed_revision": 0,
+  "actor_ids": [
+    "actor-investigator"
+  ],
+  "input": {
+    "kind": "intent",
+    "text": "",
+    "context": {
+      "selected_object_ids": []
+    }
+  }
+}

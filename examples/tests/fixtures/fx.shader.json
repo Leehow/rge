@@ -1,0 +1,18 @@
+{
+  "schema_version": "agf-test/0.1",
+  "kind": "fixture",
+  "fixture_id": "fx.shader",
+  "provider": "shader_bad_binding",
+  "provider_version": 1,
+  "implementation_status": "planned",
+  "supported_modes": [
+    "offscreen_gpu",
+    "window"
+  ],
+  "supported_profiles": [
+    "2d",
+    "3d"
+  ],
+  "description": "有效 sprite pipeline generation=1；候选 WGSL 与 bind group layout 不相容；error scope捕获错误，保留generation=1；uncaptured_gpu_error_count=0。",
+  "sources": []
+}

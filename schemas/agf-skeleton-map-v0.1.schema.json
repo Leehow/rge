@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agf-skeleton-map-v0.1",
+  "title": "AGF skeleton map (agf-skeleton-map/0.1, ADR-026)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "kind",
+    "forward",
+    "up",
+    "pelvis"
+  ],
+  "properties": {
+    "schema": {
+      "const": "agf-skeleton-map/0.1"
+    },
+    "asset": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "winged",
+        "humanoid",
+        "quadruped"
+      ]
+    },
+    "forward": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "up": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "root": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pelvis": {
+      "type": "string"
+    },
+    "spine": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "neck": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "head": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "jaw": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "wing_l": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "arm"
+      ],
+      "properties": {
+        "arm": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fingers": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "wing_r": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "arm"
+      ],
+      "properties": {
+        "arm": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fingers": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "arm_l": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "arm"
+      ],
+      "properties": {
+        "arm": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fingers": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "arm_r": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "arm"
+      ],
+      "properties": {
+        "arm": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fingers": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "leg_l": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "leg_r": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tail": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unassigned": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "proposed_by": {
+      "type": "string"
+    },
+    "reviewed": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

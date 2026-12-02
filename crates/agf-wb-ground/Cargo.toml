@@ -1,0 +1,17 @@
+[package]
+name = "agf-wb-ground"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# Pure ground/relief evaluation shared by terrain and scatter world-build stages
+# (docs/research/wbc-stage-keys.md §3, WBC slice 2).
+# No [features] (R4); depends only on `agf-geom` in the workspace.
+# IO / env / global state are banned by clippy.toml in this directory.
+[dependencies]
+agf-geom.workspace = true
+glam.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

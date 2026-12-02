@@ -1,0 +1,167 @@
+{
+  "buildings": [
+    {
+      "id": "gatehouse",
+      "role": "gatehouse",
+      "tier": "small",
+      "top_m": 22.78
+    },
+    {
+      "id": "keep",
+      "role": "keep",
+      "tier": "dominant",
+      "top_m": 45.64
+    },
+    {
+      "id": "great-hall",
+      "role": "hall",
+      "tier": "small",
+      "top_m": 23.06
+    },
+    {
+      "id": "chapel",
+      "role": "chapel",
+      "tier": "small",
+      "top_m": 21.21
+    },
+    {
+      "id": "stables",
+      "role": "service",
+      "tier": "small",
+      "top_m": 14.29
+    },
+    {
+      "id": "bakehouse",
+      "role": "service",
+      "tier": "small",
+      "top_m": 16.29
+    }
+  ],
+  "files": [
+    "examples/compounds/rivervale-castle.plan.json",
+    "plan-top.jpg",
+    "plan-elevation-approach.jpg",
+    "plan-view-hero_castle.jpg",
+    "plan-view-castle_lake.jpg"
+  ],
+  "id": "rivervale-castle",
+  "kind": "compound_plan",
+  "report": {
+    "pass": true,
+    "rules": [
+      {
+        "detail": "keep 33.0 m over inner-t0 25.4 m (above the outer terrace)",
+        "limit": ">= 1.2",
+        "pass": true,
+        "rule": "dominant_mass",
+        "value": 1.3
+      },
+      {
+        "detail": "secondary: inner-t0, inner-t2, inner-t1; small: 29; above band: 0",
+        "limit": "2..=3 in 55-85% of dominant, none above",
+        "pass": true,
+        "rule": "secondary_masses",
+        "value": 3.0
+      },
+      {
+        "detail": "closest pair inner-t8 / inner-t9",
+        "limit": ">= 1.5 m",
+        "pass": true,
+        "rule": "adjacent_towers_differ",
+        "value": 1.68
+      },
+      {
+        "detail": "outer 12.7 m < inner 21.0 m",
+        "limit": ">= 2.5 m per step",
+        "pass": true,
+        "rule": "stepped_terraces",
+        "value": 8.32
+      },
+      {
+        "detail": "hero_castle: 16 of 30; castle_lake: 9 of 30",
+        "limit": ">= 4 pitched apexes on the skyline of every view",
+        "pass": true,
+        "rule": "roofs_break_skyline",
+        "value": 9.0
+      },
+      {
+        "detail": "72.0 m along 24 deg, 32.2 m across",
+        "limit": ">= 1.8 (outer ward length along the ridge / width)",
+        "pass": true,
+        "rule": "ridge_aspect",
+        "value": 2.237
+      },
+      {
+        "detail": "mirror across the ridge 0.343, across its normal 0.380",
+        "limit": ">= 0.12 (1 - IoU with its mirror, both axes)",
+        "pass": true,
+        "rule": "outline_asymmetry",
+        "value": 0.343
+      },
+      {
+        "detail": "17 curtain corners",
+        "limit": ">= 1",
+        "pass": true,
+        "rule": "reentrant_corners",
+        "value": 2.0
+      },
+      {
+        "detail": "keep at [28.0, -16.0], inner centroid [33.9, -19.1]",
+        "limit": ">= 0.3 (distance from the inner ward centroid / its mean radius)",
+        "pass": true,
+        "rule": "keep_off_centre",
+        "value": 0.497
+      }
+    ],
+    "wall_ground_error_m": 0.0
+  },
+  "seed": 9,
+  "site": {
+    "approach_deg": 26.19,
+    "candidates_scored": 113,
+    "center_m": [
+      33.5,
+      -18.0
+    ],
+    "cliff_side": 1.0,
+    "crest_m": 21.1,
+    "prominence_m": 9.1,
+    "ridge_deg": 24.0,
+    "views": [
+      {
+        "eye_m": [
+          6.0,
+          46.0
+        ],
+        "eye_y_m": 16.0,
+        "name": "hero_castle"
+      },
+      {
+        "eye_m": [
+          0.0,
+          12.0
+        ],
+        "eye_y_m": 1.6,
+        "name": "castle_lake"
+      }
+    ]
+  },
+  "terraces": [
+    {
+      "contour_m": 7.57,
+      "level_m": 12.68,
+      "max_cut_m": 8.43,
+      "max_fill_m": 5.53,
+      "ward": "outer"
+    },
+    {
+      "contour_m": 12.12,
+      "level_m": 21.0,
+      "max_cut_m": 0.59,
+      "max_fill_m": 8.68,
+      "ward": "inner"
+    }
+  ],
+  "towers": 27,
+  "walls": 27
+}

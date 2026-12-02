@@ -1,0 +1,563 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agf-actor-motion-v0.1",
+  "title": "actors[].motion (ADR-026)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "skeleton_map": {
+      "type": "string"
+    },
+    "flight": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "flap_hz": {
+          "type": "number"
+        },
+        "flap_amplitude_deg": {
+          "type": "number"
+        },
+        "dihedral_deg": {
+          "type": "number"
+        },
+        "downstroke_fraction": {
+          "type": "number"
+        },
+        "wave_lag": {
+          "type": "number"
+        },
+        "wave_gain": {
+          "type": "number"
+        },
+        "fold": {
+          "type": "number"
+        },
+        "wrist_sweep_deg": {
+          "type": "number"
+        },
+        "wrist_flex_deg": {
+          "type": "number"
+        },
+        "finger_fold": {
+          "type": "number"
+        },
+        "glide": {
+          "type": "number"
+        },
+        "glide_dihedral_deg": {
+          "type": "number"
+        },
+        "glide_jitter_deg": {
+          "type": "number"
+        },
+        "bank_deg": {
+          "type": "number"
+        },
+        "body_bob": {
+          "type": "number"
+        },
+        "body_pitch_deg": {
+          "type": "number"
+        },
+        "head_stabilize": {
+          "type": "number"
+        },
+        "look_into_turn": {
+          "type": "number"
+        },
+        "tail_stiffness": {
+          "type": "number"
+        },
+        "tail_damping": {
+          "type": "number"
+        },
+        "tail_coupling": {
+          "type": "number"
+        },
+        "tail_sway_deg": {
+          "type": "number"
+        },
+        "tail_sway_hz": {
+          "type": "number"
+        },
+        "legs_tuck_deg": {
+          "type": "number"
+        },
+        "tick_hz": {
+          "type": "number"
+        },
+        "phase_s": {
+          "type": "number"
+        },
+        "bank_in_pose": {
+          "type": "boolean"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "wing_fold": {
+          "type": "number"
+        },
+        "wing_sweep_deg": {
+          "type": "number"
+        },
+        "body_pitch_up_deg": {
+          "type": "number"
+        },
+        "neck_s": {
+          "type": "number"
+        },
+        "tail_droop_deg": {
+          "type": "number"
+        },
+        "leg_extend_deg": {
+          "type": "number"
+        },
+        "crouch": {
+          "type": "number"
+        },
+        "breath_deg": {
+          "type": "number"
+        },
+        "head_wander_deg": {
+          "type": "number"
+        },
+        "ik_weight": {
+          "type": "number"
+        },
+        "head_yaw_deg": {
+          "type": "number"
+        },
+        "head_pitch_deg": {
+          "type": "number"
+        },
+        "head_shake_deg": {
+          "type": "number"
+        },
+        "chest_heave_deg": {
+          "type": "number"
+        },
+        "wing_ruffle_deg": {
+          "type": "number"
+        },
+        "tail_flick_deg": {
+          "type": "number"
+        },
+        "leg_lift": {
+          "type": "number"
+        },
+        "leg_scrape": {
+          "type": "number"
+        },
+        "downstroke_depth": {
+          "type": "number"
+        },
+        "max_body_pitch_deg": {
+          "type": "number"
+        }
+      }
+    },
+    "extra_clips": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "model"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "clips": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "clip"
+        ],
+        "properties": {
+          "clip": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "at_s": {
+            "type": "number"
+          },
+          "fade_s": {
+            "type": "number"
+          },
+          "speed": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "root_motion": {
+      "type": "boolean"
+    },
+    "sockets": {
+      "type": "string"
+    },
+    "path": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "points"
+      ],
+      "properties": {
+        "points": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          }
+        },
+        "closed": {
+          "type": "boolean"
+        },
+        "speed_m_s": {
+          "type": "number"
+        },
+        "start_m": {
+          "type": "number"
+        },
+        "bank_gain": {
+          "type": "number"
+        },
+        "max_bank_deg": {
+          "type": "number"
+        },
+        "bank_smoothing_s": {
+          "type": "number"
+        },
+        "level": {
+          "type": "boolean"
+        }
+      }
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "state",
+          "at_s"
+        ],
+        "properties": {
+          "state": {
+            "enum": [
+              "perch",
+              "takeoff",
+              "flap",
+              "glide",
+              "dive",
+              "land"
+            ]
+          },
+          "at_s": {
+            "type": "number"
+          },
+          "blend_s": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "period_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "perch_idles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "duration_s"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "breathe",
+              "look_around",
+              "scratch",
+              "rub",
+              "shake",
+              "tail_flick",
+              "wing_refold",
+              "sniff",
+              "growl",
+              "roar",
+              "feet_shift"
+            ]
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 0
+          },
+          "duration_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
+    "idle_seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "perch_actions": {
+      "description": "Optional clips scheduled in flight-driver loop time; omitted or empty disables the overlay.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["clip", "at_s"],
+        "properties": {
+          "clip": {
+            "type": "string",
+            "description": "Rig clip name, relative perch-act JSON path, or built-in action id."
+          },
+          "at_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "fade_in_s": {
+            "type": "number",
+            "minimum": 0,
+            "default": 0.35
+          },
+          "fade_out_s": {
+            "type": "number",
+            "minimum": 0,
+            "default": 0.35
+          },
+          "speed": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "default": 1.0
+          }
+        }
+      }
+    },
+    "locomotion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "idle",
+        "walk"
+      ],
+      "properties": {
+        "idle": {
+          "type": "string"
+        },
+        "walk": {
+          "type": "string"
+        },
+        "run": {
+          "type": "string"
+        },
+        "run_rate": {
+          "type": "number"
+        },
+        "min_rate": {
+          "type": "number"
+        },
+        "smooth_s": {
+          "type": "number"
+        },
+        "lean_deg": {
+          "type": "number"
+        },
+        "max_lean_deg": {
+          "type": "number"
+        },
+        "action_fade_s": {
+          "type": "number"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "look_at": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_yaw_deg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 180
+        },
+        "max_pitch_up_deg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 180
+        },
+        "max_pitch_down_deg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 180
+        },
+        "smooth_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "give_up_yaw_deg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 180
+        },
+        "give_up_pitch_deg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 180
+        },
+        "tick_hz": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 240
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "weights": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "model",
+          "states"
+        ],
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "states": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "perch",
+                "takeoff",
+                "flap",
+                "glide",
+                "dive",
+                "land"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "soft": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "type": "string"
+        },
+        "auto": {
+          "type": "boolean"
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "skirt",
+                  "hair",
+                  "flutter"
+                ]
+              },
+              "chains": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "y_range": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "min_radius_scale": {
+                "type": "number"
+              },
+              "stiffness": {
+                "type": "number"
+              },
+              "damping": {
+                "type": "number"
+              },
+              "gravity": {
+                "type": "number"
+              },
+              "drag": {
+                "type": "number"
+              },
+              "amplitude": {
+                "type": "number"
+              },
+              "frequency_hz": {
+                "type": "number"
+              },
+              "softness": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "tick_hz": {
+          "type": "number"
+        },
+        "seed": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "extends": "showcase-v6-shaft-clouds.world.json",
+  "sky": {
+    "light_rig": {
+      "key_azimuth_deg": -162.125,
+      "key_elevation_deg": 15.438
+    }
+  },
+  "atmosphere": {
+    "scattering": {
+      "sun_shafts": {
+        "method": "screen_space"
+      }
+    }
+  }
+}

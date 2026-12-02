@@ -1,0 +1,69 @@
+{
+  "request": "033",
+  "branch": "claude/eng-rock",
+  "tested_commit": "22c6b585560eb94da033a2b04d700be9b028dd29",
+  "host": "leehowpc",
+  "os": "windows",
+  "configured_backend": "dx12",
+  "cargo_profile": "dev-opt",
+  "crates": [
+    "agf-client",
+    "agf-render"
+  ],
+  "lib_only": true,
+  "elapsed_seconds": 254.834,
+  "request_file": {
+    "path_relative_to_logs": "desk/lanes/eng-rock/submit-requests/033.json",
+    "sha256": "a60deac88bef5337741d52e961e0437ab21f6ea4a83a373b01b37125aae0ae69"
+  },
+  "receipt": {
+    "path_relative_to_logs": "desk/lanes/eng-rock/submit-results/033.json",
+    "sha256": "8e174351193e1abecb7a52113dff1c15a19b8781ac947ec431a97f23fd0808c3"
+  },
+  "jobs": [
+    {
+      "id": "20261128-090427-2201-eng-rock-c1cfa4",
+      "stage": "test-1",
+      "test_filter": "limestone_grade_stays_mid_grey_and_the_old_grade_does_not",
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "elapsed_seconds": 151.042,
+      "gpu_lock": false,
+      "log": {
+        "path_relative_to_logs": "desk/lanes/eng-rock/submit-results/033-64j1qbwy/test-1.log",
+        "sha256": "555accfd0f989259c5dea3d3bbb575a7596d8155dcc843106126365ba907315d"
+      },
+      "lpc_record": {
+        "path_relative_to_logs": "lpc-out/20261128-090427-2201-eng-rock-c1cfa4/lpc-run.json",
+        "sha256": "bf2e556d6a0aa1140836dc8a217e0fbfcd941e82de79645b53eeb737dfd49e4d"
+      }
+    },
+    {
+      "id": "20261128-090658-50011-eng-rock-c1cfa4",
+      "stage": "test-2",
+      "test_filter": "all_shader_hot_units_match_cold_build_bytes_and_validate",
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "elapsed_seconds": 102.145,
+      "gpu_lock": false,
+      "log": {
+        "path_relative_to_logs": "desk/lanes/eng-rock/submit-results/033-64j1qbwy/test-2.log",
+        "sha256": "02aab815cb28d86c677c37fdcad0059911756ed0e1b6ef8d4bc342b9f2ce80e5"
+      },
+      "lpc_record": {
+        "path_relative_to_logs": "lpc-out/20261128-090658-50011-eng-rock-c1cfa4/lpc-run.json",
+        "sha256": "af3dd212ceb23eaed2b1f109665769d0f8ef8c14ebb3d2d4b804cc985da6499a"
+      }
+    }
+  ],
+  "render_outputs": [],
+  "gates": {
+    "targeted_lib_tests": "passed",
+    "workspace_dev_opt": "not_run",
+    "default_off_pack_free_8_camera_pixel_pair": "not_run"
+  }
+}

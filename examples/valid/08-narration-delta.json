@@ -1,0 +1,13 @@
+{
+  "protocol": "agf/0.1",
+  "session_id": "session-demo-001",
+  "epoch": "2b65442c-2d8d-4d16-9916-2bbac7f10001",
+  "seq": 6,
+  "delivery": "live",
+  "type": "narration.delta",
+  "payload": {
+    "message_id": "msg-next",
+    "chunk_index": 0,
+    "text": "书房里传来"
+  }
+}

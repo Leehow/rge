@@ -1,0 +1,12 @@
+[package]
+name = "rge-ui-raster"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CPU (tiny-skia) rasterizer for rge-ui display lists: GPU-free previews and review sheets for agents and CI."
+
+[dependencies]
+anyhow.workspace = true
+rge-ui.workspace = true
+serde_json.workspace = true
+tiny-skia = "0.12"

@@ -1,0 +1,1147 @@
+{
+ "tool": "agf scene-gate (--world examples/worlds/rivervale.world.json --temporal wgsl --warmup 16)",
+ "size": [
+  2560,
+  1440
+ ],
+ "msaa": 4,
+ "build_profile": "release",
+ "adapter": "Apple M1 Max (Metal)",
+ "contention_note": "GPU shared with the user agf-client window (PID 714, not stopped) and other system clients; ioreg Device Utilization was ~23-28 % before most runs and 95-100 % before some. Binaries ran interleaved (before, after, before, ...); best frame and median per configuration are reported with the utilisation sampled just before each run.",
+ "frame_times_native_taa100": {
+  "hero_alley": {
+   "before": {
+    "best_ms": 22.923,
+    "median_of_run_medians_ms": 31.854,
+    "runs": [
+     {
+      "run": "agf-p1-baseline_r1",
+      "best_ms": 22.923,
+      "median_ms": 28.113,
+      "samples_ms": [
+       22.923,
+       28.113,
+       32.462
+      ],
+      "gpu_util_before_pct": [
+       25,
+       25,
+       26
+      ]
+     },
+     {
+      "run": "agf-p1-baseline_r2",
+      "best_ms": 23.307,
+      "median_ms": 31.854,
+      "samples_ms": [
+       23.307,
+       31.854,
+       32.774
+      ],
+      "gpu_util_before_pct": [
+       90,
+       94,
+       96
+      ]
+     },
+     {
+      "run": "agf-p1-baseline_r3",
+      "best_ms": 23.553,
+      "median_ms": 33.939,
+      "samples_ms": [
+       23.553,
+       33.939,
+       34.477
+      ],
+      "gpu_util_before_pct": [
+       85,
+       24,
+       23
+      ]
+     }
+    ]
+   },
+   "after": {
+    "best_ms": 17.226,
+    "median_of_run_medians_ms": 20.989,
+    "runs": [
+     {
+      "run": "agf-p1-final_r1",
+      "best_ms": 17.226,
+      "median_ms": 20.587,
+      "samples_ms": [
+       17.226,
+       20.587,
+       25.475
+      ],
+      "gpu_util_before_pct": [
+       94,
+       25,
+       25
+      ]
+     },
+     {
+      "run": "agf-p1-final_r2",
+      "best_ms": 17.267,
+      "median_ms": 20.989,
+      "samples_ms": [
+       17.267,
+       20.989,
+       25.204
+      ],
+      "gpu_util_before_pct": [
+       96,
+       25,
+       23
+      ]
+     },
+     {
+      "run": "agf-p1-final_r3",
+      "best_ms": 22.669,
+      "median_ms": 22.818,
+      "samples_ms": [
+       22.669,
+       22.818,
+       28.349
+      ],
+      "gpu_util_before_pct": [
+       96,
+       28,
+       25
+      ]
+     }
+    ]
+   }
+  },
+  "hero_castle": {
+   "before": {
+    "best_ms": 29.726,
+    "median_of_run_medians_ms": 34.046,
+    "runs": [
+     {
+      "run": "agf-p1-baseline_r1",
+      "best_ms": 34.207,
+      "median_ms": 34.584,
+      "samples_ms": [
+       34.207,
+       34.584,
+       34.668
+      ],
+      "gpu_util_before_pct": [
+       25,
+       25,
+       26
+      ]
+     },
+     {
+      "run": "agf-p1-baseline_r2",
+      "best_ms": 33.818,
+      "median_ms": 34.046,
+      "samples_ms": [
+       33.818,
+       34.046,
+       34.074
+      ],
+      "gpu_util_before_pct": [
+       90,
+       94,
+       96
+      ]
+     },
+     {
+      "run": "agf-p1-baseline_r3",
+      "best_ms": 29.726,
+      "median_ms": 30.488,
+      "samples_ms": [
+       29.726,
+       30.488,
+       43.316
+      ],
+      "gpu_util_before_pct": [
+       85,
+       24,
+       23
+      ]
+     }
+    ]
+   },
+   "after": {
+    "best_ms": 19.352,
+    "median_of_run_medians_ms": 24.655,
+    "runs": [
+     {
+      "run": "agf-p1-final_r1",
+      "best_ms": 23.902,
+      "median_ms": 24.655,
+      "samples_ms": [
+       23.902,
+       24.655,
+       24.716
+      ],
+      "gpu_util_before_pct": [
+       94,
+       25,
+       25
+      ]
+     },
+     {
+      "run": "agf-p1-final_r2",
+      "best_ms": 23.28,
+      "median_ms": 23.564,
+      "samples_ms": [
+       23.28,
+       23.564,
+       23.788
+      ],
+      "gpu_util_before_pct": [
+       96,
+       25,
+       23
+      ]
+     },
+     {
+      "run": "agf-p1-final_r3",
+      "best_ms": 19.352,
+      "median_ms": 27.072,
+      "samples_ms": [
+       19.352,
+       27.072,
+       30.365
+      ],
+      "gpu_util_before_pct": [
+       96,
+       28,
+       25
+      ]
+     }
+    ]
+   }
+  },
+  "hero_lakeside": {
+   "before": {
+    "best_ms": 35.178,
+    "median_of_run_medians_ms": 37.057,
+    "runs": [
+     {
+      "run": "agf-p1-baseline_r1",
+      "best_ms": 35.178,
+      "median_ms": 37.984,
+      "samples_ms": [
+       35.178,
+       37.984,
+       38.961
+      ],
+      "gpu_util_before_pct": [
+       25,
+       25,
+       26
+      ]
+     },
+     {
+      "run": "agf-p1-baseline_r2",
+      "best_ms": 37.033,
+      "median_ms": 37.057,
+      "samples_ms": [
+       37.033,
+       37.057,
+       37.129
+      ],
+      "gpu_util_before_pct": [
+       90,
+       94,
+       96
+      ]
+     },
+     {
+      "run": "agf-p1-baseline_r3",
+      "best_ms": 35.675,
+      "median_ms": 36.422,
+      "samples_ms": [
+       35.675,
+       36.422,
+       37.749
+      ],
+      "gpu_util_before_pct": [
+       85,
+       24,
+       23
+      ]
+     }
+    ]
+   },
+   "after": {
+    "best_ms": 24.758,
+    "median_of_run_medians_ms": 27.241,
+    "runs": [
+     {
+      "run": "agf-p1-final_r1",
+      "best_ms": 29.645,
+      "median_ms": 29.781,
+      "samples_ms": [
+       29.645,
+       29.781,
+       29.796
+      ],
+      "gpu_util_before_pct": [
+       94,
+       25,
+       25
+      ]
+     },
+     {
+      "run": "agf-p1-final_r2",
+      "best_ms": 27.171,
+      "median_ms": 27.241,
+      "samples_ms": [
+       27.171,
+       27.241,
+       27.511
+      ],
+      "gpu_util_before_pct": [
+       96,
+       25,
+       23
+      ]
+     },
+     {
+      "run": "agf-p1-final_r3",
+      "best_ms": 24.758,
+      "median_ms": 26.178,
+      "samples_ms": [
+       24.758,
+       26.178,
+       26.837
+      ],
+      "gpu_util_before_pct": [
+       96,
+       28,
+       25
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "frame_times_taau67": {
+  "hero_alley": {
+   "before": {
+    "best_ms": 16.234,
+    "median_of_run_medians_ms": 18.9,
+    "runs": [
+     {
+      "run": "agf-p1-baseline_r1",
+      "best_ms": 16.234,
+      "median_ms": 16.36,
+      "samples_ms": [
+       16.234,
+       16.36,
+       20.623
+      ],
+      "gpu_util_before_pct": [
+       95,
+       0,
+       34
+      ]
+     },
+     {
+      "run": "agf-p1-baseline_r2",
+      "best_ms": 17.816,
+      "median_ms": 21.44,
+      "samples_ms": [
+       17.816,
+       21.44,
+       23.544
+      ],
+      "gpu_util_before_pct": [
+       100,
+       100,
+       100
+      ]
+     }
+    ]
+   },
+   "after": {
+    "best_ms": 12.947,
+    "median_of_run_medians_ms": 16.5265,
+    "runs": [
+     {
+      "run": "agf-p1-final_r1",
+      "best_ms": 17.351,
+      "median_ms": 17.424,
+      "samples_ms": [
+       17.351,
+       17.424,
+       19.823
+      ],
+      "gpu_util_before_pct": [
+       96,
+       94,
+       92
+      ]
+     },
+     {
+      "run": "agf-p1-final_r2",
+      "best_ms": 12.947,
+      "median_ms": 15.629,
+      "samples_ms": [
+       12.947,
+       15.629,
+       19.966
+      ],
+      "gpu_util_before_pct": [
+       95,
+       23,
+       24
+      ]
+     }
+    ]
+   }
+  },
+  "hero_castle": {
+   "before": {
+    "best_ms": 20.514,
+    "median_of_run_medians_ms": 22.4785,
+    "runs": [
+     {
+      "run": "agf-p1-baseline_r1",
+      "best_ms": 20.514,
+      "median_ms": 21.544,
+      "samples_ms": [
+       20.514,
+       21.544,
+       21.813
+      ],
+      "gpu_util_before_pct": [
+       95,
+       0,
+       34
+      ]
+     },
+     {
+      "run": "agf-p1-baseline_r2",
+      "best_ms": 23.181,
+      "median_ms": 23.413,
+      "samples_ms": [
+       23.181,
+       23.413,
+       23.579
+      ],
+      "gpu_util_before_pct": [
+       100,
+       100,
+       100
+      ]
+     }
+    ]
+   },
+   "after": {
+    "best_ms": 16.474,
+    "median_of_run_medians_ms": 26.683500000000002,
+    "runs": [
+     {
+      "run": "agf-p1-final_r1",
+      "best_ms": 16.474,
+      "median_ms": 35.872,
+      "samples_ms": [
+       16.474,
+       35.872,
+       46.422
+      ],
+      "gpu_util_before_pct": [
+       96,
+       94,
+       92
+      ]
+     },
+     {
+      "run": "agf-p1-final_r2",
+      "best_ms": 17.33,
+      "median_ms": 17.495,
+      "samples_ms": [
+       17.33,
+       17.495,
+       17.639
+      ],
+      "gpu_util_before_pct": [
+       95,
+       23,
+       24
+      ]
+     }
+    ]
+   }
+  },
+  "hero_lakeside": {
+   "before": {
+    "best_ms": 25.031,
+    "median_of_run_medians_ms": 26.371000000000002,
+    "runs": [
+     {
+      "run": "agf-p1-baseline_r1",
+      "best_ms": 26.559,
+      "median_ms": 27.224,
+      "samples_ms": [
+       26.559,
+       27.224,
+       28.936
+      ],
+      "gpu_util_before_pct": [
+       95,
+       0,
+       34
+      ]
+     },
+     {
+      "run": "agf-p1-baseline_r2",
+      "best_ms": 25.031,
+      "median_ms": 25.518,
+      "samples_ms": [
+       25.031,
+       25.518,
+       26.946
+      ],
+      "gpu_util_before_pct": [
+       100,
+       100,
+       100
+      ]
+     }
+    ]
+   },
+   "after": {
+    "best_ms": 19.686,
+    "median_of_run_medians_ms": 31.100500000000004,
+    "runs": [
+     {
+      "run": "agf-p1-final_r1",
+      "best_ms": 40.767,
+      "median_ms": 42.441,
+      "samples_ms": [
+       40.767,
+       42.441,
+       45.395
+      ],
+      "gpu_util_before_pct": [
+       96,
+       94,
+       92
+      ]
+     },
+     {
+      "run": "agf-p1-final_r2",
+      "best_ms": 19.686,
+      "median_ms": 19.76,
+      "samples_ms": [
+       19.686,
+       19.76,
+       20.272
+      ],
+      "gpu_util_before_pct": [
+       95,
+       23,
+       24
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "ablation_before": {
+  "hero_alley": {
+   "frame_ms_best": 25.481,
+   "frame_ms_median": 31.448,
+   "full_frame_samples_ms": [
+    25.481,
+    28.433,
+    28.857,
+    31.448,
+    32.285,
+    32.298,
+    35.373
+   ],
+   "marginal_ms_by_ablation": {
+    "grass": -3.12,
+    "models": -4.403,
+    "post": -2.322,
+    "prepass+gtao+contact": -0.732,
+    "shadow": 7.268,
+    "sky+terrain": 12.002,
+    "sky_ibl": -2.674,
+    "terrain:far_ring_main": 2.53,
+    "terrain:far_ring_prepass": -3.191,
+    "terrain:far_ring_shadow": -3.301,
+    "terrain:layered_shading": 8.008,
+    "terrain:near_field_main": -2.2,
+    "terrain:prepass": -3.047,
+    "terrain:shadow": -3.049,
+    "water+vfx": -2.517
+   },
+   "marginal_ms_by_ablation_median": {
+    "grass": 0.733,
+    "models": 0.798,
+    "post": -0.806,
+    "prepass+gtao+contact": 3.791,
+    "shadow": 7.645,
+    "sky+terrain": 12.388,
+    "sky_ibl": 0.052,
+    "terrain:far_ring_main": 6.804,
+    "terrain:far_ring_prepass": 1.194,
+    "terrain:far_ring_shadow": 0.719,
+    "terrain:layered_shading": 12.868,
+    "terrain:near_field_main": 0.091,
+    "terrain:prepass": 0.809,
+    "terrain:shadow": 1.105,
+    "water+vfx": 0.948
+   },
+   "terrain_chunks": {
+    "draw_calls": 8,
+    "far": 80,
+    "near": 79,
+    "shadow": [
+     7,
+     11,
+     27,
+     75
+    ]
+   },
+   "rounds": 7
+  },
+  "hero_castle": {
+   "frame_ms_best": 30.422,
+   "frame_ms_median": 30.931,
+   "full_frame_samples_ms": [
+    30.422,
+    30.481,
+    30.544,
+    30.931,
+    31.497,
+    33.697,
+    35.317
+   ],
+   "marginal_ms_by_ablation": {
+    "grass": 0.537,
+    "models": 3.233,
+    "post": 0.958,
+    "prepass+gtao+contact": 3.386,
+    "shadow": 2.264,
+    "sky+terrain": 14.424,
+    "sky_ibl": 0.229,
+    "terrain:far_ring_main": 6.256,
+    "terrain:far_ring_prepass": 0.377,
+    "terrain:far_ring_shadow": 0.331,
+    "terrain:layered_shading": 13.851,
+    "terrain:near_field_main": 2.344,
+    "terrain:prepass": 0.489,
+    "terrain:shadow": 0.152,
+    "water+vfx": 2.446
+   },
+   "marginal_ms_by_ablation_median": {
+    "grass": 0.533,
+    "models": 2.707,
+    "post": 1.123,
+    "prepass+gtao+contact": 2.741,
+    "shadow": 2.451,
+    "sky+terrain": 14.845,
+    "sky_ibl": 0.202,
+    "terrain:far_ring_main": 6.462,
+    "terrain:far_ring_prepass": 0.535,
+    "terrain:far_ring_shadow": 0.106,
+    "terrain:layered_shading": 14.12,
+    "terrain:near_field_main": 0.803,
+    "terrain:prepass": -0.029,
+    "terrain:shadow": -0.654,
+    "water+vfx": 2.588
+   },
+   "terrain_chunks": {
+    "draw_calls": 8,
+    "far": 60,
+    "near": 61,
+    "shadow": [
+     4,
+     4,
+     6,
+     34
+    ]
+   },
+   "rounds": 7
+  },
+  "hero_lakeside": {
+   "frame_ms_best": 33.68,
+   "frame_ms_median": 37.117,
+   "full_frame_samples_ms": [
+    33.68,
+    33.733,
+    37.016,
+    37.117,
+    37.222,
+    37.258,
+    43.724
+   ],
+   "marginal_ms_by_ablation": {
+    "grass": 0.01,
+    "models": 3.288,
+    "post": 4.886,
+    "prepass+gtao+contact": 4.459,
+    "shadow": 3.105,
+    "sky+terrain": 16.601,
+    "sky_ibl": 0.049,
+    "terrain:far_ring_main": 7.217,
+    "terrain:far_ring_prepass": 0.386,
+    "terrain:far_ring_shadow": 0.619,
+    "terrain:layered_shading": 14.684,
+    "terrain:near_field_main": 1.241,
+    "terrain:prepass": 0.593,
+    "terrain:shadow": 0.539,
+    "water+vfx": 3.973
+   },
+   "marginal_ms_by_ablation_median": {
+    "grass": 0.444,
+    "models": 4.156,
+    "post": 2.344,
+    "prepass+gtao+contact": 7.634,
+    "shadow": 2.99,
+    "sky+terrain": 16.074,
+    "sky_ibl": 0.961,
+    "terrain:far_ring_main": 7.71,
+    "terrain:far_ring_prepass": 2.577,
+    "terrain:far_ring_shadow": 1.798,
+    "terrain:layered_shading": 16.139,
+    "terrain:near_field_main": 2.965,
+    "terrain:prepass": 2.413,
+    "terrain:shadow": 0.215,
+    "water+vfx": 5.503
+   },
+   "terrain_chunks": {
+    "draw_calls": 8,
+    "far": 64,
+    "near": 62,
+    "shadow": [
+     3,
+     4,
+     10,
+     36
+    ]
+   },
+   "rounds": 7
+  }
+ },
+ "ablation_before_raw_note": "single run, 7 rounds, baseline binary (same ablation plumbing, unchanged shading)",
+ "ablation_after_cut_only": {
+  "hero_alley": {
+   "frame_ms_best": 17.991,
+   "frame_ms_median": 23.428,
+   "full_frame_samples_ms": [
+    17.991,
+    21.974,
+    23.138,
+    23.428,
+    23.861,
+    26.012,
+    27.241
+   ],
+   "marginal_ms_by_ablation": {
+    "grass": -0.257,
+    "models": -0.35,
+    "post": -3.847,
+    "prepass+gtao+contact": -2.339,
+    "shadow": 4.408,
+    "sky+terrain": 4.947,
+    "sky_ibl": -4.419,
+    "terrain:far_ring_main": 0.528,
+    "terrain:far_ring_prepass": -4.695,
+    "terrain:far_ring_shadow": -2.347,
+    "terrain:layered_shading": 2.062,
+    "terrain:near_field_main": -4.128,
+    "terrain:prepass": -4.048,
+    "terrain:shading_layer_textures": -2.752,
+    "terrain:shading_lighting": -2.369,
+    "terrain:shading_noise": -2.828,
+    "terrain:shadow": -4.381,
+    "water+vfx": -3.617
+   },
+   "marginal_ms_by_ablation_median": {
+    "grass": 0.3,
+    "models": -0.621,
+    "post": 0.64,
+    "prepass+gtao+contact": 2.387,
+    "shadow": 6.184,
+    "sky+terrain": 6.241,
+    "sky_ibl": -0.158,
+    "terrain:far_ring_main": 2.94,
+    "terrain:far_ring_prepass": -0.691,
+    "terrain:far_ring_shadow": 0.388,
+    "terrain:layered_shading": 6.346,
+    "terrain:near_field_main": 0.762,
+    "terrain:prepass": -1.241,
+    "terrain:shading_layer_textures": 1.609,
+    "terrain:shading_lighting": 1.878,
+    "terrain:shading_noise": 0.886,
+    "terrain:shadow": -0.921,
+    "water+vfx": 0.704
+   },
+   "terrain_chunks": {
+    "draw_calls": 10,
+    "far": 80,
+    "near": 79,
+    "shadow": [
+     7,
+     11,
+     27,
+     75
+    ]
+   },
+   "rounds": 7
+  },
+  "hero_castle": {
+   "frame_ms_best": 22.401,
+   "frame_ms_median": 25.412,
+   "full_frame_samples_ms": [
+    22.401,
+    24.685,
+    24.817,
+    25.412,
+    26.445,
+    26.655,
+    27.75
+   ],
+   "marginal_ms_by_ablation": {
+    "grass": 0.196,
+    "models": 6.566,
+    "post": -0.216,
+    "prepass+gtao+contact": 2.642,
+    "shadow": 0.844,
+    "sky+terrain": 5.742,
+    "sky_ibl": -0.486,
+    "terrain:far_ring_main": 1.625,
+    "terrain:far_ring_prepass": -0.99,
+    "terrain:far_ring_shadow": -0.865,
+    "terrain:layered_shading": 7.024,
+    "terrain:near_field_main": 0.241,
+    "terrain:prepass": -0.483,
+    "terrain:shading_layer_textures": 3.521,
+    "terrain:shading_lighting": -0.546,
+    "terrain:shading_noise": 4.144,
+    "terrain:shadow": -1.258,
+    "water+vfx": 1.237
+   },
+   "marginal_ms_by_ablation_median": {
+    "grass": 2.067,
+    "models": 5.034,
+    "post": 2.058,
+    "prepass+gtao+contact": 5.083,
+    "shadow": 2.17,
+    "sky+terrain": 6.97,
+    "sky_ibl": 0.939,
+    "terrain:far_ring_main": 2.27,
+    "terrain:far_ring_prepass": -1.828,
+    "terrain:far_ring_shadow": -0.303,
+    "terrain:layered_shading": 8.337,
+    "terrain:near_field_main": 0.825,
+    "terrain:prepass": -0.484,
+    "terrain:shading_layer_textures": 2.043,
+    "terrain:shading_lighting": 0.556,
+    "terrain:shading_noise": 3.407,
+    "terrain:shadow": -0.328,
+    "water+vfx": 2.572
+   },
+   "terrain_chunks": {
+    "draw_calls": 10,
+    "far": 60,
+    "near": 61,
+    "shadow": [
+     4,
+     4,
+     6,
+     34
+    ]
+   },
+   "rounds": 7
+  },
+  "hero_lakeside": {
+   "frame_ms_best": 29.622,
+   "frame_ms_median": 41.23,
+   "full_frame_samples_ms": [
+    29.622,
+    31.938,
+    40.971,
+    41.23,
+    41.287,
+    42.598,
+    42.801
+   ],
+   "marginal_ms_by_ablation": {
+    "grass": -0.188,
+    "models": 4.132,
+    "post": 0.355,
+    "prepass+gtao+contact": 4.389,
+    "shadow": 3.198,
+    "sky+terrain": 9.621,
+    "sky_ibl": -3.388,
+    "terrain:far_ring_main": 1.889,
+    "terrain:far_ring_prepass": -1.602,
+    "terrain:far_ring_shadow": -1.87,
+    "terrain:layered_shading": 7.547,
+    "terrain:near_field_main": -1.208,
+    "terrain:prepass": -1.685,
+    "terrain:shading_layer_textures": 0.888,
+    "terrain:shading_lighting": 1.957,
+    "terrain:shading_noise": 0.05,
+    "terrain:shadow": -2.652,
+    "water+vfx": 3.659
+   },
+   "marginal_ms_by_ablation_median": {
+    "grass": 2.211,
+    "models": 4.522,
+    "post": 0.667,
+    "prepass+gtao+contact": 3.69,
+    "shadow": 2.792,
+    "sky+terrain": 12.666,
+    "sky_ibl": -2.067,
+    "terrain:far_ring_main": 4.694,
+    "terrain:far_ring_prepass": -1.496,
+    "terrain:far_ring_shadow": -0.002,
+    "terrain:layered_shading": 11.712,
+    "terrain:near_field_main": -0.258,
+    "terrain:prepass": 0.618,
+    "terrain:shading_layer_textures": 3.858,
+    "terrain:shading_lighting": 1.897,
+    "terrain:shading_noise": 1.268,
+    "terrain:shadow": -0.093,
+    "water+vfx": 5.678
+   },
+   "terrain_chunks": {
+    "draw_calls": 10,
+    "far": 64,
+    "near": 62,
+    "shadow": [
+     3,
+     4,
+     10,
+     36
+    ]
+   },
+   "rounds": 7
+  }
+ },
+ "ablation_after": {
+  "hero_alley": {
+   "frame_ms_best": 24.33,
+   "frame_ms_median_per_run": [
+    30.028,
+    32.855
+   ],
+   "marginal_ms_by_ablation": {
+    "grass": 0.855,
+    "models": 0.725,
+    "post": 0.948,
+    "prepass+gtao+contact": 3.39,
+    "shadow": 6.969,
+    "sky+terrain": 5.173,
+    "sky_ibl": 2.313,
+    "terrain:far_ring_main": 4.333,
+    "terrain:far_ring_prepass": 2.49,
+    "terrain:far_ring_shadow": 0.505,
+    "terrain:layered_shading": 7.708,
+    "terrain:near_field_main": 3.625,
+    "terrain:prepass": 2.609,
+    "terrain:shading_layer_textures": 1.68,
+    "terrain:shading_lighting": 2.281,
+    "terrain:shading_noise": 1.416,
+    "terrain:shadow": 0.736,
+    "water+vfx": 0.777
+   },
+   "terrain_chunks": {
+    "cut": 15,
+    "draw_calls": 10,
+    "far": 80,
+    "near": 79,
+    "shadow": [
+     7,
+     11,
+     27,
+     75
+    ]
+   },
+   "rounds": 14,
+   "note": "best-of-both-runs per configuration (two interleaved runs of 7 rounds)"
+  },
+  "hero_castle": {
+   "frame_ms_best": 20.916,
+   "frame_ms_median_per_run": [
+    35.021,
+    42.765
+   ],
+   "marginal_ms_by_ablation": {
+    "grass": -2.055,
+    "models": 1.935,
+    "post": -1.454,
+    "prepass+gtao+contact": 1.214,
+    "shadow": 0.462,
+    "sky+terrain": 3.074,
+    "sky_ibl": -2.369,
+    "terrain:far_ring_main": -0.84,
+    "terrain:far_ring_prepass": -1.868,
+    "terrain:far_ring_shadow": -0.698,
+    "terrain:layered_shading": 5.363,
+    "terrain:near_field_main": -1.07,
+    "terrain:prepass": -1.946,
+    "terrain:shading_layer_textures": 0.281,
+    "terrain:shading_lighting": 4.483,
+    "terrain:shading_noise": 0.871,
+    "terrain:shadow": -2.131,
+    "water+vfx": 0.259
+   },
+   "terrain_chunks": {
+    "cut": 15,
+    "draw_calls": 10,
+    "far": 60,
+    "near": 61,
+    "shadow": [
+     4,
+     4,
+     6,
+     34
+    ]
+   },
+   "rounds": 14,
+   "note": "best-of-both-runs per configuration (two interleaved runs of 7 rounds)"
+  },
+  "hero_lakeside": {
+   "frame_ms_best": 24.266,
+   "frame_ms_median_per_run": [
+    36.297,
+    27.279
+   ],
+   "marginal_ms_by_ablation": {
+    "grass": -0.232,
+    "models": 3.997,
+    "post": 0.143,
+    "prepass+gtao+contact": 3.804,
+    "shadow": 2.483,
+    "sky+terrain": 5.995,
+    "sky_ibl": -1.098,
+    "terrain:far_ring_main": 1.421,
+    "terrain:far_ring_prepass": -0.348,
+    "terrain:far_ring_shadow": -0.619,
+    "terrain:layered_shading": 6.321,
+    "terrain:near_field_main": 0.602,
+    "terrain:prepass": -0.511,
+    "terrain:shading_layer_textures": 1.011,
+    "terrain:shading_lighting": 1.418,
+    "terrain:shading_noise": 0.646,
+    "terrain:shadow": -0.584,
+    "water+vfx": 3.307
+   },
+   "terrain_chunks": {
+    "cut": 15,
+    "draw_calls": 10,
+    "far": 64,
+    "near": 62,
+    "shadow": [
+     3,
+     4,
+     10,
+     36
+    ]
+   },
+   "rounds": 14,
+   "note": "best-of-both-runs per configuration (two interleaved runs of 7 rounds)"
+  }
+ },
+ "visual": {
+  "hero_alley": {
+   "taa100_before_vs_after": {
+    "mean_abs_diff_8bit": 0.009,
+    "p99_abs_diff_8bit": 0.0,
+    "pixels_over_16_pct": 0.0
+   },
+   "taa100_same_binary_rerun_after": {
+    "mean_abs_diff_8bit": 0.0,
+    "p99_abs_diff_8bit": 0.0,
+    "pixels_over_16_pct": 0.0
+   },
+   "taa100_same_binary_rerun_before": {
+    "mean_abs_diff_8bit": 0.0,
+    "p99_abs_diff_8bit": 0.0,
+    "pixels_over_16_pct": 0.0
+   },
+   "no_temporal_before_vs_after": {
+    "mean_abs_diff_8bit": 0.003,
+    "p99_abs_diff_8bit": 0.0,
+    "pixels_over_16_pct": 0.0
+   }
+  },
+  "hero_castle": {
+   "taa100_before_vs_after": {
+    "mean_abs_diff_8bit": 0.268,
+    "p99_abs_diff_8bit": 3.0,
+    "pixels_over_16_pct": 0.0
+   },
+   "taa100_same_binary_rerun_after": {
+    "mean_abs_diff_8bit": 0.0,
+    "p99_abs_diff_8bit": 0.0,
+    "pixels_over_16_pct": 0.0
+   },
+   "taa100_same_binary_rerun_before": {
+    "mean_abs_diff_8bit": 0.001,
+    "p99_abs_diff_8bit": 0.0,
+    "pixels_over_16_pct": 0.0
+   },
+   "no_temporal_before_vs_after": {
+    "mean_abs_diff_8bit": 0.25,
+    "p99_abs_diff_8bit": 3.0,
+    "pixels_over_16_pct": 0.0
+   }
+  },
+  "hero_lakeside": {
+   "taa100_before_vs_after": {
+    "mean_abs_diff_8bit": 0.046,
+    "p99_abs_diff_8bit": 1.33,
+    "pixels_over_16_pct": 0.0
+   },
+   "taa100_same_binary_rerun_after": {
+    "mean_abs_diff_8bit": 0.0,
+    "p99_abs_diff_8bit": 0.0,
+    "pixels_over_16_pct": 0.0
+   },
+   "taa100_same_binary_rerun_before": {
+    "mean_abs_diff_8bit": 0.0,
+    "p99_abs_diff_8bit": 0.0,
+    "pixels_over_16_pct": 0.0
+   },
+   "no_temporal_before_vs_after": {
+    "mean_abs_diff_8bit": 0.017,
+    "p99_abs_diff_8bit": 1.0,
+    "pixels_over_16_pct": 0.0
+   }
+  },
+  "far_moire_castle": {
+   "crops": {
+    "overview_px": [
+     1500,
+     0,
+     2560,
+     420
+    ],
+    "metric_px": [
+     1950,
+     110,
+     2450,
+     250
+    ]
+   },
+   "before": {
+    "mean_abs_vertical_gradient_8bit": 1.544,
+    "stripe_band_power": 38341442.0
+   },
+   "after": {
+    "mean_abs_vertical_gradient_8bit": 0.756,
+    "stripe_band_power": 26650611.0
+   },
+   "images": [
+    "far-moire-castle.jpg (before over after, 2x)",
+    "far-moire-castle-zoom.jpg (metric region, before over after, 2x)"
+   ]
+  }
+ }
+}

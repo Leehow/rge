@@ -1,0 +1,646 @@
+{
+  "ab_overhead": null,
+  "adapter": {
+    "backend": "Dx12",
+    "device": 11266,
+    "device_type": "DiscreteGpu",
+    "driver": "32.0.16.2140",
+    "driver_info": "",
+    "name": "NVIDIA GeForce RTX 5080",
+    "vendor": 4318
+  },
+  "all_cpu_spans": [
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 69.8112,
+      "mean_ms": 49.7593,
+      "n": 90,
+      "name": "encode.finish",
+      "p50_ms": 48.5439,
+      "p95_ms": 56.0557,
+      "p99_ms": 63.3833
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 42.2269,
+      "mean_ms": 25.7066,
+      "n": 90,
+      "name": "encode.models_animate",
+      "p50_ms": 25.8727,
+      "p95_ms": 29.8147,
+      "p99_ms": 36.2827
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 29.7813,
+      "mean_ms": 23.9889,
+      "n": 90,
+      "name": "present_wait",
+      "p50_ms": 24.4375,
+      "p95_ms": 25.4152,
+      "p99_ms": 25.8675
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 21.1377,
+      "mean_ms": 16.4473,
+      "n": 90,
+      "name": "encode.lights",
+      "p50_ms": 16.203,
+      "p95_ms": 17.2736,
+      "p99_ms": 19.5945
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 9.64,
+      "mean_ms": 7.3255,
+      "n": 90,
+      "name": "encode.shadow",
+      "p50_ms": 7.1897,
+      "p95_ms": 8.715,
+      "p99_ms": 9.5424
+    },
+    {
+      "calls_per_frame": 2.0,
+      "max_ms": 41.1375,
+      "mean_ms": 2.4608,
+      "n": 90,
+      "name": "encode.scene_upload",
+      "p50_ms": 2.0128,
+      "p95_ms": 2.4967,
+      "p99_ms": 2.9927
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 3.4538,
+      "mean_ms": 2.102,
+      "n": 90,
+      "name": "submit",
+      "p50_ms": 1.9782,
+      "p95_ms": 2.7043,
+      "p99_ms": 3.4383
+    },
+    {
+      "calls_per_frame": 2.0,
+      "max_ms": 2.5175,
+      "mean_ms": 1.8231,
+      "n": 90,
+      "name": "encode.world",
+      "p50_ms": 1.7841,
+      "p95_ms": 2.187,
+      "p99_ms": 2.4493
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 2.4186,
+      "mean_ms": 1.6656,
+      "n": 90,
+      "name": "encode.realism",
+      "p50_ms": 1.6377,
+      "p95_ms": 1.9741,
+      "p99_ms": 2.1905
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 2.4009,
+      "mean_ms": 1.626,
+      "n": 90,
+      "name": "encode.prepass",
+      "p50_ms": 1.5827,
+      "p95_ms": 1.8799,
+      "p99_ms": 2.1057
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 1.4021,
+      "mean_ms": 0.9748,
+      "n": 90,
+      "name": "world.animate",
+      "p50_ms": 0.9492,
+      "p95_ms": 1.1666,
+      "p99_ms": 1.3274
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 5.8235,
+      "mean_ms": 0.4936,
+      "n": 90,
+      "name": "world.lod",
+      "p50_ms": 0.4196,
+      "p95_ms": 0.6444,
+      "p99_ms": 1.0233
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 0.2454,
+      "mean_ms": 0.1811,
+      "n": 90,
+      "name": "cull",
+      "p50_ms": 0.1846,
+      "p95_ms": 0.2226,
+      "p99_ms": 0.2355
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 0.1311,
+      "mean_ms": 0.048,
+      "n": 90,
+      "name": "encode.post",
+      "p50_ms": 0.0446,
+      "p95_ms": 0.0957,
+      "p99_ms": 0.1234
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 0.0619,
+      "mean_ms": 0.0412,
+      "n": 90,
+      "name": "encode.outdoor_prepare",
+      "p50_ms": 0.0436,
+      "p95_ms": 0.0486,
+      "p99_ms": 0.0618
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 0.0653,
+      "mean_ms": 0.0286,
+      "n": 90,
+      "name": "sort",
+      "p50_ms": 0.0269,
+      "p95_ms": 0.0413,
+      "p99_ms": 0.0572
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 0.0484,
+      "mean_ms": 0.0226,
+      "n": 90,
+      "name": "encode.atmosphere",
+      "p50_ms": 0.0217,
+      "p95_ms": 0.0318,
+      "p99_ms": 0.0363
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 0.0166,
+      "mean_ms": 0.0068,
+      "n": 90,
+      "name": "encode.gtao",
+      "p50_ms": 0.0064,
+      "p95_ms": 0.0091,
+      "p99_ms": 0.0162
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 0.0023,
+      "mean_ms": 0.0014,
+      "n": 90,
+      "name": "encode.gi",
+      "p50_ms": 0.0014,
+      "p95_ms": 0.002,
+      "p99_ms": 0.0022
+    }
+  ],
+  "all_gpu_passes": [
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 8.5277,
+      "mean_ms": 7.3356,
+      "n": 15,
+      "name": "world",
+      "p50_ms": 8.445,
+      "p95_ms": 8.5251,
+      "p99_ms": 8.5277
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 6.4573,
+      "mean_ms": 6.0866,
+      "n": 15,
+      "name": "shadow",
+      "p50_ms": 5.7816,
+      "p95_ms": 6.4532,
+      "p99_ms": 6.4573
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 1.4323,
+      "mean_ms": 1.3371,
+      "n": 15,
+      "name": "prepass",
+      "p50_ms": 1.4254,
+      "p95_ms": 1.4318,
+      "p99_ms": 1.4323
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 0.119,
+      "mean_ms": 0.106,
+      "n": 15,
+      "name": "gtao",
+      "p50_ms": 0.0975,
+      "p95_ms": 0.1188,
+      "p99_ms": 0.119
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 0.1631,
+      "mean_ms": 0.0962,
+      "n": 15,
+      "name": "water",
+      "p50_ms": 0.1552,
+      "p95_ms": 0.1596,
+      "p99_ms": 0.1631
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 0.0979,
+      "mean_ms": 0.0879,
+      "n": 15,
+      "name": "atmosphere",
+      "p50_ms": 0.0899,
+      "p95_ms": 0.0971,
+      "p99_ms": 0.0979
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 0.0616,
+      "mean_ms": 0.0589,
+      "n": 15,
+      "name": "post",
+      "p50_ms": 0.06,
+      "p95_ms": 0.061,
+      "p99_ms": 0.0616
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 0.0126,
+      "mean_ms": 0.0122,
+      "n": 15,
+      "name": "gtao_blur",
+      "p50_ms": 0.0123,
+      "p95_ms": 0.0125,
+      "p99_ms": 0.0126
+    }
+  ],
+  "artifacts": [],
+  "build": {
+    "host": "windows-x86_64",
+    "hostname": "LEEHOWPC",
+    "release_build": true,
+    "stamp": {
+      "commit": "2c49fa70501e1fec06268cadd1162fcbed32d520",
+      "dirty": false,
+      "tree": "ae1acd5dcab6eebf6d2ece3e8e5fbdb00586c80b"
+    }
+  },
+  "counters": {
+    "created_bind_groups_max": 1,
+    "created_bind_groups_mean": 1.0,
+    "created_buffers_max": 2,
+    "created_buffers_mean": 2.0,
+    "created_pipelines_total": 0,
+    "draw_calls_max": 66340,
+    "draw_calls_mean": 65787.111,
+    "glyph_atlas_clears_total": 0,
+    "glyph_atlas_glyphs_last": 0,
+    "glyph_atlas_occupancy_last": 0.0,
+    "heap_alloc_bytes_max": 223109389,
+    "heap_alloc_bytes_mean": 121830995.356,
+    "heap_alloc_count_max": 37668,
+    "heap_alloc_count_mean": 18420.844,
+    "heap_alloc_tracked": true,
+    "instances_culled_mean": 3846.767,
+    "instances_per_lod_mean": [
+      2274.867,
+      0.0,
+      0.0,
+      3699.867
+    ],
+    "instances_submitted_mean": 5974.733,
+    "prepass_draw_calls_mean": 11138.667,
+    "protocol_bytes_total": 0,
+    "protocol_msgs_total": 0,
+    "protocol_patch_ops_total": 0,
+    "shadow_draw_calls_mean": 43469.844,
+    "shadow_triangles_mean": 34374982.356,
+    "text_cache_hit_rate_mean": 0.0,
+    "text_cache_hits_total": 0,
+    "text_cache_misses_total": 0,
+    "triangles_max": 48825915,
+    "triangles_mean": 47693696.667,
+    "ui_draw_calls_mean": 0.0,
+    "ui_nodes_layout_mean": 0.0,
+    "ui_nodes_total_mean": 0.0,
+    "ui_paint_area_px_mean": 0.0,
+    "ui_primitives_mean": 0.0,
+    "upload_buffer_bytes_max": 33109408,
+    "upload_buffer_bytes_mean": 33051297.778,
+    "upload_texture_bytes_mean": 0.0,
+    "view_delta_merges_total": 0,
+    "world_draw_calls_mean": 11167.667,
+    "world_triangles_mean": 7035442.189
+  },
+  "cpu_frame_ms": {
+    "max": 153.8007,
+    "mean": 109.16562555555554,
+    "min": 103.17479999999999,
+    "n": 90,
+    "p50": 107.5732,
+    "p95": 124.96690000000001,
+    "p99": 140.9046
+  },
+  "fps_at_p50": 7.66,
+  "fps_at_p95": 6.71,
+  "fps_at_p99": 6.04,
+  "frame_ms": {
+    "max": 183.5824,
+    "mean": 133.15506555555555,
+    "min": 127.6372,
+    "n": 90,
+    "p50": 130.6097,
+    "p95": 149.08769999999998,
+    "p99": 165.6513
+  },
+  "frames": 90,
+  "gpu_frame_span_ms": {
+    "max": 16.180384,
+    "mean": 15.142933333333334,
+    "min": 13.915456,
+    "n": 15,
+    "p50": 16.082432,
+    "p95": 16.177984,
+    "p99": 16.180384
+  },
+  "gpu_timestamp_supported": true,
+  "hitches_over_16ms": 90,
+  "hitches_over_33ms": 90,
+  "profile_every": 6,
+  "render_size": [
+    1920,
+    1080
+  ],
+  "repeat": 3,
+  "repeats": [
+    {
+      "cpu_frame_ms": {
+        "max": 153.8007,
+        "mean": 109.16562555555554,
+        "min": 103.17479999999999,
+        "n": 90,
+        "p50": 107.5732,
+        "p95": 124.96690000000001,
+        "p99": 140.9046
+      },
+      "fps_at_p50": 7.656399180152776,
+      "frame_ms": {
+        "max": 183.5824,
+        "mean": 133.15506555555555,
+        "min": 127.6372,
+        "n": 90,
+        "p50": 130.6097,
+        "p95": 149.08769999999998,
+        "p99": 165.6513
+      },
+      "run": 1
+    },
+    {
+      "cpu_frame_ms": {
+        "max": 152.4455,
+        "mean": 109.53804444444444,
+        "min": 104.9789,
+        "n": 90,
+        "p50": 107.20490000000001,
+        "p95": 123.8185,
+        "p99": 143.89430000000002
+      },
+      "fps_at_p50": 7.615090672884643,
+      "frame_ms": {
+        "max": 182.0894,
+        "mean": 133.58909333333332,
+        "min": 128.78709999999998,
+        "n": 90,
+        "p50": 131.3182,
+        "p95": 148.6111,
+        "p99": 168.4368
+      },
+      "run": 2
+    },
+    {
+      "cpu_frame_ms": {
+        "max": 153.398,
+        "mean": 108.72683888888888,
+        "min": 104.4673,
+        "n": 90,
+        "p50": 107.5464,
+        "p95": 116.2615,
+        "p99": 120.3966
+      },
+      "fps_at_p50": 7.627113473143407,
+      "frame_ms": {
+        "max": 183.2645,
+        "mean": 132.7352988888889,
+        "min": 128.5697,
+        "n": 90,
+        "p50": 131.11120000000003,
+        "p95": 140.3392,
+        "p99": 143.0639
+      },
+      "run": 3
+    }
+  ],
+  "reproducibility": {
+    "p50_max_ms": 131.3182,
+    "p50_mean_ms": 131.01303333333337,
+    "p50_min_ms": 130.6097,
+    "p50_ms": [
+      130.6097,
+      131.3182,
+      131.11120000000003
+    ],
+    "p50_spread_pct": 0.5407858912764555,
+    "pass_under_5pct": true,
+    "runs": 3
+  },
+  "samples": 4,
+  "scene": "B-CROWD",
+  "scene_params": {
+    "crowd_n": 1000,
+    "rigged_model": "examples/archive-room/models/Knight.glb",
+    "total_shapes": 6589,
+    "world": "rivervale"
+  },
+  "schema": "agf-perf-bench/0.1",
+  "seed": 42,
+  "size": [
+    1920,
+    1080
+  ],
+  "telemetry_enabled": true,
+  "tier": "T4",
+  "tier_config": {
+    "gi": "world_default",
+    "samples": 4,
+    "smaa": "off",
+    "target_fps": 60,
+    "tier": "T4",
+    "upscale": "off_native"
+  },
+  "top_10_cpu_spans": [
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 69.8112,
+      "mean_ms": 49.7593,
+      "n": 90,
+      "name": "encode.finish",
+      "p50_ms": 48.5439,
+      "p95_ms": 56.0557,
+      "p99_ms": 63.3833
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 42.2269,
+      "mean_ms": 25.7066,
+      "n": 90,
+      "name": "encode.models_animate",
+      "p50_ms": 25.8727,
+      "p95_ms": 29.8147,
+      "p99_ms": 36.2827
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 29.7813,
+      "mean_ms": 23.9889,
+      "n": 90,
+      "name": "present_wait",
+      "p50_ms": 24.4375,
+      "p95_ms": 25.4152,
+      "p99_ms": 25.8675
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 21.1377,
+      "mean_ms": 16.4473,
+      "n": 90,
+      "name": "encode.lights",
+      "p50_ms": 16.203,
+      "p95_ms": 17.2736,
+      "p99_ms": 19.5945
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 9.64,
+      "mean_ms": 7.3255,
+      "n": 90,
+      "name": "encode.shadow",
+      "p50_ms": 7.1897,
+      "p95_ms": 8.715,
+      "p99_ms": 9.5424
+    },
+    {
+      "calls_per_frame": 2.0,
+      "max_ms": 41.1375,
+      "mean_ms": 2.4608,
+      "n": 90,
+      "name": "encode.scene_upload",
+      "p50_ms": 2.0128,
+      "p95_ms": 2.4967,
+      "p99_ms": 2.9927
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 3.4538,
+      "mean_ms": 2.102,
+      "n": 90,
+      "name": "submit",
+      "p50_ms": 1.9782,
+      "p95_ms": 2.7043,
+      "p99_ms": 3.4383
+    },
+    {
+      "calls_per_frame": 2.0,
+      "max_ms": 2.5175,
+      "mean_ms": 1.8231,
+      "n": 90,
+      "name": "encode.world",
+      "p50_ms": 1.7841,
+      "p95_ms": 2.187,
+      "p99_ms": 2.4493
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 2.4186,
+      "mean_ms": 1.6656,
+      "n": 90,
+      "name": "encode.realism",
+      "p50_ms": 1.6377,
+      "p95_ms": 1.9741,
+      "p99_ms": 2.1905
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 2.4009,
+      "mean_ms": 1.626,
+      "n": 90,
+      "name": "encode.prepass",
+      "p50_ms": 1.5827,
+      "p95_ms": 1.8799,
+      "p99_ms": 2.1057
+    }
+  ],
+  "top_5_gpu_passes": [
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 8.5277,
+      "mean_ms": 7.3356,
+      "n": 15,
+      "name": "world",
+      "p50_ms": 8.445,
+      "p95_ms": 8.5251,
+      "p99_ms": 8.5277
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 6.4573,
+      "mean_ms": 6.0866,
+      "n": 15,
+      "name": "shadow",
+      "p50_ms": 5.7816,
+      "p95_ms": 6.4532,
+      "p99_ms": 6.4573
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 1.4323,
+      "mean_ms": 1.3371,
+      "n": 15,
+      "name": "prepass",
+      "p50_ms": 1.4254,
+      "p95_ms": 1.4318,
+      "p99_ms": 1.4323
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 0.119,
+      "mean_ms": 0.106,
+      "n": 15,
+      "name": "gtao",
+      "p50_ms": 0.0975,
+      "p95_ms": 0.1188,
+      "p99_ms": 0.119
+    },
+    {
+      "calls_per_frame": 1.0,
+      "max_ms": 0.1631,
+      "mean_ms": 0.0962,
+      "n": 15,
+      "name": "water",
+      "p50_ms": 0.1552,
+      "p95_ms": 0.1596,
+      "p99_ms": 0.1631
+    }
+  ],
+  "trace_enabled": false,
+  "trace_events": 0,
+  "warmup": 20
+}

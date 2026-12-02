@@ -1,0 +1,15 @@
+[package]
+name = "agf-wb-kit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# Pure CPU modular kit building assembly stage crate (docs/research/wbc-stage-keys.md §3, WBC kit slice).
+# No [features] (R4); depends only on `agf-geom` in the workspace.
+# IO / env / global state are banned by clippy.toml in this directory.
+[dependencies]
+agf-geom.workspace = true
+anyhow.workspace = true
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true

@@ -1,0 +1,1289 @@
+{
+ "schema": "rge-arch-plan/0.1",
+ "id": "rivervale-castle",
+ "description": "Stepped spur castle on a real rock crag in Rivervale (v6), modelled on Karlstejn (three irregular retaining-wall wards rising +14 m per tier: 30 -> 44 -> 58 m, summit 56-60 m above the valley floor, severed from higher ground behind by a rock-cut neck ditch) crowned by a 35 m off-centre donjon and big gabled great hall beside it, with varied drum, D-shaped, square and turret towers, a faceted front curtain, twin-tower gatehouse, and stone barbican tied to a winding switchback approach road.",
+ "source": {
+  "concept": "docs/research/renders/p9-castle/concept-v2.jpg",
+  "camera": "concept_castle (BLENDER-C solve v1, claude/blender-layout 1e92db0: eye [-16.626, 22.557, 138.35], target [30.207, 23.219, 27.868], vfov 24.98 deg)",
+  "outline": "Ward polygons follow the crag contour the compound planner graded (examples/compounds/rivervale-castle.plan.json terraces), simplified (Douglas-Peucker 2.2 m outer / hand-merged inner) so towers stand only at real corners and on long runs.",
+  "proportions": "Measured on the concept through the solved camera (0.0267 deg/px): keep ~12 m wide and ~26 m of masonry at ~162 m range with a ~9 m roof; the curtain reads 9-10 m above the cliff edge; towers 2-3 tiers of radius, conical slate roofs, rising 3-6 m above the walk. The current plan reads squat against the concept (BLENDER-C overlay): walls and towers here are taller and fewer.",
+  "rules": "WORLD-RESEARCH survey S1: 6-9 outer and 3-5 inner towers, tower bodies >= 6 m apart, discrete radius tiers, whole-metre rises; corners over 35 deg turned by towers; no curtain run over 45 m unflanked.",
+  "not_yet": "Gatehouse, keep and hall have no piece kinds yet (agf arch assemble lists them as pending); the timber barbican and windmill stay hero items outside this plan.",
+  "palisade": "Timber palisade in front of the main gate as in the concept, kit-built from the timber material (post 0.3 m every 0.33 m, 3.4 m above ground, sharpened 0.45 m, rails at 0.7 and 2.4 m on the inner face); the road passes through the 3.2 m gap where the timber gatehouse (hero item) stands. Vertices every ~3 m so the posts follow the slope. The Tripo palisade piece is a look reference only.",
+  "revision": "v6 (crag spur + retaining-wall tiers + varied towers & 35 m donjon): three contoured wards (30.0 -> 44.0 -> 58.0 m, +14.0 m/tier) on a 56-60 m rocky crag spur with rear neck ditch, faceted front curtain, twin-tower gatehouse, connected stone barbican, and switchback road.",
+  "site": "Site conform (`agf arch site`): outer ward terrace at 22.0 m and inner at 30.0 m (the tiers the compound graded), 5 m shoulders, the approach road ramped from the meadow to the outer terrace at <= 11 deg. Footings are capped at 2 m; deeper drops fail the lint.",
+  "windmill": "Stone tower windmill where BLENDER-C's concept layout puts it (right foreground of concept_castle), sails facing that camera; large lattice sails as in the concept.",
+  "road": "The road arrives low at the palisade gate where BLENDER-C's concept layout ends its approach ramp (64.5, 18.1, y ~9.6) and climbs a switchback along the crag (east, back west under the curtain) to the main gate on the 22 m terrace, about 72 m at <= 11 deg; the palisade runs on BLENDER-C's bench either side of its gate.",
+  "materials": "CC0-FIRST material assignment claude/cc0-first 6b2d0fa:examples/worlds/rivervale.material-assignment.json (castle.wall, castle.dressed, castle.roof choice, outbuildings.roof); outbuildings.wall ph_castle_wall_slates is in their private review library, so outbuildings keep castle_stone",
+  "curtain_section": "Merlons 2.0 m wide, top 2.0 m above the walk, crenels 0.9 m wide and 1.2 m deep, a loop in every merlon, parapet 0.5 m on a 0.25 m corbel table, walk 1.95-2.05 m. Sources: coordinator ranges 2026-11-25 (merlons 1.8-2 m tall, 1.5-2 m wide; crenels 0.8-1.0 m; walk 1.5-2 m; parapet ~0.5 m) and FREE-ASSETS' Pembroke west curtain measurement (claude/free-assets d5b98a2, docs/research/castle-ready-made.md round 3: merlons ~2.9 m wide, crenels ~0.9 m, merlon ~1.3 m above the sill, parapet top 2-2.5 m above the walk, one ~0.8 m loop per merlon, walk 1.3-1.9 m, top 2.3-2.5 m thick). Where they differ the value is the end of the coordinator range nearest Pembroke (width 2.0, height 2.0). Not built yet: Pembroke's second, staggered row of loops ~4 m lower."
+ },
+ "materials": {
+  "stone": {
+   "pbr": "castle_stone",
+   "world_size_m": 2.0,
+   "target_srgb_median": [
+    110,
+    104,
+    90
+   ],
+   "normal_strength": 0.7,
+   "note": "CC0-FIRST assignment castle.wall: castle_wall_varriation (bundled castle_stone) at 2.0 m, albedo target [0.433, 0.407, 0.351]; the same tile size as the wall run (sheet v3 kit texel lint)."
+  },
+  "trim": {
+   "pbr": "fab_roman_limestone_wall",
+   "world_size_m": 2.0,
+   "note": "DEMO-ONLY dressed stone (coordinator): Quixel Roman Limestone Wall (Fab Standard License, owner's account; never in the repo or a public pack) for quoins, window and loop surrounds, string courses, the gate arch and copings. CC0 fallback: medieval_wall_01."
+  },
+  "roof": {
+   "pbr": "fab_slate_roof",
+   "world_size_m": 2.0,
+   "macro": {
+    "tiles": 4,
+    "value_jitter": 0.12,
+    "lichen": 0.08,
+    "streaks": 0.2,
+    "normal_strength": 1.4
+   },
+   "note": "CC0-FIRST roof choice: fab_slate_roof (sheet v3: V 0.420 / S 0.153 at 20 m, dark grey slate, reads best by eye; installed slate pulled to (0.29,0.27,0.25) went warm-brown, S 0.216). Demo-only: showcase only, never a public pack; the CC0 fallback is the installed slate. Tile 2.0 m as on their sheet v3 row."
+  },
+  "thatch": {
+   "pbr": "ph_reed_roof_04_band",
+   "world_size_m": 2.5,
+   "note": "CC0-FIRST assignment outbuildings.roof: ridge strips cut (rows 7-97.5 %), seam cross-faded 96 px, albedo vertical trend flattened"
+  },
+  "timber": {
+   "pbr": "timber",
+   "world_size_m": 3.0
+  }
+ },
+ "masonry": {
+  "course_height_m": 0.3,
+  "quoin_m": [
+   0.36,
+   0.9
+  ],
+  "joint_width_m": 0.015,
+  "joint_depth_m": 0.035
+ },
+ "openings": {
+  "slit": {
+   "kind": "slit",
+   "width_m": 0.12,
+   "height_m": 1.4,
+   "sill_m": 0.9,
+   "surround_m": 0.14
+  },
+  "door": {
+   "kind": "door",
+   "width_m": 1.1,
+   "height_m": 2.2,
+   "head": "round",
+   "surround_m": 0.2
+  },
+  "gate": {
+   "kind": "gate",
+   "width_m": 3.2,
+   "height_m": 4.2,
+   "head": "pointed",
+   "surround_m": 0.3
+  },
+  "window": {
+   "kind": "window",
+   "width_m": 0.9,
+   "height_m": 1.8,
+   "sill_m": 1.0,
+   "head": "pointed",
+   "surround_m": 0.2
+  }
+ },
+ "profiles": {
+  "outer": {
+   "height_m": 8.0,
+   "thickness_m": 2.2,
+   "parapet": {
+    "height_m": 2.0,
+    "thickness_m": 0.5,
+    "merlon_width_m": 2.0,
+    "crenel_width_m": 0.9,
+    "crenel_height_m": 1.2,
+    "cap_m": 0.08
+   },
+   "batter_m": [
+    1.6,
+    0.5
+   ],
+   "base_course_m": 0.4,
+   "footing_m": 1.5,
+   "material": "stone",
+   "trim": "trim",
+   "corbels_m": [
+    0.9,
+    0.45,
+    0.25
+   ],
+   "putlogs_m": [
+    0.16,
+    1.3,
+    1.6
+   ],
+   "loops_every": 1,
+   "wear_m": 0.09,
+   "string_course_m": [
+    5.58,
+    0.22
+   ],
+   "skyline_jitter_m": 0.12,
+   "walk_width_m": 1.95,
+   "spouts_every_m": 6.0
+  },
+  "inner": {
+   "height_m": 8.0,
+   "thickness_m": 2.3,
+   "parapet": {
+    "height_m": 2.0,
+    "thickness_m": 0.5,
+    "merlon_width_m": 2.0,
+    "crenel_width_m": 0.9,
+    "crenel_height_m": 1.2,
+    "cap_m": 0.08
+   },
+   "batter_m": [
+    1.6,
+    0.5
+   ],
+   "base_course_m": 0.4,
+   "footing_m": 1.5,
+   "material": "stone",
+   "trim": "trim",
+   "corbels_m": [
+    0.9,
+    0.45,
+    0.25
+   ],
+   "putlogs_m": [
+    0.16,
+    1.3,
+    1.6
+   ],
+   "loops_every": 1,
+   "wear_m": 0.09,
+   "string_course_m": [
+    6.82,
+    0.22
+   ],
+   "skyline_jitter_m": 0.12,
+   "walk_width_m": 2.05,
+   "spouts_every_m": 6.0
+  },
+  "tower": {
+   "height_m": 8.0,
+   "thickness_m": 2.4,
+   "parapet": {
+    "height_m": 2.0,
+    "thickness_m": 0.5,
+    "merlon_width_m": 2.0,
+    "crenel_width_m": 0.9,
+    "crenel_height_m": 1.2,
+    "cap_m": 0.08
+   },
+   "batter_m": [
+    1.6,
+    0.6
+   ],
+   "base_course_m": 0.4,
+   "corbels_m": [
+    0.7,
+    0.6,
+    0.35
+   ],
+   "footing_m": 1.5,
+   "material": "stone",
+   "trim": "trim",
+   "wear_m": 0.09,
+   "skyline_jitter_m": 0.12,
+   "loops_every": 1
+  },
+  "palisade": {
+   "construction": "palisade",
+   "height_m": 3.4,
+   "thickness_m": 0.42,
+   "footing_m": 0.6,
+   "material": "timber",
+   "palisade": {
+    "post_diameter_m": 0.3,
+    "spacing_m": 0.33,
+    "point_m": 0.45,
+    "rails_m": [
+     0.7,
+     2.4
+    ],
+    "rail_section_m": [
+     0.14,
+     0.1
+    ],
+    "height_jitter_m": 0.12,
+    "lean_jitter_deg": 1.5
+   }
+  },
+  "middle": {
+   "height_m": 8.0,
+   "thickness_m": 2.2,
+   "parapet": {
+    "height_m": 2.0,
+    "thickness_m": 0.5,
+    "merlon_width_m": 2.0,
+    "crenel_width_m": 0.9,
+    "crenel_height_m": 1.2,
+    "cap_m": 0.08
+   },
+   "batter_m": [
+    1.6,
+    0.5
+   ],
+   "base_course_m": 0.4,
+   "footing_m": 1.5,
+   "material": "stone",
+   "trim": "trim",
+   "corbels_m": [
+    0.9,
+    0.45,
+    0.25
+   ],
+   "putlogs_m": [
+    0.16,
+    1.3,
+    1.6
+   ],
+   "loops_every": 1,
+   "wear_m": 0.09,
+   "string_course_m": [
+    5.58,
+    0.22
+   ],
+   "skyline_jitter_m": 0.12,
+   "walk_width_m": 1.95,
+   "spouts_every_m": 6.0
+  }
+ },
+ "wards": [
+  {
+   "id": "outer",
+   "wall": "outer-curtain",
+   "level_m": 30.0
+  },
+  {
+   "id": "middle",
+   "wall": "middle-curtain",
+   "level_m": 44.0,
+   "inside": "outer"
+  },
+  {
+   "id": "inner",
+   "wall": "inner-curtain",
+   "level_m": 58.0,
+   "inside": "middle"
+  }
+ ],
+ "walls": [
+  {
+   "id": "palisade",
+   "profile": "palisade",
+   "inside": "left",
+   "points_m": [
+    [
+     58.42,
+     24.08
+    ],
+    [
+     61.16,
+     22.74
+    ],
+    [
+     63.94,
+     21.31
+    ],
+    [
+     66.68,
+     19.98
+    ]
+   ]
+  },
+  {
+   "id": "barbican-wall",
+   "profile": "outer",
+   "closed": false,
+   "inside": "left",
+   "points_m": [
+    [
+     66.68,
+     19.98
+    ],
+    [
+     79.4,
+     15.59
+    ]
+   ],
+   "walk_m": [
+    36.0
+   ]
+  },
+  {
+   "id": "outer-curtain",
+   "profile": "outer",
+   "closed": true,
+   "inside": "left",
+   "points_m": [
+    [
+     19.41,
+     -12.01
+    ],
+    [
+     28.0,
+     -0.22
+    ],
+    [
+     40.8,
+     0.32
+    ],
+    [
+     51.35,
+     11.3
+    ],
+    [
+     76.28,
+     -9.08
+    ],
+    [
+     45.02,
+     -10.93
+    ],
+    [
+     27.05,
+     -22.35
+    ]
+   ],
+   "open_edges": [
+    4,
+    5
+   ],
+   "access": [
+    0.5,
+    2.5
+   ],
+   "walk_m": [
+    38.0,
+    38.0,
+    38.0,
+    38.0,
+    38.0,
+    38.0,
+    38.0
+   ]
+  },
+  {
+   "id": "middle-curtain",
+   "profile": "middle",
+   "closed": true,
+   "inside": "left",
+   "points_m": [
+    [
+     27.05,
+     -22.35
+    ],
+    [
+     45.02,
+     -10.93
+    ],
+    [
+     76.28,
+     -9.08
+    ],
+    [
+     88.47,
+     -14.78
+    ],
+    [
+     68.02,
+     -22.9
+    ],
+    [
+     47.92,
+     -25.45
+    ],
+    [
+     33.03,
+     -37.73
+    ],
+    [
+     20.7,
+     -34.27
+    ]
+   ],
+   "open_edges": [
+    4,
+    5
+   ],
+   "access": [
+    1.5,
+    2.5
+   ],
+   "walk_m": [
+    52.0,
+    52.0,
+    52.0,
+    52.0,
+    52.0,
+    52.0,
+    52.0,
+    52.0
+   ]
+  },
+  {
+   "id": "inner-curtain",
+   "profile": "inner",
+   "closed": true,
+   "inside": "left",
+   "points_m": [
+    [
+     33.03,
+     -37.73
+    ],
+    [
+     47.92,
+     -25.45
+    ],
+    [
+     68.02,
+     -22.9
+    ],
+    [
+     79.58,
+     -38.64
+    ],
+    [
+     67.51,
+     -52.44
+    ],
+    [
+     47.32,
+     -59.91
+    ],
+    [
+     28.97,
+     -52.49
+    ]
+   ],
+   "access": [
+    0.5,
+    3.5
+   ],
+   "walk_m": [
+    66.0,
+    66.0,
+    66.0,
+    66.0,
+    66.0,
+    66.0,
+    66.0
+   ]
+  }
+ ],
+ "towers": [
+  {
+   "id": "outer-sw",
+   "shape": "round",
+   "wall": "outer-curtain",
+   "at_vertex": 0,
+   "radius_m": 4.0,
+   "projection_m": 2.85,
+   "rise_m": 7.0,
+   "roof": {
+    "kind": "crenellated"
+   },
+   "profile": "tower",
+   "slits": 2,
+   "ward_door": true
+  },
+  {
+   "id": "outer-s1",
+   "shape": "d",
+   "wall": "outer-curtain",
+   "at_vertex": 1,
+   "radius_m": 2.5,
+   "projection_m": 1.35,
+   "rise_m": 6.0,
+   "roof": {
+    "kind": "crenellated"
+   },
+   "profile": "tower",
+   "slits": 2,
+   "ward_door": false
+  },
+  {
+   "id": "outer-s2",
+   "shape": "square",
+   "wall": "outer-curtain",
+   "at_vertex": 2,
+   "radius_m": 2.5,
+   "projection_m": 0.5,
+   "rise_m": 6.0,
+   "roof": {
+    "kind": "gable",
+    "height_m": 4.5,
+    "overhang_m": 0.35,
+    "material": "roof"
+   },
+   "profile": "tower",
+   "slits": 2,
+   "ward_door": false
+  },
+  {
+   "id": "outer-s3",
+   "shape": "round",
+   "wall": "outer-curtain",
+   "at_vertex": 3,
+   "radius_m": 4.5,
+   "projection_m": 3.35,
+   "rise_m": 8.0,
+   "roof": {
+    "kind": "crenellated"
+   },
+   "profile": "tower",
+   "slits": 2,
+   "ward_door": false
+  },
+  {
+   "id": "barb-s",
+   "shape": "square",
+   "wall": "barbican-wall",
+   "at_vertex": 0,
+   "radius_m": 2.5,
+   "projection_m": 0.5,
+   "rise_m": 5.0,
+   "roof": {
+    "kind": "hip",
+    "height_m": 3.5,
+    "overhang_m": 0.4,
+    "material": "roof"
+   },
+   "profile": "tower",
+   "slits": 2,
+   "ward_door": true
+  },
+  {
+   "id": "barb-n",
+   "shape": "d",
+   "wall": "barbican-wall",
+   "at_vertex": 1,
+   "radius_m": 2.5,
+   "projection_m": 1.35,
+   "rise_m": 6.0,
+   "roof": {
+    "kind": "crenellated"
+   },
+   "profile": "tower",
+   "slits": 2,
+   "ward_door": false
+  },
+  {
+   "id": "mid-sw",
+   "shape": "square",
+   "wall": "middle-curtain",
+   "at_vertex": 0,
+   "radius_m": 2.5,
+   "projection_m": 0.5,
+   "rise_m": 5.0,
+   "roof": {
+    "kind": "hip",
+    "height_m": 5.5,
+    "overhang_m": 0.4,
+    "material": "roof"
+   },
+   "profile": "tower",
+   "slits": 2,
+   "ward_door": true
+  },
+  {
+   "id": "mid-s",
+   "shape": "d",
+   "wall": "middle-curtain",
+   "at_vertex": 1,
+   "radius_m": 2.5,
+   "projection_m": 1.35,
+   "rise_m": 5.0,
+   "roof": {
+    "kind": "crenellated"
+   },
+   "profile": "tower",
+   "slits": 2,
+   "ward_door": false
+  },
+  {
+   "id": "mid-se",
+   "shape": "round",
+   "wall": "middle-curtain",
+   "at_vertex": 2,
+   "radius_m": 3.5,
+   "projection_m": 2.35,
+   "rise_m": 5.0,
+   "roof": {
+    "kind": "cone",
+    "height_m": 6.0,
+    "overhang_m": 0.45,
+    "material": "roof"
+   },
+   "profile": "tower",
+   "slits": 2,
+   "ward_door": true
+  },
+  {
+   "id": "mid-ne",
+   "shape": "round",
+   "wall": "middle-curtain",
+   "at_vertex": 3,
+   "radius_m": 2.0,
+   "projection_m": 1.0,
+   "rise_m": 9.0,
+   "roof": {
+    "kind": "cone",
+    "height_m": 7.0,
+    "overhang_m": 0.45,
+    "material": "roof"
+   },
+   "profile": "tower",
+   "slits": 2,
+   "ward_door": false
+  },
+  {
+   "id": "mid-w",
+   "shape": "d",
+   "wall": "middle-curtain",
+   "at_vertex": 7,
+   "radius_m": 3.0,
+   "projection_m": 1.85,
+   "rise_m": 6.0,
+   "roof": {
+    "kind": "cone",
+    "height_m": 6.0,
+    "overhang_m": 0.45,
+    "material": "roof"
+   },
+   "profile": "tower",
+   "slits": 2,
+   "ward_door": false
+  },
+  {
+   "id": "inner-sw",
+   "shape": "round",
+   "wall": "inner-curtain",
+   "at_vertex": 0,
+   "radius_m": 2.0,
+   "projection_m": 1.0,
+   "rise_m": 5.0,
+   "roof": {
+    "kind": "cone",
+    "height_m": 7.0,
+    "overhang_m": 0.45,
+    "material": "roof"
+   },
+   "profile": "tower",
+   "slits": 2,
+   "ward_door": true
+  },
+  {
+   "id": "inner-s",
+   "shape": "d",
+   "wall": "inner-curtain",
+   "at_vertex": 1,
+   "radius_m": 2.5,
+   "projection_m": 1.35,
+   "rise_m": 5.0,
+   "roof": {
+    "kind": "crenellated"
+   },
+   "profile": "tower",
+   "slits": 2,
+   "ward_door": false
+  },
+  {
+   "id": "inner-se",
+   "shape": "square",
+   "wall": "inner-curtain",
+   "at_vertex": 2,
+   "radius_m": 2.5,
+   "projection_m": 0.5,
+   "rise_m": 5.0,
+   "roof": {
+    "kind": "gable",
+    "height_m": 6.0,
+    "overhang_m": 0.35,
+    "material": "roof"
+   },
+   "profile": "tower",
+   "slits": 2,
+   "ward_door": true
+  },
+  {
+   "id": "inner-ne",
+   "shape": "round",
+   "wall": "inner-curtain",
+   "at_vertex": 3,
+   "radius_m": 2.0,
+   "projection_m": 1.0,
+   "rise_m": 10.0,
+   "roof": {
+    "kind": "cone",
+    "height_m": 7.5,
+    "overhang_m": 0.45,
+    "material": "roof"
+   },
+   "profile": "tower",
+   "slits": 2,
+   "ward_door": false
+  },
+  {
+   "id": "inner-n",
+   "shape": "square",
+   "wall": "inner-curtain",
+   "at_vertex": 4,
+   "radius_m": 2.5,
+   "projection_m": 0.5,
+   "rise_m": 7.0,
+   "roof": {
+    "kind": "hip",
+    "height_m": 4.5,
+    "overhang_m": 0.4,
+    "material": "roof"
+   },
+   "profile": "tower",
+   "slits": 2,
+   "ward_door": false
+  },
+  {
+   "id": "inner-nw",
+   "shape": "round",
+   "wall": "inner-curtain",
+   "at_vertex": 5,
+   "radius_m": 4.0,
+   "projection_m": 2.85,
+   "rise_m": 7.0,
+   "roof": {
+    "kind": "crenellated"
+   },
+   "profile": "tower",
+   "slits": 2,
+   "ward_door": false
+  },
+  {
+   "id": "inner-w",
+   "shape": "square",
+   "wall": "inner-curtain",
+   "at_vertex": 6,
+   "radius_m": 3.0,
+   "projection_m": 0.5,
+   "rise_m": 8.0,
+   "roof": {
+    "kind": "pyramid",
+    "height_m": 6.0,
+    "overhang_m": 0.4,
+    "material": "roof"
+   },
+   "profile": "tower",
+   "slits": 2,
+   "ward_door": false
+  }
+ ],
+ "gates": [
+  {
+   "id": "main-gate",
+   "wall": "outer-curtain",
+   "at_edge": 3.53,
+   "opening": "gate",
+   "kind": "gatehouse",
+   "block_m": [
+    11.0,
+    10.4
+   ],
+   "rise_m": 4.0,
+   "flankers": {
+    "shape": "round",
+    "radius_m": 2.0,
+    "projection_m": 2.0,
+    "rise_m": 6.0,
+    "roof": {
+     "kind": "cone",
+     "height_m": 4.5,
+     "overhang_m": 0.35,
+     "material": "roof"
+    }
+   },
+   "road": "approach",
+   "portcullis": true,
+   "drawbridge_pit_m": [
+    4.5,
+    3.5
+   ]
+  },
+  {
+   "id": "barbican-gate",
+   "wall": "barbican-wall",
+   "at_edge": 0.5,
+   "opening": "gate",
+   "kind": "gateway",
+   "block_m": [
+    4.5,
+    5.2
+   ],
+   "rise_m": 3.0,
+   "road": "approach",
+   "portcullis": true,
+   "roof": {
+    "kind": "gable",
+    "height_m": 2.8,
+    "overhang_m": 0.3,
+    "material": "roof"
+   }
+  },
+  {
+   "id": "middle-gate",
+   "wall": "middle-curtain",
+   "at_edge": 0.45,
+   "opening": "gate",
+   "kind": "gateway",
+   "block_m": [
+    4.2,
+    5.2
+   ],
+   "rise_m": 3.0,
+   "portcullis": true,
+   "roof": {
+    "kind": "gable",
+    "height_m": 3.0,
+    "overhang_m": 0.3,
+    "material": "roof"
+   }
+  },
+  {
+   "id": "inner-gate",
+   "wall": "inner-curtain",
+   "at_edge": 1.55,
+   "opening": "gate",
+   "kind": "gateway",
+   "block_m": [
+    4.0,
+    5.0
+   ],
+   "rise_m": 3.0,
+   "portcullis": true,
+   "roof": {
+    "kind": "gable",
+    "height_m": 3.0,
+    "overhang_m": 0.3,
+    "material": "roof"
+   }
+  },
+  {
+   "id": "postern",
+   "wall": "outer-curtain",
+   "at_edge": 6.5,
+   "opening": "door",
+   "kind": "postern",
+   "block_m": [
+    3.0,
+    2.4
+   ],
+   "rise_m": 0.0
+  }
+ ],
+ "roads": [
+  {
+   "id": "approach",
+   "width_m": 3.2,
+   "max_grade_deg": 11.0,
+   "points_m": [
+    [
+     46.0,
+     44.0
+    ],
+    [
+     61.51,
+     41.14
+    ],
+    [
+     81.71,
+     34.49
+    ],
+    [
+     59.8,
+     24.66
+    ],
+    [
+     53.22,
+     19.7
+    ],
+    [
+     74.51,
+     22.04
+    ],
+    [
+     73.04,
+     17.79
+    ],
+    [
+     67.73,
+     4.37
+    ],
+    [
+     65.2,
+     1.27
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "keep",
+   "role": "keep",
+   "ward": "inner",
+   "at_m": [
+    49.95,
+    -43.05
+   ],
+   "yaw_deg": -51.03,
+   "footprint_m": [
+    15.5,
+    16.0
+   ],
+   "height_m": 29.0,
+   "roof": {
+    "kind": "hip",
+    "height_m": 6.0,
+    "overhang_m": 0.45,
+    "material": "roof"
+   },
+   "high_point": true,
+   "parapet": {
+    "height_m": 2.0,
+    "thickness_m": 0.5,
+    "merlon_width_m": 2.0,
+    "crenel_width_m": 0.9,
+    "crenel_height_m": 1.2,
+    "cap_m": 0.08
+   },
+   "bartizans": 4,
+   "stair_turret": true,
+   "openings": [
+    {
+     "opening": "window",
+     "face": "front",
+     "count": 2,
+     "storey": 4
+    },
+    {
+     "opening": "window",
+     "face": "left",
+     "count": 2,
+     "storey": 5
+    },
+    {
+     "opening": "door",
+     "face": "front",
+     "count": 1,
+     "storey": 1
+    }
+   ],
+   "buttress_spacing_m": 0.0,
+   "material": "stone"
+  },
+  {
+   "id": "great-hall",
+   "role": "hall",
+   "ward": "inner",
+   "at_m": [
+    69.95,
+    -34.81
+   ],
+   "yaw_deg": -53.71,
+   "footprint_m": [
+    11.0,
+    6.0
+   ],
+   "height_m": 11.5,
+   "roof": {
+    "kind": "gable",
+    "height_m": 7.0,
+    "overhang_m": 0.4,
+    "material": "roof"
+   },
+   "against": "inner-curtain",
+   "chimneys": 2,
+   "buttress_spacing_m": 0.0,
+   "openings": [
+    {
+     "opening": "window",
+     "face": "front",
+     "count": 4,
+     "storey": 1,
+     "storey_m": 3.5
+    },
+    {
+     "opening": "door",
+     "face": "front",
+     "count": 1
+    }
+   ],
+   "material": "stone"
+  },
+  {
+   "id": "chapel",
+   "role": "chapel",
+   "ward": "middle",
+   "at_m": [
+    38.5,
+    -29.2
+   ],
+   "yaw_deg": 39.51,
+   "footprint_m": [
+    10.5,
+    5.8
+   ],
+   "height_m": 12.5,
+   "roof": {
+    "kind": "gable",
+    "height_m": 7.5,
+    "overhang_m": 0.4,
+    "material": "roof"
+   },
+   "against": "inner-curtain",
+   "stair_turret": true,
+   "openings": [
+    {
+     "opening": "window",
+     "face": "front",
+     "count": 3,
+     "storey": 0,
+     "storey_m": 3.0
+    },
+    {
+     "opening": "door",
+     "face": "front",
+     "count": 1
+    }
+   ],
+   "material": "stone"
+  },
+  {
+   "id": "palace",
+   "role": "palace",
+   "ward": "middle",
+   "at_m": [
+    59.4,
+    -15.39
+   ],
+   "yaw_deg": 3.39,
+   "footprint_m": [
+    12.0,
+    5.8
+   ],
+   "height_m": 11.5,
+   "roof": {
+    "kind": "hip",
+    "height_m": 6.0,
+    "overhang_m": 0.4,
+    "material": "roof"
+   },
+   "against": "middle-curtain",
+   "chimneys": 2,
+   "openings": [
+    {
+     "opening": "window",
+     "face": "front",
+     "count": 3,
+     "storey": 1,
+     "storey_m": 3.5
+    },
+    {
+     "opening": "door",
+     "face": "front",
+     "count": 1
+    }
+   ],
+   "material": "stone"
+  },
+  {
+   "id": "kitchen",
+   "role": "kitchen",
+   "ward": "outer",
+   "at_m": [
+    28.2,
+    -7.59
+   ],
+   "yaw_deg": 53.92,
+   "footprint_m": [
+    6.2,
+    4.2
+   ],
+   "height_m": 5.0,
+   "roof": {
+    "kind": "gable",
+    "height_m": 3.6,
+    "overhang_m": 0.35,
+    "material": "thatch"
+   },
+   "against": "outer-curtain",
+   "chimneys": 2,
+   "openings": [
+    {
+     "opening": "door",
+     "face": "front",
+     "count": 1
+    }
+   ],
+   "material": "stone"
+  },
+  {
+   "id": "stable",
+   "role": "stable",
+   "ward": "outer",
+   "at_m": [
+    48.48,
+    1.81
+   ],
+   "yaw_deg": 46.14,
+   "footprint_m": [
+    6.2,
+    4.2
+   ],
+   "height_m": 4.5,
+   "roof": {
+    "kind": "gable",
+    "height_m": 3.2,
+    "overhang_m": 0.35,
+    "material": "thatch"
+   },
+   "against": "outer-curtain",
+   "openings": [
+    {
+     "opening": "door",
+     "face": "front",
+     "count": 2
+    }
+   ],
+   "material": "stone"
+  },
+  {
+   "id": "well",
+   "role": "well",
+   "ward": "outer",
+   "at_m": [
+    52.21,
+    -3.54
+   ],
+   "yaw_deg": 0.0,
+   "footprint_m": [
+    2.4,
+    2.4
+   ],
+   "height_m": 1.2,
+   "roof": {
+    "kind": "gable",
+    "height_m": 1.6,
+    "overhang_m": 0.2,
+    "material": "roof"
+   },
+   "material": "stone"
+  }
+ ],
+ "windmills": [
+  {
+   "id": "mill",
+   "at_m": [
+    24.79,
+    91.92
+   ],
+   "facing_deg": 131.7,
+   "radius_m": [
+    3.6,
+    2.8
+   ],
+   "height_m": 11.0,
+   "cap": {
+    "kind": "cone",
+    "height_m": 4.5,
+    "overhang_m": 0.5,
+    "material": "roof"
+   },
+   "sails": {
+    "count": 4,
+    "length_m": 11.5,
+    "width_m": 2.3,
+    "bars": 11,
+    "angle_deg": 45.0,
+    "material": "timber"
+   }
+  }
+ ],
+ "template": {
+  "type": "stepped crag / spur castle",
+  "massing": {
+   "castle": "Karlstejn (Bohemia, 1348-65), primary model; Chateau Gaillard & Haut-Koenigsbourg for crag & neck ditch",
+   "why": "Three contoured wards retained directly by their curtain walls (+14 m per tier: 30 -> 44 -> 58 m) on a steep irregular rock spur (56-60 m above the valley floor), tightened in plan depth (~54 m) so the rock summit sits >45% of castle width above the front wall foot, crowned by a 35 m donjon and gabled hall.",
+   "sources": [
+    "Karlstejn Castle stepped section & plan (public-domain architectural surveys)",
+    "Hohenzollern, Hochosterwitz and Burg Eltz (varied tower shapes, open crenellations, hipped/gabled roofs)",
+    "Chateau Gaillard (rock spur, neck ditch, faceted front, barbican & staggered gates)"
+   ]
+  },
+  "details": {
+   "castle": "Pembroke (curtain section) and Pierrefonds / Coucy (drum towers, twin-tower gatehouse)",
+   "why": "Walk 1.95-2.05 m behind a 0.5 m parapet on 0.25 m corbels, 2.0 m merlons, 0.9 m crenels, arrow loops and drain spouts.",
+   "sources": [
+    "Viollet-le-Duc, Dictionnaire raisonne de l'architecture francaise (1854-68), public domain",
+    "FREE-ASSETS Pembroke west curtain scan measurements (claude/free-assets d5b98a2)"
+   ]
+  },
+  "scale": "Three stepped wards spanning ~54 m front-to-back and ~55 m across the crag, stepping 30.0 -> 44.0 -> 58.0 m (+14.0 m per tier) with a 35.0 m summit donjon reaching 93.0 m."
+ },
+ "rules": {
+  "fortress": true,
+  "max_embed_m": 2.5,
+  "corner_deg": 10.0,
+  "silhouette": {
+   "cameras": [
+    "concept_castle",
+    "road_approach",
+    "aerial_three_quarter",
+    "dragon_orbit"
+   ],
+   "min_tiers": 4,
+   "max_front_wall_height_share": 0.35,
+   "min_behind_visible_share": 0.5,
+   "max_flat_skyline_share": 0.15,
+   "min_skyline_std": 0.08,
+   "max_single_wall_area_share": 0.5,
+   "keep_off_centre": true
+  }
+ },
+ "ditches": [
+  {
+   "id": "neck",
+   "points_m": [
+    [
+     44.91,
+     -73.43
+    ],
+    [
+     63.91,
+     -67.01
+    ],
+    [
+     81.34,
+     -56.9
+    ]
+   ],
+   "width_m": 9.0,
+   "depth_m": 11.0
+  }
+ ],
+ "kit_map": "rivervale-castle.kitmap.json"
+}

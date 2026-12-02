@@ -1,0 +1,19 @@
+[
+  {
+    "name": "concept_castle",
+    "eye": [
+      -16.626,
+      22.557,
+      138.35
+    ],
+    "target": [
+      30.207,
+      23.219,
+      27.868
+    ],
+    "fov_deg": 24.9771,
+    "time_of_day": "day",
+    "hero": true,
+    "lut": "../luts/neutral_day.cube"
+  }
+]

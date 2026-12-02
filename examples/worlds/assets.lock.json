@@ -1,0 +1,1148 @@
+{
+  "asset_dir": ".assets",
+  "assets": {
+    "picke_dirty_01": {
+      "also_roles": [
+        "prop:tool"
+      ],
+      "author": "",
+      "imported": "2026-11-25T05:56:51Z",
+      "input": {
+        "entry": "picke_dirty_01_1k.gltf",
+        "files": {
+          "picke_dirty_01.bin": {
+            "bytes": 151672,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/picke_dirty_01/picke_dirty_01.bin",
+            "sha256": "9a35640529b0e50bf78895894fd8d494743070cd07a03f128c24a145ce8a849f"
+          },
+          "picke_dirty_01_1k.gltf": {
+            "bytes": 2782,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/picke_dirty_01/picke_dirty_01_1k.gltf",
+            "sha256": "f607c472fd2e4e7b7fba90a03a4c4878302c52c54bacaf35b4e933d7ef3f6a89"
+          },
+          "textures/picke_dirty_01_arm_1k.jpg": {
+            "bytes": 768586,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/picke_dirty_01/picke_dirty_01_arm_1k.jpg",
+            "sha256": "808cad4e4276773cc0ca0d6833027ffb5f8ac54219a21fe7d3713ec01d71ca49"
+          },
+          "textures/picke_dirty_01_diff_1k.jpg": {
+            "bytes": 668488,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/picke_dirty_01/picke_dirty_01_diff_1k.jpg",
+            "sha256": "85ef0eab75c5943cf83a4f75a1edc152ecc8872586eb1feb9364d32c8e1a596a"
+          },
+          "textures/picke_dirty_01_nor_gl_1k.jpg": {
+            "bytes": 644723,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/picke_dirty_01/picke_dirty_01_nor_gl_1k.jpg",
+            "sha256": "a8a18c899c89a452917e5b428e16f8e74ea04dd06378329acd5ffaa32536f6ee"
+          }
+        }
+      },
+      "library": {
+        "alpha_mask": null,
+        "author": "",
+        "dimensions_m": [
+          0.5497921109199524,
+          1.1156014204025269,
+          0.06911072134971619
+        ],
+        "extensions_used": [],
+        "files": {
+          "picke_dirty_01.bin": {
+            "bytes": 294720,
+            "sha256": "7dd2d11f13b7d3489fd47437a807ea9f68be4028556eac7c723a7a5f105289ad"
+          },
+          "picke_dirty_01.gltf": {
+            "bytes": 6207,
+            "sha256": "cdfa1bd221a14be70b1fe1ddd089bf3e5e8728e37b6b0636d7b39f8bc463381b"
+          },
+          "textures/picke_dirty_01_arm_1k.jpg": {
+            "bytes": 318647,
+            "sha256": "b96ece9592dc4edeb375bbc019c143064e4cd8f4046c94bb539b01901554cd05"
+          },
+          "textures/picke_dirty_01_diff_1k.jpg": {
+            "bytes": 261813,
+            "sha256": "7468c51d08511a98ec070942017ab12004e1eddb2722f2b862c7d8b95166a2f1"
+          },
+          "textures/picke_dirty_01_nor_gl_1k.jpg": {
+            "bytes": 265078,
+            "sha256": "a81681fe86634e07f8e0efa784224428f324b0f204fb7bb440f82771d6c3dd2e"
+          }
+        },
+        "gltf": "picke_dirty_01.gltf",
+        "license": "CC0-1.0",
+        "name": "picke_dirty_01",
+        "polycount": 6196,
+        "processed": {
+          "settings": {
+            "atlas_cell_px": 256,
+            "atlas_px": 1024,
+            "impostor": {
+              "frame_px": 128,
+              "frames": 8
+            },
+            "jpeg_recompress": {
+              "above_kb": 512,
+              "quality": 88
+            },
+            "lod0": null,
+            "merge_roots": false,
+            "role": "prop:pickaxe",
+            "variants": 4
+          },
+          "source_extensions": [],
+          "tool": "asset-import 0.1"
+        },
+        "resolution": "",
+        "roles": [
+          "prop:pickaxe",
+          "prop:tool"
+        ],
+        "source": "project-import",
+        "source_url": "https://polyhaven.com/a/picke_dirty_01",
+        "tags": [
+          "tool"
+        ],
+        "variants": [
+          {
+            "impostor": null,
+            "lods": [
+              {
+                "node": "v0_lod0",
+                "triangles": 6196
+              },
+              {
+                "node": "v0_lod1",
+                "triangles": 1548
+              },
+              {
+                "node": "v0_lod2",
+                "triangles": 386
+              }
+            ],
+            "name": "picke_dirty_01"
+          }
+        ],
+        "wind": null
+      },
+      "license": "CC0-1.0",
+      "processing": {
+        "settings": {
+          "atlas_cell_px": 256,
+          "atlas_px": 1024,
+          "impostor": {
+            "frame_px": 128,
+            "frames": 8
+          },
+          "jpeg_recompress": {
+            "above_kb": 512,
+            "quality": 88
+          },
+          "lod0": null,
+          "merge_roots": false,
+          "role": "prop:pickaxe",
+          "variants": 4
+        },
+        "stats": [
+          {
+            "height_m": 1.1156014204025269,
+            "input_triangles": 6196,
+            "lod_triangles": [
+              6196,
+              1548,
+              386
+            ],
+            "name": "picke_dirty_01"
+          }
+        ],
+        "tool": "asset-import 0.1"
+      },
+      "role": "prop:pickaxe",
+      "source": "https://polyhaven.com/a/picke_dirty_01",
+      "validation": {
+        "facts": {
+          "bytes": 1146465,
+          "cutout_parts": 0,
+          "cutout_with_alpha": 0,
+          "format": "gltf",
+          "has_impostor": false,
+          "height_m": 1.1156014204025269,
+          "lod_triangles": [
+            6196,
+            1548,
+            386
+          ],
+          "maps": [
+            "base_color",
+            "normal",
+            "orm"
+          ],
+          "max_texture_px": 1024,
+          "rigged": false
+        },
+        "requirements": "gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence declared by the importer and allowed by project policy",
+        "role": "prop:pickaxe",
+        "violations": []
+      }
+    },
+    "rusted_spade_01": {
+      "also_roles": [
+        "prop:tool"
+      ],
+      "author": "",
+      "imported": "2026-11-25T05:56:50Z",
+      "input": {
+        "entry": "rusted_spade_01_1k.gltf",
+        "files": {
+          "rusted_spade_01.bin": {
+            "bytes": 281064,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/rusted_spade_01/rusted_spade_01.bin",
+            "sha256": "43b162f092edc382e6f10fc9df1ae0fd1101cfc0f7d7d545773b37114c94310f"
+          },
+          "rusted_spade_01_1k.gltf": {
+            "bytes": 2799,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rusted_spade_01/rusted_spade_01_1k.gltf",
+            "sha256": "6395b52cd430b718b690e4c52b2f1792837b78f938b0fb79b9583c22e8a1ce62"
+          },
+          "textures/rusted_spade_01_arm_1k.jpg": {
+            "bytes": 776600,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rusted_spade_01/rusted_spade_01_arm_1k.jpg",
+            "sha256": "8d39c9c1be0df4146267331a962d25e5f3b670b915fea7833cf665680322a539"
+          },
+          "textures/rusted_spade_01_diff_1k.jpg": {
+            "bytes": 625643,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rusted_spade_01/rusted_spade_01_diff_1k.jpg",
+            "sha256": "9f7e1647cfffb8d0ce48c0ed4876092c2e70155910b7948d1b9fd8015d6dbec8"
+          },
+          "textures/rusted_spade_01_nor_gl_1k.jpg": {
+            "bytes": 737050,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rusted_spade_01/rusted_spade_01_nor_gl_1k.jpg",
+            "sha256": "fd2c47c4f7ea5f72cb4ba45c1f2113d516b83c6462509d152776eb1e0a22cd96"
+          }
+        }
+      },
+      "library": {
+        "alpha_mask": null,
+        "author": "",
+        "dimensions_m": [
+          0.1681148111820221,
+          1.1009047031402588,
+          0.04556426405906677
+        ],
+        "extensions_used": [],
+        "files": {
+          "rusted_spade_01.bin": {
+            "bytes": 547536,
+            "sha256": "c1c715ac94f3b157a085c488a6899158532b000747a9f04d306af4bec7a4423a"
+          },
+          "rusted_spade_01.gltf": {
+            "bytes": 6223,
+            "sha256": "e1bd1dc098cea3ec1568d224c64d2aae09a625e31aa44ff2d8636dd1746f7cc1"
+          },
+          "textures/rusted_spade_01_arm_1k.jpg": {
+            "bytes": 326498,
+            "sha256": "143683b236a36782d030dc4fb139d226051c006c1b9e094756d06ce3ceebe2c2"
+          },
+          "textures/rusted_spade_01_diff_1k.jpg": {
+            "bytes": 235421,
+            "sha256": "74049986f87bdc9e703ee9ae77eee0979d81eb97bd037df761a8575f6ce0d690"
+          },
+          "textures/rusted_spade_01_nor_gl_1k.jpg": {
+            "bytes": 289054,
+            "sha256": "58196614cfcc73c0796c9b1c0d03f6b9e18c03b4ba076f4205107a0b599418b7"
+          }
+        },
+        "gltf": "rusted_spade_01.gltf",
+        "license": "CC0-1.0",
+        "name": "rusted_spade_01",
+        "polycount": 11436,
+        "processed": {
+          "settings": {
+            "atlas_cell_px": 256,
+            "atlas_px": 1024,
+            "impostor": {
+              "frame_px": 128,
+              "frames": 8
+            },
+            "jpeg_recompress": {
+              "above_kb": 512,
+              "quality": 88
+            },
+            "lod0": null,
+            "merge_roots": false,
+            "role": "prop:spade",
+            "variants": 4
+          },
+          "source_extensions": [],
+          "tool": "asset-import 0.1"
+        },
+        "resolution": "",
+        "roles": [
+          "prop:spade",
+          "prop:tool"
+        ],
+        "source": "project-import",
+        "source_url": "https://polyhaven.com/a/rusted_spade_01",
+        "tags": [
+          "tool"
+        ],
+        "variants": [
+          {
+            "impostor": null,
+            "lods": [
+              {
+                "node": "v0_lod0",
+                "triangles": 11436
+              },
+              {
+                "node": "v0_lod1",
+                "triangles": 2858
+              },
+              {
+                "node": "v0_lod2",
+                "triangles": 714
+              }
+            ],
+            "name": "rusted_spade_01"
+          }
+        ],
+        "wind": null
+      },
+      "license": "CC0-1.0",
+      "processing": {
+        "settings": {
+          "atlas_cell_px": 256,
+          "atlas_px": 1024,
+          "impostor": {
+            "frame_px": 128,
+            "frames": 8
+          },
+          "jpeg_recompress": {
+            "above_kb": 512,
+            "quality": 88
+          },
+          "lod0": null,
+          "merge_roots": false,
+          "role": "prop:spade",
+          "variants": 4
+        },
+        "stats": [
+          {
+            "height_m": 1.1009047031402588,
+            "input_triangles": 11436,
+            "lod_triangles": [
+              11436,
+              2858,
+              714
+            ],
+            "name": "rusted_spade_01"
+          }
+        ],
+        "tool": "asset-import 0.1"
+      },
+      "role": "prop:spade",
+      "source": "https://polyhaven.com/a/rusted_spade_01",
+      "validation": {
+        "facts": {
+          "bytes": 1404732,
+          "cutout_parts": 0,
+          "cutout_with_alpha": 0,
+          "format": "gltf",
+          "has_impostor": false,
+          "height_m": 1.1009047031402588,
+          "lod_triangles": [
+            11436,
+            2858,
+            714
+          ],
+          "maps": [
+            "base_color",
+            "normal",
+            "orm"
+          ],
+          "max_texture_px": 1024,
+          "rigged": false
+        },
+        "requirements": "gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence declared by the importer and allowed by project policy",
+        "role": "prop:spade",
+        "violations": []
+      }
+    },
+    "wooden_broom": {
+      "also_roles": [
+        "prop:tool"
+      ],
+      "author": "",
+      "imported": "2026-11-25T05:56:50Z",
+      "input": {
+        "alpha": {
+          "textures/wooden_broom_bristles_diff_1k.jpg": "textures/wooden_broom_bristles_alpha_1k.png"
+        },
+        "entry": "wooden_broom_1k.gltf",
+        "files": {
+          "textures/wooden_broom_arm_1k.jpg": {
+            "bytes": 885939,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_broom/wooden_broom_arm_1k.jpg",
+            "sha256": "43692c6109afa9a3a694a4295c69051e21edcbe30d8750ba434cc1674bb9db0c"
+          },
+          "textures/wooden_broom_bristles_alpha_1k.png": {
+            "bytes": 196903,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/wooden_broom/wooden_broom_bristles_alpha_1k.png",
+            "sha256": "afa54b305c00ad9f8c02277ece5c6d186d7acbd10d65b09b45300cb7885b8991"
+          },
+          "textures/wooden_broom_bristles_diff_1k.jpg": {
+            "bytes": 388640,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_broom/wooden_broom_bristles_diff_1k.jpg",
+            "sha256": "deebfae62affe0007c73bc57b5afcd216d920ec69c2f67d8399a5aab6a9088a8"
+          },
+          "textures/wooden_broom_diff_1k.jpg": {
+            "bytes": 759771,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_broom/wooden_broom_diff_1k.jpg",
+            "sha256": "525f5ba0cb4669b4e0c9d1ea0ca45471bcc28d3e061e0e1e5ab72a3c0c8edb81"
+          },
+          "textures/wooden_broom_nor_gl_1k.jpg": {
+            "bytes": 873442,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_broom/wooden_broom_nor_gl_1k.jpg",
+            "sha256": "6ecda3297647a6b8b36b6a2d96240fa6c3ba973e4c795d307a5e8829e661b1be"
+          },
+          "wooden_broom.bin": {
+            "bytes": 508940,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/wooden_broom/wooden_broom.bin",
+            "sha256": "35007174a2e19607154914d21f21116aaac67adf152f3f1c4e91163f43d4443e"
+          },
+          "wooden_broom_1k.gltf": {
+            "bytes": 7588,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_broom/wooden_broom_1k.gltf",
+            "sha256": "0849b601ff9b967b8d891edcee64fd39cf1e192161d989720ca6a93caf242d70"
+          }
+        }
+      },
+      "library": {
+        "alpha_mask": null,
+        "author": "",
+        "dimensions_m": [
+          0.49023744463920593,
+          1.4535678625106812,
+          0.11251410841941833
+        ],
+        "extensions_used": [],
+        "files": {
+          "textures/wooden_broom_arm_1k.jpg": {
+            "bytes": 368036,
+            "sha256": "72e2fe4291142f6be90aed51f5269798dc0ce09af80364695cf65f805c87e86a"
+          },
+          "textures/wooden_broom_bristles_diff_1k_rgba.png": {
+            "bytes": 1074916,
+            "sha256": "811548afb15a1bb09b0a23aa0ac788af30a8d92205db8c1da28cbef05e7e0cc3"
+          },
+          "textures/wooden_broom_diff_1k.jpg": {
+            "bytes": 298452,
+            "sha256": "7f88c65774eccdf49f368e16cb54110a0500a4116120b9baa54403e3ac6432ee"
+          },
+          "textures/wooden_broom_nor_gl_1k.jpg": {
+            "bytes": 410881,
+            "sha256": "8ab33c54a5b18b882edb7c012d6ef046985f75c261c6c879be0034a745bc9b71"
+          },
+          "wooden_broom.bin": {
+            "bytes": 809056,
+            "sha256": "af5eafef437acc3e152ee4d346062533a829008f18132180f4c8cc0fca91bb80"
+          },
+          "wooden_broom.gltf": {
+            "bytes": 20553,
+            "sha256": "5611f203c927f7c1dd666a3dd76d2c5c78fdfa8102e0296e25466ba3f7d0819e"
+          }
+        },
+        "gltf": "wooden_broom.gltf",
+        "license": "CC0-1.0",
+        "name": "wooden_broom",
+        "polycount": 11996,
+        "processed": {
+          "settings": {
+            "atlas_cell_px": 256,
+            "atlas_px": 1024,
+            "impostor": {
+              "frame_px": 128,
+              "frames": 8
+            },
+            "jpeg_recompress": {
+              "above_kb": 512,
+              "quality": 88
+            },
+            "lod0": null,
+            "merge_roots": true,
+            "role": "prop:broom",
+            "variants": 4
+          },
+          "source_extensions": [
+            "KHR_materials_clearcoat"
+          ],
+          "tool": "asset-import 0.1"
+        },
+        "resolution": "",
+        "roles": [
+          "prop:broom",
+          "prop:tool"
+        ],
+        "source": "project-import",
+        "source_url": "https://polyhaven.com/a/wooden_broom",
+        "tags": [
+          "tool"
+        ],
+        "variants": [
+          {
+            "impostor": null,
+            "lods": [
+              {
+                "node": "v0_lod0",
+                "triangles": 11996
+              },
+              {
+                "node": "v0_lod1",
+                "triangles": 2992
+              },
+              {
+                "node": "v0_lod2",
+                "triangles": 790
+              }
+            ],
+            "name": "wooden_broom_bristles"
+          }
+        ],
+        "wind": null
+      },
+      "license": "CC0-1.0",
+      "processing": {
+        "settings": {
+          "atlas_cell_px": 256,
+          "atlas_px": 1024,
+          "impostor": {
+            "frame_px": 128,
+            "frames": 8
+          },
+          "jpeg_recompress": {
+            "above_kb": 512,
+            "quality": 88
+          },
+          "lod0": null,
+          "merge_roots": true,
+          "role": "prop:broom",
+          "variants": 4
+        },
+        "stats": [
+          {
+            "height_m": 1.4535678625106812,
+            "input_triangles": 14258,
+            "lod_triangles": [
+              11996,
+              2992,
+              790
+            ],
+            "name": "wooden_broom_bristles"
+          }
+        ],
+        "tool": "asset-import 0.1"
+      },
+      "role": "prop:broom",
+      "source": "https://polyhaven.com/a/wooden_broom",
+      "validation": {
+        "facts": {
+          "bytes": 2981894,
+          "cutout_parts": 1,
+          "cutout_with_alpha": 1,
+          "format": "gltf",
+          "has_impostor": false,
+          "height_m": 1.4535678625106812,
+          "lod_triangles": [
+            11996,
+            2992,
+            790
+          ],
+          "maps": [
+            "base_color",
+            "opacity",
+            "normal",
+            "orm"
+          ],
+          "max_texture_px": 1024,
+          "rigged": false
+        },
+        "requirements": "gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence declared by the importer and allowed by project policy",
+        "role": "prop:broom",
+        "violations": []
+      }
+    },
+    "wooden_bucket_02": {
+      "author": "",
+      "imported": "2026-11-25T05:56:48Z",
+      "input": {
+        "entry": "wooden_bucket_02_1k.gltf",
+        "files": {
+          "textures/wooden_bucket_02_arm_1k.jpg": {
+            "bytes": 875674,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bucket_02/wooden_bucket_02_arm_1k.jpg",
+            "sha256": "4873fc1f3cda8a0e49f254861b1a6761bc9d8f192509e7f9b2163fdc84d7e86d"
+          },
+          "textures/wooden_bucket_02_diff_1k.jpg": {
+            "bytes": 648386,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bucket_02/wooden_bucket_02_diff_1k.jpg",
+            "sha256": "473693e53010cf87e0800037c39d8a5843351888b907c213e775bf1c10aac559"
+          },
+          "textures/wooden_bucket_02_nor_gl_1k.jpg": {
+            "bytes": 756137,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bucket_02/wooden_bucket_02_nor_gl_1k.jpg",
+            "sha256": "206d606d5ce5d27fcc13e5a0c34e338d7841f6f26a3dd3f3a4f9d45644da45be"
+          },
+          "wooden_bucket_02.bin": {
+            "bytes": 227128,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_bucket_02/wooden_bucket_02.bin",
+            "sha256": "d733864312ab54d3d7908b930e858acde4eabe332ea742e0d1d15097c09aab93"
+          },
+          "wooden_bucket_02_1k.gltf": {
+            "bytes": 5625,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_bucket_02/wooden_bucket_02_1k.gltf",
+            "sha256": "9ced8ec4849e59e7135d1ab342dbb106adc8c927d2178b1643f1089f19d548b5"
+          }
+        }
+      },
+      "library": {
+        "alpha_mask": null,
+        "author": "",
+        "dimensions_m": [
+          0.6153266429901123,
+          0.35042548179626465,
+          0.6163034439086914
+        ],
+        "extensions_used": [],
+        "files": {
+          "textures/wooden_bucket_02_arm_1k.jpg": {
+            "bytes": 403304,
+            "sha256": "5227fe0984c9a2f1f45d29553b6f18bb1cfaff29d1b3684429f813d545e42c61"
+          },
+          "textures/wooden_bucket_02_diff_1k.jpg": {
+            "bytes": 242601,
+            "sha256": "51d1457ebac330ee056d2d5aee91924dd0c71d8d32a6ed6ffdab233ca0626968"
+          },
+          "textures/wooden_bucket_02_nor_gl_1k.jpg": {
+            "bytes": 297534,
+            "sha256": "818a67d68d54e0d2ef4b4c0e38d5b086d4e8daa5c921688109956081cfa710e8"
+          },
+          "wooden_bucket_02.bin": {
+            "bytes": 430452,
+            "sha256": "fab0bcf49eed17f81127266f0a782dd1594374010fdf201e8919280647068d1d"
+          },
+          "wooden_bucket_02.gltf": {
+            "bytes": 15433,
+            "sha256": "89f7653d3b0cfc5be795917d69bc591aee75fd57c792c9208f1b18c05590b7a0"
+          }
+        },
+        "gltf": "wooden_bucket_02.gltf",
+        "license": "CC0-1.0",
+        "name": "wooden_bucket_02",
+        "polycount": 7252,
+        "processed": {
+          "settings": {
+            "atlas_cell_px": 256,
+            "atlas_px": 1024,
+            "impostor": {
+              "frame_px": 128,
+              "frames": 8
+            },
+            "jpeg_recompress": {
+              "above_kb": 512,
+              "quality": 88
+            },
+            "lod0": null,
+            "merge_roots": true,
+            "role": "prop:bucket",
+            "variants": 4
+          },
+          "source_extensions": [],
+          "tool": "asset-import 0.1"
+        },
+        "resolution": "",
+        "roles": [
+          "prop:bucket"
+        ],
+        "source": "project-import",
+        "source_url": "https://polyhaven.com/a/wooden_bucket_02",
+        "tags": [
+          "bucket"
+        ],
+        "variants": [
+          {
+            "impostor": null,
+            "lods": [
+              {
+                "node": "v0_lod0",
+                "triangles": 7252
+              },
+              {
+                "node": "v0_lod1",
+                "triangles": 1804
+              },
+              {
+                "node": "v0_lod2",
+                "triangles": 375
+              }
+            ],
+            "name": "wooden_bucket_02"
+          }
+        ],
+        "wind": null
+      },
+      "license": "CC0-1.0",
+      "processing": {
+        "settings": {
+          "atlas_cell_px": 256,
+          "atlas_px": 1024,
+          "impostor": {
+            "frame_px": 128,
+            "frames": 8
+          },
+          "jpeg_recompress": {
+            "above_kb": 512,
+            "quality": 88
+          },
+          "lod0": null,
+          "merge_roots": true,
+          "role": "prop:bucket",
+          "variants": 4
+        },
+        "stats": [
+          {
+            "height_m": 0.35042548179626465,
+            "input_triangles": 7252,
+            "lod_triangles": [
+              7252,
+              1804,
+              375
+            ],
+            "name": "wooden_bucket_02"
+          }
+        ],
+        "tool": "asset-import 0.1"
+      },
+      "role": "prop:bucket",
+      "source": "https://polyhaven.com/a/wooden_bucket_02",
+      "validation": {
+        "facts": {
+          "bytes": 1389324,
+          "cutout_parts": 0,
+          "cutout_with_alpha": 0,
+          "format": "gltf",
+          "has_impostor": false,
+          "height_m": 0.35042548179626465,
+          "lod_triangles": [
+            7252,
+            1804,
+            375
+          ],
+          "maps": [
+            "base_color",
+            "normal",
+            "orm"
+          ],
+          "max_texture_px": 1024,
+          "rigged": false
+        },
+        "requirements": "gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence declared by the importer and allowed by project policy",
+        "role": "prop:bucket",
+        "violations": []
+      }
+    },
+    "wooden_lantern_01": {
+      "author": "",
+      "imported": "2026-11-25T05:56:49Z",
+      "input": {
+        "entry": "wooden_lantern_01_1k.gltf",
+        "files": {
+          "textures/wooden_lantern_01_arm_1k.jpg": {
+            "bytes": 842111,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_lantern_01/wooden_lantern_01_arm_1k.jpg",
+            "sha256": "6bbe63887f60d20445df75dcaef75653b86cb47fe9e139baab717de542cab429"
+          },
+          "textures/wooden_lantern_01_diff_1k.jpg": {
+            "bytes": 712250,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_lantern_01/wooden_lantern_01_diff_1k.jpg",
+            "sha256": "5a346e7e3335e9502eb4e25178d16ba29ae49786b75853d7bd36b386edf7a30d"
+          },
+          "textures/wooden_lantern_01_glass_arm_1k.jpg": {
+            "bytes": 561615,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_lantern_01/wooden_lantern_01_glass_arm_1k.jpg",
+            "sha256": "2d549dde55d65c690872f148581d81b3468100e8a0eb22847f31273e47d8f1fb"
+          },
+          "textures/wooden_lantern_01_glass_diff_1k.jpg": {
+            "bytes": 410747,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_lantern_01/wooden_lantern_01_glass_diff_1k.jpg",
+            "sha256": "1bfced8c9470ea01e73085439e8cee0c44c8ee8199b806a22cc4f2434ae2f151"
+          },
+          "textures/wooden_lantern_01_glass_nor_gl_1k.jpg": {
+            "bytes": 216436,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_lantern_01/wooden_lantern_01_glass_nor_gl_1k.jpg",
+            "sha256": "0aaab86f76172aeb7ccfa5f5c7f047f616726e6b3ce6636e162caf633f173c0a"
+          },
+          "textures/wooden_lantern_01_nor_gl_1k.jpg": {
+            "bytes": 747945,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_lantern_01/wooden_lantern_01_nor_gl_1k.jpg",
+            "sha256": "06a7d3bb7342b5aa96d8c22d46883153df8948b59cab26e19f0e91ba82dba9ef"
+          },
+          "wooden_lantern_01.bin": {
+            "bytes": 268136,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_lantern_01/wooden_lantern_01.bin",
+            "sha256": "65c6b1a776c66d4170dab3657f0809b1a8a88219507589d6c9aad70ffbe687a3"
+          },
+          "wooden_lantern_01_1k.gltf": {
+            "bytes": 9540,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_lantern_01/wooden_lantern_01_1k.gltf",
+            "sha256": "2380275a5c90bf3442c426f3363e826e6b1ceff12a7e65f83b03cc8fac70a099"
+          }
+        }
+      },
+      "library": {
+        "alpha_mask": null,
+        "author": "",
+        "dimensions_m": [
+          0.22104808688163757,
+          0.5301365852355957,
+          0.23472441732883453
+        ],
+        "extensions_used": [],
+        "files": {
+          "textures/wooden_lantern_01_arm_1k.jpg": {
+            "bytes": 359537,
+            "sha256": "9da138883d1f6f852dcd4da0a9493f02c59ab184ea41c167166fc81c64d5e51f"
+          },
+          "textures/wooden_lantern_01_diff_1k.jpg": {
+            "bytes": 267763,
+            "sha256": "6c992955a569f486bfb601716e9e0313a6ce553f8eaa29882b32730cddb98385"
+          },
+          "textures/wooden_lantern_01_glass_arm_1k.jpg": {
+            "bytes": 197117,
+            "sha256": "5b102d892028cbe1a5d955eeca932c11502e3c68108f74ad831037e7146c42fd"
+          },
+          "textures/wooden_lantern_01_glass_diff_1k_rgba.png": {
+            "bytes": 1474918,
+            "sha256": "e3bb1eac4e00490131b4b57ba2466391e159f7c9595a29650441945f9d9d3f68"
+          },
+          "textures/wooden_lantern_01_glass_nor_gl_1k.jpg": {
+            "bytes": 216436,
+            "sha256": "0aaab86f76172aeb7ccfa5f5c7f047f616726e6b3ce6636e162caf633f173c0a"
+          },
+          "textures/wooden_lantern_01_nor_gl_1k.jpg": {
+            "bytes": 275633,
+            "sha256": "d2f44e3e2e7893c3fe049938003ab16c30b1c2157b5b96913a57a66aa8fdf027"
+          },
+          "wooden_lantern_01.bin": {
+            "bytes": 497512,
+            "sha256": "4df85896f63b128ed10e0d3ce0b7397413b32fbd9d9cfc4009f602e5fb9c2181"
+          },
+          "wooden_lantern_01.gltf": {
+            "bytes": 25423,
+            "sha256": "4ad3ddbcb7e99eb42a9bbc5e315b61e732253effdc296627f5f02259d76f75ff"
+          }
+        },
+        "gltf": "wooden_lantern_01.gltf",
+        "license": "CC0-1.0",
+        "name": "wooden_lantern_01",
+        "polycount": 8321,
+        "processed": {
+          "settings": {
+            "atlas_cell_px": 256,
+            "atlas_px": 1024,
+            "impostor": {
+              "frame_px": 128,
+              "frames": 8
+            },
+            "jpeg_recompress": {
+              "above_kb": 512,
+              "quality": 88
+            },
+            "lod0": null,
+            "merge_roots": true,
+            "role": "prop:lantern",
+            "variants": 4
+          },
+          "source_extensions": [],
+          "tool": "asset-import 0.1"
+        },
+        "resolution": "",
+        "roles": [
+          "prop:lantern"
+        ],
+        "source": "project-import",
+        "source_url": "https://polyhaven.com/a/wooden_lantern_01",
+        "tags": [
+          "lantern"
+        ],
+        "variants": [
+          {
+            "impostor": null,
+            "lods": [
+              {
+                "node": "v0_lod0",
+                "triangles": 8321
+              },
+              {
+                "node": "v0_lod1",
+                "triangles": 2077
+              },
+              {
+                "node": "v0_lod2",
+                "triangles": 348
+              }
+            ],
+            "name": "wooden_lantern_01"
+          }
+        ],
+        "wind": null
+      },
+      "license": "CC0-1.0",
+      "processing": {
+        "settings": {
+          "atlas_cell_px": 256,
+          "atlas_px": 1024,
+          "impostor": {
+            "frame_px": 128,
+            "frames": 8
+          },
+          "jpeg_recompress": {
+            "above_kb": 512,
+            "quality": 88
+          },
+          "lod0": null,
+          "merge_roots": true,
+          "role": "prop:lantern",
+          "variants": 4
+        },
+        "stats": [
+          {
+            "height_m": 0.5301365852355957,
+            "input_triangles": 8321,
+            "lod_triangles": [
+              8321,
+              2077,
+              348
+            ],
+            "name": "wooden_lantern_01"
+          }
+        ],
+        "tool": "asset-import 0.1"
+      },
+      "role": "prop:lantern",
+      "source": "https://polyhaven.com/a/wooden_lantern_01",
+      "validation": {
+        "facts": {
+          "bytes": 3314339,
+          "cutout_parts": 1,
+          "cutout_with_alpha": 0,
+          "format": "gltf",
+          "has_impostor": false,
+          "height_m": 0.5301365852355957,
+          "lod_triangles": [
+            8321,
+            2077,
+            348
+          ],
+          "maps": [
+            "base_color",
+            "normal",
+            "orm"
+          ],
+          "max_texture_px": 1024,
+          "rigged": false
+        },
+        "requirements": "gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence declared by the importer and allowed by project policy",
+        "role": "prop:lantern",
+        "violations": []
+      }
+    },
+    "wooden_stool_02": {
+      "author": "",
+      "imported": "2026-11-25T05:56:51Z",
+      "input": {
+        "entry": "wooden_stool_02_1k.gltf",
+        "files": {
+          "textures/wooden_stool_02_arm_1k.jpg": {
+            "bytes": 699298,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_stool_02/wooden_stool_02_arm_1k.jpg",
+            "sha256": "dc346290637bc0ae074e8662b62b00a70d0852f2b1857bc03a751998ad69cf2c"
+          },
+          "textures/wooden_stool_02_diff_1k.jpg": {
+            "bytes": 829284,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_stool_02/wooden_stool_02_diff_1k.jpg",
+            "sha256": "591d92444c37bc2e7ba106e4f4e267f55d43cea517ac8ea6f54cd5bfadd5cbca"
+          },
+          "textures/wooden_stool_02_nor_gl_1k.jpg": {
+            "bytes": 854910,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_stool_02/wooden_stool_02_nor_gl_1k.jpg",
+            "sha256": "463af01cee188aaaeb2b89298b6f3b814ef3991315fafa5ea2e66c2e8402c570"
+          },
+          "wooden_stool_02.bin": {
+            "bytes": 268448,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_stool_02/wooden_stool_02.bin",
+            "sha256": "6b277259e77b8359fa6bd97a2b09d2b59ec615dd78f301f9ef63d25013d257b8"
+          },
+          "wooden_stool_02_1k.gltf": {
+            "bytes": 4077,
+            "from": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_stool_02/wooden_stool_02_1k.gltf",
+            "sha256": "8bb8bc3e420db0f69cee3d2ee74eccad7cabd1110a864a7d945549684e6f32cf"
+          }
+        }
+      },
+      "library": {
+        "alpha_mask": null,
+        "author": "",
+        "dimensions_m": [
+          0.2651771306991577,
+          0.18192848563194275,
+          0.18312731385231018
+        ],
+        "extensions_used": [],
+        "files": {
+          "textures/wooden_stool_02_arm_1k.jpg": {
+            "bytes": 273179,
+            "sha256": "e0fb63cd3a176e793315b1eb9d90da733b51a25cef5c19eab5f98132d6547ac1"
+          },
+          "textures/wooden_stool_02_diff_1k.jpg": {
+            "bytes": 343018,
+            "sha256": "ee575747d0d3a06c114bb813216b04c4064c4539322759bf942325563739d647"
+          },
+          "textures/wooden_stool_02_nor_gl_1k.jpg": {
+            "bytes": 346014,
+            "sha256": "63cb825183692d176ab512f2193f8a2c51af0082f59fb177a92fd95038b3ba44"
+          },
+          "wooden_stool_02.bin": {
+            "bytes": 520436,
+            "sha256": "9ae2d1c5ec277765bc7f8513ebc35f86a14c1905cb3304124080c633bd6df39c"
+          },
+          "wooden_stool_02.gltf": {
+            "bytes": 10821,
+            "sha256": "63b9c483e3525544800155a06a6ae5a5c518866ece01cd90a41917a32f0d74e4"
+          }
+        },
+        "gltf": "wooden_stool_02.gltf",
+        "license": "CC0-1.0",
+        "name": "wooden_stool_02",
+        "polycount": 11146,
+        "processed": {
+          "settings": {
+            "atlas_cell_px": 256,
+            "atlas_px": 1024,
+            "impostor": {
+              "frame_px": 128,
+              "frames": 8
+            },
+            "jpeg_recompress": {
+              "above_kb": 512,
+              "quality": 88
+            },
+            "lod0": null,
+            "merge_roots": false,
+            "role": "prop:stool",
+            "variants": 4
+          },
+          "source_extensions": [],
+          "tool": "asset-import 0.1"
+        },
+        "resolution": "",
+        "roles": [
+          "prop:stool"
+        ],
+        "source": "project-import",
+        "source_url": "https://polyhaven.com/a/wooden_stool_02",
+        "tags": [
+          "stool"
+        ],
+        "variants": [
+          {
+            "impostor": null,
+            "lods": [
+              {
+                "node": "v0_lod0",
+                "triangles": 11146
+              },
+              {
+                "node": "v0_lod1",
+                "triangles": 2785
+              },
+              {
+                "node": "v0_lod2",
+                "triangles": 692
+              }
+            ],
+            "name": "wooden_stool_02"
+          }
+        ],
+        "wind": null
+      },
+      "license": "CC0-1.0",
+      "processing": {
+        "settings": {
+          "atlas_cell_px": 256,
+          "atlas_px": 1024,
+          "impostor": {
+            "frame_px": 128,
+            "frames": 8
+          },
+          "jpeg_recompress": {
+            "above_kb": 512,
+            "quality": 88
+          },
+          "lod0": null,
+          "merge_roots": false,
+          "role": "prop:stool",
+          "variants": 4
+        },
+        "stats": [
+          {
+            "height_m": 0.18192848563194275,
+            "input_triangles": 11146,
+            "lod_triangles": [
+              11146,
+              2785,
+              692
+            ],
+            "name": "wooden_stool_02"
+          }
+        ],
+        "tool": "asset-import 0.1"
+      },
+      "role": "prop:stool",
+      "source": "https://polyhaven.com/a/wooden_stool_02",
+      "validation": {
+        "facts": {
+          "bytes": 1493468,
+          "cutout_parts": 0,
+          "cutout_with_alpha": 0,
+          "format": "gltf",
+          "has_impostor": false,
+          "height_m": 0.18192848563194275,
+          "lod_triangles": [
+            11146,
+            2785,
+            692
+          ],
+          "maps": [
+            "base_color",
+            "normal",
+            "orm"
+          ],
+          "max_texture_px": 1024,
+          "rigged": false
+        },
+        "requirements": "gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence declared by the importer and allowed by project policy",
+        "role": "prop:stool",
+        "violations": []
+      }
+    }
+  },
+  "note": "Project-owned imported assets (ADR-023). Files live in asset_dir (gitignored); reproduce them with `agf assets fetch --all --project <dir>`.",
+  "packs": {
+    "pack:vegetation@0.1.0": {
+      "bytes": 130226381,
+      "from": "packs/vegetation-0.1.0",
+      "pack_sha256": "006eda9120c2d5966dda48ae2681c70ee4937e59ee4e6f90e75270358f97449c",
+      "path": "packs/vegetation-0.1.0"
+    }
+  },
+  "schema": "rge-project-assets/0.2"
+}

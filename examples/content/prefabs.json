@@ -1,0 +1,208 @@
+{
+  "schema_version": "agf-content/0.1",
+  "kind": "prefab_catalog",
+  "prefabs": [
+    {
+      "prefab_id": "actor.investigator",
+      "profiles": {
+        "2d": {
+          "asset_id": "builtin-token",
+          "size": [
+            0.8,
+            0.8,
+            1
+          ],
+          "root_rotation_rad": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "layer": 20,
+          "pick": {
+            "mode": "proxy",
+            "behavior": "target",
+            "shape": "rect",
+            "size": [
+              0.8,
+              0.8
+            ],
+            "offset": [
+              0,
+              0.4,
+              0
+            ]
+          },
+          "states": {
+            "idle": {
+              "tint": [
+                0.25,
+                0.4,
+                0.9,
+                1
+              ]
+            }
+          }
+        },
+        "3d": {
+          "asset_id": "builtin-cube",
+          "size": [
+            0.8,
+            1.8,
+            0.8
+          ],
+          "root_rotation_rad": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0.5,
+            0.0,
+            0.5
+          ],
+          "layer": 20,
+          "pick": {
+            "mode": "proxy",
+            "behavior": "target",
+            "shape": "box",
+            "size": [
+              0.8,
+              1.8,
+              0.8
+            ],
+            "offset": [
+              0,
+              0.9,
+              0
+            ]
+          },
+          "states": {
+            "idle": {
+              "tint": [
+                0.25,
+                0.4,
+                0.9,
+                1
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "prefab_id": "prop.door",
+      "profiles": {
+        "2d": {
+          "asset_id": "builtin-token",
+          "size": [
+            0.2,
+            1.2,
+            1
+          ],
+          "root_rotation_rad": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "layer": 10,
+          "pick": {
+            "mode": "proxy",
+            "behavior": "target",
+            "shape": "rect",
+            "size": [
+              0.2,
+              1.2
+            ],
+            "offset": [
+              0,
+              0.6,
+              0
+            ]
+          },
+          "states": {
+            "closed": {
+              "tint": [
+                0.5,
+                0.3,
+                0.15,
+                1
+              ]
+            },
+            "open": {
+              "rotation_offset_rad": 1.57079632679,
+              "tint": [
+                0.25,
+                0.8,
+                0.35,
+                1
+              ]
+            }
+          }
+        },
+        "3d": {
+          "asset_id": "builtin-cube",
+          "size": [
+            0.2,
+            2.2,
+            1.2
+          ],
+          "root_rotation_rad": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0.5,
+            0.0,
+            0.5
+          ],
+          "layer": 10,
+          "pick": {
+            "mode": "proxy",
+            "behavior": "target",
+            "shape": "box",
+            "size": [
+              0.2,
+              2.2,
+              1.2
+            ],
+            "offset": [
+              0,
+              1.1,
+              0
+            ]
+          },
+          "states": {
+            "closed": {
+              "tint": [
+                0.5,
+                0.3,
+                0.15,
+                1
+              ]
+            },
+            "open": {
+              "rotation_offset_rad": 1.57079632679,
+              "tint": [
+                0.25,
+                0.8,
+                0.35,
+                1
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

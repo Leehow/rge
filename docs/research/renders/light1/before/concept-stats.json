@@ -1,0 +1,22 @@
+{
+ "image": "docs/research/renders/p9-castle/concept-v2.jpg",
+ "size": [
+  1664,
+  936
+ ],
+ "frame_median": 0.11103606177143759,
+ "frame_mean": 0.19314795803110166,
+ "frame_p5": 0.009041260077928904,
+ "black_share": 0.0004089877136752137,
+ "below_0p003_share": 0.007974939390203814,
+ "castle_median": 0.10295361876351854,
+ "castle_p95": 0.5582402754032535,
+ "castle_p25": 0.06560790199268532,
+ "castle_spread": 8.508735357297239,
+ "sky_p99": 0.8189563327749042,
+ "sky_median": 0.4264817342923752,
+ "sky_saturation": 0.12935323383084577,
+ "ground_median": 0.07125174553430574,
+ "ground_saturation": 0.37058823529411766,
+ "foliage_median": 0.015835503105682432
+}

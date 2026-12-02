@@ -1,0 +1,258 @@
+{
+  "adapter": {
+    "backend": "Metal",
+    "driver": "",
+    "name": "Apple M1 Max"
+  },
+  "auto_exposure": {
+    "enabled": false,
+    "instant": true,
+    "key": 0.18000000715255737,
+    "max_ev": 4.0,
+    "min_ev": -4.0
+  },
+  "build_profile": "release",
+  "capture_skip_mask": 0,
+  "clip_planes_m": [
+    0.20000000298023224,
+    30000.0
+  ],
+  "execution_path": "optimized",
+  "grass_instances": 0,
+  "msaa_samples": 4,
+  "render_profile": "standard_v1 (4x MSAA, no temporal AA)",
+  "scene": "snow-monastery",
+  "shape_count": 4052,
+  "shots": [
+    {
+      "auto_exposure": null,
+      "eye": [
+        -1100.0,
+        2162.2275390625,
+        -1000.0
+      ],
+      "fov_y_rad": 0.9599310755729675,
+      "grade": {
+        "exposure_bias_ev": 0.0,
+        "lut": null,
+        "lut_strength": 1.0
+      },
+      "hero": true,
+      "image": "valley-wide.jpg",
+      "name": "valley-wide",
+      "sequence": [],
+      "target": [
+        800.0,
+        2350.0,
+        900.0
+      ],
+      "time_of_day": "GoldenHour"
+    },
+    {
+      "auto_exposure": null,
+      "eye": [
+        550.0,
+        1908.58203125,
+        250.0
+      ],
+      "fov_y_rad": 0.8726646304130554,
+      "grade": {
+        "exposure_bias_ev": 0.0,
+        "lut": null,
+        "lut_strength": 1.0
+      },
+      "hero": false,
+      "image": "monastery-close.jpg",
+      "name": "monastery-close",
+      "sequence": [],
+      "target": [
+        700.0,
+        1980.0,
+        520.0
+      ],
+      "time_of_day": "GoldenHour"
+    },
+    {
+      "auto_exposure": null,
+      "eye": [
+        628.0,
+        1948.5477294921875,
+        455.0
+      ],
+      "fov_y_rad": 0.7330383062362671,
+      "grade": {
+        "exposure_bias_ev": 0.0,
+        "lut": null,
+        "lut_strength": 1.0
+      },
+      "hero": false,
+      "image": "monastery-kit.jpg",
+      "name": "monastery-kit",
+      "sequence": [],
+      "target": [
+        705.0,
+        1985.0,
+        525.0
+      ],
+      "time_of_day": "Daylight"
+    }
+  ],
+  "size": [
+    2560,
+    1440
+  ],
+  "temporal": {
+    "enabled": false,
+    "history_blend": 0.10000000149011612,
+    "render_scale": 1.0,
+    "requested_backend": "wgsl",
+    "sharpness": 0.3499999940395355,
+    "status": null,
+    "warmup_frames": 0
+  },
+  "terrain_triangles": 0,
+  "timing_note": "frame_ms = steady-state throughput of back-to-back scene frames (shadow..post, no UI; temporal resolve included when enabled), median (and best) of 5 interleaved rounds of N frames; marginal cost = best full frame minus best frame with that component skipped. Pass timestamps are not used for attribution because Apple TBDR overlaps passes and per-frame waits down-clock the GPU. Ablation noise is roughly +-0.3 ms.",
+  "timings": {},
+  "tool": "agf scene-gate",
+  "world": {
+    "aerial_perspective": true,
+    "decal_anchor_lines": 69,
+    "diagnostics": [
+      "far ring texels do not land on the near field's edge (ring/near size ratio 6.000 does not divide 1024 cells); seam error 0.001 m",
+      "layer `scree`: role `terrain:gravel` has no slot in the chunked terrain's surface rule (grass/sand/rock/snow); ignored",
+      "layer `scree`: noise breakup is not applied by the chunked surface rule",
+      "roads: 1 road(s) used as scatter anchors only (no road terrain yet)"
+    ],
+    "far_ring": {
+      "generate_ms": 1571.6,
+      "max_height_m": 4580.0,
+      "resolution": 1025,
+      "seam_error_m": 0.00146484375,
+      "size_m": 24000.0
+    },
+    "kit_buildings": 9,
+    "near_field": {
+      "generate_or_cache_ms": 6.9,
+      "resolution": 2049,
+      "size_m": 4000.0
+    },
+    "patch": null,
+    "scatter": {
+      "build_ms": 3261.9,
+      "instances": 7427,
+      "rules": {
+        "boulders": {
+          "instances": 3004,
+          "ms": 2048.9,
+          "rejected": {
+            "height_slope_layer": 1249,
+            "occupied": 9,
+            "spacing": 40,
+            "water": 480
+          },
+          "variants": [
+            208,
+            208,
+            221,
+            219,
+            210,
+            226,
+            228,
+            207,
+            223,
+            183,
+            208,
+            220,
+            197,
+            246
+          ]
+        },
+        "pines": {
+          "instances": 4423,
+          "ms": 1210.8,
+          "rejected": {
+            "height_slope_layer": 23271,
+            "spacing": 100,
+            "water": 862
+          },
+          "variants": [
+            1499,
+            1441,
+            1483
+          ]
+        }
+      }
+    },
+    "settlements": [
+      {
+        "placed": 9,
+        "requested": 9,
+        "settlement": "monastery"
+      }
+    ],
+    "trees": [
+      {
+        "build_ms": 1190.4,
+        "id": "alpine-pine",
+        "impostor_bake_ms": 632.0,
+        "variants": [
+          {
+            "cards_per_lod": [
+              1883,
+              290,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 1383,
+            "seed": 103030980606827255,
+            "tips": 542,
+            "triangles_per_lod": [
+              16838,
+              1894,
+              1172,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              1720,
+              298,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 1249,
+            "seed": 103030980606835174,
+            "tips": 509,
+            "triangles_per_lod": [
+              15238,
+              1666,
+              1152,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              2042,
+              330,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 1525,
+            "seed": 103030980606843093,
+            "tips": 564,
+            "triangles_per_lod": [
+              18550,
+              2202,
+              1182,
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "water_triangles": 71376,
+    "world": "snow-monastery"
+  },
+  "world_build_ms": 11182.1,
+  "world_file": "examples/worlds/snow-monastery.world.json"
+}

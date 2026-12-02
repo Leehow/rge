@@ -1,0 +1,308 @@
+{
+  "build_ms": 43674.819416,
+  "kind": "shot_lint",
+  "path": "cpu_proxy",
+  "shots": [
+    {
+      "camera": "hero_castle",
+      "elements": [
+        {
+          "iou": 0.517,
+          "name": "castle",
+          "pass": false,
+          "pixels": 40635,
+          "reference_box": [
+            0.21,
+            0.06,
+            0.79,
+            0.62
+          ],
+          "visible_box": [
+            0.229,
+            0.06,
+            1.0,
+            0.833
+          ],
+          "visible_fraction": 0.416
+        },
+        {
+          "iou": 0.191,
+          "name": "keep",
+          "pass": false,
+          "pixels": 2835,
+          "reference_box": [
+            0.34,
+            0.06,
+            0.45,
+            0.38
+          ],
+          "visible_box": [
+            0.411,
+            0.06,
+            0.529,
+            0.347
+          ],
+          "visible_fraction": 0.358
+        },
+        {
+          "iou": 0.528,
+          "name": "cliff",
+          "pass": false,
+          "pixels": 22374,
+          "reference_box": [
+            0.16,
+            0.52,
+            0.56,
+            0.8
+          ],
+          "visible_box": [
+            0.255,
+            0.546,
+            0.672,
+            0.815
+          ],
+          "visible_fraction": 0.094
+        },
+        {
+          "iou": 0.0,
+          "name": "gatehouse",
+          "pass": false,
+          "pixels": 1364,
+          "reference_box": [
+            0.65,
+            0.47,
+            0.82,
+            0.72
+          ],
+          "visible_box": [
+            0.435,
+            0.653,
+            0.508,
+            0.773
+          ],
+          "visible_fraction": 0.185
+        },
+        {
+          "iou": 0.157,
+          "name": "palisade",
+          "pass": false,
+          "pixels": 3535,
+          "reference_box": [
+            0.52,
+            0.6,
+            0.87,
+            0.72
+          ],
+          "visible_box": [
+            0.341,
+            0.389,
+            0.797,
+            0.833
+          ],
+          "visible_fraction": 0.21
+        },
+        {
+          "iou": 0.672,
+          "name": "windmill",
+          "pass": true,
+          "pixels": 8110,
+          "reference_box": [
+            0.78,
+            0.0,
+            1.0,
+            0.72
+          ],
+          "visible_box": [
+            0.789,
+            0.0,
+            1.0,
+            0.505
+          ],
+          "visible_fraction": 0.973
+        },
+        {
+          "iou": 0.066,
+          "name": "road",
+          "pass": false,
+          "pixels": 5177,
+          "reference_box": [
+            0.5,
+            0.7,
+            0.76,
+            1.0
+          ],
+          "visible_box": [
+            0.344,
+            0.301,
+            1.0,
+            0.796
+          ],
+          "visible_fraction": 0.185
+        },
+        {
+          "iou": 0.0,
+          "name": "framing_tree",
+          "pass": false,
+          "pixels": 0,
+          "reference_box": [
+            0.0,
+            0.0,
+            0.37,
+            1.0
+          ],
+          "visible_box": null,
+          "visible_fraction": 0.0
+        },
+        {
+          "iou": 0.0,
+          "name": "far_castle",
+          "pass": false,
+          "pixels": 478,
+          "reference_box": [
+            0.04,
+            0.46,
+            0.1,
+            0.52
+          ],
+          "visible_box": [
+            0.0,
+            0.343,
+            0.081,
+            0.458
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "iou": 0.0,
+          "name": "birds",
+          "pass": false,
+          "pixels": 0,
+          "reference_box": [
+            0.62,
+            0.14,
+            0.78,
+            0.28
+          ],
+          "visible_box": null,
+          "visible_fraction": 0.0
+        },
+        {
+          "iou": 0.57,
+          "name": "boulders",
+          "pass": true,
+          "pixels": 6540,
+          "reference_box": [
+            0.74,
+            0.78,
+            1.0,
+            1.0
+          ],
+          "visible_box": [
+            0.62,
+            0.736,
+            1.0,
+            1.0
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "elements_method": "cpu_proxy: element shapes rasterised alone; visible where their depth matches the full frame (+0.3 % + 5 cm); IoU of the visible box with the reference box",
+      "proxy_png": null,
+      "report": {
+        "checks": [
+          {
+            "limit": "[0.2, 0.5]",
+            "name": "foreground_share",
+            "pass": true,
+            "penalty": 0.0,
+            "value": 0.2102
+          },
+          {
+            "limit": "[0.25, 0.6]",
+            "name": "midground_share",
+            "pass": true,
+            "penalty": 0.0,
+            "value": 0.5139
+          },
+          {
+            "limit": "[0.25, 0.6]",
+            "name": "background_share",
+            "pass": true,
+            "penalty": 0.0,
+            "value": 0.2759
+          },
+          {
+            "limit": "[0.1, 0.35]",
+            "name": "subject_share",
+            "pass": true,
+            "penalty": 0.0,
+            "value": 0.2984
+          },
+          {
+            "limit": "[0.5, 1]",
+            "name": "subject_sky_edge",
+            "pass": true,
+            "penalty": 0.0,
+            "value": 0.5222
+          },
+          {
+            "limit": "[0.5, 0.8]",
+            "name": "horizon",
+            "pass": true,
+            "penalty": 0.0,
+            "value": 0.6239
+          },
+          {
+            "limit": ">= 2 of [\"left\", \"bottom\", \"right\"] with cover >= 0.35",
+            "name": "frame_edges",
+            "pass": true,
+            "penalty": 0.0,
+            "value": 2.0
+          },
+          {
+            "limit": "0 subject pixels on the top row (the anchor may break it)",
+            "name": "top_edge_anchor_only",
+            "pass": true,
+            "penalty": 0.0,
+            "value": 0.0
+          },
+          {
+            "limit": "<= 120 px (1280-wide)",
+            "name": "bare_wall_base",
+            "pass": false,
+            "penalty": 1.1944,
+            "value": 263.3333
+          }
+        ],
+        "measures": {
+          "anchor_breaks_top": true,
+          "anchor_share": 0.0951244212962963,
+          "background_share": 0.27586082175925924,
+          "bare_wall_base_px": 263.3333333333333,
+          "edge_cover": [
+            0.0,
+            0.4601449275362319,
+            0.38361378205128205,
+            0.0
+          ],
+          "foreground_share": 0.21023823302469136,
+          "horizon": 0.623940534889698,
+          "midground_share": 0.5139009452160493,
+          "sky_share": 0.23609905478395063,
+          "subject_share": 0.2983820408950617,
+          "subject_sky_edge": 0.5222222222222223,
+          "subject_touches_top_px": 0
+        },
+        "not_evaluated": [
+          "value_separation (no luminance in this frame)"
+        ],
+        "pass": false,
+        "penalty": 1.1944
+      }
+    }
+  ],
+  "size": [
+    384,
+    216
+  ]
+}

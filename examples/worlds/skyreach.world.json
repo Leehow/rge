@@ -1,0 +1,447 @@
+{
+  "schema": "agf-world/0.1",
+  "id": "skyreach",
+  "terrain": {
+    "size_m": 6000,
+    "resolution": 1025,
+    "seed": 77031,
+    "base_height_m": 900,
+    "noise": [
+      {
+        "kind": "fbm",
+        "frequency_per_km": 0.3,
+        "amplitude_m": 250,
+        "octaves": 6
+      },
+      {
+        "kind": "ridged",
+        "frequency_per_km": 0.6,
+        "amplitude_m": 600,
+        "octaves": 6,
+        "gain": 0.45
+      },
+      {
+        "kind": "fbm",
+        "frequency_per_km": 8,
+        "amplitude_m": 6,
+        "octaves": 3
+      }
+    ],
+    "erosion": {
+      "droplets": 200000,
+      "inertia": 0.05,
+      "capacity": 4,
+      "deposition": 0.3,
+      "erosion": 0.3,
+      "evaporation": 0.01,
+      "radius": 3
+    },
+    "water_level_m": -500,
+    "far_ring": {
+      "size_m": 40000,
+      "resolution": 2049,
+      "blend_m": 2000,
+      "mountains": [
+        {
+          "kind": "ridged",
+          "frequency_per_km": 0.08,
+          "amplitude_m": 3400,
+          "octaves": 7,
+          "gain": 0.5,
+          "warp_km": 2.5,
+          "power": 1.6
+        },
+        {
+          "kind": "fbm",
+          "frequency_per_km": 0.4,
+          "amplitude_m": 250,
+          "octaves": 5
+        }
+      ],
+      "mountain_rise_m": [
+        4000,
+        16000
+      ],
+      "massif_frequency_per_km": 0.04,
+      "massif_floor": 0.1,
+      "erosion": {
+        "droplets": 250000,
+        "inertia": 0.05,
+        "capacity": 4,
+        "deposition": 0.3,
+        "erosion": 0.3,
+        "evaporation": 0.01,
+        "radius": 2
+      }
+    }
+  },
+  "layers": [
+    {
+      "id": "meadow",
+      "role": "terrain:grass",
+      "rules": {
+        "height_m": [
+          0,
+          1500
+        ],
+        "slope_deg": [
+          0,
+          24
+        ],
+        "blend_m": 60
+      }
+    },
+    {
+      "id": "scree",
+      "role": "terrain:gravel",
+      "rules": {
+        "slope_deg": [
+          24,
+          42
+        ],
+        "blend_m": 12
+      }
+    },
+    {
+      "id": "cliff",
+      "role": "terrain:rock",
+      "rules": {
+        "slope_deg": [
+          36,
+          90
+        ],
+        "blend_m": 8
+      }
+    },
+    {
+      "id": "snow",
+      "role": "terrain:snow",
+      "rules": {
+        "height_m": [
+          2500,
+          9000
+        ],
+        "slope_deg": [
+          0,
+          50
+        ],
+        "blend_m": 120
+      }
+    },
+    {
+      "id": "alpine-rock",
+      "role": "terrain:rock",
+      "rules": {
+        "height_m": [
+          2300,
+          9000
+        ],
+        "blend_m": 150
+      }
+    }
+  ],
+  "sky": {
+    "preset": "day",
+    "sun_elevation_deg": 22,
+    "sun_azimuth_deg": 154.6,
+    "zenith_color": [
+      0.03,
+      0.12,
+      0.42
+    ],
+    "horizon_color": [
+      0.56,
+      0.7,
+      0.88
+    ],
+    "sun_disc_deg": 0.4
+  },
+  "atmosphere": {
+    "aerial_perspective": {
+      "enabled": true,
+      "rayleigh_scale": 1.2,
+      "mie_per_km": 0.03,
+      "mie_scale_height_m": 1500,
+      "start_m": 200,
+      "reference_height_m": 0
+    },
+    "ground_color": [
+      0.6,
+      0.63,
+      0.68
+    ]
+  },
+  "clouds": {
+    "altitude_m": [
+      1800,
+      3000
+    ],
+    "coverage": 0.82,
+    "density_per_km": 40,
+    "cloud_type": 0.8,
+    "type_variation": 0.5,
+    "weather": {
+      "scale_m": 24000,
+      "cells": 12
+    },
+    "shape_scale_m": 1800,
+    "detail_scale_m": 220,
+    "detail_strength": 0.55,
+    "wind_m_s": [
+      5,
+      1.5
+    ],
+    "seed": 11,
+    "lighting": {
+      "phase_g": [
+        0.8,
+        -0.3
+      ],
+      "phase_back_weight": 0.3,
+      "multi_scatter": [
+        0.75,
+        0.45,
+        0.35
+      ],
+      "powder": 0.6,
+      "ambient": 0.4,
+      "ms_octaves": 6
+    },
+    "quality": {
+      "march_steps": 64,
+      "light_steps": 6,
+      "max_distance_m": 90000,
+      "march_scale": 0.5,
+      "temporal_blend": 0.1
+    },
+    "shadows": {
+      "strength": 0.85,
+      "extent_m": 12000
+    },
+    "dome_relief": 0.75,
+    "domain_warp": 0.15,
+    "actor_shadow": 3.0
+  },
+  "render": {
+    "temporal": {
+      "backend": "wgsl",
+      "render_scale": 1.0,
+      "sharpness": 0.3,
+      "warmup_frames": 48
+    },
+    "auto_exposure": {
+      "enabled": true,
+      "key": 0.18
+    }
+  },
+  "actors": [
+    {
+      "id": "dragon",
+      "model": "wyvern_rig_4k.glb",
+      "position": [
+        0,
+        3400,
+        1500
+      ],
+      "size_m": 11.9,
+      "materials": {
+        "*": {
+          "metallic_scale": 0.15,
+          "specular_occlusion": true,
+          "transmission": 0.6,
+          "transmission_color": [
+            1.0,
+            0.45,
+            0.3
+          ],
+          "thickness": 0.1,
+          "gloss": 0.35,
+          "gloss_roughness": 0.18,
+          "gloss_variation": 0.7,
+          "gloss_noise_tiling": 40
+        }
+      },
+      "motion": {
+        "skeleton_map": "../../assets/rigs/wyvern_rig.skeleton.json",
+        "flight": {
+          "flap_hz": 0.9,
+          "flap_amplitude_deg": 30.0,
+          "dihedral_deg": 12.0,
+          "downstroke_fraction": 0.42,
+          "wave_lag": 0.07,
+          "wave_gain": 0.25,
+          "fold": 0.7,
+          "wrist_sweep_deg": 28.0,
+          "wrist_flex_deg": 26.0,
+          "finger_fold": 0.45,
+          "glide": 0.0,
+          "bank_deg": 0.0,
+          "body_bob": 0.025,
+          "body_pitch_deg": 3.0,
+          "head_stabilize": 0.85,
+          "tail_stiffness": 55.0,
+          "tail_damping": 7.0,
+          "tail_coupling": 0.8,
+          "tail_sway_deg": 4.0,
+          "tail_sway_hz": 0.35,
+          "legs_tuck_deg": 10.0,
+          "tick_hz": 120.0,
+          "seed": 7
+        },
+        "path": {
+          "points": [
+            [
+              -119.14,
+              3396.0,
+              1485.65
+            ],
+            [
+              -78.55,
+              3397.3333333333335,
+              1476.18
+            ],
+            [
+              -37.18,
+              3398.6666666666665,
+              1481.16
+            ],
+            [
+              0.0,
+              3400.0,
+              1500.0
+            ],
+            [
+              28.49,
+              3401.3333333333335,
+              1530.41
+            ],
+            [
+              44.86,
+              3402.6666666666665,
+              1568.74
+            ]
+          ],
+          "speed_m_s": 20.0,
+          "start_m": 45.66,
+          "bank_gain": 1.3,
+          "max_bank_deg": 35
+        },
+        "states": [
+          {
+            "state": "glide",
+            "at_s": 0.0
+          }
+        ],
+        "period_s": 600.0
+      }
+    }
+  ],
+  "cameras": [
+    {
+      "name": "deck_wide",
+      "eye": [
+        0,
+        3400,
+        2600
+      ],
+      "target": [
+        -3860.5,
+        2770.658692508406,
+        10730.0
+      ],
+      "fov_deg": 60,
+      "exposure_bias_ev": 0.0
+    },
+    {
+      "name": "hero_dragon",
+      "eye": [
+        28.26,
+        3407.0,
+        1489.94
+      ],
+      "target": [
+        0.0,
+        3397.5,
+        1500.0
+      ],
+      "focal_length_mm": 85,
+      "aperture_f": 2.8,
+      "hero": true,
+      "exposure_bias_ev": 0.2
+    },
+    {
+      "name": "deck_low",
+      "eye": [
+        0,
+        2700,
+        2600
+      ],
+      "target": [
+        3000,
+        2500,
+        -6000
+      ],
+      "fov_deg": 55
+    }
+  ],
+  "camera_paths": [
+    {
+      "name": "flyby",
+      "camera": "deck_wide",
+      "keys": [
+        {
+          "t": 0,
+          "eye": [
+            -800,
+            3500,
+            3400
+          ],
+          "target": [
+            2000,
+            2600,
+            -9000
+          ]
+        },
+        {
+          "t": 3,
+          "eye": [
+            -200,
+            3380,
+            2400
+          ],
+          "target": [
+            2600,
+            2650,
+            -9000
+          ]
+        },
+        {
+          "t": 6,
+          "eye": [
+            500,
+            3250,
+            1400
+          ],
+          "target": [
+            3200,
+            2700,
+            -9000
+          ]
+        },
+        {
+          "t": 8,
+          "eye": [
+            900,
+            3200,
+            700
+          ],
+          "target": [
+            3800,
+            2750,
+            -9000
+          ]
+        }
+      ]
+    }
+  ]
+}

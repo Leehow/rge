@@ -1,0 +1,10 @@
+{
+  "extends": "showcase-v6-shafts-side-back-off.world.json",
+  "atmosphere": {
+    "scattering": {
+      "sun_shafts": {
+        "enabled": true
+      }
+    }
+  }
+}

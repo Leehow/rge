@@ -1,0 +1,827 @@
+{
+  "tested_commit": "a1917c2e8118ce09c2ae1e4da5973113b3d0ffcb",
+  "branch": "claude/arch-m1-c1",
+  "host": "leehowpc",
+  "backend": "dx12",
+  "requests": {
+    "001": {
+      "status": "ok",
+      "result": "desk/lanes/ARCH-M1-C1/submit-results/001.json",
+      "result_sha256": "24153fafb06ad5a69ce803dc38a34da782774420f469af7fc908cac3493b6779",
+      "desk_elapsed_seconds": 769.487,
+      "job_id": "20261126-140726-73688-arch-m1-c1-024fd1",
+      "command": "cargo build --locked -p agf-client -p agf-cli",
+      "exit_code": 0,
+      "record_path": "lpc-out/20261126-140726-73688-arch-m1-c1-024fd1/lpc-run.json",
+      "record_sha256": "f28533d142eb5e9482f137b3b1b67a1f2547e424a0c79038257cc0631e36d4e6",
+      "run_log_sha256": "560be5d5a3510f0b0fd0007456a2fb234d7a46aa4deac1f64baebaa852d72621",
+      "lpc_run_seconds": 17,
+      "lpc_total_seconds": 43,
+      "commit": "b2254280b8642961b674d706106fcda89fe62951"
+    },
+    "002": {
+      "status": "ok",
+      "result": "desk/lanes/ARCH-M1-C1/submit-results/002.json",
+      "result_sha256": "185e1365ee2653643d62792025bc110f0183c966d5470c93e0ee24dcf7d72f44",
+      "desk_elapsed_seconds": 261.374,
+      "job_id": "20261126-140726-73605-arch-m1-c1-024fd1",
+      "command": "cargo test --offline --locked -p agf-client --lib --no-fail-fast world_hot",
+      "exit_code": 0,
+      "record_path": "lpc-out/20261126-140726-73605-arch-m1-c1-024fd1/lpc-run.json",
+      "record_sha256": "c65f02599643077bb9fbd4827bd973fc527e50aa3a167f5356a32992f53c16fa",
+      "run_log_sha256": "d6f01716110fe578342185d24f8544b0081f726bf3ce241c1dc14134fb2077f0",
+      "lpc_run_seconds": 181,
+      "lpc_total_seconds": 229,
+      "test_counts": {
+        "passed": 5,
+        "failed": 0,
+        "ignored": 0
+      },
+      "commit": "b2254280b8642961b674d706106fcda89fe62951"
+    },
+    "003": {
+      "status": "ok",
+      "result": "desk/lanes/ARCH-M1-C1/submit-results/003.json",
+      "result_sha256": "40644847168b0b6fbcb6fe281c7e5d961938f978e91230c935da49ea7fcfec3c",
+      "desk_elapsed_seconds": 1076.436,
+      "job_id": "20261126-140727-73786-arch-m1-c1-024fd1",
+      "command": "cargo test --offline --locked -p agf-client --features script --test play_script_bridge --no-fail-fast",
+      "exit_code": 0,
+      "record_path": "lpc-out/20261126-140727-73786-arch-m1-c1-024fd1/lpc-run.json",
+      "record_sha256": "9fde3b3399608ae82b9c117ac0b41a8ea4c238a6a5db0090011b3867fbdf7090",
+      "run_log_sha256": "8fde11629c809360c4636be8ee5b8e489567a67a34ea9bd3b447740ccd4724a6",
+      "lpc_run_seconds": 89,
+      "lpc_total_seconds": 139,
+      "test_counts": {
+        "passed": 4,
+        "failed": 0,
+        "ignored": 0
+      },
+      "commit": "b2254280b8642961b674d706106fcda89fe62951"
+    },
+    "004": {
+      "status": "ok",
+      "result": "desk/lanes/ARCH-M1-C1/submit-results/004.json",
+      "result_sha256": "a74bea720016da51bb13dd64656bf4bb5d5620a3151ca7483dd5a046bb9046aa",
+      "desk_elapsed_seconds": 913.232,
+      "job_id": "20261126-140726-73708-arch-m1-c1-024fd1",
+      "command": "cargo test --offline --locked -p rge-script --no-fail-fast",
+      "exit_code": 0,
+      "record_path": "lpc-out/20261126-140726-73708-arch-m1-c1-024fd1/lpc-run.json",
+      "record_sha256": "2a20441ee602815dadbec13ae70c10558459fc1dfeb469bcc737550c9c41cc9a",
+      "run_log_sha256": "c6127f770e11b567598e1a255167e63f3e7564eae3b6a55d509e5d487d8d8620",
+      "lpc_run_seconds": 89,
+      "lpc_total_seconds": 118,
+      "test_counts": {
+        "passed": 31,
+        "failed": 0,
+        "ignored": 0
+      },
+      "commit": "b2254280b8642961b674d706106fcda89fe62951"
+    },
+    "005": {
+      "status": "ok",
+      "result": "desk/lanes/ARCH-M1-C1/submit-results/005.json",
+      "result_sha256": "4194f13ddf3dae2d263a30809ea22fb9626534fc30d64276556f1091e35f8932",
+      "desk_elapsed_seconds": 701.753,
+      "job_id": "20261126-140726-73621-arch-m1-c1-024fd1",
+      "command": "cargo test --offline --locked -p agf-client --release --features shader-hot --test hot_reload_gpu -- --ignored --nocapture",
+      "exit_code": 0,
+      "record_path": "lpc-out/20261126-140726-73621-arch-m1-c1-024fd1/lpc-run.json",
+      "record_sha256": "1c7ec69cc2d3051f6aba25ad836633a3ff7f2dbcc184fb3fcefcc588fb4dbd33",
+      "run_log_sha256": "b26ec6afceb6fc59fa042e293756b77e6df6d865b46f26f6f2cdcaa9c9c5aec5",
+      "lpc_run_seconds": 75,
+      "lpc_total_seconds": 412,
+      "test_counts": {
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0
+      },
+      "metrics": {
+        "baseline_parity_exact": true,
+        "broken_wgsl_old_pipeline_exact": true,
+        "broken_wgsl_rejected": true,
+        "cold_baseline_sha256": "78d57cb2aa40ec887d0bf5146b0b29ea9c9b7f665f3a1f044c2d2804b4ff8db0",
+        "cold_uniform_sha256": "10e3c63fafd6399c9ac040c11de33acd75ce54c9ef2e6e9ceffb4b9497a3ed44",
+        "cold_wgsl_sha256": "a46f5e5b09b46b0d1e47276f978b315f7658d4dc144026c8963825568cd252e2",
+        "hot_material_sha256": "5f06b5e07e58633992c4af2b070ba4d0b3d313c66b3cc6592d7adb654ca71e15",
+        "hot_uniform_sha256": "10e3c63fafd6399c9ac040c11de33acd75ce54c9ef2e6e9ceffb4b9497a3ed44",
+        "hot_wgsl_sha256": "a46f5e5b09b46b0d1e47276f978b315f7658d4dc144026c8963825568cd252e2",
+        "material_changed_pixels": true,
+        "material_hot_edit_budget_s": 1.0,
+        "material_hot_edit_s": 0.0112,
+        "materials_updated": 16,
+        "ok": true,
+        "resident_shot0_sha256": "78d57cb2aa40ec887d0bf5146b0b29ea9c9b7f665f3a1f044c2d2804b4ff8db0",
+        "size": [
+          640,
+          360
+        ],
+        "ten_captures_count": 10,
+        "ten_captures_ms": [
+          16451.6,
+          14.5,
+          13.1,
+          13.9,
+          13.1,
+          14.4,
+          13.8,
+          16.8,
+          14.2,
+          17.6
+        ],
+        "uniform_cold_parity_exact": true,
+        "uniform_hot_edit_budget_s": 1.0,
+        "uniform_hot_edit_s": 0.3016,
+        "wgsl_cold_parity_exact": true,
+        "wgsl_hot_reload_budget_s": 5.0,
+        "wgsl_hot_reload_s": 0.115,
+        "wgsl_pipeline_generation": 3
+      },
+      "gpu": "NVIDIA GeForce RTX 5080",
+      "driver": "621.40",
+      "commit": "b2254280b8642961b674d706106fcda89fe62951"
+    },
+    "006": {
+      "status": "failed",
+      "result": "desk/lanes/ARCH-M1-C1/submit-results/006.json",
+      "result_sha256": "208c50a7349a82200da045f54ef307cc13fd566eaf7dacc08916d2a5ed46c684",
+      "desk_elapsed_seconds": 3676.138,
+      "job_id": "20261126-142554-3902-arch-m1-c1-024fd1",
+      "command": "cargo test --locked --workspace --no-fail-fast",
+      "exit_code": 101,
+      "record_path": "lpc-out/20261126-142554-3902-arch-m1-c1-024fd1/lpc-run.json",
+      "record_sha256": "6a793284bd9a8346629d340c7fa664b9723aa1f79683165c91c75a54c9ead00a",
+      "run_log_sha256": "7449c007a19601734e5f22157585f057fc81514a11224a7655bf091a7e47f3ad",
+      "lpc_run_seconds": 3565,
+      "lpc_total_seconds": 3569,
+      "test_counts": {
+        "passed": 435,
+        "failed": 19,
+        "ignored": 8
+      },
+      "failure_comparison": {
+        "totals": {
+          "passed": 435,
+          "failed": 19,
+          "ignored": 8
+        },
+        "failures": [
+          "agf-assets-lib asset_resolve::tests::default_catalog_lists_every_library",
+          "agf-bin assets::tests::resolve_reports_every_world_role_with_missing_advice",
+          "agf-client-lib live_hall::tests::content_authored_in_an_empty_project_is_clickable_in_both_modes",
+          "agf-client-lib live_hall::tests::draft_precedes_final_log_in_normal_player_panel",
+          "agf-client-lib live_hall::tests::failed_live_reload_retains_authority_until_repaired",
+          "agf-client-lib live_hall::tests::inbound_burst_resynchronizes_and_accepts_next_action_once",
+          "agf-client-lib live_hall::tests::incompatible_content_never_opens_event_stream",
+          "agf-client-lib live_hall::tests::live_input_resume_and_exact_text",
+          "agf-client-lib live_hall::tests::locked_door_rejects_3d_input",
+          "agf-client-lib live_hall::tests::loopback_handshake_can_wait_for_the_transport_to_start_listening",
+          "agf-client-lib live_hall::tests::narrative_claim_does_not_open_door_or_publish_hidden_witness",
+          "agf-client-lib live_hall::tests::negotiated_patch_limit_forces_one_coherent_snapshot",
+          "agf-client-lib live_hall::tests::pending_is_painted_before_the_remote_command_returns",
+          "agf-client-lib live_hall::tests::removing_selected_object_in_replay_clears_player_selection",
+          "agf-client-lib live_hall::tests::replay_of_captured_socket_messages_matches_live_commands_and_effects",
+          "agf-client-lib live_hall::tests::second_external_project_owns_grid_prefab_and_action_target",
+          "agf-client-lib live_hall::tests::sequence_gap_recovers_with_snapshot",
+          "agf-client-lib live_hall::tests::unknown_post_is_queried_by_original_id_without_resubmission",
+          "agf-client-lib live_ui::tests::live_ui_connects_clicks_3d_door_runs_action_and_sends_chinese_text"
+        ],
+        "added": [],
+        "removed": []
+      },
+      "failure_baseline_sha256": "e09ebbf32a7576813271e31236377e89b745e641e8415b01898f32f2608ec242",
+      "commit": "b2254280b8642961b674d706106fcda89fe62951"
+    },
+    "007": {
+      "commit": "de17d49a1ef5a23af24d5965c385b67bafc7eb47",
+      "status": "ok",
+      "result": "desk/lanes/ARCH-M1-C1/submit-results/007.json",
+      "result_sha256": "38760ea79c5661993d36a16f5ffb5fbb70806487c048085ee0fdc530bb339803",
+      "desk_elapsed_seconds": 328.493,
+      "job_id": "20261126-153912-4090-arch-m1-c1-024fd1",
+      "command": "cargo test --offline --locked -p agf-client --release --features shader-hot --test hot_reload_gpu -- --ignored --nocapture",
+      "exit_code": 0,
+      "record_path": "desk/lanes/ARCH-M1-C1/submit-results/007-z_rupzrz/test-1/.lpc/lpc-run.json",
+      "record_sha256": "eace2fff4f37cb1cd7f3d3feb945c250550eb99d367cfe97573fe1ecf657bfa9",
+      "run_log_sha256": "c71aebad20e319db322594e0361573149ea7cf83d6cdfb4aa1d03e8b3f55fcf9",
+      "acceptance_file_sha256": "1fe286111782ff9212c332636929102f107e8752b5ad335ae5e9756ca07f2d2f",
+      "lpc_run_seconds": 219,
+      "lpc_total_seconds": 249,
+      "test_counts": {
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0
+      },
+      "metrics": {
+        "auto_exposure_changed_pixels": true,
+        "auto_exposure_cold_parity_exact": true,
+        "auto_exposure_hot_edit_s": 0.2814,
+        "auto_exposure_tier": "uniform_only",
+        "baseline_parity_exact": true,
+        "broken_wgsl_old_pipeline_exact": true,
+        "broken_wgsl_rejected": true,
+        "cold_auto_exposure_sha256": "11af3c9c534bd05167355d37327a7497915b1ad2a72d6f755a59d69181c4da0a",
+        "cold_baseline_sha256": "78d57cb2aa40ec887d0bf5146b0b29ea9c9b7f665f3a1f044c2d2804b4ff8db0",
+        "cold_temporal_sha256": "fb862390b75e3b29b5bc57659aa8405fe196b086f7efd815178f1a90174fb3a9",
+        "cold_uniform_sha256": "10e3c63fafd6399c9ac040c11de33acd75ce54c9ef2e6e9ceffb4b9497a3ed44",
+        "cold_wgsl_sha256": "a46f5e5b09b46b0d1e47276f978b315f7658d4dc144026c8963825568cd252e2",
+        "hot_auto_exposure_sha256": "11af3c9c534bd05167355d37327a7497915b1ad2a72d6f755a59d69181c4da0a",
+        "hot_material_sha256": "5f06b5e07e58633992c4af2b070ba4d0b3d313c66b3cc6592d7adb654ca71e15",
+        "hot_temporal_sha256": "fb862390b75e3b29b5bc57659aa8405fe196b086f7efd815178f1a90174fb3a9",
+        "hot_uniform_sha256": "10e3c63fafd6399c9ac040c11de33acd75ce54c9ef2e6e9ceffb4b9497a3ed44",
+        "hot_wgsl_sha256": "a46f5e5b09b46b0d1e47276f978b315f7658d4dc144026c8963825568cd252e2",
+        "material_changed_pixels": true,
+        "material_hot_edit_budget_s": 1.0,
+        "material_hot_edit_s": 0.0126,
+        "materials_updated": 16,
+        "ok": true,
+        "resident_shot0_sha256": "78d57cb2aa40ec887d0bf5146b0b29ea9c9b7f665f3a1f044c2d2804b4ff8db0",
+        "size": [
+          640,
+          360
+        ],
+        "temporal_changed_pixels": true,
+        "temporal_cold_parity_exact": true,
+        "temporal_hot_edit_s": 0.3411,
+        "temporal_tier": "uniform_only",
+        "ten_captures_count": 10,
+        "ten_captures_ms": [
+          20156.1,
+          17.0,
+          13.3,
+          13.5,
+          14.6,
+          13.7,
+          16.0,
+          14.4,
+          15.5,
+          17.5
+        ],
+        "uniform_cold_parity_exact": true,
+        "uniform_hot_edit_budget_s": 1.0,
+        "uniform_hot_edit_s": 0.2943,
+        "wgsl_cold_parity_exact": true,
+        "wgsl_hot_reload_budget_s": 5.0,
+        "wgsl_hot_reload_s": 0.0828,
+        "wgsl_pipeline_generation": 3
+      },
+      "gpu": "NVIDIA GeForce RTX 5080",
+      "driver": "621.40"
+    },
+    "008": {
+      "commit": "de17d49a1ef5a23af24d5965c385b67bafc7eb47",
+      "status": "failed",
+      "result": "desk/lanes/ARCH-M1-C1/submit-results/008.json",
+      "result_sha256": "af3fe29af0c5423b29733e60c766cf5aea007e6f9a11852ca497b34e6e577276",
+      "desk_elapsed_seconds": 54.13,
+      "job_id": "20261126-153912-4018-arch-m1-c1-024fd1",
+      "command": "cargo test --offline --locked -p agf-client --lib --no-fail-fast world_hot",
+      "exit_code": 101,
+      "record_path": "lpc-out/20261126-153912-4018-arch-m1-c1-024fd1/lpc-run.json",
+      "record_sha256": "f3fc23189aaf905ee1a6f9c8f5f6ebd4826dee1504748cb496df7d3c79432ab0",
+      "run_log_sha256": "829863ff8a637c8957fba785955e13ceee0e8daf1a2dc933a49746f533b5a9da",
+      "lpc_run_seconds": 36,
+      "lpc_total_seconds": 39,
+      "test_counts": {
+        "passed": 4,
+        "failed": 1,
+        "ignored": 0
+      },
+      "note": "Exposed concurrent overwrite race in process-level scatter caches; fixed in 0690c056."
+    },
+    "009": {
+      "commit": "0690c056a7062e283d0f0a9c26ddf89303dd33b3",
+      "status": "failed",
+      "result": "desk/lanes/ARCH-M1-C1/submit-results/009.json",
+      "result_sha256": "7c9c0d2c64df00d8d035f6184fff7f76189ba07525bc1ca667f1c9a38e13773d",
+      "desk_elapsed_seconds": 4092.424,
+      "job_id": null,
+      "command": "cargo test --offline --locked -p agf-client --lib --no-fail-fast world_hot",
+      "exit_code": 20,
+      "run_log_path": "desk/lanes/ARCH-M1-C1/submit-results/009-x5y7atc6/test-1.log",
+      "run_log_sha256": "4679d647156678b318e3b247fe246f7d7dc2c0e055c9bd0b783a134e41ed5ecf",
+      "note": "Failed during lpc crate cache tar sync (exit 20) concurrently with 010 after 011 released the worktree lock; rerun standalone on same clean commit 0690c056 as request 012 (6/6 passed)."
+    },
+    "010": {
+      "commit": "0690c056a7062e283d0f0a9c26ddf89303dd33b3",
+      "status": "ok",
+      "result": "desk/lanes/ARCH-M1-C1/submit-results/010.json",
+      "result_sha256": "1add7dc1a7e26504140f035964d82d923705fcbd3ea3343f96c35021ec0225d9",
+      "desk_elapsed_seconds": 4077.329,
+      "job_id": "20261126-155304-87911-arch-m1-c1-024fd1",
+      "command": "cargo test --offline --locked -p agf-client --release --features shader-hot --test hot_reload_gpu -- --ignored --nocapture",
+      "exit_code": 0,
+      "record_path": "desk/lanes/ARCH-M1-C1/submit-results/010-1fm7cpzk/test-1/.lpc/lpc-run.json",
+      "record_sha256": "ac67e4bcd3eb460b5eb5def45d00ad0423ad5a6336b3f00cd7b4f1605df8e756",
+      "run_log_sha256": "0c4143c5dc65059ba64dc85a6faf83400c5ab21c439183e4b42d63a41a5a94a8",
+      "acceptance_file_sha256": "74ed55df3323f417be60356b626c2cb88da85c2983aaec7a7f7e6bb6f55e35b2",
+      "lpc_run_seconds": 207,
+      "lpc_total_seconds": 233,
+      "test_counts": {
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0
+      },
+      "metrics": {
+        "auto_exposure_changed_pixels": true,
+        "auto_exposure_cold_parity_exact": true,
+        "auto_exposure_hot_edit_s": 0.2645,
+        "auto_exposure_tier": "uniform_only",
+        "baseline_parity_exact": true,
+        "broken_wgsl_old_pipeline_exact": true,
+        "broken_wgsl_rejected": true,
+        "cold_auto_exposure_sha256": "11af3c9c534bd05167355d37327a7497915b1ad2a72d6f755a59d69181c4da0a",
+        "cold_baseline_sha256": "78d57cb2aa40ec887d0bf5146b0b29ea9c9b7f665f3a1f044c2d2804b4ff8db0",
+        "cold_temporal_sha256": "fb862390b75e3b29b5bc57659aa8405fe196b086f7efd815178f1a90174fb3a9",
+        "cold_uniform_sha256": "10e3c63fafd6399c9ac040c11de33acd75ce54c9ef2e6e9ceffb4b9497a3ed44",
+        "cold_wgsl_sha256": "a46f5e5b09b46b0d1e47276f978b315f7658d4dc144026c8963825568cd252e2",
+        "hot_auto_exposure_sha256": "11af3c9c534bd05167355d37327a7497915b1ad2a72d6f755a59d69181c4da0a",
+        "hot_material_sha256": "5f06b5e07e58633992c4af2b070ba4d0b3d313c66b3cc6592d7adb654ca71e15",
+        "hot_temporal_sha256": "fb862390b75e3b29b5bc57659aa8405fe196b086f7efd815178f1a90174fb3a9",
+        "hot_uniform_sha256": "10e3c63fafd6399c9ac040c11de33acd75ce54c9ef2e6e9ceffb4b9497a3ed44",
+        "hot_wgsl_sha256": "a46f5e5b09b46b0d1e47276f978b315f7658d4dc144026c8963825568cd252e2",
+        "material_changed_pixels": true,
+        "material_hot_edit_budget_s": 1.0,
+        "material_hot_edit_s": 0.0113,
+        "materials_updated": 16,
+        "ok": true,
+        "resident_shot0_sha256": "78d57cb2aa40ec887d0bf5146b0b29ea9c9b7f665f3a1f044c2d2804b4ff8db0",
+        "size": [
+          640,
+          360
+        ],
+        "temporal_changed_pixels": true,
+        "temporal_cold_parity_exact": true,
+        "temporal_hot_edit_s": 0.2887,
+        "temporal_tier": "uniform_only",
+        "ten_captures_count": 10,
+        "ten_captures_ms": [
+          15403.6,
+          15.5,
+          16.0,
+          16.2,
+          13.2,
+          11.6,
+          12.2,
+          13.2,
+          11.1,
+          13.3
+        ],
+        "uniform_cold_parity_exact": true,
+        "uniform_hot_edit_budget_s": 1.0,
+        "uniform_hot_edit_s": 0.2769,
+        "wgsl_cold_parity_exact": true,
+        "wgsl_hot_reload_budget_s": 5.0,
+        "wgsl_hot_reload_s": 0.0683,
+        "wgsl_pipeline_generation": 3
+      },
+      "gpu": "NVIDIA GeForce RTX 5080",
+      "driver": "621.40"
+    },
+    "011": {
+      "commit": "0690c056a7062e283d0f0a9c26ddf89303dd33b3",
+      "status": "failed",
+      "result": "desk/lanes/ARCH-M1-C1/submit-results/011.json",
+      "result_sha256": "ae4aacea731689b973179ad2e779022f58b4ab7f95ab4b07f84bbf2190dfe500",
+      "desk_elapsed_seconds": 3823.941,
+      "job_id": "20261126-155304-87910-arch-m1-c1-024fd1",
+      "command": "cargo test --locked --workspace --no-fail-fast",
+      "exit_code": 101,
+      "record_path": "lpc-out/20261126-155304-87910-arch-m1-c1-024fd1/lpc-run.json",
+      "record_sha256": "fa541eb0c232798d6b045c35807d8b6fa66c0719e0dec97406084a2f5090033e",
+      "run_log_sha256": "54f9a7253a7347a1ba13bf8fa1f7895e2ee835cc0614f49d7ef13f52967f7f55",
+      "lpc_run_seconds": 3798,
+      "lpc_total_seconds": 3803,
+      "test_counts": {
+        "passed": 436,
+        "failed": 19,
+        "ignored": 8
+      },
+      "failure_comparison": {
+        "totals": {
+          "passed": 436,
+          "failed": 19,
+          "ignored": 8
+        },
+        "failures": [
+          "agf-assets-lib asset_resolve::tests::default_catalog_lists_every_library",
+          "agf-bin assets::tests::resolve_reports_every_world_role_with_missing_advice",
+          "agf-client-lib live_hall::tests::content_authored_in_an_empty_project_is_clickable_in_both_modes",
+          "agf-client-lib live_hall::tests::draft_precedes_final_log_in_normal_player_panel",
+          "agf-client-lib live_hall::tests::failed_live_reload_retains_authority_until_repaired",
+          "agf-client-lib live_hall::tests::inbound_burst_resynchronizes_and_accepts_next_action_once",
+          "agf-client-lib live_hall::tests::incompatible_content_never_opens_event_stream",
+          "agf-client-lib live_hall::tests::live_input_resume_and_exact_text",
+          "agf-client-lib live_hall::tests::locked_door_rejects_3d_input",
+          "agf-client-lib live_hall::tests::loopback_handshake_can_wait_for_the_transport_to_start_listening",
+          "agf-client-lib live_hall::tests::narrative_claim_does_not_open_door_or_publish_hidden_witness",
+          "agf-client-lib live_hall::tests::negotiated_patch_limit_forces_one_coherent_snapshot",
+          "agf-client-lib live_hall::tests::pending_is_painted_before_the_remote_command_returns",
+          "agf-client-lib live_hall::tests::removing_selected_object_in_replay_clears_player_selection",
+          "agf-client-lib live_hall::tests::replay_of_captured_socket_messages_matches_live_commands_and_effects",
+          "agf-client-lib live_hall::tests::second_external_project_owns_grid_prefab_and_action_target",
+          "agf-client-lib live_hall::tests::sequence_gap_recovers_with_snapshot",
+          "agf-client-lib live_hall::tests::unknown_post_is_queried_by_original_id_without_resubmission",
+          "agf-client-lib live_ui::tests::live_ui_connects_clicks_3d_door_runs_action_and_sends_chinese_text"
+        ],
+        "added": [],
+        "removed": []
+      },
+      "failure_baseline_sha256": "e09ebbf32a7576813271e31236377e89b745e641e8415b01898f32f2608ec242"
+    },
+    "012": {
+      "commit": "0690c056a7062e283d0f0a9c26ddf89303dd33b3",
+      "status": "ok",
+      "result": "desk/lanes/ARCH-M1-C1/submit-results/012.json",
+      "result_sha256": "df5459c5ad742c4fe47e7f92d180b0e294e51407a77021432bf76aaf6d117b09",
+      "desk_elapsed_seconds": 79.61,
+      "job_id": "20261126-170205-48466-arch-m1-c1-024fd1",
+      "command": "cargo test --offline --locked -p agf-client --lib --no-fail-fast world_hot",
+      "exit_code": 0,
+      "record_path": "lpc-out/20261126-170205-48466-arch-m1-c1-024fd1/lpc-run.json",
+      "record_sha256": "c44e555c86e34d413b1d56acbcccdcfc89fbdc9737cb1a16af8a5d81c2d77a8c",
+      "run_log_sha256": "70e0db563bb23db963743bc9a1563c1b6e948566c675b02f508203c1d8ab973c",
+      "lpc_run_seconds": 26,
+      "lpc_total_seconds": 54,
+      "test_counts": {
+        "passed": 6,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    "013": {
+      "commit": "28ea5d6c8db2fe9617c313b22ce722cb3e9b4ad4",
+      "status": "failed",
+      "result": "desk/lanes/ARCH-M1-C1/submit-results/013.json",
+      "result_sha256": "65cd4a0f14a4b2dbbe42eac79e35a87fbc51a8992e5d960287c3ba5e3b7d7887",
+      "desk_elapsed_seconds": 108.122,
+      "job_id": "20261126-172557-617-arch-m1-c1-024fd1",
+      "command": "cargo test --offline --locked -p agf-client --lib --no-fail-fast world_hot",
+      "exit_code": 101,
+      "record_path": "lpc-out/20261126-172557-617-arch-m1-c1-024fd1/lpc-run.json",
+      "record_sha256": "d04c6bb1a39d93a8dc78373fee75ab8faa27a8416d89c5646e2e8afd1679d91c",
+      "run_log_sha256": "b02a6d0ddeb2a113fa48052418ec04ed8d261fecbcfe10df632f2a422798e179",
+      "lpc_run_seconds": 75,
+      "lpc_total_seconds": 79,
+      "test_counts": {
+        "passed": 3,
+        "failed": 6,
+        "ignored": 0
+      },
+      "note": "Exposed Mutex PoisonError when duplicate_cache_insert_panics_on_value_mismatch_and_allows_equal panicked while holding the tree_species cache lock; fixed in a1917c2e by dropping the guard before panicking in cache_check::insert_checked."
+    },
+    "014": {
+      "commit": "a1917c2e8118ce09c2ae1e4da5973113b3d0ffcb",
+      "status": "ok",
+      "result": "desk/lanes/ARCH-M1-C1/submit-results/014.json",
+      "result_sha256": "af3f016cccc6a1f88761d32b6b297d1c449a7016e816131e75d0ae5f34041c52",
+      "desk_elapsed_seconds": 191.483,
+      "job_id": "20261126-173106-23709-arch-m1-c1-024fd1",
+      "command": "cargo test --offline --locked -p agf-client --lib --no-fail-fast world_hot",
+      "exit_code": 0,
+      "record_path": "lpc-out/20261126-173106-23709-arch-m1-c1-024fd1/lpc-run.json",
+      "record_sha256": "a7ce1e338be1e0f25b4bdfeadb5fdac34aa84a921eb4e13abbd3a8d649c4ccbf",
+      "run_log_sha256": "1d35986c8b720f60ecf63c1dae7e700518cc55599198eedb63b668b6e4fd7c2d",
+      "lpc_run_seconds": 126,
+      "lpc_total_seconds": 167,
+      "test_counts": {
+        "passed": 9,
+        "failed": 0,
+        "ignored": 0
+      },
+      "note": "All 9 world_hot tests passed including byte-identical rebuild checks across all 4 caches (plus 4-thread concurrent tree_species), full-input cache keys, debug/test duplicate-insert mismatch panic without mutex poisoning, and in-place pack-edit invalidation."
+    },
+    "015": {
+      "commit": "a1917c2e8118ce09c2ae1e4da5973113b3d0ffcb",
+      "status": "ok",
+      "result": "desk/lanes/ARCH-M1-C1/submit-results/015.json",
+      "result_sha256": "6fc71c40f74e4173702c055e9b3e7e53c6feaf96af19ce624182a95882e1a349",
+      "desk_elapsed_seconds": 335.471,
+      "job_id": "20261126-173447-40163-arch-m1-c1-024fd1",
+      "command": "cargo test --offline --locked -p agf-client --release --features shader-hot --test hot_reload_gpu -- --ignored --nocapture",
+      "exit_code": 0,
+      "record_path": "desk/lanes/ARCH-M1-C1/submit-results/015-61zniqwl/test-1/.lpc/lpc-run.json",
+      "record_sha256": "3c42a59e785fdba305bc73b92a3feb14d195bcbfba4df0b0adbb44de45d83497",
+      "run_log_sha256": "1037ab65bdd673b141e5276c367b42d4b3ca6296c337553048e91c6627a9e911",
+      "acceptance_file_sha256": "ceb49fd55981b83d2b01665ecb9e7020293f4ed7ead15faeb3fa9d2c8c2af14e",
+      "lpc_run_seconds": 279,
+      "lpc_total_seconds": 315,
+      "test_counts": {
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0
+      },
+      "metrics": {
+        "auto_exposure_changed_pixels": true,
+        "auto_exposure_cold_parity_exact": true,
+        "auto_exposure_hot_edit_s": 0.2726,
+        "auto_exposure_tier": "uniform_only",
+        "baseline_parity_exact": true,
+        "broken_wgsl_old_pipeline_exact": true,
+        "broken_wgsl_rejected": true,
+        "cold_auto_exposure_sha256": "11af3c9c534bd05167355d37327a7497915b1ad2a72d6f755a59d69181c4da0a",
+        "cold_baseline_sha256": "78d57cb2aa40ec887d0bf5146b0b29ea9c9b7f665f3a1f044c2d2804b4ff8db0",
+        "cold_temporal_sha256": "fb862390b75e3b29b5bc57659aa8405fe196b086f7efd815178f1a90174fb3a9",
+        "cold_uniform_sha256": "10e3c63fafd6399c9ac040c11de33acd75ce54c9ef2e6e9ceffb4b9497a3ed44",
+        "cold_wgsl_sha256": "a46f5e5b09b46b0d1e47276f978b315f7658d4dc144026c8963825568cd252e2",
+        "hot_auto_exposure_sha256": "11af3c9c534bd05167355d37327a7497915b1ad2a72d6f755a59d69181c4da0a",
+        "hot_material_sha256": "5f06b5e07e58633992c4af2b070ba4d0b3d313c66b3cc6592d7adb654ca71e15",
+        "hot_temporal_sha256": "fb862390b75e3b29b5bc57659aa8405fe196b086f7efd815178f1a90174fb3a9",
+        "hot_uniform_sha256": "10e3c63fafd6399c9ac040c11de33acd75ce54c9ef2e6e9ceffb4b9497a3ed44",
+        "hot_wgsl_sha256": "a46f5e5b09b46b0d1e47276f978b315f7658d4dc144026c8963825568cd252e2",
+        "material_changed_pixels": true,
+        "material_hot_edit_budget_s": 1.0,
+        "material_hot_edit_s": 0.0099,
+        "materials_updated": 16,
+        "ok": true,
+        "resident_shot0_sha256": "78d57cb2aa40ec887d0bf5146b0b29ea9c9b7f665f3a1f044c2d2804b4ff8db0",
+        "size": [
+          640,
+          360
+        ],
+        "temporal_changed_pixels": true,
+        "temporal_cold_parity_exact": true,
+        "temporal_hot_edit_s": 0.3069,
+        "temporal_tier": "uniform_only",
+        "ten_captures_count": 10,
+        "ten_captures_ms": [
+          19847.3,
+          16.4,
+          12.5,
+          13.0,
+          12.2,
+          14.8,
+          14.1,
+          15.7,
+          14.2,
+          15.2
+        ],
+        "uniform_cold_parity_exact": true,
+        "uniform_hot_edit_budget_s": 1.0,
+        "uniform_hot_edit_s": 0.2923,
+        "wgsl_cold_parity_exact": true,
+        "wgsl_hot_reload_budget_s": 5.0,
+        "wgsl_hot_reload_s": 0.0498,
+        "wgsl_pipeline_generation": 3
+      },
+      "gpu": "NVIDIA GeForce RTX 5080",
+      "driver": "621.40"
+    },
+    "016": {
+      "commit": "a1917c2e8118ce09c2ae1e4da5973113b3d0ffcb",
+      "status": "failed",
+      "result": "desk/lanes/ARCH-M1-C1/submit-results/016.json",
+      "result_sha256": "2d5ac260389f30ab349264444a90dd334d36b38e6ef14fda87885c2e2a378e9b",
+      "desk_elapsed_seconds": 4901.989,
+      "job_id": "20261126-174103-70413-arch-m1-c1-024fd1",
+      "command": "cargo test --locked --workspace --no-fail-fast",
+      "exit_code": 101,
+      "record_path": "lpc-out/20261126-174103-70413-arch-m1-c1-024fd1/lpc-run.json",
+      "record_sha256": "d4f9402627c40375c67566e68ad196c2456a44c687baa2a29c9a927750ab42d6",
+      "run_log_sha256": "f67a2c2a198dd6e869ac532f619c71f2f3ef096760f7deece1ccafa9b2c982e1",
+      "lpc_run_seconds": 4875,
+      "lpc_total_seconds": 4879,
+      "test_counts": {
+        "passed": 439,
+        "failed": 19,
+        "ignored": 8
+      },
+      "failure_comparison": {
+        "totals": {
+          "passed": 439,
+          "failed": 19,
+          "ignored": 8
+        },
+        "failures": [
+          "agf-assets-lib asset_resolve::tests::default_catalog_lists_every_library",
+          "agf-bin assets::tests::resolve_reports_every_world_role_with_missing_advice",
+          "agf-client-lib live_hall::tests::content_authored_in_an_empty_project_is_clickable_in_both_modes",
+          "agf-client-lib live_hall::tests::draft_precedes_final_log_in_normal_player_panel",
+          "agf-client-lib live_hall::tests::failed_live_reload_retains_authority_until_repaired",
+          "agf-client-lib live_hall::tests::inbound_burst_resynchronizes_and_accepts_next_action_once",
+          "agf-client-lib live_hall::tests::incompatible_content_never_opens_event_stream",
+          "agf-client-lib live_hall::tests::live_input_resume_and_exact_text",
+          "agf-client-lib live_hall::tests::locked_door_rejects_3d_input",
+          "agf-client-lib live_hall::tests::loopback_handshake_can_wait_for_the_transport_to_start_listening",
+          "agf-client-lib live_hall::tests::narrative_claim_does_not_open_door_or_publish_hidden_witness",
+          "agf-client-lib live_hall::tests::negotiated_patch_limit_forces_one_coherent_snapshot",
+          "agf-client-lib live_hall::tests::pending_is_painted_before_the_remote_command_returns",
+          "agf-client-lib live_hall::tests::removing_selected_object_in_replay_clears_player_selection",
+          "agf-client-lib live_hall::tests::replay_of_captured_socket_messages_matches_live_commands_and_effects",
+          "agf-client-lib live_hall::tests::second_external_project_owns_grid_prefab_and_action_target",
+          "agf-client-lib live_hall::tests::sequence_gap_recovers_with_snapshot",
+          "agf-client-lib live_hall::tests::unknown_post_is_queried_by_original_id_without_resubmission",
+          "agf-client-lib live_ui::tests::live_ui_connects_clicks_3d_door_runs_action_and_sends_chinese_text"
+        ],
+        "added": [],
+        "removed": []
+      },
+      "failure_baseline_sha256": "e09ebbf32a7576813271e31236377e89b745e641e8415b01898f32f2608ec242"
+    }
+  },
+  "hot_review_capture": {
+    "commit": "a1917c2e8118ce09c2ae1e4da5973113b3d0ffcb",
+    "request": "015",
+    "job_id": "20261126-173447-40163-arch-m1-c1-024fd1",
+    "record_sha256": "3c42a59e785fdba305bc73b92a3feb14d195bcbfba4df0b0adbb44de45d83497",
+    "record_path": "desk/lanes/ARCH-M1-C1/submit-results/015-61zniqwl/test-1/.lpc/lpc-run.json",
+    "pixel_comparisons": {
+      "initial_hot_cold": {
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "size": [
+          640,
+          360
+        ]
+      },
+      "uniform_hot_cold": {
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "size": [
+          640,
+          360
+        ]
+      },
+      "auto_exposure_hot_cold": {
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "size": [
+          640,
+          360
+        ]
+      },
+      "temporal_hot_cold": {
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "size": [
+          640,
+          360
+        ]
+      },
+      "broken_shader_preservation": {
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "size": [
+          640,
+          360
+        ]
+      },
+      "wgsl_hot_cold": {
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "size": [
+          640,
+          360
+        ]
+      },
+      "uniform_edit": {
+        "changed_pixels": 194811,
+        "max_abs": 97,
+        "mean_abs": 8.8,
+        "size": [
+          640,
+          360
+        ]
+      },
+      "auto_exposure_edit": {
+        "changed_pixels": 230400,
+        "max_abs": 13,
+        "mean_abs": 10.7203,
+        "size": [
+          640,
+          360
+        ]
+      },
+      "temporal_edit": {
+        "changed_pixels": 139237,
+        "max_abs": 195,
+        "mean_abs": 3.1751,
+        "size": [
+          640,
+          360
+        ]
+      },
+      "wgsl_edit": {
+        "changed_pixels": 230398,
+        "max_abs": 37,
+        "mean_abs": 14.2363,
+        "size": [
+          640,
+          360
+        ]
+      },
+      "material_edit": {
+        "changed_pixels": 24435,
+        "max_abs": 118,
+        "mean_abs": 2.3704,
+        "size": [
+          640,
+          360
+        ]
+      }
+    },
+    "metrics": {
+      "auto_exposure_changed_pixels": true,
+      "auto_exposure_cold_parity_exact": true,
+      "auto_exposure_hot_edit_s": 0.2726,
+      "auto_exposure_tier": "uniform_only",
+      "baseline_parity_exact": true,
+      "broken_wgsl_old_pipeline_exact": true,
+      "broken_wgsl_rejected": true,
+      "cold_auto_exposure_sha256": "11af3c9c534bd05167355d37327a7497915b1ad2a72d6f755a59d69181c4da0a",
+      "cold_baseline_sha256": "78d57cb2aa40ec887d0bf5146b0b29ea9c9b7f665f3a1f044c2d2804b4ff8db0",
+      "cold_temporal_sha256": "fb862390b75e3b29b5bc57659aa8405fe196b086f7efd815178f1a90174fb3a9",
+      "cold_uniform_sha256": "10e3c63fafd6399c9ac040c11de33acd75ce54c9ef2e6e9ceffb4b9497a3ed44",
+      "cold_wgsl_sha256": "a46f5e5b09b46b0d1e47276f978b315f7658d4dc144026c8963825568cd252e2",
+      "hot_auto_exposure_sha256": "11af3c9c534bd05167355d37327a7497915b1ad2a72d6f755a59d69181c4da0a",
+      "hot_material_sha256": "5f06b5e07e58633992c4af2b070ba4d0b3d313c66b3cc6592d7adb654ca71e15",
+      "hot_temporal_sha256": "fb862390b75e3b29b5bc57659aa8405fe196b086f7efd815178f1a90174fb3a9",
+      "hot_uniform_sha256": "10e3c63fafd6399c9ac040c11de33acd75ce54c9ef2e6e9ceffb4b9497a3ed44",
+      "hot_wgsl_sha256": "a46f5e5b09b46b0d1e47276f978b315f7658d4dc144026c8963825568cd252e2",
+      "material_changed_pixels": true,
+      "material_hot_edit_budget_s": 1.0,
+      "material_hot_edit_s": 0.0099,
+      "materials_updated": 16,
+      "ok": true,
+      "resident_shot0_sha256": "78d57cb2aa40ec887d0bf5146b0b29ea9c9b7f665f3a1f044c2d2804b4ff8db0",
+      "size": [
+        640,
+        360
+      ],
+      "temporal_changed_pixels": true,
+      "temporal_cold_parity_exact": true,
+      "temporal_hot_edit_s": 0.3069,
+      "temporal_tier": "uniform_only",
+      "ten_captures_count": 10,
+      "ten_captures_ms": [
+        19847.3,
+        16.4,
+        12.5,
+        13.0,
+        12.2,
+        14.8,
+        14.1,
+        15.7,
+        14.2,
+        15.2
+      ],
+      "uniform_cold_parity_exact": true,
+      "uniform_hot_edit_budget_s": 1.0,
+      "uniform_hot_edit_s": 0.2923,
+      "wgsl_cold_parity_exact": true,
+      "wgsl_hot_reload_budget_s": 5.0,
+      "wgsl_hot_reload_s": 0.0498,
+      "wgsl_pipeline_generation": 3
+    },
+    "acceptance_file_sha256": "ceb49fd55981b83d2b01665ecb9e7020293f4ed7ead15faeb3fa9d2c8c2af14e",
+    "source_png_hashes": {
+      "01_cold_baseline.png": "e9125c4229a2d78d6cd2570987ffc0c296e628cbc318c8c25e11f2e2604069bc",
+      "02_resident_shot_00_cam0.png": "e9125c4229a2d78d6cd2570987ffc0c296e628cbc318c8c25e11f2e2604069bc",
+      "02_resident_shot_01_cam1.png": "3fae9d0cfb6b8060db349ad391bc4cf861c21a6d029c0da1eca87309113b4265",
+      "02_resident_shot_02_cam0.png": "e9125c4229a2d78d6cd2570987ffc0c296e628cbc318c8c25e11f2e2604069bc",
+      "02_resident_shot_03_cam1.png": "3fae9d0cfb6b8060db349ad391bc4cf861c21a6d029c0da1eca87309113b4265",
+      "02_resident_shot_04_cam0.png": "e9125c4229a2d78d6cd2570987ffc0c296e628cbc318c8c25e11f2e2604069bc",
+      "02_resident_shot_05_cam1.png": "3fae9d0cfb6b8060db349ad391bc4cf861c21a6d029c0da1eca87309113b4265",
+      "02_resident_shot_06_cam0.png": "e9125c4229a2d78d6cd2570987ffc0c296e628cbc318c8c25e11f2e2604069bc",
+      "02_resident_shot_07_cam1.png": "3fae9d0cfb6b8060db349ad391bc4cf861c21a6d029c0da1eca87309113b4265",
+      "02_resident_shot_08_cam0.png": "e9125c4229a2d78d6cd2570987ffc0c296e628cbc318c8c25e11f2e2604069bc",
+      "02_resident_shot_09_cam1.png": "3fae9d0cfb6b8060db349ad391bc4cf861c21a6d029c0da1eca87309113b4265",
+      "03_hot_uniform_edit.png": "ee1ac14a77435c5602aaecde34fb9c2256e75eb25a5bbbed5869e4d9c466f03d",
+      "04_hot_wgsl_broken_kept_old.png": "ee1ac14a77435c5602aaecde34fb9c2256e75eb25a5bbbed5869e4d9c466f03d",
+      "05_hot_wgsl_reloaded.png": "4eaef256639425501c81de332e97dfcdd39e77b2ebc3cc0f2e7468351c803ef6",
+      "06_hot_material_edit.png": "d243cd0dba1a2fd1a126b69d0e938c52139f06f5caac3c51b31237b4815d3624",
+      "07_cold_restart_uniform.png": "ee1ac14a77435c5602aaecde34fb9c2256e75eb25a5bbbed5869e4d9c466f03d",
+      "08_cold_restart_wgsl.png": "4eaef256639425501c81de332e97dfcdd39e77b2ebc3cc0f2e7468351c803ef6",
+      "09_hot_auto_exposure_edit.png": "eb1e4dea6c6714cc4e8f48b73a643f021b88ded020b38e0b1c90d62be6ee7864",
+      "10_hot_temporal_edit.png": "787b91a761111ac8953758485caab3e9ee3caba2889af6f3ad42a8f4a88ec7ed",
+      "11_cold_restart_auto_exposure.png": "eb1e4dea6c6714cc4e8f48b73a643f021b88ded020b38e0b1c90d62be6ee7864",
+      "12_cold_restart_temporal.png": "787b91a761111ac8953758485caab3e9ee3caba2889af6f3ad42a8f4a88ec7ed"
+    },
+    "review_jpeg_hashes": {
+      "comparison-hot.jpg": "1e9e7bd9053f1fceae74b66d7cfc5b43d0c2f142b6565d4e8acbfb00feea1e1c",
+      "hot-01_cold_baseline.jpg": "51c85ad22eaf45cfbb7280711f2e80fd9ef17f2cce0e6eac1b1f69bc22a8b9ef",
+      "hot-03_hot_uniform_edit.jpg": "c0f67eefc6c3b09dd9acfa3bf24fca83bce105aada704dfbe5beeae453707a75",
+      "hot-05_hot_wgsl_reloaded.jpg": "97d634a511a068505dd0cc8938b31d95861dd98925ff287169ea617d726b8f20",
+      "hot-06_hot_material_edit.jpg": "04d4e1646d5ab54e9d2bb95e34a6c30fc2cc9b6d71652275b9b203bf837d001a",
+      "hot-07_cold_restart_uniform.jpg": "c0f67eefc6c3b09dd9acfa3bf24fca83bce105aada704dfbe5beeae453707a75",
+      "hot-08_cold_restart_wgsl.jpg": "97d634a511a068505dd0cc8938b31d95861dd98925ff287169ea617d726b8f20",
+      "hot-09_hot_auto_exposure_edit.jpg": "e446d0a01e63ff0d0a725b10e888a71c1ceb55049b3ce60117f382ebc535a486",
+      "hot-10_hot_temporal_edit.jpg": "d07c26c4ea8b1e3223fefca79896a75b4131f52a6ab65411d7181a753e16852c",
+      "hot-11_cold_restart_auto_exposure.jpg": "e446d0a01e63ff0d0a725b10e888a71c1ceb55049b3ce60117f382ebc535a486",
+      "hot-12_cold_restart_temporal.jpg": "d07c26c4ea8b1e3223fefca79896a75b4131f52a6ab65411d7181a753e16852c"
+    }
+  },
+  "previous_tested_commits": [
+    "b2254280b8642961b674d706106fcda89fe62951",
+    "de17d49a1ef5a23af24d5965c385b67bafc7eb47",
+    "0690c056a7062e283d0f0a9c26ddf89303dd33b3",
+    "28ea5d6c8db2fe9617c313b22ce722cb3e9b4ad4"
+  ]
+}

@@ -1,0 +1,838 @@
+{
+  "build": {
+    "commit": "bab81067a747fa36d51f45bba39fa505716cc233",
+    "dirty": false,
+    "tree": "108a722cfa8993544f6b8446795fb7bd2ac5cba1"
+  },
+  "camera_lint": {
+    "below_0_6": 0,
+    "examples": [],
+    "min_subject_visible": 1.0,
+    "pass": true,
+    "views": 264
+  },
+  "diagnostics": [
+    "sky.light_rig: clouds drifted 24 s along the wind to put the subject in sun",
+    "missing: tree:autumn_broadleaf; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `autumn_broadleaf`",
+    "missing: tree:birch; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `birch`",
+    "missing: tree:oak; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `oak`",
+    "missing: tree:willow; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `willow`",
+    "missing: prop:firewood; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `firewood-stack`",
+    "missing: prop:plank; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `plank-pile`, `planks-leaning`",
+    "missing: prop:leaning; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `planks-leaning`",
+    "missing: prop:cloth; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `cloth-line-a`, `cloth-line-b`, `cloth-line-c`",
+    "missing: prop:fence; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `fence`",
+    "missing: ground:reed; needs gltf/glb with base_color, alpha for cut-out foliage, height 0.01–3 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `reed`",
+    "missing: ground:meadow; needs gltf/glb with base_color, alpha for cut-out foliage, height 0.01–3 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence declared by the importer and allowed by project policy; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `meadow`",
+    "assets: 6 locked asset(s) not installed (picke_dirty_01, rusted_spade_01, wooden_broom, wooden_bucket_02, wooden_lantern_01, wooden_stool_02); run `agf assets fetch --all --project examples/play\\../worlds`",
+    "grounding: 30 placed asset(s) float or are buried beyond tolerance (stats.grounding)"
+  ],
+  "hover_threaded": true,
+  "input_latency": {
+    "ground_click_trials": 4,
+    "pass": true,
+    "target": "next frame",
+    "tick_hz": 120.0,
+    "trials": [
+      {
+        "click_tick": 1,
+        "first_move_tick": 1,
+        "frames_at_60hz": 1,
+        "ground_click": true,
+        "latency_ticks": 0,
+        "pick": {
+          "distance": 31.27733612060547,
+          "kind": "ground",
+          "nav": [
+            41.703834533691406,
+            9.373056411743164,
+            -40.8690185546875
+          ],
+          "point": [
+            41.703834533691406,
+            9.261343002319336,
+            -40.8690185546875
+          ]
+        },
+        "target": [
+          41.682960510253906,
+          9.389283180236816,
+          -41.02764892578125
+        ]
+      },
+      {
+        "click_tick": 34,
+        "first_move_tick": 34,
+        "frames_at_60hz": 1,
+        "ground_click": true,
+        "latency_ticks": 0,
+        "pick": {
+          "distance": 18.872421264648438,
+          "kind": "ground",
+          "nav": [
+            28.77019500732422,
+            12.380998611450195,
+            -62.17417907714844
+          ],
+          "point": [
+            28.77019500732422,
+            12.283231735229492,
+            -62.17417907714844
+          ]
+        },
+        "target": [
+          28.843582153320312,
+          12.40723705291748,
+          -62.197715759277344
+        ]
+      },
+      {
+        "click_tick": 67,
+        "first_move_tick": 67,
+        "frames_at_60hz": 1,
+        "ground_click": true,
+        "latency_ticks": 0,
+        "pick": {
+          "distance": 27.30543327331543,
+          "kind": "ground",
+          "nav": [
+            48.65071105957031,
+            12.848979949951172,
+            -44.82515335083008
+          ],
+          "point": [
+            48.65071105957031,
+            12.694968223571777,
+            -44.82515335083008
+          ]
+        },
+        "target": [
+          48.45686340332031,
+          12.970335960388184,
+          -45.158241271972656
+        ]
+      },
+      {
+        "click_tick": 100,
+        "first_move_tick": null,
+        "frames_at_60hz": null,
+        "ground_click": false,
+        "latency_ticks": null,
+        "pick": {
+          "distance": 33.26185989379883,
+          "kind": "ground",
+          "nav": [
+            61.80467987060547,
+            14.655752182006836,
+            -46.08762741088867
+          ],
+          "point": [
+            61.80467987060547,
+            14.599987983703613,
+            -46.08762741088867
+          ]
+        },
+        "target": [
+          61.55809020996094,
+          14.684633255004883,
+          -46.389713287353516
+        ]
+      },
+      {
+        "click_tick": 192,
+        "first_move_tick": 192,
+        "frames_at_60hz": 1,
+        "ground_click": true,
+        "latency_ticks": 0,
+        "pick": {
+          "distance": 17.006229400634766,
+          "kind": "ground",
+          "nav": [
+            30.909133911132812,
+            12.793919563293457,
+            -61.49067687988281
+          ],
+          "point": [
+            30.909133911132812,
+            12.69797420501709,
+            -61.49067687988281
+          ]
+        },
+        "target": [
+          30.95305633544922,
+          12.806991577148438,
+          -61.50644302368164
+        ]
+      }
+    ],
+    "worst_latency_ticks": 0
+  },
+  "kind": "tactical-lint",
+  "load": {
+    "collision": {
+      "build_ms": 6679.673100000001,
+      "canopies": 700,
+      "collider_kinds": {
+        "mesh": 597,
+        "terrain": 1,
+        "trunk": 700,
+        "water": 320
+      },
+      "colliders": 1618,
+      "engine": "rapier3d 0.36.1",
+      "heightfield_spacing_m": 0.25,
+      "ignored": {
+        "cliffside-castle-keep": 2,
+        "rivervale-far-castle/whole": 1
+      },
+      "objects": {
+        "": {
+          "mesh": 442,
+          "proxied": 1142,
+          "shapes": 4341
+        },
+        "actor-investigator": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "castle-windmill": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "fisherman-cottage": {
+          "mesh": 2,
+          "proxied": 2,
+          "shapes": 2
+        },
+        "framing-oak": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "hillside-windmill-1": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "hillside-windmill-2": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "keep-rooks": {
+          "mesh": 18,
+          "proxied": 18,
+          "shapes": 18
+        },
+        "lakeside-cottage-north": {
+          "mesh": 2,
+          "proxied": 2,
+          "shapes": 2
+        },
+        "lakeside-cottage-south": {
+          "mesh": 2,
+          "proxied": 2,
+          "shapes": 2
+        },
+        "lakeside-wooden-pier": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "mill-barrel-1": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "mill-barrel-2": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "moored-rowboat": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "river-stone-bridge": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/bakehouse": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/chapel": {
+          "mesh": 2,
+          "proxied": 2,
+          "shapes": 2
+        },
+        "rivervale-castle/cliff-rock": {
+          "mesh": 18,
+          "proxied": 18,
+          "shapes": 18
+        },
+        "rivervale-castle/gatehouse": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/great-hall": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-t0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-t1": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-t2": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-t3": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-t4": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-t5": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-t6": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-t7": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-t8": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-t9": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-w0-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-w0-1": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-w1-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-w1-1": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-w2-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-w2-1": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-w3-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-w3-1": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-w3-2": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-w3-gate": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-w4-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-w5-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-w6-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-w6-1": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-w7-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-w7-1": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-w7-2": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-w8-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-w8-1": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/inner-w9-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/keep": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-t0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-t1": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-t10": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-t11": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-t12": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-t13": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-t14": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-t15": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-t16": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-t2": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-t3": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-t4": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-t5": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-t6": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-t7": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-t8": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-t9": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w0-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w0-1": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w1-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w10-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w11-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w11-1": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w12-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w12-1": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w12-2": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w13-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w14-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w14-1": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w15-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w15-1": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w16-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w2-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w2-1": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w3-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w3-1": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w3-2": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w3-3": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w3-4": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w3-5": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w4-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w5-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w6-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w6-1": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w7-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w8-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w9-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w9-1": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/outer-w9-2": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/palisade": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/road": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "rivervale-castle/stables": {
+          "mesh": 2,
+          "proxied": 2,
+          "shapes": 2
+        },
+        "rivervale-castle/timber-gate": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "road-boulder-1": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "road-boulder-2": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "road-boulder-3": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "tudor-manor": {
+          "mesh": 2,
+          "proxied": 2,
+          "shapes": 2
+        },
+        "tudor-smithy": {
+          "mesh": 2,
+          "proxied": 2,
+          "shapes": 2
+        },
+        "tudor-tavern": {
+          "mesh": 2,
+          "proxied": 2,
+          "shapes": 2
+        },
+        "village-hearth": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "village-stone-well": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "wooden-cart-0": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        },
+        "wooden-cart-1": {
+          "mesh": 1,
+          "proxied": 1,
+          "shapes": 1
+        }
+      },
+      "plain_meshes_without_internal_edge_fix": 0,
+      "terrain_ms": 359.41630000000004,
+      "triangles": 8214716,
+      "water_barriers": 320
+    },
+    "navmesh": {
+      "bake_ms": 1660.0584000000001,
+      "hash": "2ec615c37767e33e",
+      "height_mesh_fallbacks": 0,
+      "input_triangles": 9032804,
+      "links": 0,
+      "links_rejected": [],
+      "polygons": 3351,
+      "seam_heights_unified": 0,
+      "seam_vertices_inserted": 0,
+      "tiles": 64,
+      "tiles_built": 0,
+      "tiles_from_cache": 64,
+      "tiles_nonempty": 64,
+      "tiles_rejected": [],
+      "tiles_triangulated": []
+    },
+    "occluders": 1978,
+    "party": [
+      {
+        "actor": "hero",
+        "at": [
+          48.0,
+          15.34550952911377,
+          -56.0
+        ]
+      },
+      {
+        "actor": "companion",
+        "at": [
+          49.599998474121094,
+          15.251672744750977,
+          -57.400001525878906
+        ]
+      }
+    ]
+  },
+  "navmesh_reachable_from_road": {
+    "reason": "the castle in this world is not built from an rge-arch-plan yet (no rge-arch-nav/0.1 document)",
+    "status": "not_run"
+  },
+  "path_lint": {
+    "examples": [],
+    "invalid": 0,
+    "max_slope_deg": 44.82406234741211,
+    "max_step_m": 0.24826812744140625,
+    "pass": true,
+    "paths": 83,
+    "query_us_p50": 446,
+    "query_us_p99": 2506,
+    "unreachable_pairs": 117,
+    "valid": 83
+  },
+  "pick_accuracy": {
+    "accuracy": 1.0,
+    "actor_clicks": 137,
+    "actor_correct": 137,
+    "clicks": 1011,
+    "ground_clicks": 874,
+    "ground_correct": 874,
+    "misses": [],
+    "pass": true
+  },
+  "reachability": {
+    "fraction": 0.195,
+    "from": [
+      48.0,
+      15.234923362731934,
+      -56.0
+    ],
+    "reached": 39,
+    "samples": 200
+  }
+}

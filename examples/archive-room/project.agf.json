@@ -1,0 +1,25 @@
+{
+  "schema_version": "agf-content/0.1",
+  "kind": "project",
+  "project_id": "archive-room",
+  "title": "东塔档案室",
+  "locale": "zh-CN",
+  "asset_manifest": "assets.json",
+  "prefab_catalog": "prefabs.json",
+  "scene_files": [
+    "room.scene.json",
+    "courtyard.scene.json"
+  ],
+  "default_scene_id": "east-archive",
+  "default_profile": "2d",
+  "backend": {
+    "transport": "http_sse",
+    "url": "http://127.0.0.1:4317",
+    "token_env": "AGF_BACKEND_TOKEN"
+  },
+  "ui": {
+    "font_asset_ids": [],
+    "scale": 1.0,
+    "theme": "dark"
+  }
+}

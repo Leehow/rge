@@ -1,0 +1,49 @@
+{
+  "protocol": "agf/0.1",
+  "session_id": "session-demo-001",
+  "epoch": "2b65442c-2d8d-4d16-9916-2bbac7f10001",
+  "seq": 7,
+  "delivery": "live",
+  "type": "view.patch",
+  "payload": {
+    "base_revision": 1,
+    "revision": 2,
+    "ops": [
+      {
+        "op": "ui.replace",
+        "ui": {
+          "log": [
+            {
+              "message_id": "msg-start",
+              "kind": "narration",
+              "text": "你站在宅邸的走廊里，书房门紧闭。"
+            },
+            {
+              "message_id": "msg-open",
+              "kind": "narration",
+              "text": "门缓缓打开。"
+            },
+            {
+              "message_id": "msg-next",
+              "kind": "narration",
+              "text": "书房里传来轻微的木板摩擦声。"
+            }
+          ],
+          "inspection": null,
+          "inventory": [],
+          "actions": [
+            {
+              "action_id": "actor.move",
+              "label": "移动",
+              "target_kind": "point",
+              "enabled": true,
+              "fields": []
+            }
+          ],
+          "status_text": "书房门已经打开",
+          "input_enabled": true
+        }
+      }
+    ]
+  }
+}

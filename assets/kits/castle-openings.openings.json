@@ -1,0 +1,239 @@
+{
+  "schema": "rge-arch-openings/0.1",
+  "id": "castle-openings",
+  "description": "Parametric medieval wall and tower openings: arrow loops, cross windows, Gothic pointed windows, arched oak doors, and small windows with hinged Z-braced timber shutters. References the single canonical castle_stone material definition (assets/materials/castle_stone.json) and matches agf-assets arch_lint human-scale bounds.",
+  "materials": {
+    "stone": {
+      "canonical_ref": "assets/materials/castle_stone.json",
+      "pbr": "castle_stone",
+      "graded_albedo": "assets/materials/castle_stone_albedo.jpg",
+      "world_size_m": 4.0,
+      "normal_strength": 0.85,
+      "roughness_floor": 0.78,
+      "note": "Single canonical castle stone from WEATHER-DATA (claude/castle-stone). Binds assets/materials/castle_stone_albedo.jpg directly at 4.0 m tile (29-46 cm courses) with zero per-lane tint, desaturation, or rescaling."
+    },
+    "trim": {
+      "canonical_ref": "assets/materials/castle_stone.json#dressed_trim_cc0",
+      "pbr": "castle_stone",
+      "world_size_m": 4.0,
+      "desat_hue": [10.0, 52.0, 0.24],
+      "target_srgb_median": [130, 127, 118],
+      "normal_strength": 0.55,
+      "roughness_floor": 0.78,
+      "note": "Canonical CC0 dressed-stone trim (quoins, double-order voussoirs, imposts, hood moulds, mullions, tracery, corbelled drip sills) sharing the exact castle_stone hue family at +0.08 higher value."
+    },
+    "timber": {
+      "pbr": "timber",
+      "world_size_m": 3.0,
+      "desat_hue": [10.0, 52.0, 0.35],
+      "desaturate": 0.45,
+      "target_srgb_median": [82, 81, 77],
+      "normal_strength": 0.90,
+      "roughness_floor": 0.82,
+      "note": "Weathered silver-grey aged oak planks for doors, battens, window casements and Z-braced shutters (matching CASTLE-GATE 001-review weathered timber)."
+    },
+    "roof": {
+      "pbr": "roof_slate",
+      "world_size_m": 2.0,
+      "desaturate": 0.55,
+      "target_srgb_median": [76, 78, 80],
+      "normal_strength": 1.0,
+      "roughness_floor": 0.78,
+      "note": "Weathered dark grey slate for conical tower roof."
+    },
+    "cobble": {
+      "pbr": "cobble",
+      "world_size_m": 2.5,
+      "desaturate": 0.35,
+      "target_srgb_median": [100, 98, 92],
+      "normal_strength": 0.85,
+      "roughness_floor": 0.80,
+      "note": "Weathered stone cobble walkway apron in front of wall & tower doors."
+    },
+    "iron": {
+      "pbr": "iron_procedural",
+      "world_size_m": 1.0,
+      "base_color_srgb": [36, 38, 42],
+      "metallic": 0.86,
+      "roughness": 0.46,
+      "weather_protect": true,
+      "note": "Hammered forged wrought iron for strap hinges, pintles, rivet studs, drop-ring handles, saddle bars and leaded window cames."
+    },
+    "glass": {
+      "pbr": "glass_leaded_procedural",
+      "world_size_m": 0.85,
+      "base_color_srgb": [30, 42, 52],
+      "came_color_srgb": [34, 36, 40],
+      "metallic": 0.16,
+      "roughness": 0.11,
+      "normal_strength": 0.78,
+      "clearcoat": 0.35,
+      "clearcoat_roughness": 0.06,
+      "weather_protect": true,
+      "note": "Dark reflective leaded diamond-quarry crown glazing (512px albedo + per-pane facet-tilted normal + ARM) recessed behind stone/timber mullions and wrought-iron glazing frames; catches subtle sky reflection without pure-black voids."
+    },
+    "void": {
+      "pbr": "void_procedural",
+      "world_size_m": 1.0,
+      "base_color_srgb": [12, 11, 10],
+      "metallic": 0.0,
+      "roughness": 0.98,
+      "weather_protect": true,
+      "note": "Deep shadowed interior firing-chamber backing behind defensive embrasures."
+    }
+  },
+  "openings": {
+    "arrow_loop": {
+      "style": "arrow_loop",
+      "lint_kind": "slit",
+      "width_m": 0.14,
+      "height_m": 1.50,
+      "sill_m": 1.0,
+      "head": "flat",
+      "surround_m": 0.21,
+      "surround_proj_m": 0.072,
+      "sill_proj_m": 0.11,
+      "reveal_depth_m": 0.80,
+      "splay_m": 0.28,
+      "oillet_radius_m": 0.11,
+      "materials": {
+        "surround": "trim",
+        "reveal": "stone",
+        "void": "void"
+      }
+    },
+    "cross_window": {
+      "style": "cross_window",
+      "lint_kind": "slit",
+      "width_m": 0.14,
+      "height_m": 1.55,
+      "sill_m": 1.0,
+      "head": "flat",
+      "surround_m": 0.21,
+      "surround_proj_m": 0.072,
+      "sill_proj_m": 0.11,
+      "reveal_depth_m": 0.80,
+      "splay_m": 0.26,
+      "cross_width_m": 0.74,
+      "cross_height_m": 0.13,
+      "cross_y_frac": 0.62,
+      "oillet_radius_m": 0.095,
+      "materials": {
+        "surround": "trim",
+        "reveal": "stone",
+        "void": "void"
+      }
+    },
+    "gothic_window": {
+      "style": "gothic_window",
+      "lint_kind": "window",
+      "width_m": 1.24,
+      "height_m": 2.35,
+      "sill_m": 1.0,
+      "head": "pointed",
+      "arch_spring_frac": 0.62,
+      "surround_m": 0.23,
+      "surround_proj_m": 0.065,
+      "sill_proj_m": 0.13,
+      "hood_proj_m": 0.115,
+      "reveal_depth_m": 0.56,
+      "splay_m": 0.16,
+      "mullions": 1,
+      "transoms": 1,
+      "tracery": "twin_lancet_cusped_oculus",
+      "came_spacing_m": 0.15,
+      "materials": {
+        "surround": "trim",
+        "reveal": "stone",
+        "glass": "glass",
+        "iron": "iron"
+      }
+    },
+    "door": {
+      "style": "door",
+      "lint_kind": "door",
+      "width_m": 1.24,
+      "height_m": 2.30,
+      "sill_m": 0.0,
+      "head": "pointed",
+      "arch_spring_frac": 0.68,
+      "surround_m": 0.27,
+      "surround_proj_m": 0.07,
+      "hood_proj_m": 0.105,
+      "threshold_h_m": 0.14,
+      "threshold_proj_m": 0.26,
+      "reveal_depth_m": 0.50,
+      "splay_m": 0.06,
+      "leaf": {
+        "planks": 6,
+        "plank_gap_m": 0.012,
+        "thickness_m": 0.085,
+        "inset_m": 0.30,
+        "ledges": 3,
+        "iron_straps": 2,
+        "ring_handle": true
+      },
+      "materials": {
+        "surround": "trim",
+        "reveal": "stone",
+        "timber": "timber",
+        "iron": "iron"
+      }
+    },
+    "shuttered_window": {
+      "style": "shuttered_window",
+      "lint_kind": "window",
+      "width_m": 0.88,
+      "height_m": 1.28,
+      "sill_m": 1.0,
+      "head": "flat",
+      "surround_m": 0.19,
+      "surround_proj_m": 0.055,
+      "sill_proj_m": 0.125,
+      "reveal_depth_m": 0.50,
+      "splay_m": 0.14,
+      "mullions": 1,
+      "transoms": 1,
+      "came_spacing_m": 0.14,
+      "shutters": {
+        "open_left_deg": 152.0,
+        "open_right_deg": 132.0,
+        "planks": 3,
+        "plank_gap_m": 0.011,
+        "thickness_m": 0.052,
+        "ledges": 2,
+        "iron_straps": 2
+      },
+      "materials": {
+        "surround": "trim",
+        "reveal": "stone",
+        "timber": "timber",
+        "glass": "glass",
+        "iron": "iron"
+      }
+    },
+    "mullioned_window": {
+      "style": "mullioned_window",
+      "lint_kind": "window",
+      "width_m": 1.16,
+      "height_m": 1.58,
+      "sill_m": 1.0,
+      "head": "flat",
+      "surround_m": 0.21,
+      "surround_proj_m": 0.065,
+      "sill_proj_m": 0.135,
+      "hood_proj_m": 0.11,
+      "reveal_depth_m": 0.52,
+      "splay_m": 0.15,
+      "mullions": 1,
+      "transoms": 1,
+      "came_spacing_m": 0.15,
+      "materials": {
+        "surround": "trim",
+        "reveal": "stone",
+        "glass": "glass",
+        "iron": "iron"
+      }
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "lane": "ARCH-VK",
+  "branch": "claude/arch-vk",
+  "base_commit": "25e5087ac56f9ff81b98ac4d4abaa2443aabae74",
+  "head_commit": "3a6935994c30df40d6684edecafcfd35a9a85ef6",
+  "ubuntu_slot_probe_leehowpc": {
+    "booted_os": "Windows 11 (10.0.26200.9457)",
+    "gpu": "NVIDIA GeForce RTX 5080 (driver 621.40, 16303 MiB)",
+    "ubuntu_slot_type": "WSL2 (chatrpgv4-box, Ubuntu 24.04 LTS, kernel 6.18.40.1-microsoft-standard-WSL2)",
+    "wsl_gpu_interface": "/dev/dxg only (no /dev/dri); no NVIDIA Vulkan ICD, no Mesa Dozen (dzn), only CPU lavapipe/unrelated ICDs; does NOT represent native Linux Vulkan",
+    "native_windows_vulkan": true,
+    "windows_vulkan_icd": "nv-vk64.json (driver 621.40)"
+  },
+  "same_host_dx12_vs_vulkan_leehowpc_25e5087a": {
+    "host": "leehowpc",
+    "os": "Windows 11",
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "driver": "621.40",
+    "commit": "25e5087ac56f9ff81b98ac4d4abaa2443aabae74",
+    "vulkan_job": "20261126-190050-37109-arch-vk-67f3e8",
+    "comparison_sheet": "docs/research/renders/arch-vk/leehowpc-25e5087a-dx12-vs-vk-rivervale-sheet.jpg",
+    "timing_rivervale": {
+      "dx12_renderer_create_s": 31.702,
+      "vulkan_renderer_create_s": 21.392,
+      "dx12_first_frame_s": 30.059,
+      "vulkan_first_frame_s": 30.169,
+      "dx12_frame_median_s": 0.776,
+      "vulkan_frame_median_s": 0.519
+    },
+    "cameras_jpeg_diff": {
+      "rivervale/concept_castle": {
+        "changed_pixels": 385122,
+        "changed_pct": 41.7884,
+        "gt5_pixels": 94113,
+        "max_abs": 106,
+        "mean_abs": 1.2284,
+        "p99_px_max_abs": 16.0,
+        "psnr_db": 39.0
+      },
+      "rivervale/road_approach": {
+        "changed_pixels": 427430,
+        "changed_pct": 46.3791,
+        "gt5_pixels": 140279,
+        "max_abs": 159,
+        "mean_abs": 1.7453,
+        "p99_px_max_abs": 25.0,
+        "psnr_db": 34.35
+      },
+      "rivervale/aerial_three_quarter": {
+        "changed_pixels": 786455,
+        "changed_pct": 85.3358,
+        "gt5_pixels": 184895,
+        "max_abs": 77,
+        "mean_abs": 2.3363,
+        "p99_px_max_abs": 16.0,
+        "psnr_db": 36.78
+      },
+      "rivervale/dragon_orbit": {
+        "changed_pixels": 774061,
+        "changed_pct": 83.991,
+        "gt5_pixels": 230995,
+        "max_abs": 105,
+        "mean_abs": 2.5755,
+        "p99_px_max_abs": 19.0,
+        "psnr_db": 35.66
+      }
+    },
+    "diff_root_cause": "Sky, clouds, mountains, masonry, and water match cleanly; differences are concentrated on 4x MSAA ALPHA_TO_COVERAGE foliage cards and thin leaf/grass edges (DX12 vs Vulkan hardware sample-mask coverage and rasterization tie-breaking).",
+    "castle_dragon_and_head_dx12_status": "blocked: leehowpc offline since ~2026-11-27T02:11Z (compute host switched to amax)"
+  },
+  "native_linux_vulkan_amax_3a693599": {
+    "host": "amax",
+    "os": "Linux",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "driver": "560.35.05",
+    "commit": "3a6935994c30df40d6684edecafcfd35a9a85ef6",
+    "jobs": {
+      "cpu_suite": "20261126-235653-66473-arch-vk-67f3e8",
+      "vulkan_pipeline_cache_gpu": "20261127-000808-18068-arch-vk-67f3e8",
+      "hot_reload_gpu": "20261127-001042-51373-arch-vk-67f3e8",
+      "rivervale_4cam": "20261127-001346-90260-arch-vk-67f3e8",
+      "castle_dragon_4cam": "20261127-002009-69743-arch-vk-67f3e8",
+      "startup_benchmark_3way": "20261127-002553-42222-arch-vk-67f3e8"
+    },
+    "pipeline_cache_gpu_test": {
+      "cold_pipe_ms": 20252.8,
+      "cold_total_ms": 20736.6,
+      "warm_pipe_ms": 900.3,
+      "warm_total_ms": 1403.3,
+      "pipe_speedup_x": 22.5,
+      "saved_bytes": 2312656,
+      "warm_vs_cold_pixels_identical": true,
+      "corrupt_discarded_and_rebuilt": true,
+      "mismatch_discarded_and_rebuilt": true
+    },
+    "startup_benchmark_castle_dragon_castle_road_1280x720": {
+      "png_sha256_all_three_identical": "932d35f7402e25f826803786f28d81b08b0b96e5eac2ef4b7a197e12a89a485a",
+      "vk_nocache": {
+        "state": "disabled",
+        "gpu_device_s": 0.386,
+        "renderer_create_s": 12.666,
+        "first_frame_s": 40.045,
+        "to_first_frame_s": 90.632
+      },
+      "vk_cold": {
+        "state": "cold_miss",
+        "gpu_device_s": 0.369,
+        "renderer_create_s": 12.98,
+        "first_frame_s": 44.45,
+        "to_first_frame_s": 98.715,
+        "saved_bytes": 2312436,
+        "save_ms": 29.6
+      },
+      "vk_warm": {
+        "state": "warm_hit",
+        "gpu_device_s": 0.521,
+        "renderer_create_s": 0.935,
+        "first_frame_s": 37.518,
+        "to_first_frame_s": 86.427,
+        "loaded_bytes": 2312436,
+        "load_ms": 32.5
+      }
+    },
+    "cross_host_reference_vs_leehowpc_dx12_25e5087a_png": {
+      "note": "Cross-host (amax Linux RTX 3090 Vulkan vs leehowpc Windows RTX 5080 DX12); NOT a same-host pixel gate.",
+      "sheets": [
+        "docs/research/renders/arch-vk/amax-3a693599-vk-vs-leehowpc-dx12-rivervale-sheet.jpg",
+        "docs/research/renders/arch-vk/amax-3a693599-vk-vs-leehowpc-dx12-castle-dragon-sheet.jpg"
+      ],
+      "cameras": {
+        "rivervale/concept_castle": {
+          "changed_pct": 35.0992,
+          "max_abs": 143,
+          "mean_abs": 1.8467,
+          "psnr_db": 31.63
+        },
+        "rivervale/road_approach": {
+          "changed_pct": 38.9437,
+          "max_abs": 190,
+          "mean_abs": 1.5289,
+          "psnr_db": 30.14
+        },
+        "rivervale/aerial_three_quarter": {
+          "changed_pct": 71.0799,
+          "max_abs": 153,
+          "mean_abs": 4.3092,
+          "psnr_db": 27.87
+        },
+        "rivervale/dragon_orbit": {
+          "changed_pct": 76.7884,
+          "max_abs": 162,
+          "mean_abs": 5.1859,
+          "psnr_db": 26.44
+        },
+        "castle-dragon/castle_road": {
+          "changed_pct": 48.6416,
+          "max_abs": 169,
+          "mean_abs": 2.5388,
+          "psnr_db": 28.62
+        },
+        "castle-dragon/dragon_orbit": {
+          "changed_pct": 69.2822,
+          "max_abs": 154,
+          "mean_abs": 2.7856,
+          "psnr_db": 29.92
+        },
+        "castle-dragon/dragon_chase": {
+          "changed_pct": 61.9472,
+          "max_abs": 152,
+          "mean_abs": 1.7504,
+          "psnr_db": 32.31
+        },
+        "castle-dragon/road_lookup": {
+          "changed_pct": 42.5369,
+          "max_abs": 165,
+          "mean_abs": 2.0844,
+          "psnr_db": 29.51
+        }
+      }
+    }
+  }
+}

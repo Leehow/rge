@@ -1,0 +1,94 @@
+{
+  "extends": "showcase-v6.world.json",
+  "id": "showcase-v6-night",
+  "sky": {
+    "preset": "night",
+    "sun_azimuth_deg": null,
+    "sun_elevation_deg": null,
+    "light_rig": null,
+    "hdri": null
+  },
+  "day_cycle": {
+    "enabled": true,
+    "start_hour": 22.5,
+    "day_length_s": 0.0,
+    "moon_phase": 0.52,
+    "star_intensity": 1.15,
+    "moon_azimuth_offset_deg": 0.0
+  },
+  "render": {
+    "auto_exposure": {
+      "max_ev": 0.45
+    }
+  },
+  "cameras": [
+    {
+      "name": "overview_night",
+      "eye": [-6.2, 12.25, 52.8],
+      "target": [2.0, 14.0, 2.0],
+      "fov_deg": 45.0,
+      "time_of_day": 22.5,
+      "hero": true
+    },
+    {
+      "name": "hero_castle_night",
+      "eye": [58.5, null, 56.0],
+      "eye_height_m": 1.7,
+      "target": [45.0, 28.0, -15.0],
+      "fov_deg": 38.0,
+      "time_of_day": 22.5,
+      "hero": true,
+      "corridor": {
+        "width_m": 16.0,
+        "also_to_m": [
+          [62.0, 10.0],
+          [30.0, -6.0]
+        ]
+      }
+    },
+    {
+      "name": "hero_alley_night",
+      "eye": [-13.0, null, 6.5],
+      "target": [-19.0, 2.8, 0.5],
+      "fov_deg": 62.0,
+      "time_of_day": 22.5,
+      "eye_height_m": 1.6,
+      "hero": true
+    },
+    {
+      "name": "castle_high_night",
+      "eye": [6.0, 16.0, 14.0],
+      "target": [33.0, 9.0, -17.0],
+      "fov_deg": 38.9611,
+      "time_of_day": 22.5
+    },
+    {
+      "name": "lakeside_night",
+      "eye": [6.0, 9.0, 34.0],
+      "target": [-11.0, 2.0, 16.0],
+      "fov_deg": 38.9611,
+      "time_of_day": 22.5
+    },
+    {
+      "name": "overview_dawn",
+      "eye": [-6.2, 12.25, 52.8],
+      "target": [2.0, 14.0, 2.0],
+      "fov_deg": 45.0,
+      "time_of_day": 6.0
+    },
+    {
+      "name": "overview_noon",
+      "eye": [-6.2, 12.25, 52.8],
+      "target": [2.0, 14.0, 2.0],
+      "fov_deg": 45.0,
+      "time_of_day": 12.0
+    },
+    {
+      "name": "overview_sunset",
+      "eye": [-6.2, 12.25, 52.8],
+      "target": [2.0, 14.0, 2.0],
+      "fov_deg": 45.0,
+      "time_of_day": 17.75
+    }
+  ]
+}

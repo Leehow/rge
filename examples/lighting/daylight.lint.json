@@ -1,0 +1,12 @@
+{
+ "_note": "Lighting lint for daylight exteriors (agf scene-gate --calibrate). Machine copy of docs/09 §7.5; change both together.",
+ "grey_target": 0.18,
+ "grey_tolerance_ev": 0.333,
+ "key_to_fill": [6.0, 8.0],
+ "shadow_floor": 0.018,
+ "frame_median": [0.10, 0.13],
+ "frame_p5_min": 0.004,
+ "black_share_max": 0.01,
+ "black_level": 0.0005,
+ "rock_mean_luminance": [0.25, 0.40]
+}

@@ -1,0 +1,452 @@
+{
+ "schema": "rge-kit-override/0.1",
+ "note": "Opt-in generated detail (G-TEX trial): trim sheet on beams, lintels and sills; cut-out door, leaded window and shutters on kit openings. Sets gx_* come from a private overlay library built by tools/pack_generated_overlay.py (AGF_PBR_OVERLAY); without it the kits fall back to built geometry. Use with AGF_KIT_OVERRIDE=<this file>.",
+ "kits": {
+  "timber_village": {
+   "materials": {
+    "trim_sheet": {
+     "set": "gx_trim",
+     "color": [
+      0.25,
+      0.18,
+      0.12
+     ],
+     "tint": [
+      0.8,
+      0.74,
+      0.68
+     ],
+     "roughness": 0.75,
+     "variants": 3,
+     "tint_jitter": 0.12
+    },
+    "door_card": {
+     "set": "gx_door",
+     "color": [
+      0.2,
+      0.14,
+      0.09
+     ],
+     "tint": [
+      0.85,
+      0.8,
+      0.75
+     ],
+     "alpha_cutoff": 0.5,
+     "roughness": 0.75
+    },
+    "window_card": {
+     "set": "gx_window",
+     "color": [
+      0.2,
+      0.15,
+      0.1
+     ],
+     "tint": [
+      0.8,
+      0.78,
+      0.76
+     ],
+     "alpha_cutoff": 0.5,
+     "roughness": 0.5
+    },
+    "shutter_card": {
+     "set": "gx_shutters",
+     "color": [
+      0.2,
+      0.14,
+      0.09
+     ],
+     "tint": [
+      0.82,
+      0.78,
+      0.72
+     ],
+     "alpha_cutoff": 0.5,
+     "roughness": 0.75
+    }
+   },
+   "trim": {
+    "material": "trim_sheet",
+    "u_repeat_m": 1.6,
+    "strips": [
+     {
+      "index": 0,
+      "v": [
+       0.0,
+       0.13
+      ],
+      "tag": "stone_course"
+     },
+     {
+      "index": 1,
+      "v": [
+       0.16,
+       0.335
+      ],
+      "tag": "carved_beam"
+     },
+     {
+      "index": 2,
+      "v": [
+       0.35,
+       0.51
+      ],
+      "tag": "beam"
+     },
+     {
+      "index": 3,
+      "v": [
+       0.535,
+       0.665
+      ],
+      "tag": "iron_strap"
+     },
+     {
+      "index": 4,
+      "v": [
+       0.685,
+       0.85
+      ],
+      "tag": "plank"
+     },
+     {
+      "index": 5,
+      "v": [
+       0.875,
+       0.99
+      ],
+      "tag": "sill"
+     }
+    ]
+   },
+   "pieces": {
+    "post": {
+     "trim": "beam"
+    },
+    "rail": {
+     "trim": "carved_beam"
+    },
+    "stud": {
+     "trim": "beam"
+    },
+    "brace": {
+     "trim": "beam"
+    },
+    "joist": {
+     "trim": "beam"
+    },
+    "barge": {
+     "trim": "plank"
+    },
+    "door": {
+     "card": {
+      "material": "door_card",
+      "mode": "alpha"
+     }
+    },
+    "window": {
+     "card": {
+      "material": "window_card",
+      "mode": "alpha",
+      "shutter_material": "shutter_card",
+      "shutter_halves": true
+     },
+     "sill_trim": "sill"
+    }
+   }
+  },
+  "thatched_cottage": {
+   "materials": {
+    "trim_sheet": {
+     "set": "gx_trim",
+     "color": [
+      0.25,
+      0.18,
+      0.12
+     ],
+     "tint": [
+      0.8,
+      0.74,
+      0.68
+     ],
+     "roughness": 0.75,
+     "variants": 3,
+     "tint_jitter": 0.12
+    },
+    "door_card": {
+     "set": "gx_door",
+     "color": [
+      0.2,
+      0.14,
+      0.09
+     ],
+     "tint": [
+      0.85,
+      0.8,
+      0.75
+     ],
+     "alpha_cutoff": 0.5,
+     "roughness": 0.75
+    },
+    "window_card": {
+     "set": "gx_window",
+     "color": [
+      0.2,
+      0.15,
+      0.1
+     ],
+     "tint": [
+      0.8,
+      0.78,
+      0.76
+     ],
+     "alpha_cutoff": 0.5,
+     "roughness": 0.5
+    },
+    "shutter_card": {
+     "set": "gx_shutters",
+     "color": [
+      0.2,
+      0.14,
+      0.09
+     ],
+     "tint": [
+      0.82,
+      0.78,
+      0.72
+     ],
+     "alpha_cutoff": 0.5,
+     "roughness": 0.75
+    }
+   },
+   "trim": {
+    "material": "trim_sheet",
+    "u_repeat_m": 1.6,
+    "strips": [
+     {
+      "index": 0,
+      "v": [
+       0.0,
+       0.13
+      ],
+      "tag": "stone_course"
+     },
+     {
+      "index": 1,
+      "v": [
+       0.16,
+       0.335
+      ],
+      "tag": "carved_beam"
+     },
+     {
+      "index": 2,
+      "v": [
+       0.35,
+       0.51
+      ],
+      "tag": "beam"
+     },
+     {
+      "index": 3,
+      "v": [
+       0.535,
+       0.665
+      ],
+      "tag": "iron_strap"
+     },
+     {
+      "index": 4,
+      "v": [
+       0.685,
+       0.85
+      ],
+      "tag": "plank"
+     },
+     {
+      "index": 5,
+      "v": [
+       0.875,
+       0.99
+      ],
+      "tag": "sill"
+     }
+    ]
+   },
+   "pieces": {
+    "post": {
+     "trim": "beam"
+    },
+    "rail": {
+     "trim": "beam"
+    },
+    "stud": {
+     "trim": "beam"
+    },
+    "brace": {
+     "trim": "beam"
+    },
+    "door": {
+     "card": {
+      "material": "door_card",
+      "mode": "alpha"
+     }
+    },
+    "window": {
+     "card": {
+      "material": "window_card",
+      "mode": "alpha",
+      "shutter_material": "shutter_card",
+      "shutter_halves": true
+     },
+     "sill_trim": "sill"
+    }
+   }
+  },
+  "monastery": {
+   "materials": {
+    "trim_sheet": {
+     "set": "gx_trim",
+     "color": [
+      0.25,
+      0.18,
+      0.12
+     ],
+     "tint": [
+      0.8,
+      0.74,
+      0.68
+     ],
+     "roughness": 0.75,
+     "variants": 3,
+     "tint_jitter": 0.12
+    },
+    "door_card": {
+     "set": "gx_door",
+     "color": [
+      0.2,
+      0.14,
+      0.09
+     ],
+     "tint": [
+      0.85,
+      0.8,
+      0.75
+     ],
+     "alpha_cutoff": 0.5,
+     "roughness": 0.75
+    },
+    "window_card": {
+     "set": "gx_window",
+     "color": [
+      0.2,
+      0.15,
+      0.1
+     ],
+     "tint": [
+      0.8,
+      0.78,
+      0.76
+     ],
+     "alpha_cutoff": 0.5,
+     "roughness": 0.5
+    },
+    "shutter_card": {
+     "set": "gx_shutters",
+     "color": [
+      0.2,
+      0.14,
+      0.09
+     ],
+     "tint": [
+      0.82,
+      0.78,
+      0.72
+     ],
+     "alpha_cutoff": 0.5,
+     "roughness": 0.75
+    }
+   },
+   "trim": {
+    "material": "trim_sheet",
+    "u_repeat_m": 1.6,
+    "strips": [
+     {
+      "index": 0,
+      "v": [
+       0.0,
+       0.13
+      ],
+      "tag": "stone_course"
+     },
+     {
+      "index": 1,
+      "v": [
+       0.16,
+       0.335
+      ],
+      "tag": "carved_beam"
+     },
+     {
+      "index": 2,
+      "v": [
+       0.35,
+       0.51
+      ],
+      "tag": "beam"
+     },
+     {
+      "index": 3,
+      "v": [
+       0.535,
+       0.665
+      ],
+      "tag": "iron_strap"
+     },
+     {
+      "index": 4,
+      "v": [
+       0.685,
+       0.85
+      ],
+      "tag": "plank"
+     },
+     {
+      "index": 5,
+      "v": [
+       0.875,
+       0.99
+      ],
+      "tag": "sill"
+     }
+    ]
+   },
+   "pieces": {
+    "rafter": {
+     "trim": "beam"
+    },
+    "fascia": {
+     "trim": "plank"
+    },
+    "barge": {
+     "trim": "carved_beam"
+    },
+    "door": {
+     "card": {
+      "material": "door_card",
+      "mode": "alpha"
+     },
+     "lintel_trim": "carved_beam"
+    },
+    "window": {
+     "card": {
+      "material": "window_card",
+      "mode": "alpha"
+     },
+     "lintel_trim": "beam"
+    }
+   }
+  }
+ }
+}

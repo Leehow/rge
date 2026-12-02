@@ -1,0 +1,45 @@
+{
+  "schema_version": "agf-test/0.1",
+  "kind": "suite",
+  "suite_id": "TS-MANUAL-IME",
+  "execution": {
+    "mode": "window",
+    "profile": "2d",
+    "render_profile": "reference_v1",
+    "execution_path": "reference",
+    "viewport": {
+      "width": 640,
+      "height": 480,
+      "scale_factor": 1
+    },
+    "seed": 42,
+    "tick_hz": 60
+  },
+  "requires": [
+    "cpu_core",
+    "gpu_render",
+    "window"
+  ],
+  "cases": [
+    {
+      "id": "TC-IME-MANUAL-01",
+      "required": true,
+      "fixture": {
+        "id": "fx.ime",
+        "path": "examples/tests/fixtures/fx.ime.json",
+        "sha256": "sha256:57e824f0f92f90bb3121f3c646995adaf045f175c9a0013e2e9b97bc990bb67e"
+      },
+      "requires": [
+        "os_ime_manual"
+      ],
+      "purpose": "真实OS中文IME和窗口DPI验收，禁止用text_commit替代。",
+      "automation": "manual",
+      "checklist": [
+        "记录OS、输入法名称/版本、窗口缩放与真实GPU。",
+        "输入“调查书房门”的拼音组合并从候选选择；组合期间地图不得移动或发出动作。",
+        "组合中退格、取消、再次输入并回车提交；查看后端收到的最终文本。",
+        "在1x及2x显示缩放检查候选窗、caret与文字清晰度，并附人工判定记录。"
+      ]
+    }
+  ]
+}

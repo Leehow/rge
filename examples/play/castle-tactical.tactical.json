@@ -1,0 +1,323 @@
+{
+ "schema": "agf-tactical-play/0.1",
+ "play": "castle-tactical-demo.play.json",
+ "world": "../worlds/castle-tactical.world.json",
+ "bindings": "castle-tactical.input.json",
+ "tactical": {
+  "schema": "agf-tactical/0.1",
+  "camera": {
+   "zoom_m": [
+    3,
+    40
+   ],
+   "pitch_deg_at_zoom": [
+    [
+     3,
+     12
+    ],
+    [
+     12,
+     38
+    ],
+    [
+     40,
+     58
+    ]
+   ],
+   "start_zoom_m": 14,
+   "start_yaw_deg": -20,
+   "pan_speed_m_s": 18,
+   "edge_pan_px": 12,
+   "rotate_deg_s": 90,
+   "smooth_s": 0.15,
+   "occluder_fade": "dither"
+  },
+  "locomotion": {
+   "run_beyond_m": 6.0,
+   "run_gait": "run"
+  }
+ },
+ "facts": {
+  "interaction": {
+   "mode": "tactical_click",
+   "allow_switch": true,
+   "party": [
+    "hero",
+    "companion"
+   ],
+   "turn_mode": "realtime"
+  },
+  "actors": [
+   {
+    "id": "hero",
+    "name": "str:actor.hero",
+    "actions": [
+     {
+      "id": "walk",
+      "name": "str:action.walk",
+      "icon": "pack:icon/walk",
+      "range_m": 0.0,
+      "target": "self",
+      "cost": {
+       "label": "free",
+       "available": true
+      },
+      "effect_hook": "gait:walk"
+     },
+     {
+      "id": "run",
+      "name": "str:action.run",
+      "icon": "pack:icon/run",
+      "range_m": 0.0,
+      "target": "self",
+      "cost": {
+       "label": "free",
+       "available": true
+      },
+      "effect_hook": "gait:run"
+     },
+     {
+      "id": "jump",
+      "name": "str:action.jump",
+      "icon": "pack:icon/jump",
+      "range_m": 4.5,
+      "target": "ground_point",
+      "cost": {
+       "label": "1 action",
+       "available": true
+      },
+      "anim": "jump",
+      "sound": "sfx:jump"
+     },
+     {
+      "id": "swing",
+      "name": "str:action.swing",
+      "icon": "pack:icon/swing",
+      "range_m": 2.0,
+      "target": "single",
+      "cost": {
+       "label": "1 action",
+       "available": true
+      },
+      "verbs": [
+       "attack"
+      ],
+      "anim": "attack_swing",
+      "sound": "sfx:sword_swing",
+      "effect_hook": "hit"
+     },
+     {
+      "id": "interact",
+      "name": "str:action.interact",
+      "icon": "pack:icon/interact",
+      "range_m": 0.0,
+      "target": "single",
+      "cost": {
+       "label": "1 action",
+       "available": true
+      },
+      "verbs": [
+       "interact",
+       "open"
+      ],
+      "anim": "interact",
+      "sound": "sfx:interact"
+     },
+     {
+      "id": "examine",
+      "name": "str:action.examine",
+      "icon": "pack:icon/examine",
+      "range_m": 30.0,
+      "target": "single",
+      "cost": {
+       "label": "free",
+       "available": true
+      },
+      "verbs": [
+       "examine"
+      ],
+      "sound": "sfx:examine"
+     }
+    ],
+    "status": [
+     [
+      "str:status.health",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "companion",
+    "name": "str:actor.companion",
+    "actions": [
+     {
+      "id": "walk",
+      "name": "str:action.walk",
+      "icon": "pack:icon/walk",
+      "range_m": 0.0,
+      "target": "self",
+      "cost": {
+       "label": "free",
+       "available": true
+      },
+      "effect_hook": "gait:walk"
+     },
+     {
+      "id": "run",
+      "name": "str:action.run",
+      "icon": "pack:icon/run",
+      "range_m": 0.0,
+      "target": "self",
+      "cost": {
+       "label": "free",
+       "available": true
+      },
+      "effect_hook": "gait:run"
+     },
+     {
+      "id": "jump",
+      "name": "str:action.jump",
+      "icon": "pack:icon/jump",
+      "range_m": 4.5,
+      "target": "ground_point",
+      "cost": {
+       "label": "1 action",
+       "available": true
+      },
+      "anim": "jump",
+      "sound": "sfx:jump"
+     },
+     {
+      "id": "swing",
+      "name": "str:action.swing",
+      "icon": "pack:icon/swing",
+      "range_m": 2.0,
+      "target": "single",
+      "cost": {
+       "label": "1 action",
+       "available": true
+      },
+      "verbs": [
+       "attack"
+      ],
+      "anim": "attack_swing",
+      "sound": "sfx:sword_swing",
+      "effect_hook": "hit"
+     },
+     {
+      "id": "interact",
+      "name": "str:action.interact",
+      "icon": "pack:icon/interact",
+      "range_m": 0.0,
+      "target": "single",
+      "cost": {
+       "label": "1 action",
+       "available": true
+      },
+      "verbs": [
+       "interact",
+       "open"
+      ],
+      "anim": "interact",
+      "sound": "sfx:interact"
+     },
+     {
+      "id": "examine",
+      "name": "str:action.examine",
+      "icon": "pack:icon/examine",
+      "range_m": 30.0,
+      "target": "single",
+      "cost": {
+       "label": "free",
+       "available": true
+      },
+      "verbs": [
+       "examine"
+      ],
+      "sound": "sfx:examine"
+     }
+    ],
+    "status": [
+     [
+      "str:status.health",
+      0.8
+     ]
+    ]
+   },
+   {
+    "id": "dragon",
+    "name": "str:actor.dragon",
+    "interactable": {
+     "verbs": [
+      "examine",
+      "attack"
+     ],
+     "facts": [
+      "str:fact.dragon.perched"
+     ],
+     "hostile": false
+    }
+   }
+  ],
+  "objects": [
+   {
+    "id": "castle_gate",
+    "name": "str:object.gate",
+    "bounds": [
+     [
+      36.4,
+      12.0,
+      -25.0
+     ],
+     [
+      39.2,
+      16.5,
+      -22.2
+     ]
+    ],
+    "interactable": {
+     "verbs": [
+      "open",
+      "examine"
+     ],
+     "facts": [
+      "str:fact.gate.closed"
+     ]
+    }
+   }
+  ],
+  "turn": {
+   "mode": "realtime"
+  }
+ },
+ "party": [
+  {
+   "actor": "hero",
+   "spawn": [
+    48.0,
+    -56.0
+   ],
+   "yaw_deg": -20
+  },
+  {
+   "actor": "companion",
+   "spawn": [
+    49.6,
+    -57.4
+   ],
+   "yaw_deg": -20
+  }
+ ],
+ "npcs": [
+  {
+   "actor": "dragon",
+   "radius_m": 3.5,
+   "height_m": 5.0
+  }
+ ],
+ "anims": {
+  "attack_swing": "slash",
+  "jump": "jump"
+ },
+ "backend_latency_ticks": 6
+}

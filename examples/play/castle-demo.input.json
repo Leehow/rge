@@ -1,0 +1,86 @@
+{
+  "schema": "agf-input-map/0.1",
+  "buttons": {
+    "run": [
+      "key:ShiftLeft",
+      "key:ShiftRight",
+      "pad:LeftThumb"
+    ],
+    "jump": [
+      "key:Space",
+      "pad:South"
+    ],
+    "attack": [
+      "mouse:Left",
+      "pad:West"
+    ],
+    "respawn": [
+      "key:KeyR",
+      "pad:Select"
+    ],
+    "toggle_camera": [
+      "key:KeyC",
+      "pad:North"
+    ],
+    "cycle_cinematic": [
+      "key:KeyV",
+      "pad:East"
+    ],
+    "cycle_quality": [
+      "key:F3"
+    ],
+    "cycle_season": [
+      "key:KeyY"
+    ],
+    "toggle_help": [
+      "key:F1",
+      "key:KeyH",
+      "pad:Start"
+    ],
+    "toggle_mute": [
+      "key:KeyM"
+    ],
+    "quit": [
+      "key:F10"
+    ],
+    "walk": [
+      "key:ControlLeft",
+      "key:CapsLock"
+    ],
+    "toggle_stats": [
+      "key:F2"
+    ]
+  },
+  "axes": {
+    "move_x": [
+      "-key:KeyA",
+      "+key:KeyD",
+      "-key:ArrowLeft",
+      "+key:ArrowRight",
+      "pad_axis:LeftStickX"
+    ],
+    "move_y": [
+      "-key:KeyS",
+      "+key:KeyW",
+      "-key:ArrowDown",
+      "+key:ArrowUp",
+      "-pad_axis:LeftStickY"
+    ],
+    "look_x": [
+      "pad_axis:RightStickX"
+    ],
+    "look_y": [
+      "-pad_axis:RightStickY"
+    ]
+  },
+  "mouse": {
+    "look_deg_per_px": 0.15,
+    "invert_y": false,
+    "zoom_per_line": 0.1
+  },
+  "gamepad": {
+    "deadzone": 0.15,
+    "look_deg_s": 160,
+    "invert_y": false
+  }
+}

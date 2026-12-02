@@ -1,0 +1,5 @@
+{
+  "model": "arch_rivervale-castle_bldg-kitchen",
+  "baseline_manifest_sha256": "fdc50f4eb4a3d4c24dc34bc46af8aa22a4b3508f1ae36971e9d830d15a30fcd2",
+  "chimney_extra_rise_m": [1.19, 0.0]
+}

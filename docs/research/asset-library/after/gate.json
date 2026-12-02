@@ -1,0 +1,1764 @@
+{
+  "adapter": {
+    "backend": "Metal",
+    "driver": "",
+    "name": "Apple M1 Max"
+  },
+  "auto_exposure": {
+    "enabled": false,
+    "instant": true,
+    "key": 0.18000000715255737,
+    "max_ev": 4.0,
+    "min_ev": -4.0
+  },
+  "build_profile": "release",
+  "capture_skip_mask": 0,
+  "clip_planes_m": [
+    0.20000000298023224,
+    30000.0
+  ],
+  "execution_path": "optimized",
+  "gi": null,
+  "grass_instances": 14000,
+  "msaa_samples": 4,
+  "render_profile": "standard_v1 (4x MSAA, no temporal AA)",
+  "scene": "rivervale",
+  "shape_count": 5100,
+  "shots": [
+    {
+      "auto_exposure": null,
+      "eye": [
+        -13.0,
+        3.962733745574951,
+        6.5
+      ],
+      "fov_y_rad": 1.0821040868759155,
+      "gi_bake": null,
+      "grade": {
+        "exposure_bias_ev": -0.6000000238418579,
+        "lut": "examples/worlds/../luts/dusk_alley.cube",
+        "lut_strength": 1.0
+      },
+      "hero": true,
+      "image": "hero_alley.jpg",
+      "name": "hero_alley",
+      "sequence": [],
+      "target": [
+        -19.0,
+        2.799999952316284,
+        0.5
+      ],
+      "time_of_day": "GoldenHour"
+    },
+    {
+      "auto_exposure": null,
+      "eye": [
+        6.0,
+        16.0,
+        46.0
+      ],
+      "fov_y_rad": 0.6981316804885864,
+      "gi_bake": null,
+      "grade": {
+        "exposure_bias_ev": 0.0,
+        "lut": "examples/worlds/../luts/neutral_day.cube",
+        "lut_strength": 1.0
+      },
+      "hero": true,
+      "image": "hero_castle.jpg",
+      "name": "hero_castle",
+      "sequence": [],
+      "target": [
+        30.0,
+        7.0,
+        -14.0
+      ],
+      "time_of_day": "Daylight"
+    },
+    {
+      "auto_exposure": null,
+      "eye": [
+        9.0,
+        0.699999988079071,
+        36.0
+      ],
+      "fov_y_rad": 0.6981316804885864,
+      "gi_bake": null,
+      "grade": {
+        "exposure_bias_ev": 0.0,
+        "lut": "examples/worlds/../luts/neutral_day.cube",
+        "lut_strength": 1.0
+      },
+      "hero": true,
+      "image": "hero_lakeside.jpg",
+      "name": "hero_lakeside",
+      "sequence": [],
+      "target": [
+        -8.0,
+        1.7999999523162842,
+        18.0
+      ],
+      "time_of_day": "Daylight"
+    }
+  ],
+  "size": [
+    2560,
+    1440
+  ],
+  "temporal": {
+    "enabled": false,
+    "history_blend": 0.10000000149011612,
+    "render_scale": 1.0,
+    "requested_backend": "wgsl",
+    "sharpness": 0.3499999940395355,
+    "status": null,
+    "warmup_frames": 32
+  },
+  "terrain_triangles": 73728,
+  "timing_note": "frame_ms = steady-state throughput of back-to-back scene frames (shadow..post, no UI; temporal resolve included when enabled), median (and best) of 5 interleaved rounds of N frames; marginal cost = best full frame minus best frame with that component skipped. Pass timestamps are not used for attribution because Apple TBDR overlaps passes and per-frame waits down-clock the GPU. Ablation noise is roughly +-0.3 ms.",
+  "timings": {
+    "hero_alley": {
+      "fps_median": 35.0,
+      "frame_ms_best": 20.921,
+      "frame_ms_median": 28.457,
+      "full_frame_samples_ms": [
+        20.921,
+        28.457,
+        29.195
+      ],
+      "gi_bake_amortized_ms": null,
+      "marginal_ms_by_ablation": {
+        "gi_probes": -9.659,
+        "grass": -6.587,
+        "models": -4.785,
+        "post": -8.539,
+        "prepass+gtao+contact": -3.768,
+        "shadow": 2.194,
+        "sky+terrain": -1.639,
+        "sky_ibl": -8.317,
+        "trees": -0.148,
+        "water+vfx": -8.429
+      },
+      "marginal_ms_by_ablation_median": {
+        "gi_probes": -2.299,
+        "grass": -1.11,
+        "models": 2.413,
+        "post": -2.851,
+        "prepass+gtao+contact": 2.97,
+        "shadow": 6.551,
+        "sky+terrain": 4.52,
+        "sky_ibl": -1.042,
+        "trees": 3.526,
+        "water+vfx": -1.705
+      },
+      "object_ablation": null,
+      "rounds": 3,
+      "terrain_chunks": {
+        "cut": 16,
+        "draw_calls": 10,
+        "far": 83,
+        "near": 76,
+        "shadow": [
+          7,
+          10,
+          26,
+          75
+        ]
+      },
+      "tree_counts": {
+        "cards_by_lod": {
+          "impostor_quads": 187,
+          "lod0": 79856,
+          "lod1": 128603,
+          "proxy_lobes": 47156
+        },
+        "instances_by_lod": {
+          "impostor": 187,
+          "legacy": 0,
+          "lod0": 10,
+          "lod1": 86,
+          "proxy": 161
+        },
+        "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+    },
+    "hero_castle": {
+      "fps_median": 36.0,
+      "frame_ms_best": 21.809,
+      "frame_ms_median": 27.699,
+      "full_frame_samples_ms": [
+        21.809,
+        27.699,
+        28.097
+      ],
+      "gi_bake_amortized_ms": null,
+      "marginal_ms_by_ablation": {
+        "gi_probes": -6.652,
+        "grass": -4.655,
+        "models": 1.998,
+        "post": -6.017,
+        "prepass+gtao+contact": -1.037,
+        "shadow": -3.783,
+        "sky+terrain": 0.319,
+        "sky_ibl": -6.325,
+        "trees": -1.591,
+        "water+vfx": -3.945
+      },
+      "marginal_ms_by_ablation_median": {
+        "gi_probes": -1.113,
+        "grass": -0.613,
+        "models": 7.729,
+        "post": -0.577,
+        "prepass+gtao+contact": 4.596,
+        "shadow": 2.04,
+        "sky+terrain": 5.793,
+        "sky_ibl": -1.012,
+        "trees": 3.986,
+        "water+vfx": 1.769
+      },
+      "object_ablation": null,
+      "rounds": 3,
+      "terrain_chunks": {
+        "cut": 15,
+        "draw_calls": 10,
+        "far": 60,
+        "near": 61,
+        "shadow": [
+          4,
+          4,
+          6,
+          34
+        ]
+      },
+      "tree_counts": {
+        "cards_by_lod": {
+          "impostor_quads": 237,
+          "lod0": 0,
+          "lod1": 91275,
+          "proxy_lobes": 38678
+        },
+        "instances_by_lod": {
+          "impostor": 237,
+          "legacy": 0,
+          "lod0": 0,
+          "lod1": 65,
+          "proxy": 123
+        },
+        "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+    },
+    "hero_lakeside": {
+      "fps_median": 31.0,
+      "frame_ms_best": 29.863,
+      "frame_ms_median": 31.876,
+      "full_frame_samples_ms": [
+        29.863,
+        31.876,
+        32.108
+      ],
+      "gi_bake_amortized_ms": null,
+      "marginal_ms_by_ablation": {
+        "gi_probes": -2.672,
+        "grass": -1.68,
+        "models": 6.848,
+        "post": -1.723,
+        "prepass+gtao+contact": 4.265,
+        "shadow": 1.219,
+        "sky+terrain": 6.18,
+        "sky_ibl": -2.782,
+        "trees": 3.356,
+        "water+vfx": 2.071
+      },
+      "marginal_ms_by_ablation_median": {
+        "gi_probes": -0.755,
+        "grass": -0.324,
+        "models": 8.122,
+        "post": -0.072,
+        "prepass+gtao+contact": 6.063,
+        "shadow": 2.763,
+        "sky+terrain": 7.72,
+        "sky_ibl": -0.953,
+        "trees": 5.202,
+        "water+vfx": 4.048
+      },
+      "object_ablation": null,
+      "rounds": 3,
+      "terrain_chunks": {
+        "cut": 15,
+        "draw_calls": 10,
+        "far": 64,
+        "near": 62,
+        "shadow": [
+          3,
+          4,
+          10,
+          36
+        ]
+      },
+      "tree_counts": {
+        "cards_by_lod": {
+          "impostor_quads": 224,
+          "lod0": 0,
+          "lod1": 96889,
+          "proxy_lobes": 39372
+        },
+        "instances_by_lod": {
+          "impostor": 224,
+          "legacy": 0,
+          "lod0": 0,
+          "lod1": 72,
+          "proxy": 136
+        },
+        "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+    }
+  },
+  "tool": "agf scene-gate",
+  "world": {
+    "aerial_perspective": true,
+    "asset_resolution": {
+      "allow_licenses": [
+        "CC0-1.0"
+      ],
+      "catalog_notes": [
+        "generated library ../rge-support/worktrees/asset-library/crates/agf-cli/../../assets/generated absent"
+      ],
+      "decisions": [
+        {
+          "chosen": [
+            "autumn_broadleaf"
+          ],
+          "context": "patch tree slot `autumn` species `autumn-maple`",
+          "matched_role": "tree:autumn_broadleaf",
+          "missing": "missing: tree:autumn_broadleaf; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `autumn_broadleaf`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `tree:autumn_broadleaf`",
+          "role": "tree:autumn_broadleaf",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "birch"
+          ],
+          "context": "patch tree slot `birch` species `birch`",
+          "matched_role": "tree:birch",
+          "missing": "missing: tree:birch; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `birch`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `tree:birch`",
+          "role": "tree:birch",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "pine_tree_01"
+          ],
+          "context": "patch tree slot `conifer` species `shore-pine`",
+          "matched_role": "tree:pine",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `tree:pine`",
+          "role": "tree:pine",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "island_tree_01",
+            "island_tree_02",
+            "tree_small_02"
+          ],
+          "context": "patch tree slot `summer` species `summer-oak`",
+          "matched_role": "tree:broadleaf",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "no `tree:oak` candidate in scanned; policy accepts `tree:broadleaf`",
+          "role": "tree:oak",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-ceramic-pot",
+            "scan-jug",
+            "scan-wicker-basket"
+          ],
+          "context": "scatter `door-clutter` tag `pot`",
+          "matched_role": "prop:pot",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:pot`",
+          "role": "prop:pot",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "wooden_bucket_02",
+            "scan-bucket"
+          ],
+          "context": "scatter `door-clutter` tag `bucket`",
+          "matched_role": "prop:bucket",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:bucket`",
+          "role": "prop:bucket",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "sack",
+            "sack-pile"
+          ],
+          "context": "scatter `door-clutter` tag `sack`",
+          "matched_role": "prop:sack",
+          "missing": "missing: prop:sack; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `sack`, `sack-pile`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:sack`",
+          "role": "prop:sack",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "cart"
+          ],
+          "context": "scatter `wall-carts` tag `cart`",
+          "matched_role": "prop:cart",
+          "missing": "missing: prop:cart; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `cart`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:cart`",
+          "role": "prop:cart",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "scan-barrel-01",
+            "scan-barrel-02",
+            "scan-wine-barrel"
+          ],
+          "context": "scatter `wall-clutter` tag `barrel`",
+          "matched_role": "prop:barrel",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:barrel`",
+          "role": "prop:barrel",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-crate-01",
+            "scan-crate-02"
+          ],
+          "context": "scatter `wall-clutter` tag `crate`",
+          "matched_role": "prop:crate",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:crate`",
+          "role": "prop:crate",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "firewood-stack"
+          ],
+          "context": "scatter `wall-clutter` tag `firewood`",
+          "matched_role": "prop:firewood",
+          "missing": "missing: prop:firewood; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `firewood-stack`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:firewood`",
+          "role": "prop:firewood",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "hay-bale"
+          ],
+          "context": "scatter `wall-clutter` tag `hay`",
+          "matched_role": "prop:hay",
+          "missing": "missing: prop:hay; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `hay-bale`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:hay`",
+          "role": "prop:hay",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "plank-pile",
+            "planks-leaning"
+          ],
+          "context": "scatter `wall-clutter` tag `plank`",
+          "matched_role": "prop:plank",
+          "missing": "missing: prop:plank; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `plank-pile`, `planks-leaning`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:plank`",
+          "role": "prop:plank",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "planks-leaning"
+          ],
+          "context": "scatter `wall-clutter` tag `leaning`",
+          "matched_role": "prop:leaning",
+          "missing": "missing: prop:leaning; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `planks-leaning`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:leaning`",
+          "role": "prop:leaning",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "scan-bench"
+          ],
+          "context": "scatter `benches` tag `bench`",
+          "matched_role": "prop:bench",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:bench`",
+          "role": "prop:bench",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "cloth-line-a",
+            "cloth-line-b",
+            "cloth-line-c"
+          ],
+          "context": "scatter `eave-cloth` tag `cloth`",
+          "matched_role": "prop:cloth",
+          "missing": "missing: prop:cloth; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `cloth-line-a`, `cloth-line-b`, `cloth-line-c`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:cloth`",
+          "role": "prop:cloth",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "fence"
+          ],
+          "context": "scatter `lane-fences` tag `fence`",
+          "matched_role": "prop:fence",
+          "missing": "missing: prop:fence; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `fence`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:fence`",
+          "role": "prop:fence",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "scan-rock-face-01",
+            "scan-rock-face-02"
+          ],
+          "context": "scatter `castle-cliff-faces` tag `rock_face`",
+          "matched_role": "prop:rock_face",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:rock_face`",
+          "role": "prop:rock_face",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-mountainside"
+          ],
+          "context": "scatter `castle-cliff-faces` tag `cliff_large`",
+          "matched_role": "prop:cliff_large",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:cliff_large`",
+          "role": "prop:cliff_large",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-rock-face-01",
+            "scan-rock-face-02"
+          ],
+          "context": "scatter `castle-face-rocks` tag `rock_face`",
+          "matched_role": "prop:rock_face",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:rock_face`",
+          "role": "prop:rock_face",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-mountainside"
+          ],
+          "context": "scatter `castle-face-rocks` tag `cliff_large`",
+          "matched_role": "prop:cliff_large",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:cliff_large`",
+          "role": "prop:cliff_large",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-boulder-01"
+          ],
+          "context": "scatter `castle-face-rocks` tag `boulder`",
+          "matched_role": "prop:boulder",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:boulder`",
+          "role": "prop:boulder",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-mossy-rock-01",
+            "scan-mossy-rock-02",
+            "scan-mossy-rock-03",
+            "scan-mossy-rock-04",
+            "scan-mossy-rock-05",
+            "scan-mossy-rock-06",
+            "scan-mossy-rock-07",
+            "scan-mossy-rock-08",
+            "scan-mossy-rock-09",
+            "scan-mossy-rock-10",
+            "scan-mossy-rock-11",
+            "scan-mossy-rock-12",
+            "scan-mossy-rock-13"
+          ],
+          "context": "scatter `castle-cliff-rubble` tag `rubble`",
+          "matched_role": "prop:rubble",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:rubble`",
+          "role": "prop:rubble",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-boulder-01"
+          ],
+          "context": "scatter `castle-cliff-rubble` tag `boulder`",
+          "matched_role": "prop:boulder",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:boulder`",
+          "role": "prop:boulder",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "shrub_01",
+            "scan-shrub-02a",
+            "scan-shrub-02b",
+            "scan-shrub-02c",
+            "scan-shrub-02d",
+            "scan-shrub-03a",
+            "scan-shrub-03b",
+            "scan-shrub-03c",
+            "scan-shrub-03d",
+            "scan-shrub-04"
+          ],
+          "context": "scatter `meadow-undergrowth` tag `shrub`",
+          "matched_role": "prop:shrub",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:shrub`",
+          "role": "prop:shrub",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-fern-02a",
+            "scan-fern-02b",
+            "scan-fern-02c",
+            "scan-fern-02d",
+            "moss_01"
+          ],
+          "context": "scatter `meadow-undergrowth` tag `fern`",
+          "matched_role": "prop:fern",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:fern`",
+          "role": "prop:fern",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "weed_plant_02",
+            "scan-nettle-medium-a",
+            "scan-nettle-medium-b",
+            "scan-nettle-small-a",
+            "scan-nettle-small-b",
+            "scan-nettle-tall-a",
+            "scan-nettle-tall-b",
+            "celandine_01",
+            "dandelion_01",
+            "periwinkle_plant",
+            "shrub_sorrel_01"
+          ],
+          "context": "scatter `meadow-undergrowth` tag `weed`",
+          "matched_role": "prop:weed",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:weed`",
+          "role": "prop:weed",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "tree_stump_02",
+            "scan-tree-stump"
+          ],
+          "context": "scatter `deadwood` tag `stump`",
+          "matched_role": "prop:stump",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:stump`",
+          "role": "prop:stump",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "dead_tree_trunk_02",
+            "scan-dead-log"
+          ],
+          "context": "scatter `deadwood` tag `log`",
+          "matched_role": "prop:log",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:log`",
+          "role": "prop:log",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-mossy-rock-01",
+            "scan-mossy-rock-02",
+            "scan-mossy-rock-03",
+            "scan-mossy-rock-04",
+            "scan-mossy-rock-05",
+            "scan-mossy-rock-06",
+            "scan-mossy-rock-07",
+            "scan-mossy-rock-08",
+            "scan-mossy-rock-09",
+            "scan-mossy-rock-10",
+            "scan-mossy-rock-11",
+            "scan-mossy-rock-12",
+            "scan-mossy-rock-13"
+          ],
+          "context": "scatter `wall-base-stones` tag `rubble`",
+          "matched_role": "prop:rubble",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:rubble`",
+          "role": "prop:rubble",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "rock_09",
+            "stone_01",
+            "scan-stone-07"
+          ],
+          "context": "scatter `wall-base-stones` tag `stone`",
+          "matched_role": "prop:stone",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:stone`",
+          "role": "prop:stone",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-step-ladder"
+          ],
+          "context": "scatter `wall-ladders` tag `ladder`",
+          "matched_role": "prop:ladder",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:ladder`",
+          "role": "prop:ladder",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "weed_plant_02",
+            "scan-nettle-medium-a",
+            "scan-nettle-medium-b",
+            "scan-nettle-small-a",
+            "scan-nettle-small-b",
+            "scan-nettle-tall-a",
+            "scan-nettle-tall-b",
+            "celandine_01",
+            "dandelion_01",
+            "periwinkle_plant",
+            "shrub_sorrel_01"
+          ],
+          "context": "scatter `wall-undergrowth` tag `weed`",
+          "matched_role": "prop:weed",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:weed`",
+          "role": "prop:weed",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "scan-fern-02a",
+            "scan-fern-02b",
+            "scan-fern-02c",
+            "scan-fern-02d",
+            "moss_01"
+          ],
+          "context": "scatter `wall-undergrowth` tag `fern`",
+          "matched_role": "prop:fern",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `prop:fern`",
+          "role": "prop:fern",
+          "source": "scanned"
+        },
+        {
+          "chosen": [
+            "reed"
+          ],
+          "context": "scatter `shore-reeds`",
+          "matched_role": "ground:reed",
+          "missing": "missing: ground:reed; needs gltf/glb with base_color, alpha for cut-out foliage, height 0.01–3 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `reed`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `ground:reed`",
+          "role": "ground:reed",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "meadow"
+          ],
+          "context": "scatter `meadow-grass`",
+          "matched_role": "ground:meadow",
+          "missing": "missing: ground:meadow; needs gltf/glb with base_color, alpha for cut-out foliage, height 0.01–3 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `meadow`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `ground:meadow`",
+          "role": "ground:meadow",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "willow"
+          ],
+          "context": "scatter `lakeside-willows` species `lakeside-willow`",
+          "matched_role": "tree:willow",
+          "missing": "missing: tree:willow; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `willow`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `tree:willow`",
+          "role": "tree:willow",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "autumn_broadleaf"
+          ],
+          "context": "scatter `castle-hillside-amber` species `autumn-amber`",
+          "matched_role": "tree:autumn_broadleaf",
+          "missing": "missing: tree:autumn_broadleaf; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `autumn_broadleaf`",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "first source in order [scanned, generated, procedural] with a candidate for `tree:autumn_broadleaf`",
+          "role": "tree:autumn_broadleaf",
+          "source": "procedural"
+        },
+        {
+          "chosen": [
+            "island_tree_01",
+            "island_tree_02",
+            "tree_small_02"
+          ],
+          "context": "scatter `castle-hillside-late-green` species `summer-oak`",
+          "matched_role": "tree:broadleaf",
+          "order": [
+            "scanned",
+            "generated",
+            "procedural"
+          ],
+          "reason": "no `tree:oak` candidate in scanned; policy accepts `tree:broadleaf`",
+          "role": "tree:oak",
+          "source": "scanned"
+        }
+      ],
+      "order": [
+        "scanned",
+        "generated",
+        "procedural"
+      ],
+      "policy": "examples/worlds/rivervale.asset-policy.json",
+      "project": {
+        "asset_dir": "examples/worlds/.assets",
+        "assets": 6,
+        "fetch": null,
+        "lockfile": "examples/worlds/assets.lock.json",
+        "missing": {},
+        "pack_problems": {},
+        "packs": [
+          {
+            "assets": 23,
+            "dir": "../rge-support/packs/vegetation-0.1.0",
+            "missing": {},
+            "ref": "pack:vegetation@0.1.0"
+          }
+        ]
+      }
+    },
+    "decal_anchor_lines": 1990,
+    "diagnostics": [
+      "missing: tree:autumn_broadleaf; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `autumn_broadleaf`",
+      "missing: tree:birch; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `birch`",
+      "missing: prop:sack; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `sack`, `sack-pile`",
+      "missing: prop:cart; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `cart`",
+      "missing: prop:firewood; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `firewood-stack`",
+      "missing: prop:hay; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `hay-bale`",
+      "missing: prop:plank; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `plank-pile`, `planks-leaning`",
+      "missing: prop:leaning; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `planks-leaning`",
+      "missing: prop:cloth; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `cloth-line-a`, `cloth-line-b`, `cloth-line-c`",
+      "missing: prop:fence; needs gltf/glb with base_color, height 0.01–8 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `fence`",
+      "missing: ground:reed; needs gltf/glb with base_color, alpha for cut-out foliage, height 0.01–3 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `reed`",
+      "missing: ground:meadow; needs gltf/glb with base_color, alpha for cut-out foliage, height 0.01–3 m, +Y up, metres, ≤12000 tris LOD0, ≤6 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `meadow`",
+      "missing: tree:willow; needs gltf/glb with base_color, alpha for cut-out foliage, height 1–45 m, +Y up, metres, ≤60000 tris LOD0, ≤15 MB processed, licence in project allow-list [CC0-1.0]; find a ready-made asset (check its licence) and `agf assets import` it, or generate one; using procedural `willow`"
+    ],
+    "far_ring": {
+      "generate_ms": 650.0,
+      "max_height_m": 2239.98974609375,
+      "resolution": 1025,
+      "seam_error_m": 3.814697265625e-6,
+      "size_m": 32768.0
+    },
+    "gi": null,
+    "kit_buildings": 7,
+    "near_field": {
+      "generate_or_cache_ms": 1.8,
+      "resolution": 1025,
+      "size_m": 2048.0
+    },
+    "patch": "builtin:rivervale-village",
+    "scatter": {
+      "build_ms": 11782.5,
+      "instances": 7746,
+      "rules": {
+        "benches": {
+          "instances": 8,
+          "ms": 53.5,
+          "rejected": {
+            "building": 1,
+            "obstacle": 3,
+            "spacing": 5
+          },
+          "variants": [
+            8
+          ]
+        },
+        "castle-cliff-faces": {
+          "instances": 21,
+          "ms": 244.7,
+          "rejected": {
+            "height_slope_layer": 80,
+            "occupied": 40,
+            "spacing": 21
+          },
+          "variants": [
+            8,
+            10,
+            3
+          ]
+        },
+        "castle-cliff-rubble": {
+          "instances": 45,
+          "ms": 0.4,
+          "rejected": {
+            "height_slope_layer": 68,
+            "occupied": 118
+          },
+          "variants": [
+            1,
+            3,
+            0,
+            5,
+            3,
+            0,
+            1,
+            9,
+            3,
+            4,
+            2,
+            3,
+            7,
+            4
+          ]
+        },
+        "castle-face-rocks": {
+          "instances": 8,
+          "ms": 0.3,
+          "rejected": {
+            "height_slope_layer": 140,
+            "occupied": 67,
+            "spacing": 41
+          },
+          "variants": [
+            0,
+            3,
+            0,
+            5
+          ]
+        },
+        "castle-hillside-amber": {
+          "instances": 3,
+          "ms": 318.0,
+          "rejected": {
+            "height_slope_layer": 21,
+            "occupied": 5
+          },
+          "variants": [
+            0,
+            1,
+            2
+          ]
+        },
+        "castle-hillside-late-green": {
+          "instances": 3,
+          "ms": 0.1,
+          "rejected": {
+            "height_slope_layer": 13,
+            "occupied": 3,
+            "spacing": 2
+          },
+          "variants": [
+            1,
+            2,
+            0
+          ]
+        },
+        "deadwood": {
+          "instances": 7,
+          "ms": 924.6,
+          "rejected": {
+            "height_slope_layer": 13,
+            "obstacle": 2,
+            "occupied": 2,
+            "spacing": 2
+          },
+          "variants": [
+            2,
+            1,
+            2,
+            2
+          ]
+        },
+        "door-clutter": {
+          "instances": 16,
+          "ms": 779.6,
+          "rejected": {
+            "obstacle": 15,
+            "occupied": 14
+          },
+          "variants": [
+            4,
+            2,
+            0,
+            2,
+            4,
+            2,
+            2
+          ]
+        },
+        "eave-cloth": {
+          "instances": 4,
+          "ms": 4.1,
+          "rejected": {
+            "spacing": 7
+          },
+          "variants": [
+            1,
+            1,
+            2
+          ]
+        },
+        "lakeside-willows": {
+          "instances": 2,
+          "ms": 220.9,
+          "rejected": {
+            "height_slope_layer": 187,
+            "obstacle": 1,
+            "occupied": 2,
+            "spacing": 3
+          },
+          "variants": [
+            1,
+            0,
+            1
+          ]
+        },
+        "lane-fences": {
+          "instances": 17,
+          "ms": 0.3,
+          "rejected": {
+            "obstacle": 1,
+            "occupied": 1
+          },
+          "variants": [
+            17
+          ]
+        },
+        "meadow-grass": {
+          "instances": 6385,
+          "ms": 129.7,
+          "rejected": {
+            "building": 91,
+            "height_slope_layer": 3851,
+            "obstacle": 768,
+            "occupied": 1408
+          },
+          "variants": [
+            2141,
+            2207,
+            2037
+          ]
+        },
+        "meadow-undergrowth": {
+          "instances": 754,
+          "ms": 4843.0,
+          "rejected": {
+            "building": 19,
+            "height_slope_layer": 478,
+            "obstacle": 87,
+            "occupied": 83
+          },
+          "variants": [
+            11,
+            14,
+            15,
+            8,
+            15,
+            13,
+            16,
+            11,
+            14,
+            18,
+            26,
+            12,
+            18,
+            18,
+            18,
+            25,
+            21,
+            17,
+            19,
+            18,
+            19,
+            17,
+            14,
+            12,
+            7,
+            10,
+            15,
+            11,
+            21,
+            20,
+            19,
+            23,
+            12,
+            14,
+            18,
+            28,
+            23,
+            20,
+            24,
+            22,
+            21,
+            17,
+            18,
+            22
+          ]
+        },
+        "shore-reeds": {
+          "instances": 399,
+          "ms": 178.5,
+          "rejected": {
+            "height_slope_layer": 109556,
+            "obstacle": 267,
+            "occupied": 320
+          },
+          "variants": [
+            213,
+            186
+          ]
+        },
+        "wall-base-stones": {
+          "instances": 10,
+          "ms": 692.1,
+          "rejected": {
+            "occupied": 4
+          },
+          "variants": [
+            1,
+            1,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            2,
+            1,
+            1,
+            0,
+            0,
+            2,
+            0,
+            0
+          ]
+        },
+        "wall-carts": {
+          "instances": 2,
+          "ms": 20.8,
+          "rejected": {
+            "building": 1
+          },
+          "variants": [
+            2
+          ]
+        },
+        "wall-clutter": {
+          "instances": 30,
+          "ms": 504.9,
+          "rejected": {
+            "building": 1,
+            "obstacle": 1,
+            "occupied": 18
+          },
+          "variants": [
+            4,
+            6,
+            4,
+            4,
+            4,
+            1,
+            6,
+            0,
+            1
+          ]
+        },
+        "wall-ladders": {
+          "instances": 2,
+          "ms": 96.1,
+          "rejected": {
+            "occupied": 2,
+            "spacing": 5
+          },
+          "variants": [
+            2
+          ]
+        },
+        "wall-undergrowth": {
+          "instances": 30,
+          "ms": 2770.5,
+          "rejected": {
+            "obstacle": 1,
+            "occupied": 5
+          },
+          "variants": [
+            2,
+            0,
+            2,
+            1,
+            2,
+            0,
+            1,
+            3,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0,
+            2,
+            1,
+            0,
+            1,
+            3,
+            1,
+            1,
+            2,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "settlements": null,
+    "trees": [
+      {
+        "build_ms": 317.8,
+        "id": "autumn-amber",
+        "impostor_bake_ms": 88.8,
+        "variants": [
+          {
+            "cards_per_lod": [
+              4417,
+              831,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 3415,
+            "seed": 12437649538060463685,
+            "tips": 1164,
+            "triangles_per_lod": [
+              34698,
+              5060,
+              1446,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              4596,
+              784,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 3348,
+            "seed": 12437649538060471604,
+            "tips": 1232,
+            "triangles_per_lod": [
+              34702,
+              4696,
+              1514,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              4385,
+              805,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 3541,
+            "seed": 12437649538060479523,
+            "tips": 1114,
+            "triangles_per_lod": [
+              36118,
+              5370,
+              1564,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "build_ms": 800.1,
+        "id": "autumn-maple",
+        "impostor_bake_ms": 221.8,
+        "variants": [
+          {
+            "cards_per_lod": [
+              4788,
+              843,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 3677,
+            "seed": 15720052618696173319,
+            "tips": 1228,
+            "triangles_per_lod": [
+              38008,
+              5228,
+              1528,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              4695,
+              811,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 3463,
+            "seed": 15720052618696181238,
+            "tips": 1228,
+            "triangles_per_lod": [
+              35770,
+              5020,
+              1494,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              4809,
+              895,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 3816,
+            "seed": 15720052618696189157,
+            "tips": 1223,
+            "triangles_per_lod": [
+              39464,
+              6066,
+              1454,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "build_ms": 797.8,
+        "id": "birch",
+        "impostor_bake_ms": 124.9,
+        "variants": [
+          {
+            "cards_per_lod": [
+              3244,
+              539,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 2609,
+            "seed": 11865217844726754913,
+            "tips": 809,
+            "triangles_per_lod": [
+              25450,
+              3332,
+              1252,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              3301,
+              529,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 2542,
+            "seed": 11865217844726762832,
+            "tips": 851,
+            "triangles_per_lod": [
+              25274,
+              3218,
+              1312,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              3365,
+              579,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 2800,
+            "seed": 11865217844726770751,
+            "tips": 818,
+            "triangles_per_lod": [
+              27232,
+              3396,
+              1220,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "build_ms": 220.6,
+        "id": "lakeside-willow",
+        "impostor_bake_ms": 75.7,
+        "variants": [
+          {
+            "cards_per_lod": [
+              6006,
+              1696,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 7524,
+            "seed": 5720560128857298698,
+            "tips": 668,
+            "triangles_per_lod": [
+              29644,
+              6142,
+              1488,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              5508,
+              1543,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 6873,
+            "seed": 5720560128857306617,
+            "tips": 644,
+            "triangles_per_lod": [
+              28510,
+              6114,
+              1412,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              6195,
+              1752,
+              8
+            ],
+            "impostor_cached": true,
+            "nodes": 7740,
+            "seed": 5720560128857314536,
+            "tips": 631,
+            "triangles_per_lod": [
+              32320,
+              6970,
+              1550,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "build_ms": 1719.8,
+        "id": "shore-pine <- imported pine_tree_01",
+        "impostor_bake_ms": 168.2,
+        "variants": [
+          {
+            "cards_per_lod": [
+              10694,
+              2356,
+              658
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 0,
+            "tips": 0,
+            "triangles_per_lod": [
+              31234,
+              7136,
+              1924,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              9462,
+              2780,
+              812
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 1,
+            "tips": 0,
+            "triangles_per_lod": [
+              29044,
+              8024,
+              2266,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "build_ms": 1724.9,
+        "id": "summer-oak <- imported island_tree_01+island_tree_02+tree_small_02",
+        "impostor_bake_ms": 200.2,
+        "variants": [
+          {
+            "cards_per_lod": [
+              13742,
+              3672,
+              946
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 0,
+            "tips": 0,
+            "triangles_per_lod": [
+              41079,
+              10878,
+              2830,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              15472,
+              4236,
+              1120
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 0,
+            "tips": 0,
+            "triangles_per_lod": [
+              43362,
+              11868,
+              3124,
+              2
+            ]
+          },
+          {
+            "cards_per_lod": [
+              17330,
+              3606,
+              1010
+            ],
+            "impostor_cached": true,
+            "nodes": 0,
+            "seed": 0,
+            "tips": 0,
+            "triangles_per_lod": [
+              48244,
+              10839,
+              3053,
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "water_triangles": 37888,
+    "world": "rivervale"
+  },
+  "world_build_ms": 23512.5,
+  "world_file": "examples/worlds/rivervale.world.json"
+}

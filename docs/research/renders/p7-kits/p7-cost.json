@@ -1,0 +1,246 @@
+{
+ "tool": "agf scene-gate --world <W> --only hero_alley,hero_castle,hero_lakeside --no-ablation --profile-frames 60 --profile-rounds 3 --object-ablation <7 building ids> [--profile-cams hero_alley,hero_castle,hero_lakeside in runs 4-5]",
+ "size": [
+  2560,
+  1440
+ ],
+ "msaa": 4,
+ "build_profile": "release",
+ "adapter": "Apple M1 Max (Metal)",
+ "binary": "claude/realism-2-p7 (one binary for both variants)",
+ "variants": {
+  "kits": "examples/worlds/rivervale.world.json (buildings[].kit)",
+  "legacy": "rivervale.world.json at 968f278 (legacy presets, same binary)"
+ },
+ "ablated_object_ids": [
+  "tudor-tavern",
+  "tudor-smithy",
+  "tudor-manor",
+  "lakeside-cottage-south",
+  "lakeside-cottage-north",
+  "fisherman-cottage",
+  "cliffside-castle-keep"
+ ],
+ "gpu_util_log": "kits r1 util_before=0 22:48:25\nkits r1 done 22:49:24 exit 0\nlegacy r1 util_before=98 22:49:24\nlegacy r1 done 22:50:16 exit 0\nkits r2 util_before=96 22:50:16\nkits r2 done 22:51:55 exit 0\nlegacy r2 util_before=100 22:51:55\nlegacy r2 done 22:52:58 exit 0\nkits r3 util_before=100 22:52:58\nkits r3 done 22:54:19 exit 0\nlegacy r3 util_before=100 22:54:19\nlegacy r3 done 22:56:30 exit 0\nALLDONE\nkits r4 util_before=99 22:57:01\nkits r4 done 22:59:37 exit 0\nlegacy r4 util_before=100 22:59:37\nlegacy r4 done 23:01:43 exit 0\nkits r5 util_before=0 23:01:43\nkits r5 done 23:03:41 exit 0\nlegacy r5 util_before=0 23:03:41\nlegacy r5 done 23:06:21 exit 0\nALLDONE2\n",
+ "contention_note": "Another client kept the GPU at 96-100 % before 6 of 10 runs (ioreg Device Utilization); best frames of the SAME variant span 22-74 ms (alley) and marginals swing sign between runs. Runs alternate kits/legacy. These are upper bounds and do NOT show that the hero frames are no slower. The most consistent signal: at hero_lakeside the buildings' marginal (median over rounds) is 2.5-7.2 ms with kits vs -0.4-2.9 ms legacy, i.e. the LOD0 thatched cottages at 20-25 m likely cost about 2-5 ms more; alley and castle are inside the noise. Castle was profiled only in runs 4-5.",
+ "table": {
+  "hero_alley": {
+   "kits": {
+    "frame_best_ms": 22.581,
+    "frame_median_of_runs_ms": 64.937,
+    "buildings_marginal_best_ms": [
+     -4.803,
+     1.811,
+     -4.343,
+     1.75,
+     6.575
+    ],
+    "buildings_marginal_median_ms": [
+     0.583,
+     0.879,
+     -0.833,
+     1.286,
+     12.635
+    ],
+    "buildings_marginal_median_over_runs_ms": 0.879,
+    "runs": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "legacy": {
+    "frame_best_ms": 18.388,
+    "frame_median_of_runs_ms": 57.151,
+    "buildings_marginal_best_ms": [
+     4.064,
+     -9.347,
+     -13.212,
+     -9.735,
+     -5.1
+    ],
+    "buildings_marginal_median_ms": [
+     2.827,
+     3.411,
+     -13.904,
+     -3.342,
+     4.077
+    ],
+    "buildings_marginal_median_over_runs_ms": 2.827,
+    "runs": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  "hero_lakeside": {
+   "kits": {
+    "frame_best_ms": 29.47,
+    "frame_median_of_runs_ms": 61.988,
+    "buildings_marginal_best_ms": [
+     2.823,
+     6.22,
+     10.911,
+     11.652,
+     7.766
+    ],
+    "buildings_marginal_median_ms": [
+     2.519,
+     6.562,
+     6.82,
+     7.179,
+     6.448
+    ],
+    "buildings_marginal_median_over_runs_ms": 6.562,
+    "runs": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "legacy": {
+    "frame_best_ms": 26.731,
+    "frame_median_of_runs_ms": 49.543,
+    "buildings_marginal_best_ms": [
+     1.17,
+     -0.209,
+     2.43,
+     11.666,
+     -2.508
+    ],
+    "buildings_marginal_median_ms": [
+     2.047,
+     -0.441,
+     -8.439,
+     2.884,
+     0.167
+    ],
+    "buildings_marginal_median_over_runs_ms": 0.167,
+    "runs": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  "hero_castle": {
+   "kits": {
+    "frame_best_ms": 37.193,
+    "frame_median_of_runs_ms": 54.744,
+    "buildings_marginal_best_ms": [
+     10.864,
+     0.408
+    ],
+    "buildings_marginal_median_ms": [
+     2.442,
+     6.605
+    ],
+    "buildings_marginal_median_over_runs_ms": 4.5235,
+    "runs": [
+     4,
+     5
+    ]
+   },
+   "legacy": {
+    "frame_best_ms": 40.035,
+    "frame_median_of_runs_ms": 53.950500000000005,
+    "buildings_marginal_best_ms": [
+     -1.622,
+     0.135
+    ],
+    "buildings_marginal_median_ms": [
+     -1.862,
+     6.359
+    ],
+    "buildings_marginal_median_over_runs_ms": 2.2485,
+    "runs": [
+     4,
+     5
+    ]
+   }
+  }
+ },
+ "triangles_per_lod": {
+  "castle/cliffside-castle-keep#seed203": [
+   224680,
+   14272
+  ],
+  "castle/cliffside-castle-keep#seed1220": [
+   222850,
+   14490
+  ],
+  "castle/cliffside-castle-keep#seed2220": [
+   224972,
+   14600
+  ],
+  "monastery/defaults#seed1": [
+   115938,
+   2878
+  ],
+  "monastery/defaults#seed1018": [
+   118958,
+   3070
+  ],
+  "monastery/defaults#seed2018": [
+   115162,
+   2678
+  ],
+  "thatched_cottage/lakeside-cottage-south#seed152": [
+   31496,
+   1610,
+   1540
+  ],
+  "thatched_cottage/lakeside-cottage-north#seed169": [
+   30282,
+   1714,
+   1648
+  ],
+  "thatched_cottage/fisherman-cottage#seed186": [
+   27918,
+   1344,
+   1284
+  ],
+  "timber_village/tudor-tavern#seed101": [
+   56848,
+   4289,
+   4080
+  ],
+  "timber_village/tudor-smithy#seed118": [
+   56295,
+   4289,
+   4084
+  ],
+  "timber_village/tudor-manor#seed135": [
+   58543,
+   4402,
+   4202
+  ]
+ },
+ "lod_switch_m": {
+  "timber_village": [
+   45,
+   120
+  ],
+  "thatched_cottage": [
+   45,
+   120
+  ],
+  "castle": [
+   75,
+   190
+  ],
+  "monastery": [
+   60,
+   160
+  ]
+ }
+}

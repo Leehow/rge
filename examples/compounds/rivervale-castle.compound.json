@@ -1,0 +1,202 @@
+{
+ "schema": "rge-compound/0.1",
+ "spec": {
+  "id": "rivervale-castle",
+  "kind": "castle",
+  "seed": 9,
+  "site": {
+   "search_center_m": [
+    34.5,
+    -18.0
+   ],
+   "search_radius_m": 6.0,
+   "ridge_deg": 24.0,
+   "cliff_side": 1.0,
+   "crag": {
+    "half_length_m": 30.0,
+    "half_width_m": 12.0,
+    "lift_m": 14.0,
+    "shift_m": 2.0,
+    "cliff_band_m": 3.0,
+    "slope_band_m": 22.0,
+    "saddle_depth_m": 3.0,
+    "saddle_width_m": 9.0,
+    "outcrop_m": 2.0
+   }
+  },
+  "approach": {
+   "from_m": [
+    60.0,
+    64.0
+   ],
+   "inner_gate_turn_deg": 40.0,
+   "gate_toward_m": [
+    95.0,
+    40.0
+   ],
+   "via_m": [
+    [
+     60.6,
+     40.0
+    ],
+    [
+     62.6,
+     24.0
+    ]
+   ]
+  },
+  "wards": [
+   {
+    "id": "outer",
+    "radius_m": 20.0,
+    "wall_height_m": 5.5,
+    "wall_thickness_m": 1.4,
+    "elongation": 2.7,
+    "shift_m": 2.0,
+    "outline_tolerance_m": 0.9
+   },
+   {
+    "id": "inner",
+    "radius_m": 10.5,
+    "wall_height_m": 7.0,
+    "wall_thickness_m": 1.8,
+    "elongation": 1.5,
+    "shift_m": -4.0,
+    "outline_tolerance_m": 0.8
+   }
+  ],
+  "towers": {
+   "spacing_m": [
+    10.0,
+    17.0
+   ],
+   "radius_m": [
+    1.7,
+    2.6
+   ],
+   "rise_m": [
+    2.5,
+    6.5
+   ],
+   "square_fraction": 0.3,
+   "roofs": {
+    "conical": 0.6,
+    "pyramidal": 0.15,
+    "crenellated": 0.25
+   }
+  },
+  "buildings": [
+   {
+    "id": "keep",
+    "role": "keep",
+    "ward": "inner",
+    "footprint_m": [
+     9.5,
+     8.5
+    ],
+    "height_m": 17.0,
+    "roof": "pyramidal",
+    "roof_pitch_deg": 58,
+    "place": "cliff_edge",
+    "module": "keep",
+    "annexes": {
+     "stair_turret": true,
+     "bartizans": 3,
+     "forebuilding": true
+    }
+   },
+   {
+    "id": "great-hall",
+    "role": "hall",
+    "ward": "outer",
+    "footprint_m": [
+     17.0,
+     7.0
+    ],
+    "height_m": 8.0,
+    "roof": "gable",
+    "roof_pitch_deg": 60,
+    "place": "along_ridge",
+    "dormers": 3,
+    "module": "great_hall"
+   },
+   {
+    "id": "gatehouse",
+    "role": "gatehouse",
+    "footprint_m": [
+     9.0,
+     6.0
+    ],
+    "height_m": 9.0,
+    "roof": "crenellated",
+    "module": "gatehouse"
+   },
+   {
+    "id": "chapel",
+    "role": "chapel",
+    "ward": "outer",
+    "footprint_m": [
+     8.0,
+     4.5
+    ],
+    "height_m": 6.0,
+    "roof": "gable",
+    "roof_pitch_deg": 58,
+    "place": "along_wall"
+   },
+   {
+    "id": "stables",
+    "role": "service",
+    "ward": "outer",
+    "footprint_m": [
+     7.0,
+     3.6
+    ],
+    "height_m": 3.2,
+    "roof": "gable",
+    "roof_pitch_deg": 45,
+    "place": "along_wall"
+   },
+   {
+    "id": "bakehouse",
+    "role": "service",
+    "ward": "outer",
+    "footprint_m": [
+     4.5,
+     3.5
+    ],
+    "height_m": 3.0,
+    "roof": "gable",
+    "roof_pitch_deg": 45,
+    "place": "along_wall"
+   }
+  ],
+  "outworks": {
+   "palisade_offset_m": 5.0,
+   "palisade_height_m": 3.2,
+   "palisade_arc": 0.3
+  },
+  "silhouette": {
+   "dominant_min_ratio": 1.2,
+   "secondary_count": [
+    2,
+    3
+   ],
+   "secondary_band": [
+    0.55,
+    0.85
+   ],
+   "adjacent_min_delta_m": 1.5,
+   "terrace_min_step_m": 2.5,
+   "skyline_min_roofs": 4,
+   "aspect_min": 1.8,
+   "asymmetry_min": 0.12,
+   "keep_offset_min": 0.2,
+   "reentrant_min": 1,
+   "views": [
+    "hero_castle",
+    "castle_lake"
+   ]
+  }
+ }
+}

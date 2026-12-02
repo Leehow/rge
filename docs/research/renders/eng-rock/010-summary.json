@@ -1,0 +1,32 @@
+{
+  "request": "010",
+  "status": "passed",
+  "host": "amax",
+  "backend": "vulkan",
+  "gpu": 1,
+  "gpu_uuid": "GPU-33941e64-0e3e-4c36-15c1-c9c4b2b87463",
+  "commit": "8fff42f8e5fa82f927626ce2ffbb94a5c6a6a9fd",
+  "job_id": "20261127-034805-83116-eng-rock-c1cfa4",
+  "exit_code": 0,
+  "metrics": {
+    "width": 768,
+    "height": 512,
+    "changed_gt2": 139420,
+    "panel_changed_gt2": 1024,
+    "terrain_changed_gt2": 92617
+  },
+  "thresholds": {
+    "terrain_changed_gt2": ">400",
+    "panel_changed_gt2": ">128"
+  },
+  "source_sha256": {
+    "before.png": "c22463de7f79334adce12ab12fd54951f0a405adfc439f8e7b8b120375fcc436",
+    "after.png": "35cd4b952fedf4ee79ae454118a7ba3d599f310ee81abcbeaaac1470eb81b794",
+    "summary.json": "536a17f5290a9d1040ed4a8c9a0f70191a8aba04cd90522a605ebb706d6116bb"
+  },
+  "review_sha256": {
+    "010-before.jpg": "e839d55ed35ad8d0793839371a33db7d9a28fb1323084765e1b07b88e329f2f3",
+    "010-after.jpg": "b6d491d2154ba7f6042a2823a2ad4aff96a47a623510633b996458692c0a6f63",
+    "010-comparison.jpg": "7ff088d587ab628c45d45bf150090bf18efe0adbf52ec6995d0c9b3519a3f31a"
+  }
+}

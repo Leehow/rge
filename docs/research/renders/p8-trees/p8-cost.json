@@ -1,0 +1,2191 @@
+{
+ "tool": "agf scene-gate --world examples/worlds/rivervale.world.json --temporal wgsl --warmup 16 --profile-frames 60 --profile-rounds 5 --no-ablation --tree-ablation",
+ "size": [
+  2560,
+  1440
+ ],
+ "msaa": 4,
+ "build_profile": "release",
+ "adapter": "Apple M1 Max (Metal)",
+ "binaries": {
+  "before": "bfe6fc2 + the scene-gate --tree-ablation patch only (legacy trees = tree_range)",
+  "after": "claude/realism-2-p8 final (agf-p8-after4)"
+ },
+ "contention_note": "GPU shared with the user agf-client (PID 714, not stopped) and other clients; ioreg Device Utilization was 97-100 % before 21 of 24 runs (19-37 % before 2). Best frames for the SAME binary ranged 16.6-117 ms. Before/after binaries ran interleaved. Marginal = frame minus frame without any tree shape (best of 5 rounds and median); several marginals are negative, i.e. inside the noise. These numbers are upper bounds and are NOT sufficient to show the hero frames are no slower.",
+ "gpu_util_log": "before r1 util_before=100\nbefore r1 done 19:38:09\nafter r1 util_before=100\nafter r1 done 19:39:44\nbefore r2 util_before=37\nbefore r2 done 19:41:14\nafter r2 util_before=98\nafter r2 done 19:43:41\nbefore r3 util_before=100\nbefore r3 done 19:45:56\nafter r3 util_before=100\nafter r3 done 19:48:26\nbefore r4 util_before=100\nbefore r4 done 20:02:26\nafter r4 util_before=100\nafter r4 done 20:05:57\nbefore r5 util_before=99\nbefore r5 done 20:09:11\nafter r5 util_before=98\nafter r5 done 20:11:13\nbefore r6 util_before=100\nbefore r6 done 20:13:05\nafter r6 util_before=98\nafter r6 done 20:15:40\nbefore r7 util_before=100\nbefore r7 done 20:21:58\nafter r7 util_before=100\nafter r7 done 20:24:09\nbefore r8 util_before=99\nbefore r8 done 20:25:09\nafter r8 util_before=99\nafter r8 done 20:26:10\nbefore r9 util_before=100\nbefore r9 done 20:27:21\nafter r9 util_before=97\nafter r9 done 20:28:37\nbefore r10 util_before=19\nbefore r10 done 20:33:38\nafter r10 util_before=100\nafter r10 done 20:35:09\nbefore r11 util_before=100\nbefore r11 done 20:36:46\nafter r11 util_before=100\nafter r11 done 20:38:32\nbefore r12 util_before=100\nbefore r12 done 20:39:53\nafter r12 util_before=99\nafter r12 done 20:41:42\n",
+ "table": {
+  "hero_alley": {
+   "before_best_ms": 16.613,
+   "before_median_ms": 43.104,
+   "after_best_ms": 19.92,
+   "after_median_ms": 35.255,
+   "trees_marginal_before_best_ms": -2.997,
+   "trees_marginal_before_median_ms": 3.2315,
+   "trees_marginal_after_best_ms": -0.617,
+   "trees_marginal_after_median_ms": 0.348,
+   "after_instances_by_lod": {
+    "impostor": 185,
+    "legacy": 0,
+    "lod0": 10,
+    "lod1": 83,
+    "proxy": 157
+   },
+   "after_cards_by_lod": {
+    "impostor_quads": 185,
+    "lod0": 36694,
+    "lod1": 50776,
+    "proxy_lobes": 1246
+   },
+   "before_instances": 380,
+   "before_cards_note": "legacy trees: LOD0 820 cards (<24 m), LOD1 150 cards (beyond)"
+  },
+  "hero_castle": {
+   "before_best_ms": 16.742,
+   "before_median_ms": 44.835499999999996,
+   "after_best_ms": 32.419,
+   "after_median_ms": 46.41,
+   "trees_marginal_before_best_ms": -16.434,
+   "trees_marginal_before_median_ms": 0.6255,
+   "trees_marginal_after_best_ms": -0.27,
+   "trees_marginal_after_median_ms": 3.039,
+   "after_instances_by_lod": {
+    "impostor": 236,
+    "legacy": 0,
+    "lod0": 0,
+    "lod1": 63,
+    "proxy": 118
+   },
+   "after_cards_by_lod": {
+    "impostor_quads": 236,
+    "lod0": 0,
+    "lod1": 37320,
+    "proxy_lobes": 936
+   },
+   "before_instances": 380,
+   "before_cards_note": "legacy trees: LOD0 820 cards (<24 m), LOD1 150 cards (beyond)"
+  },
+  "hero_lakeside": {
+   "before_best_ms": 23.137,
+   "before_median_ms": 51.400999999999996,
+   "after_best_ms": 40.413,
+   "after_median_ms": 52.168,
+   "trees_marginal_before_best_ms": 1.667,
+   "trees_marginal_before_median_ms": 4.1105,
+   "trees_marginal_after_best_ms": 1.911,
+   "trees_marginal_after_median_ms": 4.979,
+   "after_instances_by_lod": {
+    "impostor": 223,
+    "legacy": 0,
+    "lod0": 0,
+    "lod1": 67,
+    "proxy": 133
+   },
+   "after_cards_by_lod": {
+    "impostor_quads": 223,
+    "lod0": 0,
+    "lod1": 38951,
+    "proxy_lobes": 1056
+   },
+   "before_instances": 380,
+   "before_cards_note": "legacy trees: LOD0 820 cards (<24 m), LOD1 150 cards (beyond)"
+  }
+ },
+ "final_runs": {
+  "hero_alley": {
+   "before": {
+    "runs": [
+     {
+      "run": "before_r1",
+      "gpu_util_before_pct": 100,
+      "best_ms": 55.501,
+      "median_ms": 61.72,
+      "samples_ms": [
+       55.501,
+       56.59,
+       61.72,
+       63.15,
+       70.087
+      ],
+      "trees_marginal_best_ms": 4.266,
+      "trees_marginal_median_ms": 9.728,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r10",
+      "gpu_util_before_pct": 19,
+      "best_ms": 34.159,
+      "median_ms": 35.799,
+      "samples_ms": [
+       34.159,
+       35.114,
+       35.799,
+       36.553,
+       36.621
+      ],
+      "trees_marginal_best_ms": 2.095,
+      "trees_marginal_median_ms": -3.804,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r11",
+      "gpu_util_before_pct": 100,
+      "best_ms": 34.209,
+      "median_ms": 36.195,
+      "samples_ms": [
+       34.209,
+       34.476,
+       36.195,
+       36.337,
+       41.89
+      ],
+      "trees_marginal_best_ms": -1.244,
+      "trees_marginal_median_ms": -1.118,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r12",
+      "gpu_util_before_pct": 100,
+      "best_ms": 31.197,
+      "median_ms": 38.018,
+      "samples_ms": [
+       31.197,
+       36.982,
+       38.018,
+       38.76,
+       43.647
+      ],
+      "trees_marginal_best_ms": -1.801,
+      "trees_marginal_median_ms": -1.778,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r2",
+      "gpu_util_before_pct": 37,
+      "best_ms": 17.042,
+      "median_ms": 26.939,
+      "samples_ms": [
+       17.042,
+       25.511,
+       26.939,
+       45.152,
+       55.495
+      ],
+      "trees_marginal_best_ms": -2.534,
+      "trees_marginal_median_ms": 4.912,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r3",
+      "gpu_util_before_pct": 100,
+      "best_ms": 54.738,
+      "median_ms": 59.098,
+      "samples_ms": [
+       54.738,
+       56.548,
+       59.098,
+       60.351,
+       61.873
+      ],
+      "trees_marginal_best_ms": 6.606,
+      "trees_marginal_median_ms": 5.12,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r4",
+      "gpu_util_before_pct": 100,
+      "best_ms": 74.842,
+      "median_ms": 80.482,
+      "samples_ms": [
+       74.842,
+       80.395,
+       80.482,
+       86.354,
+       114.326
+      ],
+      "trees_marginal_best_ms": 28.634,
+      "trees_marginal_median_ms": 1.838,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r5",
+      "gpu_util_before_pct": 99,
+      "best_ms": 117.527,
+      "median_ms": 127.34,
+      "samples_ms": [
+       117.527,
+       120.759,
+       127.34,
+       130.52,
+       132.048
+      ],
+      "trees_marginal_best_ms": 17.009,
+      "trees_marginal_median_ms": 16.889,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r6",
+      "gpu_util_before_pct": 100,
+      "best_ms": 46.261,
+      "median_ms": 49.06,
+      "samples_ms": [
+       46.261,
+       46.337,
+       49.06,
+       50.06,
+       52.703
+      ],
+      "trees_marginal_best_ms": 1.784,
+      "trees_marginal_median_ms": 3.922,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r7",
+      "gpu_util_before_pct": 100,
+      "best_ms": 41.42,
+      "median_ms": 48.19,
+      "samples_ms": [
+       41.42,
+       48.171,
+       48.19,
+       48.813,
+       49.186
+      ],
+      "trees_marginal_best_ms": 3.224,
+      "trees_marginal_median_ms": 3.708,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r8",
+      "gpu_util_before_pct": 99,
+      "best_ms": 16.613,
+      "median_ms": 24.171,
+      "samples_ms": [
+       16.613,
+       23.895,
+       24.171,
+       25.145,
+       25.237
+      ],
+      "trees_marginal_best_ms": -2.997,
+      "trees_marginal_median_ms": 2.755,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r9",
+      "gpu_util_before_pct": 100,
+      "best_ms": 21.363,
+      "median_ms": 26.097,
+      "samples_ms": [
+       21.363,
+       24.573,
+       26.097,
+       43.473,
+       58.742
+      ],
+      "trees_marginal_best_ms": 5.61,
+      "trees_marginal_median_ms": -18.195,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     }
+    ],
+    "best_ms": 16.613,
+    "median_of_run_medians_ms": 43.104,
+    "trees_marginal_best_ms": -2.997,
+    "trees_marginal_median_ms": 3.2315
+   },
+   "after": {
+    "runs": [
+     {
+      "run": "after_r10",
+      "gpu_util_before_pct": 100,
+      "best_ms": 32.526,
+      "median_ms": 35.255,
+      "samples_ms": [
+       32.526,
+       34.567,
+       35.255,
+       35.273,
+       41.502
+      ],
+      "trees_marginal_best_ms": 7.438,
+      "trees_marginal_median_ms": 7.714,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 185,
+        "lod0": 36694,
+        "lod1": 50776,
+        "proxy_lobes": 1246
+       },
+       "instances_by_lod": {
+        "impostor": 185,
+        "legacy": 0,
+        "lod0": 10,
+        "lod1": 83,
+        "proxy": 157
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "after_r11",
+      "gpu_util_before_pct": 100,
+      "best_ms": 35.519,
+      "median_ms": 37.306,
+      "samples_ms": [
+       35.519,
+       35.636,
+       37.306,
+       38.668,
+       41.842
+      ],
+      "trees_marginal_best_ms": -0.058,
+      "trees_marginal_median_ms": -0.444,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 185,
+        "lod0": 36694,
+        "lod1": 50776,
+        "proxy_lobes": 1246
+       },
+       "instances_by_lod": {
+        "impostor": 185,
+        "legacy": 0,
+        "lod0": 10,
+        "lod1": 83,
+        "proxy": 157
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "after_r12",
+      "gpu_util_before_pct": 99,
+      "best_ms": 19.92,
+      "median_ms": 31.153,
+      "samples_ms": [
+       19.92,
+       28.796,
+       31.153,
+       39.081,
+       41.075
+      ],
+      "trees_marginal_best_ms": -0.617,
+      "trees_marginal_median_ms": 0.348,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 185,
+        "lod0": 36694,
+        "lod1": 50776,
+        "proxy_lobes": 1246
+       },
+       "instances_by_lod": {
+        "impostor": 185,
+        "legacy": 0,
+        "lod0": 10,
+        "lod1": 83,
+        "proxy": 157
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     }
+    ],
+    "best_ms": 19.92,
+    "median_of_run_medians_ms": 35.255,
+    "trees_marginal_best_ms": -0.617,
+    "trees_marginal_median_ms": 0.348
+   }
+  },
+  "hero_castle": {
+   "before": {
+    "runs": [
+     {
+      "run": "before_r1",
+      "gpu_util_before_pct": 100,
+      "best_ms": 52.38,
+      "median_ms": 55.558,
+      "samples_ms": [
+       52.38,
+       53.265,
+       55.558,
+       64.305,
+       69.113
+      ],
+      "trees_marginal_best_ms": 2.955,
+      "trees_marginal_median_ms": 1.192,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r10",
+      "gpu_util_before_pct": 19,
+      "best_ms": 44.129,
+      "median_ms": 44.467,
+      "samples_ms": [
+       44.129,
+       44.414,
+       44.467,
+       46.278,
+       49.524
+      ],
+      "trees_marginal_best_ms": 0.834,
+      "trees_marginal_median_ms": -0.556,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r11",
+      "gpu_util_before_pct": 100,
+      "best_ms": 33.36,
+      "median_ms": 43.804,
+      "samples_ms": [
+       33.36,
+       40.734,
+       43.804,
+       45.955,
+       47.103
+      ],
+      "trees_marginal_best_ms": 7.022,
+      "trees_marginal_median_ms": 2.795,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r12",
+      "gpu_util_before_pct": 100,
+      "best_ms": 23.398,
+      "median_ms": 47.603,
+      "samples_ms": [
+       23.398,
+       24.701,
+       47.603,
+       48.377,
+       54.481
+      ],
+      "trees_marginal_best_ms": 0.671,
+      "trees_marginal_median_ms": 20.659,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r2",
+      "gpu_util_before_pct": 37,
+      "best_ms": 24.995,
+      "median_ms": 25.24,
+      "samples_ms": [
+       24.995,
+       25.11,
+       25.24,
+       26.042,
+       44.871
+      ],
+      "trees_marginal_best_ms": 0.868,
+      "trees_marginal_median_ms": 0.08,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r3",
+      "gpu_util_before_pct": 100,
+      "best_ms": 53.756,
+      "median_ms": 60.465,
+      "samples_ms": [
+       53.756,
+       58.827,
+       60.465,
+       60.902,
+       61.602
+      ],
+      "trees_marginal_best_ms": 0.898,
+      "trees_marginal_median_ms": 1.03,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r4",
+      "gpu_util_before_pct": 100,
+      "best_ms": 53.334,
+      "median_ms": 87.598,
+      "samples_ms": [
+       53.334,
+       69.382,
+       87.598,
+       90.721,
+       97.39
+      ],
+      "trees_marginal_best_ms": -16.434,
+      "trees_marginal_median_ms": -2.513,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r5",
+      "gpu_util_before_pct": 99,
+      "best_ms": 84.352,
+      "median_ms": 90.947,
+      "samples_ms": [
+       84.352,
+       85.059,
+       90.947,
+       91.326,
+       101.349
+      ],
+      "trees_marginal_best_ms": 6.453,
+      "trees_marginal_median_ms": 4.186,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r6",
+      "gpu_util_before_pct": 100,
+      "best_ms": 41.362,
+      "median_ms": 43.334,
+      "samples_ms": [
+       41.362,
+       43.061,
+       43.334,
+       45.847,
+       45.973
+      ],
+      "trees_marginal_best_ms": -0.744,
+      "trees_marginal_median_ms": -1.175,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r7",
+      "gpu_util_before_pct": 100,
+      "best_ms": 42.563,
+      "median_ms": 45.204,
+      "samples_ms": [
+       42.563,
+       43.89,
+       45.204,
+       45.798,
+       48.539
+      ],
+      "trees_marginal_best_ms": 0.714,
+      "trees_marginal_median_ms": 0.689,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r8",
+      "gpu_util_before_pct": 99,
+      "best_ms": 23.504,
+      "median_ms": 23.605,
+      "samples_ms": [
+       23.504,
+       23.563,
+       23.605,
+       23.8,
+       24.009
+      ],
+      "trees_marginal_best_ms": 0.652,
+      "trees_marginal_median_ms": 0.562,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r9",
+      "gpu_util_before_pct": 100,
+      "best_ms": 16.742,
+      "median_ms": 19.32,
+      "samples_ms": [
+       16.742,
+       16.791,
+       19.32,
+       23.077,
+       23.378
+      ],
+      "trees_marginal_best_ms": 0.169,
+      "trees_marginal_median_ms": -0.388,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     }
+    ],
+    "best_ms": 16.742,
+    "median_of_run_medians_ms": 44.835499999999996,
+    "trees_marginal_best_ms": -16.434,
+    "trees_marginal_median_ms": 0.6255
+   },
+   "after": {
+    "runs": [
+     {
+      "run": "after_r10",
+      "gpu_util_before_pct": 100,
+      "best_ms": 32.419,
+      "median_ms": 35.057,
+      "samples_ms": [
+       32.419,
+       34.86,
+       35.057,
+       36.749,
+       36.981
+      ],
+      "trees_marginal_best_ms": 1.857,
+      "trees_marginal_median_ms": 3.039,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 236,
+        "lod0": 0,
+        "lod1": 37320,
+        "proxy_lobes": 936
+       },
+       "instances_by_lod": {
+        "impostor": 236,
+        "legacy": 0,
+        "lod0": 0,
+        "lod1": 63,
+        "proxy": 118
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "after_r11",
+      "gpu_util_before_pct": 100,
+      "best_ms": 45.346,
+      "median_ms": 47.16,
+      "samples_ms": [
+       45.346,
+       46.304,
+       47.16,
+       47.239,
+       48.591
+      ],
+      "trees_marginal_best_ms": -0.27,
+      "trees_marginal_median_ms": -0.954,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 236,
+        "lod0": 0,
+        "lod1": 37320,
+        "proxy_lobes": 936
+       },
+       "instances_by_lod": {
+        "impostor": 236,
+        "legacy": 0,
+        "lod0": 0,
+        "lod1": 63,
+        "proxy": 118
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "after_r12",
+      "gpu_util_before_pct": 99,
+      "best_ms": 44.255,
+      "median_ms": 46.41,
+      "samples_ms": [
+       44.255,
+       45.79,
+       46.41,
+       47.075,
+       47.725
+      ],
+      "trees_marginal_best_ms": 3.115,
+      "trees_marginal_median_ms": 3.855,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 236,
+        "lod0": 0,
+        "lod1": 37320,
+        "proxy_lobes": 936
+       },
+       "instances_by_lod": {
+        "impostor": 236,
+        "legacy": 0,
+        "lod0": 0,
+        "lod1": 63,
+        "proxy": 118
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     }
+    ],
+    "best_ms": 32.419,
+    "median_of_run_medians_ms": 46.41,
+    "trees_marginal_best_ms": -0.27,
+    "trees_marginal_median_ms": 3.039
+   }
+  },
+  "hero_lakeside": {
+   "before": {
+    "runs": [
+     {
+      "run": "before_r1",
+      "gpu_util_before_pct": 100,
+      "best_ms": 37.65,
+      "median_ms": 64.909,
+      "samples_ms": [
+       37.65,
+       39.278,
+       64.909,
+       71.677,
+       75.492
+      ],
+      "trees_marginal_best_ms": 1.667,
+      "trees_marginal_median_ms": 26.61,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r10",
+      "gpu_util_before_pct": 19,
+      "best_ms": 38.482,
+      "median_ms": 47.999,
+      "samples_ms": [
+       38.482,
+       47.956,
+       47.999,
+       53.364,
+       56.058
+      ],
+      "trees_marginal_best_ms": 6.817,
+      "trees_marginal_median_ms": 4.363,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r11",
+      "gpu_util_before_pct": 100,
+      "best_ms": 43.127,
+      "median_ms": 45.828,
+      "samples_ms": [
+       43.127,
+       44.704,
+       45.828,
+       46.245,
+       47.705
+      ],
+      "trees_marginal_best_ms": 3.688,
+      "trees_marginal_median_ms": 4.865,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r12",
+      "gpu_util_before_pct": 100,
+      "best_ms": 23.137,
+      "median_ms": 26.111,
+      "samples_ms": [
+       23.137,
+       23.894,
+       26.111,
+       27.784,
+       27.821
+      ],
+      "trees_marginal_best_ms": 2.363,
+      "trees_marginal_median_ms": 1.845,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r2",
+      "gpu_util_before_pct": 37,
+      "best_ms": 52.034,
+      "median_ms": 53.643,
+      "samples_ms": [
+       52.034,
+       52.805,
+       53.643,
+       53.733,
+       70.393
+      ],
+      "trees_marginal_best_ms": 5.893,
+      "trees_marginal_median_ms": 3.162,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r3",
+      "gpu_util_before_pct": 100,
+      "best_ms": 63.871,
+      "median_ms": 66.285,
+      "samples_ms": [
+       63.871,
+       65.728,
+       66.285,
+       66.924,
+       72.257
+      ],
+      "trees_marginal_best_ms": 13.309,
+      "trees_marginal_median_ms": 5.262,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r4",
+      "gpu_util_before_pct": 100,
+      "best_ms": 113.133,
+      "median_ms": 132.545,
+      "samples_ms": [
+       113.133,
+       119.056,
+       132.545,
+       134.652,
+       134.873
+      ],
+      "trees_marginal_best_ms": 7.4,
+      "trees_marginal_median_ms": 16.796,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r5",
+      "gpu_util_before_pct": 99,
+      "best_ms": 44.647,
+      "median_ms": 50.47,
+      "samples_ms": [
+       44.647,
+       50.176,
+       50.47,
+       51.612,
+       53.816
+      ],
+      "trees_marginal_best_ms": 3.021,
+      "trees_marginal_median_ms": 3.858,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r6",
+      "gpu_util_before_pct": 100,
+      "best_ms": 48.216,
+      "median_ms": 52.332,
+      "samples_ms": [
+       48.216,
+       50.59,
+       52.332,
+       52.396,
+       52.87
+      ],
+      "trees_marginal_best_ms": 2.722,
+      "trees_marginal_median_ms": 6.386,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r7",
+      "gpu_util_before_pct": 100,
+      "best_ms": 48.465,
+      "median_ms": 55.879,
+      "samples_ms": [
+       48.465,
+       52.441,
+       55.879,
+       61.388,
+       71.383
+      ],
+      "trees_marginal_best_ms": 2.976,
+      "trees_marginal_median_ms": 1.911,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r8",
+      "gpu_util_before_pct": 99,
+      "best_ms": 27.065,
+      "median_ms": 27.239,
+      "samples_ms": [
+       27.065,
+       27.221,
+       27.239,
+       27.345,
+       28.077
+      ],
+      "trees_marginal_best_ms": 3.354,
+      "trees_marginal_median_ms": 2.989,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "before_r9",
+      "gpu_util_before_pct": 100,
+      "best_ms": 27.132,
+      "median_ms": 27.802,
+      "samples_ms": [
+       27.132,
+       27.639,
+       27.802,
+       28.119,
+       28.209
+      ],
+      "trees_marginal_best_ms": 2.781,
+      "trees_marginal_median_ms": 3.312,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 0,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy_lobes": 0
+       },
+       "instances_by_lod": {
+        "impostor": 0,
+        "legacy": 380,
+        "lod0": 0,
+        "lod1": 0,
+        "proxy": 0
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     }
+    ],
+    "best_ms": 23.137,
+    "median_of_run_medians_ms": 51.400999999999996,
+    "trees_marginal_best_ms": 1.667,
+    "trees_marginal_median_ms": 4.1105
+   },
+   "after": {
+    "runs": [
+     {
+      "run": "after_r10",
+      "gpu_util_before_pct": 100,
+      "best_ms": 40.413,
+      "median_ms": 52.168,
+      "samples_ms": [
+       40.413,
+       50.381,
+       52.168,
+       55.295,
+       58.59
+      ],
+      "trees_marginal_best_ms": 6.624,
+      "trees_marginal_median_ms": 4.979,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 223,
+        "lod0": 0,
+        "lod1": 38951,
+        "proxy_lobes": 1056
+       },
+       "instances_by_lod": {
+        "impostor": 223,
+        "legacy": 0,
+        "lod0": 0,
+        "lod1": 67,
+        "proxy": 133
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "after_r11",
+      "gpu_util_before_pct": 100,
+      "best_ms": 47.527,
+      "median_ms": 48.74,
+      "samples_ms": [
+       47.527,
+       48.059,
+       48.74,
+       53.409,
+       54.344
+      ],
+      "trees_marginal_best_ms": 1.911,
+      "trees_marginal_median_ms": 0.186,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 223,
+        "lod0": 0,
+        "lod1": 38951,
+        "proxy_lobes": 1056
+       },
+       "instances_by_lod": {
+        "impostor": 223,
+        "legacy": 0,
+        "lod0": 0,
+        "lod1": 67,
+        "proxy": 133
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     },
+     {
+      "run": "after_r12",
+      "gpu_util_before_pct": 99,
+      "best_ms": 55.613,
+      "median_ms": 57.785,
+      "samples_ms": [
+       55.613,
+       56.292,
+       57.785,
+       58.38,
+       59.81
+      ],
+      "trees_marginal_best_ms": 8.575,
+      "trees_marginal_median_ms": 9.029,
+      "tree_counts": {
+       "cards_by_lod": {
+        "impostor_quads": 223,
+        "lod0": 0,
+        "lod1": 38951,
+        "proxy_lobes": 1056
+       },
+       "instances_by_lod": {
+        "impostor": 223,
+        "legacy": 0,
+        "lod0": 0,
+        "lod1": 67,
+        "proxy": 133
+       },
+       "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+      }
+     }
+    ],
+    "best_ms": 40.413,
+    "median_of_run_medians_ms": 52.168,
+    "trees_marginal_best_ms": 1.911,
+    "trees_marginal_median_ms": 4.979
+   }
+  }
+ },
+ "superseded_after_configs": {
+  "after1 (LOD1 ratio 4, distances 20/50/90, 2-shell proxy)": {
+   "hero_alley": [
+    {
+     "run": "after_r1",
+     "best_ms": 42.403,
+     "median_ms": 44.784,
+     "trees_marginal_best_ms": 9.993,
+     "trees_marginal_median_ms": 10.081,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 66,
+       "lod0": 36694,
+       "lod1": 104010,
+       "proxy_lobes": 2340
+      },
+      "instances_by_lod": {
+       "impostor": 66,
+       "legacy": 0,
+       "lod0": 10,
+       "lod1": 113,
+       "proxy": 236
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    },
+    {
+     "run": "after_r2",
+     "best_ms": 58.743,
+     "median_ms": 60.372,
+     "trees_marginal_best_ms": 14.941,
+     "trees_marginal_median_ms": 11.7,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 66,
+       "lod0": 36694,
+       "lod1": 104010,
+       "proxy_lobes": 2340
+      },
+      "instances_by_lod": {
+       "impostor": 66,
+       "legacy": 0,
+       "lod0": 10,
+       "lod1": 113,
+       "proxy": 236
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    },
+    {
+     "run": "after_r3",
+     "best_ms": 66.24,
+     "median_ms": 67.504,
+     "trees_marginal_best_ms": 18.035,
+     "trees_marginal_median_ms": 13.379,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 66,
+       "lod0": 36694,
+       "lod1": 104010,
+       "proxy_lobes": 2340
+      },
+      "instances_by_lod": {
+       "impostor": 66,
+       "legacy": 0,
+       "lod0": 10,
+       "lod1": 113,
+       "proxy": 236
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    }
+   ],
+   "hero_castle": [
+    {
+     "run": "after_r1",
+     "best_ms": 43.964,
+     "median_ms": 44.432,
+     "trees_marginal_best_ms": 6.493,
+     "trees_marginal_median_ms": 4.858,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 158,
+       "lod0": 0,
+       "lod1": 72961,
+       "proxy_lobes": 1700
+      },
+      "instances_by_lod": {
+       "impostor": 158,
+       "legacy": 0,
+       "lod0": 0,
+       "lod1": 84,
+       "proxy": 171
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    },
+    {
+     "run": "after_r2",
+     "best_ms": 58.455,
+     "median_ms": 66.114,
+     "trees_marginal_best_ms": 13.938,
+     "trees_marginal_median_ms": 13.477,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 158,
+       "lod0": 0,
+       "lod1": 72961,
+       "proxy_lobes": 1700
+      },
+      "instances_by_lod": {
+       "impostor": 158,
+       "legacy": 0,
+       "lod0": 0,
+       "lod1": 84,
+       "proxy": 171
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    },
+    {
+     "run": "after_r3",
+     "best_ms": 62.424,
+     "median_ms": 65.705,
+     "trees_marginal_best_ms": 12.356,
+     "trees_marginal_median_ms": 9.918,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 158,
+       "lod0": 0,
+       "lod1": 72961,
+       "proxy_lobes": 1700
+      },
+      "instances_by_lod": {
+       "impostor": 158,
+       "legacy": 0,
+       "lod0": 0,
+       "lod1": 84,
+       "proxy": 171
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    }
+   ],
+   "hero_lakeside": [
+    {
+     "run": "after_r1",
+     "best_ms": 31.169,
+     "median_ms": 33.067,
+     "trees_marginal_best_ms": 8.268,
+     "trees_marginal_median_ms": 7.821,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 128,
+       "lod0": 0,
+       "lod1": 84274,
+       "proxy_lobes": 2000
+      },
+      "instances_by_lod": {
+       "impostor": 128,
+       "legacy": 0,
+       "lod0": 0,
+       "lod1": 95,
+       "proxy": 201
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    },
+    {
+     "run": "after_r2",
+     "best_ms": 61.558,
+     "median_ms": 67.027,
+     "trees_marginal_best_ms": 7.595,
+     "trees_marginal_median_ms": 9.681,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 128,
+       "lod0": 0,
+       "lod1": 84274,
+       "proxy_lobes": 2000
+      },
+      "instances_by_lod": {
+       "impostor": 128,
+       "legacy": 0,
+       "lod0": 0,
+       "lod1": 95,
+       "proxy": 201
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    },
+    {
+     "run": "after_r3",
+     "best_ms": 66.795,
+     "median_ms": 70.939,
+     "trees_marginal_best_ms": 11.409,
+     "trees_marginal_median_ms": 12.306,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 128,
+       "lod0": 0,
+       "lod1": 84274,
+       "proxy_lobes": 2000
+      },
+      "instances_by_lod": {
+       "impostor": 128,
+       "legacy": 0,
+       "lod0": 0,
+       "lod1": 95,
+       "proxy": 201
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    }
+   ]
+  },
+  "after2 (ratio 10, 16/40/70)": {
+   "hero_alley": [
+    {
+     "run": "after_r4",
+     "best_ms": 55.002,
+     "median_ms": 80.612,
+     "trees_marginal_best_ms": 17.311,
+     "trees_marginal_median_ms": 20.747,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 185,
+       "lod0": 30540,
+       "lod1": 22227,
+       "proxy_lobes": 1446
+      },
+      "instances_by_lod": {
+       "impostor": 185,
+       "legacy": 0,
+       "lod0": 8,
+       "lod1": 60,
+       "proxy": 182
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    },
+    {
+     "run": "after_r5",
+     "best_ms": 55.667,
+     "median_ms": 56.91,
+     "trees_marginal_best_ms": 12.177,
+     "trees_marginal_median_ms": 8.083,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 185,
+       "lod0": 30540,
+       "lod1": 22227,
+       "proxy_lobes": 1446
+      },
+      "instances_by_lod": {
+       "impostor": 185,
+       "legacy": 0,
+       "lod0": 8,
+       "lod1": 60,
+       "proxy": 182
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    },
+    {
+     "run": "after_r6",
+     "best_ms": 26.051,
+     "median_ms": 27.96,
+     "trees_marginal_best_ms": 6.211,
+     "trees_marginal_median_ms": 3.22,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 185,
+       "lod0": 30540,
+       "lod1": 22227,
+       "proxy_lobes": 1446
+      },
+      "instances_by_lod": {
+       "impostor": 185,
+       "legacy": 0,
+       "lod0": 8,
+       "lod1": 60,
+       "proxy": 182
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    }
+   ],
+   "hero_castle": [
+    {
+     "run": "after_r4",
+     "best_ms": 69.936,
+     "median_ms": 73.433,
+     "trees_marginal_best_ms": 8.573,
+     "trees_marginal_median_ms": 6.212,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 236,
+       "lod0": 0,
+       "lod1": 15240,
+       "proxy_lobes": 1094
+      },
+      "instances_by_lod": {
+       "impostor": 236,
+       "legacy": 0,
+       "lod0": 0,
+       "lod1": 43,
+       "proxy": 138
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    },
+    {
+     "run": "after_r5",
+     "best_ms": 47.488,
+     "median_ms": 49.041,
+     "trees_marginal_best_ms": 5.812,
+     "trees_marginal_median_ms": 4.663,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 236,
+       "lod0": 0,
+       "lod1": 15240,
+       "proxy_lobes": 1094
+      },
+      "instances_by_lod": {
+       "impostor": 236,
+       "legacy": 0,
+       "lod0": 0,
+       "lod1": 43,
+       "proxy": 138
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    },
+    {
+     "run": "after_r6",
+     "best_ms": 61.402,
+     "median_ms": 79.562,
+     "trees_marginal_best_ms": -4.737,
+     "trees_marginal_median_ms": 11.066,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 236,
+       "lod0": 0,
+       "lod1": 15240,
+       "proxy_lobes": 1094
+      },
+      "instances_by_lod": {
+       "impostor": 236,
+       "legacy": 0,
+       "lod0": 0,
+       "lod1": 43,
+       "proxy": 138
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    }
+   ],
+   "hero_lakeside": [
+    {
+     "run": "after_r4",
+     "best_ms": 87.782,
+     "median_ms": 131.391,
+     "trees_marginal_best_ms": 4.638,
+     "trees_marginal_median_ms": 9.65,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 223,
+       "lod0": 0,
+       "lod1": 17493,
+       "proxy_lobes": 1198
+      },
+      "instances_by_lod": {
+       "impostor": 223,
+       "legacy": 0,
+       "lod0": 0,
+       "lod1": 49,
+       "proxy": 151
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    },
+    {
+     "run": "after_r5",
+     "best_ms": 51.522,
+     "median_ms": 53.55,
+     "trees_marginal_best_ms": 6.603,
+     "trees_marginal_median_ms": 6.438,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 223,
+       "lod0": 0,
+       "lod1": 17493,
+       "proxy_lobes": 1198
+      },
+      "instances_by_lod": {
+       "impostor": 223,
+       "legacy": 0,
+       "lod0": 0,
+       "lod1": 49,
+       "proxy": 151
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    },
+    {
+     "run": "after_r6",
+     "best_ms": 81.235,
+     "median_ms": 93.794,
+     "trees_marginal_best_ms": 4.001,
+     "trees_marginal_median_ms": 4.785,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 223,
+       "lod0": 0,
+       "lod1": 17493,
+       "proxy_lobes": 1198
+      },
+      "instances_by_lod": {
+       "impostor": 223,
+       "legacy": 0,
+       "lod0": 0,
+       "lod1": 49,
+       "proxy": 151
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    }
+   ]
+  },
+  "after3 (ratio 6, 20/45/70)": {
+   "hero_alley": [
+    {
+     "run": "after_r7",
+     "best_ms": 23.959,
+     "median_ms": 56.675,
+     "trees_marginal_best_ms": 1.624,
+     "trees_marginal_median_ms": 8.719,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 185,
+       "lod0": 36694,
+       "lod1": 50776,
+       "proxy_lobes": 1246
+      },
+      "instances_by_lod": {
+       "impostor": 185,
+       "legacy": 0,
+       "lod0": 10,
+       "lod1": 83,
+       "proxy": 157
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    },
+    {
+     "run": "after_r8",
+     "best_ms": 19.784,
+     "median_ms": 28.203,
+     "trees_marginal_best_ms": 4.626,
+     "trees_marginal_median_ms": 8.009,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 185,
+       "lod0": 36694,
+       "lod1": 50776,
+       "proxy_lobes": 1246
+      },
+      "instances_by_lod": {
+       "impostor": 185,
+       "legacy": 0,
+       "lod0": 10,
+       "lod1": 83,
+       "proxy": 157
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    },
+    {
+     "run": "after_r9",
+     "best_ms": 19.17,
+     "median_ms": 27.726,
+     "trees_marginal_best_ms": -0.312,
+     "trees_marginal_median_ms": 7.728,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 185,
+       "lod0": 36694,
+       "lod1": 50776,
+       "proxy_lobes": 1246
+      },
+      "instances_by_lod": {
+       "impostor": 185,
+       "legacy": 0,
+       "lod0": 10,
+       "lod1": 83,
+       "proxy": 157
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    }
+   ],
+   "hero_castle": [
+    {
+     "run": "after_r7",
+     "best_ms": 51.908,
+     "median_ms": 55.196,
+     "trees_marginal_best_ms": 5.272,
+     "trees_marginal_median_ms": 7.327,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 236,
+       "lod0": 0,
+       "lod1": 37320,
+       "proxy_lobes": 936
+      },
+      "instances_by_lod": {
+       "impostor": 236,
+       "legacy": 0,
+       "lod0": 0,
+       "lod1": 63,
+       "proxy": 118
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    },
+    {
+     "run": "after_r8",
+     "best_ms": 25.455,
+     "median_ms": 25.663,
+     "trees_marginal_best_ms": 3.213,
+     "trees_marginal_median_ms": 3.303,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 236,
+       "lod0": 0,
+       "lod1": 37320,
+       "proxy_lobes": 936
+      },
+      "instances_by_lod": {
+       "impostor": 236,
+       "legacy": 0,
+       "lod0": 0,
+       "lod1": 63,
+       "proxy": 118
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    },
+    {
+     "run": "after_r9",
+     "best_ms": 25.205,
+     "median_ms": 25.49,
+     "trees_marginal_best_ms": 3.666,
+     "trees_marginal_median_ms": 3.235,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 236,
+       "lod0": 0,
+       "lod1": 37320,
+       "proxy_lobes": 936
+      },
+      "instances_by_lod": {
+       "impostor": 236,
+       "legacy": 0,
+       "lod0": 0,
+       "lod1": 63,
+       "proxy": 118
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    }
+   ],
+   "hero_lakeside": [
+    {
+     "run": "after_r7",
+     "best_ms": 36.958,
+     "median_ms": 66.76,
+     "trees_marginal_best_ms": 13.233,
+     "trees_marginal_median_ms": 6.581,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 223,
+       "lod0": 0,
+       "lod1": 38951,
+       "proxy_lobes": 1056
+      },
+      "instances_by_lod": {
+       "impostor": 223,
+       "legacy": 0,
+       "lod0": 0,
+       "lod1": 67,
+       "proxy": 133
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    },
+    {
+     "run": "after_r8",
+     "best_ms": 29.122,
+     "median_ms": 29.298,
+     "trees_marginal_best_ms": 5.722,
+     "trees_marginal_median_ms": 5.717,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 223,
+       "lod0": 0,
+       "lod1": 38951,
+       "proxy_lobes": 1056
+      },
+      "instances_by_lod": {
+       "impostor": 223,
+       "legacy": 0,
+       "lod0": 0,
+       "lod1": 67,
+       "proxy": 133
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    },
+    {
+     "run": "after_r9",
+     "best_ms": 46.592,
+     "median_ms": 48.879,
+     "trees_marginal_best_ms": 5.419,
+     "trees_marginal_median_ms": 6.979,
+     "tree_counts": {
+      "cards_by_lod": {
+       "impostor_quads": 223,
+       "lod0": 0,
+       "lod1": 38951,
+       "proxy_lobes": 1056
+      },
+      "instances_by_lod": {
+       "impostor": 223,
+       "legacy": 0,
+       "lod0": 0,
+       "lod1": 67,
+       "proxy": 133
+      },
+      "note": "instances drawn this camera (cross-fade band trees count in both LODs); frustum culling happens later in the renderer"
+     }
+    }
+   ]
+  }
+ }
+}

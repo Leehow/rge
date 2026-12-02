@@ -1,0 +1,2680 @@
+{
+  "schema": "rge-compound/0.1",
+  "spec": {
+    "id": "rivervale-castle",
+    "kind": "castle",
+    "seed": 9,
+    "site": {
+      "search_center_m": [
+        34.5,
+        -18.0
+      ],
+      "search_radius_m": 6.0,
+      "prominence_weight": 1.0,
+      "ridge_deg": 24.0,
+      "cliff_side": 1.0,
+      "crag": {
+        "half_length_m": 30.0,
+        "half_width_m": 12.0,
+        "lift_m": 14.0,
+        "shift_m": 2.0,
+        "cliff_band_m": 3.0,
+        "slope_band_m": 22.0,
+        "saddle_depth_m": 3.0,
+        "saddle_width_m": 9.0,
+        "outcrop_m": 2.0
+      }
+    },
+    "approach": {
+      "from_m": [
+        60.0,
+        64.0
+      ],
+      "inner_gate_turn_deg": 40.0,
+      "gate_toward_m": [
+        95.0,
+        40.0
+      ],
+      "via_m": [
+        [
+          60.6,
+          40.0
+        ],
+        [
+          62.6,
+          24.0
+        ]
+      ]
+    },
+    "wards": [
+      {
+        "id": "outer",
+        "radius_m": 20.0,
+        "wall_height_m": 5.5,
+        "wall_thickness_m": 1.4,
+        "parapet_m": 1.8,
+        "elongation": 2.7,
+        "shift_m": 2.0,
+        "outline_tolerance_m": 0.9
+      },
+      {
+        "id": "inner",
+        "radius_m": 10.5,
+        "wall_height_m": 7.0,
+        "wall_thickness_m": 1.8,
+        "parapet_m": 1.8,
+        "elongation": 1.5,
+        "shift_m": -4.0,
+        "outline_tolerance_m": 0.8
+      }
+    ],
+    "towers": {
+      "spacing_m": [
+        10.0,
+        17.0
+      ],
+      "radius_m": [
+        1.7,
+        2.6
+      ],
+      "rise_m": [
+        2.5,
+        6.5
+      ],
+      "roofs": {
+        "conical": 0.6,
+        "pyramidal": 0.15,
+        "crenellated": 0.25
+      },
+      "square_fraction": 0.3
+    },
+    "buildings": [
+      {
+        "id": "keep",
+        "role": "keep",
+        "ward": "inner",
+        "footprint_m": [
+          9.5,
+          8.5
+        ],
+        "height_m": 17.0,
+        "roof": "pyramidal",
+        "roof_pitch_deg": 58.0,
+        "place": "cliff_edge",
+        "dormers": 0,
+        "module": "keep",
+        "annexes": {
+          "stair_turret": true,
+          "bartizans": 3,
+          "forebuilding": true
+        }
+      },
+      {
+        "id": "great-hall",
+        "role": "hall",
+        "ward": "outer",
+        "footprint_m": [
+          17.0,
+          7.0
+        ],
+        "height_m": 8.0,
+        "roof": "gable",
+        "roof_pitch_deg": 60.0,
+        "place": "along_ridge",
+        "dormers": 3,
+        "module": "great_hall"
+      },
+      {
+        "id": "gatehouse",
+        "role": "gatehouse",
+        "footprint_m": [
+          9.0,
+          6.0
+        ],
+        "height_m": 9.0,
+        "roof": "crenellated",
+        "roof_pitch_deg": 55.0,
+        "place": "any",
+        "dormers": 0,
+        "module": "gatehouse"
+      },
+      {
+        "id": "chapel",
+        "role": "chapel",
+        "ward": "outer",
+        "footprint_m": [
+          8.0,
+          4.5
+        ],
+        "height_m": 6.0,
+        "roof": "gable",
+        "roof_pitch_deg": 58.0,
+        "place": "along_wall",
+        "dormers": 0
+      },
+      {
+        "id": "stables",
+        "role": "service",
+        "ward": "outer",
+        "footprint_m": [
+          7.0,
+          3.6
+        ],
+        "height_m": 3.2,
+        "roof": "gable",
+        "roof_pitch_deg": 45.0,
+        "place": "along_wall",
+        "dormers": 0
+      },
+      {
+        "id": "bakehouse",
+        "role": "service",
+        "ward": "outer",
+        "footprint_m": [
+          4.5,
+          3.5
+        ],
+        "height_m": 3.0,
+        "roof": "gable",
+        "roof_pitch_deg": 45.0,
+        "place": "along_wall",
+        "dormers": 0
+      }
+    ],
+    "outworks": {
+      "palisade_offset_m": 5.0,
+      "palisade_height_m": 3.2,
+      "palisade_arc": 0.3
+    },
+    "silhouette": {
+      "dominant_min_ratio": 1.2,
+      "secondary_count": [
+        2,
+        3
+      ],
+      "secondary_band": [
+        0.55,
+        0.85
+      ],
+      "adjacent_min_delta_m": 1.5,
+      "terrace_min_step_m": 2.5,
+      "skyline_min_roofs": 4,
+      "aspect_min": 1.8,
+      "asymmetry_min": 0.12,
+      "keep_offset_min": 0.2,
+      "reentrant_min": 1,
+      "views": [
+        "hero_castle",
+        "castle_lake"
+      ]
+    }
+  },
+  "site": {
+    "center_m": [
+      33.5,
+      -18.0
+    ],
+    "crest_m": 30.09,
+    "prominence_m": 8.71,
+    "approach_deg": 123.95,
+    "candidates_scored": 113,
+    "ridge_deg": 24.0,
+    "cliff_side": 1.0,
+    "views": [
+      {
+        "name": "hero_castle",
+        "eye_m": [
+          58.5,
+          56.0
+        ],
+        "eye_y_m": 20.39
+      },
+      {
+        "name": "castle_lake",
+        "eye_m": [
+          0.0,
+          12.0
+        ],
+        "eye_y_m": 1.6
+      }
+    ]
+  },
+  "terraces": [
+    {
+      "ward": "outer",
+      "level_m": 21.8,
+      "contour_m": 15.74,
+      "polygon_m": [
+        [
+          68.75,
+          -17.19
+        ],
+        [
+          76.17,
+          -9.06
+        ],
+        [
+          79.07,
+          -2.34
+        ],
+        [
+          75.05,
+          5.75
+        ],
+        [
+          67.92,
+          7.82
+        ],
+        [
+          60.78,
+          5.14
+        ],
+        [
+          46.88,
+          -4.01
+        ],
+        [
+          33.54,
+          -3.6
+        ],
+        [
+          27.77,
+          -5.88
+        ],
+        [
+          21.43,
+          -9.16
+        ],
+        [
+          11.2,
+          -15.61
+        ],
+        [
+          16.36,
+          -25.04
+        ],
+        [
+          21.45,
+          -31.06
+        ],
+        [
+          37.65,
+          -34.79
+        ],
+        [
+          46.34,
+          -31.54
+        ],
+        [
+          53.6,
+          -27.74
+        ],
+        [
+          60.01,
+          -23.8
+        ]
+      ],
+      "max_cut_m": 7.66,
+      "max_fill_m": 6.21
+    },
+    {
+      "ward": "inner",
+      "level_m": 29.8,
+      "contour_m": 20.72,
+      "polygon_m": [
+        [
+          46.82,
+          -19.63
+        ],
+        [
+          45.87,
+          -10.38
+        ],
+        [
+          37.64,
+          -6.13
+        ],
+        [
+          32.35,
+          -7.05
+        ],
+        [
+          19.66,
+          -13.75
+        ],
+        [
+          19.11,
+          -21.04
+        ],
+        [
+          21.4,
+          -26.11
+        ],
+        [
+          29.09,
+          -31.15
+        ],
+        [
+          38.97,
+          -28.75
+        ],
+        [
+          43.92,
+          -24.4
+        ]
+      ],
+      "max_cut_m": 0.3,
+      "max_fill_m": 8.46
+    }
+  ],
+  "walls": [
+    {
+      "id": "outer-w0",
+      "ward": "outer",
+      "from_tower": "outer-t0",
+      "to_tower": "outer-t1",
+      "thickness_m": 1.4,
+      "points": [
+        [
+          68.75,
+          22.159,
+          -17.19
+        ],
+        [
+          69.99,
+          20.19,
+          -15.83
+        ],
+        [
+          71.22,
+          20.585,
+          -14.48
+        ],
+        [
+          72.46,
+          20.884,
+          -13.12
+        ],
+        [
+          73.69,
+          20.972,
+          -11.77
+        ],
+        [
+          74.93,
+          20.823,
+          -10.42
+        ],
+        [
+          76.17,
+          20.272,
+          -9.06
+        ]
+      ],
+      "top_m": [
+        28.0,
+        26.0,
+        27.0,
+        27.0,
+        27.0,
+        27.0,
+        26.0
+      ],
+      "step_m": 1.0
+    },
+    {
+      "id": "outer-w1",
+      "ward": "outer",
+      "from_tower": "outer-t1",
+      "to_tower": "outer-t2",
+      "thickness_m": 1.4,
+      "points": [
+        [
+          76.17,
+          20.272,
+          -9.06
+        ],
+        [
+          76.89,
+          19.843,
+          -7.38
+        ],
+        [
+          77.62,
+          19.371,
+          -5.7
+        ],
+        [
+          78.35,
+          18.941,
+          -4.02
+        ],
+        [
+          79.07,
+          18.515,
+          -2.34
+        ]
+      ],
+      "top_m": [
+        26.0,
+        26.0,
+        25.0,
+        25.0,
+        25.0
+      ],
+      "step_m": 1.0
+    },
+    {
+      "id": "outer-w2",
+      "ward": "outer",
+      "from_tower": "outer-t2",
+      "to_tower": "outer-t3",
+      "thickness_m": 1.4,
+      "points": [
+        [
+          79.07,
+          18.515,
+          -2.34
+        ],
+        [
+          78.27,
+          19.288,
+          -0.72
+        ],
+        [
+          77.46,
+          19.816,
+          0.9
+        ],
+        [
+          76.66,
+          20.098,
+          2.51
+        ],
+        [
+          75.85,
+          20.317,
+          4.13
+        ],
+        [
+          75.05,
+          20.507,
+          5.75
+        ]
+      ],
+      "top_m": [
+        25.0,
+        25.0,
+        26.0,
+        26.0,
+        26.0,
+        27.0
+      ],
+      "step_m": 1.0
+    },
+    {
+      "id": "outer-w3",
+      "ward": "outer",
+      "from_tower": "outer-t3",
+      "to_tower": "outer-t4",
+      "thickness_m": 1.4,
+      "points": [
+        [
+          75.05,
+          20.507,
+          5.75
+        ],
+        [
+          73.27,
+          21.575,
+          6.27
+        ],
+        [
+          71.49,
+          22.534,
+          6.79
+        ],
+        [
+          69.7,
+          23.438,
+          7.31
+        ],
+        [
+          67.92,
+          24.131,
+          7.82
+        ]
+      ],
+      "top_m": [
+        27.0,
+        28.0,
+        29.0,
+        29.0,
+        30.0
+      ],
+      "step_m": 1.0
+    },
+    {
+      "id": "outer-w4",
+      "ward": "outer",
+      "from_tower": "outer-t4",
+      "to_tower": "outer-t5",
+      "thickness_m": 1.4,
+      "points": [
+        [
+          67.92,
+          24.131,
+          7.82
+        ],
+        [
+          66.14,
+          25.496,
+          7.15
+        ],
+        [
+          64.35,
+          26.783,
+          6.48
+        ],
+        [
+          62.57,
+          27.579,
+          5.81
+        ],
+        [
+          60.78,
+          27.737,
+          5.14
+        ]
+      ],
+      "top_m": [
+        30.0,
+        31.0,
+        33.0,
+        34.0,
+        34.0
+      ],
+      "step_m": 1.0
+    },
+    {
+      "id": "outer-w5",
+      "ward": "outer",
+      "from_tower": "outer-t5",
+      "to_tower": "outer-t6",
+      "thickness_m": 1.4,
+      "points": [
+        [
+          60.78,
+          27.737,
+          5.14
+        ],
+        [
+          59.24,
+          27.984,
+          4.12
+        ],
+        [
+          57.69,
+          22.977,
+          3.1
+        ],
+        [
+          56.15,
+          22.245,
+          2.09
+        ],
+        [
+          54.6,
+          17.265,
+          1.07
+        ],
+        [
+          53.06,
+          16.063,
+          0.05
+        ],
+        [
+          51.51,
+          16.039,
+          -0.96
+        ],
+        [
+          49.97,
+          16.157,
+          -1.98
+        ],
+        [
+          48.42,
+          15.756,
+          -3.0
+        ],
+        [
+          46.88,
+          15.711,
+          -4.01
+        ]
+      ],
+      "top_m": [
+        34.0,
+        34.0,
+        29.0,
+        28.0,
+        23.0,
+        22.0,
+        22.0,
+        22.0,
+        22.0,
+        22.0
+      ],
+      "step_m": 1.0,
+      "gate_at": 0.42
+    },
+    {
+      "id": "outer-w6",
+      "ward": "outer",
+      "from_tower": "outer-t6",
+      "to_tower": "outer-t7",
+      "thickness_m": 1.4,
+      "points": [
+        [
+          46.88,
+          15.711,
+          -4.01
+        ],
+        [
+          44.97,
+          16.538,
+          -3.95
+        ],
+        [
+          43.07,
+          17.619,
+          -3.89
+        ],
+        [
+          41.16,
+          19.145,
+          -3.83
+        ],
+        [
+          39.26,
+          19.128,
+          -3.78
+        ],
+        [
+          37.35,
+          19.515,
+          -3.72
+        ],
+        [
+          35.44,
+          19.953,
+          -3.66
+        ],
+        [
+          33.54,
+          15.79,
+          -3.6
+        ]
+      ],
+      "top_m": [
+        22.0,
+        23.0,
+        24.0,
+        25.0,
+        25.0,
+        26.0,
+        26.0,
+        24.0
+      ],
+      "step_m": 1.0
+    },
+    {
+      "id": "outer-w7",
+      "ward": "outer",
+      "from_tower": "outer-t7",
+      "to_tower": "outer-t8",
+      "thickness_m": 1.4,
+      "points": [
+        [
+          33.54,
+          15.79,
+          -3.6
+        ],
+        [
+          32.1,
+          16.069,
+          -4.17
+        ],
+        [
+          30.65,
+          15.95,
+          -4.74
+        ],
+        [
+          29.21,
+          15.997,
+          -5.31
+        ],
+        [
+          27.77,
+          15.735,
+          -5.88
+        ]
+      ],
+      "top_m": [
+        24.0,
+        24.0,
+        24.0,
+        24.0,
+        24.0
+      ],
+      "step_m": 1.0
+    },
+    {
+      "id": "outer-w8",
+      "ward": "outer",
+      "from_tower": "outer-t8",
+      "to_tower": "outer-t9",
+      "thickness_m": 1.4,
+      "points": [
+        [
+          27.77,
+          15.735,
+          -5.88
+        ],
+        [
+          26.19,
+          16.046,
+          -6.7
+        ],
+        [
+          24.6,
+          16.117,
+          -7.52
+        ],
+        [
+          23.02,
+          15.92,
+          -8.34
+        ],
+        [
+          21.43,
+          15.62,
+          -9.16
+        ]
+      ],
+      "top_m": [
+        24.0,
+        24.0,
+        24.0,
+        24.0,
+        24.0
+      ],
+      "step_m": 1.0
+    },
+    {
+      "id": "outer-w9",
+      "ward": "outer",
+      "from_tower": "outer-t9",
+      "to_tower": "outer-t10",
+      "thickness_m": 1.4,
+      "points": [
+        [
+          21.43,
+          15.62,
+          -9.16
+        ],
+        [
+          19.97,
+          16.059,
+          -10.08
+        ],
+        [
+          18.51,
+          16.123,
+          -11.0
+        ],
+        [
+          17.04,
+          15.795,
+          -11.92
+        ],
+        [
+          15.58,
+          15.584,
+          -12.84
+        ],
+        [
+          14.12,
+          15.649,
+          -13.76
+        ],
+        [
+          12.66,
+          15.878,
+          -14.68
+        ],
+        [
+          11.2,
+          16.522,
+          -15.61
+        ]
+      ],
+      "top_m": [
+        24.0,
+        24.0,
+        24.0,
+        23.0,
+        22.0,
+        22.0,
+        22.0,
+        23.0
+      ],
+      "step_m": 1.0
+    },
+    {
+      "id": "outer-w10",
+      "ward": "outer",
+      "from_tower": "outer-t10",
+      "to_tower": "outer-t11",
+      "thickness_m": 1.4,
+      "points": [
+        [
+          11.2,
+          16.522,
+          -15.61
+        ],
+        [
+          12.06,
+          15.848,
+          -17.18
+        ],
+        [
+          12.92,
+          16.003,
+          -18.75
+        ],
+        [
+          13.78,
+          16.016,
+          -20.32
+        ],
+        [
+          14.64,
+          15.998,
+          -21.9
+        ],
+        [
+          15.5,
+          15.788,
+          -23.47
+        ],
+        [
+          16.36,
+          15.742,
+          -25.04
+        ]
+      ],
+      "top_m": [
+        23.0,
+        22.0,
+        22.0,
+        22.0,
+        22.0,
+        22.0,
+        22.0
+      ],
+      "step_m": 1.0
+    },
+    {
+      "id": "outer-w11",
+      "ward": "outer",
+      "from_tower": "outer-t11",
+      "to_tower": "outer-t12",
+      "thickness_m": 1.4,
+      "points": [
+        [
+          16.36,
+          15.742,
+          -25.04
+        ],
+        [
+          17.63,
+          15.795,
+          -26.55
+        ],
+        [
+          18.91,
+          15.873,
+          -28.05
+        ],
+        [
+          20.18,
+          15.833,
+          -29.56
+        ],
+        [
+          21.45,
+          15.658,
+          -31.06
+        ]
+      ],
+      "top_m": [
+        22.0,
+        22.0,
+        23.0,
+        23.0,
+        22.0
+      ],
+      "step_m": 1.0
+    },
+    {
+      "id": "outer-w12",
+      "ward": "outer",
+      "from_tower": "outer-t12",
+      "to_tower": "outer-t13",
+      "thickness_m": 1.4,
+      "points": [
+        [
+          21.45,
+          15.658,
+          -31.06
+        ],
+        [
+          23.25,
+          16.808,
+          -31.47
+        ],
+        [
+          25.05,
+          17.92,
+          -31.89
+        ],
+        [
+          26.85,
+          18.398,
+          -32.3
+        ],
+        [
+          28.65,
+          18.955,
+          -32.72
+        ],
+        [
+          30.45,
+          18.586,
+          -33.13
+        ],
+        [
+          32.25,
+          17.559,
+          -33.55
+        ],
+        [
+          34.05,
+          16.96,
+          -33.96
+        ],
+        [
+          35.85,
+          16.414,
+          -34.38
+        ],
+        [
+          37.65,
+          15.72,
+          -34.79
+        ]
+      ],
+      "top_m": [
+        22.0,
+        23.0,
+        24.0,
+        24.0,
+        25.0,
+        25.0,
+        24.0,
+        24.0,
+        24.0,
+        24.0
+      ],
+      "step_m": 1.0
+    },
+    {
+      "id": "outer-w13",
+      "ward": "outer",
+      "from_tower": "outer-t13",
+      "to_tower": "outer-t14",
+      "thickness_m": 1.4,
+      "points": [
+        [
+          37.65,
+          15.72,
+          -34.79
+        ],
+        [
+          39.38,
+          16.375,
+          -34.14
+        ],
+        [
+          41.12,
+          16.7,
+          -33.49
+        ],
+        [
+          42.86,
+          17.061,
+          -32.84
+        ],
+        [
+          44.6,
+          17.208,
+          -32.19
+        ],
+        [
+          46.34,
+          17.386,
+          -31.54
+        ]
+      ],
+      "top_m": [
+        24.0,
+        24.0,
+        24.0,
+        24.0,
+        23.0,
+        23.0
+      ],
+      "step_m": 1.0
+    },
+    {
+      "id": "outer-w14",
+      "ward": "outer",
+      "from_tower": "outer-t14",
+      "to_tower": "outer-t15",
+      "thickness_m": 1.4,
+      "points": [
+        [
+          46.34,
+          17.386,
+          -31.54
+        ],
+        [
+          47.79,
+          17.774,
+          -30.78
+        ],
+        [
+          49.25,
+          18.049,
+          -30.02
+        ],
+        [
+          50.7,
+          18.297,
+          -29.26
+        ],
+        [
+          52.15,
+          18.699,
+          -28.5
+        ],
+        [
+          53.6,
+          19.167,
+          -27.74
+        ]
+      ],
+      "top_m": [
+        23.0,
+        24.0,
+        24.0,
+        24.0,
+        25.0,
+        25.0
+      ],
+      "step_m": 1.0
+    },
+    {
+      "id": "outer-w15",
+      "ward": "outer",
+      "from_tower": "outer-t15",
+      "to_tower": "outer-t16",
+      "thickness_m": 1.4,
+      "points": [
+        [
+          53.6,
+          19.167,
+          -27.74
+        ],
+        [
+          55.2,
+          19.743,
+          -26.75
+        ],
+        [
+          56.81,
+          20.43,
+          -25.77
+        ],
+        [
+          58.41,
+          20.852,
+          -24.78
+        ],
+        [
+          60.01,
+          21.026,
+          -23.8
+        ]
+      ],
+      "top_m": [
+        25.0,
+        26.0,
+        26.0,
+        27.0,
+        27.0
+      ],
+      "step_m": 1.0
+    },
+    {
+      "id": "outer-w16",
+      "ward": "outer",
+      "from_tower": "outer-t16",
+      "to_tower": "outer-t0",
+      "thickness_m": 1.4,
+      "points": [
+        [
+          60.01,
+          21.026,
+          -23.8
+        ],
+        [
+          61.47,
+          21.234,
+          -22.7
+        ],
+        [
+          62.93,
+          21.404,
+          -21.6
+        ],
+        [
+          64.38,
+          21.389,
+          -20.49
+        ],
+        [
+          65.84,
+          21.451,
+          -19.39
+        ],
+        [
+          67.29,
+          21.738,
+          -18.29
+        ],
+        [
+          68.75,
+          22.159,
+          -17.19
+        ]
+      ],
+      "top_m": [
+        27.0,
+        27.0,
+        27.0,
+        27.0,
+        27.0,
+        28.0,
+        28.0
+      ],
+      "step_m": 1.0
+    },
+    {
+      "id": "inner-w0",
+      "ward": "inner",
+      "from_tower": "inner-t0",
+      "to_tower": "inner-t1",
+      "thickness_m": 1.8,
+      "points": [
+        [
+          46.82,
+          29.015,
+          -19.63
+        ],
+        [
+          46.63,
+          29.504,
+          -17.78
+        ],
+        [
+          46.44,
+          29.345,
+          -15.93
+        ],
+        [
+          46.25,
+          28.53,
+          -14.08
+        ],
+        [
+          46.06,
+          26.809,
+          -12.23
+        ],
+        [
+          45.87,
+          24.233,
+          -10.38
+        ]
+      ],
+      "top_m": [
+        37.0,
+        37.0,
+        37.0,
+        36.0,
+        34.0,
+        32.0
+      ],
+      "step_m": 1.0
+    },
+    {
+      "id": "inner-w1",
+      "ward": "inner",
+      "from_tower": "inner-t1",
+      "to_tower": "inner-t2",
+      "thickness_m": 1.8,
+      "points": [
+        [
+          45.87,
+          24.233,
+          -10.38
+        ],
+        [
+          44.22,
+          25.872,
+          -9.53
+        ],
+        [
+          42.58,
+          26.926,
+          -8.68
+        ],
+        [
+          40.93,
+          27.162,
+          -7.83
+        ],
+        [
+          39.28,
+          26.643,
+          -6.98
+        ],
+        [
+          37.64,
+          25.398,
+          -6.13
+        ]
+      ],
+      "top_m": [
+        32.0,
+        33.0,
+        34.0,
+        35.0,
+        34.0,
+        33.0
+      ],
+      "step_m": 1.0
+    },
+    {
+      "id": "inner-w2",
+      "ward": "inner",
+      "from_tower": "inner-t2",
+      "to_tower": "inner-t3",
+      "thickness_m": 1.8,
+      "points": [
+        [
+          37.64,
+          25.398,
+          -6.13
+        ],
+        [
+          35.88,
+          27.176,
+          -6.43
+        ],
+        [
+          34.11,
+          27.957,
+          -6.74
+        ],
+        [
+          32.35,
+          28.178,
+          -7.05
+        ]
+      ],
+      "top_m": [
+        33.0,
+        35.0,
+        35.0,
+        36.0
+      ],
+      "step_m": 1.0
+    },
+    {
+      "id": "inner-w3",
+      "ward": "inner",
+      "from_tower": "inner-t3",
+      "to_tower": "inner-t4",
+      "thickness_m": 1.8,
+      "points": [
+        [
+          32.35,
+          28.178,
+          -7.05
+        ],
+        [
+          30.76,
+          28.816,
+          -7.89
+        ],
+        [
+          29.18,
+          29.364,
+          -8.72
+        ],
+        [
+          27.59,
+          29.473,
+          -9.56
+        ],
+        [
+          26.01,
+          29.071,
+          -10.4
+        ],
+        [
+          24.42,
+          27.886,
+          -11.24
+        ],
+        [
+          22.83,
+          25.77,
+          -12.07
+        ],
+        [
+          21.25,
+          23.226,
+          -12.91
+        ],
+        [
+          19.66,
+          21.112,
+          -13.75
+        ]
+      ],
+      "top_m": [
+        36.0,
+        36.0,
+        37.0,
+        37.0,
+        37.0,
+        35.0,
+        33.0,
+        32.0,
+        31.0
+      ],
+      "step_m": 1.0,
+      "gate_at": 0.3
+    },
+    {
+      "id": "inner-w4",
+      "ward": "inner",
+      "from_tower": "inner-t4",
+      "to_tower": "inner-t5",
+      "thickness_m": 1.8,
+      "points": [
+        [
+          19.66,
+          21.112,
+          -13.75
+        ],
+        [
+          19.52,
+          21.38,
+          -15.57
+        ],
+        [
+          19.39,
+          21.235,
+          -17.39
+        ],
+        [
+          19.25,
+          21.229,
+          -19.22
+        ],
+        [
+          19.11,
+          20.731,
+          -21.04
+        ]
+      ],
+      "top_m": [
+        31.0,
+        31.0,
+        32.0,
+        31.0,
+        31.0
+      ],
+      "step_m": 1.0
+    },
+    {
+      "id": "inner-w5",
+      "ward": "inner",
+      "from_tower": "inner-t5",
+      "to_tower": "inner-t6",
+      "thickness_m": 1.8,
+      "points": [
+        [
+          19.11,
+          20.731,
+          -21.04
+        ],
+        [
+          19.87,
+          20.985,
+          -22.73
+        ],
+        [
+          20.64,
+          21.029,
+          -24.42
+        ],
+        [
+          21.4,
+          20.733,
+          -26.11
+        ]
+      ],
+      "top_m": [
+        31.0,
+        31.0,
+        31.0,
+        31.0
+      ],
+      "step_m": 1.0
+    },
+    {
+      "id": "inner-w6",
+      "ward": "inner",
+      "from_tower": "inner-t6",
+      "to_tower": "inner-t7",
+      "thickness_m": 1.8,
+      "points": [
+        [
+          21.4,
+          20.733,
+          -26.11
+        ],
+        [
+          22.94,
+          21.797,
+          -27.12
+        ],
+        [
+          24.48,
+          22.242,
+          -28.13
+        ],
+        [
+          26.01,
+          22.039,
+          -29.13
+        ],
+        [
+          27.55,
+          21.68,
+          -30.14
+        ],
+        [
+          29.09,
+          20.715,
+          -31.15
+        ]
+      ],
+      "top_m": [
+        31.0,
+        32.0,
+        32.0,
+        32.0,
+        32.0,
+        31.0
+      ],
+      "step_m": 1.0
+    },
+    {
+      "id": "inner-w7",
+      "ward": "inner",
+      "from_tower": "inner-t7",
+      "to_tower": "inner-t8",
+      "thickness_m": 1.8,
+      "points": [
+        [
+          29.09,
+          20.715,
+          -31.15
+        ],
+        [
+          30.74,
+          21.616,
+          -30.75
+        ],
+        [
+          32.38,
+          23.918,
+          -30.35
+        ],
+        [
+          34.03,
+          25.477,
+          -29.95
+        ],
+        [
+          35.68,
+          27.062,
+          -29.55
+        ],
+        [
+          37.33,
+          27.854,
+          -29.15
+        ],
+        [
+          38.97,
+          27.522,
+          -28.75
+        ]
+      ],
+      "top_m": [
+        31.0,
+        32.0,
+        32.0,
+        33.0,
+        35.0,
+        35.0,
+        35.0
+      ],
+      "step_m": 1.0
+    },
+    {
+      "id": "inner-w8",
+      "ward": "inner",
+      "from_tower": "inner-t8",
+      "to_tower": "inner-t9",
+      "thickness_m": 1.8,
+      "points": [
+        [
+          38.97,
+          27.522,
+          -28.75
+        ],
+        [
+          40.21,
+          28.66,
+          -27.67
+        ],
+        [
+          41.45,
+          29.588,
+          -26.58
+        ],
+        [
+          42.68,
+          29.986,
+          -25.49
+        ],
+        [
+          43.92,
+          29.536,
+          -24.4
+        ]
+      ],
+      "top_m": [
+        35.0,
+        36.0,
+        37.0,
+        37.0,
+        37.0
+      ],
+      "step_m": 1.0
+    },
+    {
+      "id": "inner-w9",
+      "ward": "inner",
+      "from_tower": "inner-t9",
+      "to_tower": "inner-t0",
+      "thickness_m": 1.8,
+      "points": [
+        [
+          43.92,
+          29.536,
+          -24.4
+        ],
+        [
+          44.88,
+          29.732,
+          -22.81
+        ],
+        [
+          45.85,
+          29.711,
+          -21.22
+        ],
+        [
+          46.82,
+          29.015,
+          -19.63
+        ]
+      ],
+      "top_m": [
+        37.0,
+        37.0,
+        37.0,
+        37.0
+      ],
+      "step_m": 1.0
+    }
+  ],
+  "towers": [
+    {
+      "id": "outer-t0",
+      "ward": "outer",
+      "at_m": [
+        68.75,
+        -17.19
+      ],
+      "base_m": 22.16,
+      "shape": "round",
+      "radius_m": 1.56,
+      "wall_top_m": 33.51,
+      "roof": "conical",
+      "roof_height_m": 3.24,
+      "top_m": 36.75,
+      "corner": false,
+      "tier": "small"
+    },
+    {
+      "id": "outer-t1",
+      "ward": "outer",
+      "at_m": [
+        76.17,
+        -9.06
+      ],
+      "base_m": 20.28,
+      "shape": "round",
+      "radius_m": 1.85,
+      "wall_top_m": 29.26,
+      "roof": "conical",
+      "roof_height_m": 4.38,
+      "top_m": 33.64,
+      "corner": false,
+      "tier": "small"
+    },
+    {
+      "id": "outer-t2",
+      "ward": "outer",
+      "at_m": [
+        79.07,
+        -2.34
+      ],
+      "base_m": 18.51,
+      "shape": "round",
+      "radius_m": 2.1,
+      "wall_top_m": 30.63,
+      "roof": "conical",
+      "roof_height_m": 5.3,
+      "top_m": 35.94,
+      "corner": true,
+      "tier": "small"
+    },
+    {
+      "id": "outer-t3",
+      "ward": "outer",
+      "at_m": [
+        75.05,
+        5.75
+      ],
+      "base_m": 20.51,
+      "shape": "round",
+      "radius_m": 2.4,
+      "wall_top_m": 31.93,
+      "roof": "crenellated",
+      "roof_height_m": 1.1,
+      "top_m": 33.03,
+      "corner": true,
+      "tier": "small"
+    },
+    {
+      "id": "outer-t4",
+      "ward": "outer",
+      "at_m": [
+        67.92,
+        7.82
+      ],
+      "base_m": 24.13,
+      "shape": "round",
+      "radius_m": 2.25,
+      "wall_top_m": 30.95,
+      "roof": "conical",
+      "roof_height_m": 5.69,
+      "top_m": 36.64,
+      "corner": true,
+      "tier": "small"
+    },
+    {
+      "id": "outer-t5",
+      "ward": "outer",
+      "at_m": [
+        60.78,
+        5.14
+      ],
+      "base_m": 27.74,
+      "shape": "round",
+      "radius_m": 2.22,
+      "wall_top_m": 37.24,
+      "roof": "crenellated",
+      "roof_height_m": 1.1,
+      "top_m": 38.34,
+      "corner": false,
+      "tier": "small"
+    },
+    {
+      "id": "outer-t6",
+      "ward": "outer",
+      "at_m": [
+        46.88,
+        -4.01
+      ],
+      "base_m": 15.71,
+      "shape": "square",
+      "radius_m": 2.13,
+      "wall_top_m": 28.53,
+      "roof": "pyramidal",
+      "roof_height_m": 3.99,
+      "top_m": 32.52,
+      "corner": true,
+      "tier": "small"
+    },
+    {
+      "id": "outer-t7",
+      "ward": "outer",
+      "at_m": [
+        33.54,
+        -3.6
+      ],
+      "base_m": 15.76,
+      "shape": "round",
+      "radius_m": 1.56,
+      "wall_top_m": 24.21,
+      "roof": "crenellated",
+      "roof_height_m": 1.1,
+      "top_m": 25.31,
+      "corner": false,
+      "tier": "small"
+    },
+    {
+      "id": "outer-t8",
+      "ward": "outer",
+      "at_m": [
+        27.77,
+        -5.88
+      ],
+      "base_m": 15.71,
+      "shape": "round",
+      "radius_m": 1.76,
+      "wall_top_m": 25.12,
+      "roof": "conical",
+      "roof_height_m": 4.36,
+      "top_m": 29.48,
+      "corner": false,
+      "tier": "small"
+    },
+    {
+      "id": "outer-t9",
+      "ward": "outer",
+      "at_m": [
+        21.43,
+        -9.16
+      ],
+      "base_m": 15.64,
+      "shape": "round",
+      "radius_m": 2.18,
+      "wall_top_m": 26.14,
+      "roof": "crenellated",
+      "roof_height_m": 1.1,
+      "top_m": 27.24,
+      "corner": false,
+      "tier": "small"
+    },
+    {
+      "id": "outer-t10",
+      "ward": "outer",
+      "at_m": [
+        11.2,
+        -15.61
+      ],
+      "base_m": 16.52,
+      "shape": "round",
+      "radius_m": 2.18,
+      "wall_top_m": 28.23,
+      "roof": "conical",
+      "roof_height_m": 4.87,
+      "top_m": 33.1,
+      "corner": true,
+      "tier": "small"
+    },
+    {
+      "id": "outer-t11",
+      "ward": "outer",
+      "at_m": [
+        16.36,
+        -25.04
+      ],
+      "base_m": 15.74,
+      "shape": "square",
+      "radius_m": 2.33,
+      "wall_top_m": 25.57,
+      "roof": "conical",
+      "roof_height_m": 4.63,
+      "top_m": 30.2,
+      "corner": false,
+      "tier": "small"
+    },
+    {
+      "id": "outer-t12",
+      "ward": "outer",
+      "at_m": [
+        21.45,
+        -31.06
+      ],
+      "base_m": 15.66,
+      "shape": "round",
+      "radius_m": 2.51,
+      "wall_top_m": 27.23,
+      "roof": "crenellated",
+      "roof_height_m": 1.1,
+      "top_m": 28.33,
+      "corner": true,
+      "tier": "small"
+    },
+    {
+      "id": "outer-t13",
+      "ward": "outer",
+      "at_m": [
+        37.65,
+        -34.79
+      ],
+      "base_m": 15.71,
+      "shape": "square",
+      "radius_m": 2.63,
+      "wall_top_m": 24.6,
+      "roof": "conical",
+      "roof_height_m": 5.62,
+      "top_m": 30.22,
+      "corner": true,
+      "tier": "small"
+    },
+    {
+      "id": "outer-t14",
+      "ward": "outer",
+      "at_m": [
+        46.34,
+        -31.54
+      ],
+      "base_m": 17.38,
+      "shape": "square",
+      "radius_m": 1.92,
+      "wall_top_m": 26.94,
+      "roof": "crenellated",
+      "roof_height_m": 1.1,
+      "top_m": 28.04,
+      "corner": false,
+      "tier": "small"
+    },
+    {
+      "id": "outer-t15",
+      "ward": "outer",
+      "at_m": [
+        53.6,
+        -27.74
+      ],
+      "base_m": 19.17,
+      "shape": "square",
+      "radius_m": 1.61,
+      "wall_top_m": 27.39,
+      "roof": "conical",
+      "roof_height_m": 3.38,
+      "top_m": 30.76,
+      "corner": false,
+      "tier": "small"
+    },
+    {
+      "id": "outer-t16",
+      "ward": "outer",
+      "at_m": [
+        60.01,
+        -23.8
+      ],
+      "base_m": 21.03,
+      "shape": "round",
+      "radius_m": 2.34,
+      "wall_top_m": 29.56,
+      "roof": "conical",
+      "roof_height_m": 5.49,
+      "top_m": 35.05,
+      "corner": false,
+      "tier": "small"
+    },
+    {
+      "id": "inner-t0",
+      "ward": "inner",
+      "at_m": [
+        46.82,
+        -19.63
+      ],
+      "base_m": 29.02,
+      "shape": "round",
+      "radius_m": 2.03,
+      "wall_top_m": 40.69,
+      "roof": "conical",
+      "roof_height_m": 4.78,
+      "top_m": 45.47,
+      "corner": true,
+      "tier": "secondary"
+    },
+    {
+      "id": "inner-t1",
+      "ward": "inner",
+      "at_m": [
+        45.87,
+        -10.38
+      ],
+      "base_m": 24.24,
+      "shape": "round",
+      "radius_m": 2.48,
+      "wall_top_m": 33.77,
+      "roof": "pyramidal",
+      "roof_height_m": 4.57,
+      "top_m": 38.34,
+      "corner": true,
+      "tier": "small"
+    },
+    {
+      "id": "inner-t2",
+      "ward": "inner",
+      "at_m": [
+        37.64,
+        -6.13
+      ],
+      "base_m": 25.39,
+      "shape": "round",
+      "radius_m": 2.03,
+      "wall_top_m": 35.9,
+      "roof": "conical",
+      "roof_height_m": 5.39,
+      "top_m": 41.3,
+      "corner": true,
+      "tier": "secondary"
+    },
+    {
+      "id": "inner-t3",
+      "ward": "inner",
+      "at_m": [
+        32.35,
+        -7.05
+      ],
+      "base_m": 28.17,
+      "shape": "round",
+      "radius_m": 1.77,
+      "wall_top_m": 35.54,
+      "roof": "crenellated",
+      "roof_height_m": 1.1,
+      "top_m": 36.64,
+      "corner": false,
+      "tier": "small"
+    },
+    {
+      "id": "inner-t4",
+      "ward": "inner",
+      "at_m": [
+        19.66,
+        -13.75
+      ],
+      "base_m": 21.12,
+      "shape": "round",
+      "radius_m": 2.02,
+      "wall_top_m": 31.13,
+      "roof": "pyramidal",
+      "roof_height_m": 3.81,
+      "top_m": 34.94,
+      "corner": true,
+      "tier": "small"
+    },
+    {
+      "id": "inner-t5",
+      "ward": "inner",
+      "at_m": [
+        19.11,
+        -21.04
+      ],
+      "base_m": 20.73,
+      "shape": "square",
+      "radius_m": 2.19,
+      "wall_top_m": 32.2,
+      "roof": "conical",
+      "roof_height_m": 4.44,
+      "top_m": 36.64,
+      "corner": true,
+      "tier": "small"
+    },
+    {
+      "id": "inner-t6",
+      "ward": "inner",
+      "at_m": [
+        21.4,
+        -26.11
+      ],
+      "base_m": 20.73,
+      "shape": "square",
+      "radius_m": 2.45,
+      "wall_top_m": 33.47,
+      "roof": "conical",
+      "roof_height_m": 4.87,
+      "top_m": 38.34,
+      "corner": true,
+      "tier": "small"
+    },
+    {
+      "id": "inner-t7",
+      "ward": "inner",
+      "at_m": [
+        29.09,
+        -31.15
+      ],
+      "base_m": 20.71,
+      "shape": "round",
+      "radius_m": 1.95,
+      "wall_top_m": 30.97,
+      "roof": "conical",
+      "roof_height_m": 4.11,
+      "top_m": 35.08,
+      "corner": true,
+      "tier": "small"
+    },
+    {
+      "id": "inner-t8",
+      "ward": "inner",
+      "at_m": [
+        38.97,
+        -28.75
+      ],
+      "base_m": 27.51,
+      "shape": "square",
+      "radius_m": 2.21,
+      "wall_top_m": 31.92,
+      "roof": "conical",
+      "roof_height_m": 4.86,
+      "top_m": 36.78,
+      "corner": true,
+      "tier": "small"
+    },
+    {
+      "id": "inner-t9",
+      "ward": "inner",
+      "at_m": [
+        43.92,
+        -24.4
+      ],
+      "base_m": 29.54,
+      "shape": "round",
+      "radius_m": 1.8,
+      "wall_top_m": 33.69,
+      "roof": "conical",
+      "roof_height_m": 4.65,
+      "top_m": 38.34,
+      "corner": false,
+      "tier": "small"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "gatehouse",
+      "role": "gatehouse",
+      "ward": "outer",
+      "at_m": [
+        54.87,
+        1.25
+      ],
+      "yaw_deg": -146.65,
+      "footprint_m": [
+        9.0,
+        6.0
+      ],
+      "base_m": 17.88,
+      "eave_m": 26.88,
+      "roof": "crenellated",
+      "roof_pitch_deg": 55.0,
+      "top_m": 27.98,
+      "dormers": 0,
+      "tier": "small",
+      "module": "gatehouse"
+    },
+    {
+      "id": "keep",
+      "role": "keep",
+      "ward": "inner",
+      "at_m": [
+        37.0,
+        -15.0
+      ],
+      "yaw_deg": 114.0,
+      "footprint_m": [
+        9.5,
+        8.5
+      ],
+      "base_m": 29.66,
+      "eave_m": 46.66,
+      "roof": "pyramidal",
+      "roof_pitch_deg": 58.0,
+      "top_m": 53.46,
+      "dormers": 0,
+      "tier": "dominant",
+      "module": "keep",
+      "annexes": [
+        {
+          "kind": "stair_turret",
+          "at_m": [
+            43.44,
+            -17.85
+          ],
+          "yaw_deg": 114.0,
+          "radius_m": 1.36,
+          "base_m": 29.66,
+          "wall_top_m": 50.16,
+          "roof": "conical",
+          "top_m": 53.7
+        },
+        {
+          "kind": "bartizan",
+          "at_m": [
+            34.97,
+            -21.28
+          ],
+          "yaw_deg": 114.0,
+          "radius_m": 0.8,
+          "base_m": 43.66,
+          "wall_top_m": 47.86,
+          "roof": "conical",
+          "top_m": 50.1
+        },
+        {
+          "kind": "bartizan",
+          "at_m": [
+            39.03,
+            -8.72
+          ],
+          "yaw_deg": 114.0,
+          "radius_m": 0.8,
+          "base_m": 43.66,
+          "wall_top_m": 47.86,
+          "roof": "conical",
+          "top_m": 50.1
+        },
+        {
+          "kind": "bartizan",
+          "at_m": [
+            30.97,
+            -12.31
+          ],
+          "yaw_deg": 114.0,
+          "radius_m": 0.8,
+          "base_m": 43.66,
+          "wall_top_m": 47.86,
+          "roof": "conical",
+          "top_m": 50.1
+        },
+        {
+          "kind": "forebuilding",
+          "at_m": [
+            34.15,
+            -8.61
+          ],
+          "yaw_deg": 204.0,
+          "footprint_m": [
+            5.1,
+            4.5
+          ],
+          "base_m": 29.66,
+          "wall_top_m": 36.8,
+          "roof": "gable",
+          "top_m": 39.48
+        }
+      ]
+    },
+    {
+      "id": "great-hall",
+      "role": "hall",
+      "ward": "outer",
+      "at_m": [
+        65.0,
+        -4.0
+      ],
+      "yaw_deg": 24.0,
+      "footprint_m": [
+        17.0,
+        7.0
+      ],
+      "base_m": 21.72,
+      "eave_m": 29.72,
+      "roof": "gable",
+      "roof_pitch_deg": 60.0,
+      "top_m": 35.78,
+      "dormers": 3,
+      "tier": "small",
+      "module": "great_hall"
+    },
+    {
+      "id": "chapel",
+      "role": "chapel",
+      "ward": "outer",
+      "at_m": [
+        64.0,
+        -13.0
+      ],
+      "yaw_deg": 43.32,
+      "footprint_m": [
+        8.0,
+        4.5
+      ],
+      "base_m": 20.42,
+      "eave_m": 26.42,
+      "roof": "gable",
+      "roof_pitch_deg": 58.0,
+      "top_m": 30.02,
+      "dormers": 0,
+      "tier": "small"
+    },
+    {
+      "id": "stables",
+      "role": "service",
+      "ward": "outer",
+      "at_m": [
+        53.0,
+        -22.0
+      ],
+      "yaw_deg": 133.32,
+      "footprint_m": [
+        7.0,
+        3.6
+      ],
+      "base_m": 19.54,
+      "eave_m": 22.74,
+      "roof": "gable",
+      "roof_pitch_deg": 45.0,
+      "top_m": 24.54,
+      "dormers": 0,
+      "tier": "small"
+    },
+    {
+      "id": "bakehouse",
+      "role": "service",
+      "ward": "outer",
+      "at_m": [
+        70.65,
+        -10.73
+      ],
+      "yaw_deg": 47.61,
+      "footprint_m": [
+        4.5,
+        3.5
+      ],
+      "base_m": 20.89,
+      "eave_m": 23.89,
+      "roof": "gable",
+      "roof_pitch_deg": 45.0,
+      "top_m": 25.64,
+      "dormers": 0,
+      "tier": "small"
+    }
+  ],
+  "road": [
+    [
+      -9.2,
+      19.1,
+      124.1
+    ],
+    [
+      -8.18,
+      18.97,
+      122.62
+    ],
+    [
+      -6.9,
+      18.81,
+      120.77
+    ],
+    [
+      -5.23,
+      18.59,
+      118.34
+    ],
+    [
+      -2.98,
+      18.31,
+      115.07
+    ],
+    [
+      -0.8,
+      17.91,
+      110.54
+    ],
+    [
+      3.1,
+      17.32,
+      103.89
+    ],
+    [
+      13.5,
+      16.36,
+      93.04
+    ],
+    [
+      26.45,
+      14.57,
+      72.73
+    ],
+    [
+      64.53,
+      9.74,
+      18.14
+    ],
+    [
+      57.06,
+      21.43,
+      3.31
+    ],
+    [
+      54.87,
+      17.88,
+      1.25
+    ],
+    [
+      53.06,
+      16.12,
+      -0.47
+    ],
+    [
+      51.24,
+      16.04,
+      -2.18
+    ],
+    [
+      48.49,
+      15.81,
+      -2.3
+    ],
+    [
+      45.74,
+      15.61,
+      -2.41
+    ],
+    [
+      42.99,
+      17.02,
+      -2.53
+    ],
+    [
+      40.24,
+      16.91,
+      -2.64
+    ],
+    [
+      37.49,
+      17.58,
+      -2.76
+    ],
+    [
+      34.74,
+      13.36,
+      -2.87
+    ],
+    [
+      31.99,
+      7.29,
+      -2.98
+    ],
+    [
+      29.24,
+      4.54,
+      -3.1
+    ],
+    [
+      28.89,
+      21.08,
+      -6.08
+    ],
+    [
+      28.54,
+      29.39,
+      -9.06
+    ],
+    [
+      28.25,
+      29.37,
+      -11.54
+    ],
+    [
+      27.96,
+      29.69,
+      -14.02
+    ],
+    [
+      30.22,
+      29.84,
+      -14.27
+    ],
+    [
+      32.48,
+      29.95,
+      -14.51
+    ],
+    [
+      34.74,
+      30.03,
+      -14.76
+    ],
+    [
+      37.0,
+      30.08,
+      -15.0
+    ]
+  ],
+  "palisade": [
+    [
+      40.97,
+      10.41,
+      8.16
+    ],
+    [
+      44.22,
+      10.23,
+      9.54
+    ],
+    [
+      47.47,
+      10.08,
+      10.91
+    ],
+    [
+      50.72,
+      10.08,
+      12.29
+    ],
+    [
+      53.97,
+      10.08,
+      13.67
+    ],
+    [
+      57.21,
+      10.33,
+      15.04
+    ],
+    [
+      60.45,
+      10.65,
+      16.42
+    ],
+    [
+      63.69,
+      10.97,
+      17.79
+    ],
+    [
+      66.92,
+      11.29,
+      19.17
+    ],
+    [
+      70.16,
+      11.61,
+      20.54
+    ],
+    [
+      73.39,
+      12.0,
+      21.91
+    ],
+    [
+      76.62,
+      12.43,
+      23.28
+    ]
+  ],
+  "timber_gate": [
+    64.35,
+    9.94,
+    18.07
+  ],
+  "relief": [
+    {
+      "id": "rivervale-castle-crag",
+      "center_m": [
+        35.33,
+        -17.19
+      ],
+      "radii_m": [
+        30.0,
+        12.0
+      ],
+      "lift_m": 14.0,
+      "edge": [
+        0.5,
+        1.0
+      ],
+      "above_m": [
+        -1000000000.0,
+        -999999999.0
+      ],
+      "crag": {
+        "ridge_deg": 24.0,
+        "cliff_side": 1.0,
+        "cliff_band_m": 3.0,
+        "slope_band_m": 22.0,
+        "crown": 0.12,
+        "saddle": {
+          "along": 1.0,
+          "depth_m": 3.0,
+          "width_m": 9.0
+        },
+        "outcrop_m": 2.0,
+        "seed": 9
+      }
+    }
+  ],
+  "report": {
+    "pass": true,
+    "rules": [
+      {
+        "rule": "dominant_mass",
+        "pass": true,
+        "value": 1.338,
+        "limit": ">= 1.2",
+        "detail": "keep 31.7 m over inner-t0 23.7 m (above the outer terrace)"
+      },
+      {
+        "rule": "secondary_masses",
+        "pass": true,
+        "value": 2.0,
+        "limit": "2..=3 in 55-85% of dominant, none above",
+        "detail": "secondary: inner-t0, inner-t2; small: 30; above band: 0"
+      },
+      {
+        "rule": "adjacent_towers_differ",
+        "pass": true,
+        "value": 1.56,
+        "limit": ">= 1.5 m",
+        "detail": "closest pair inner-t8 / inner-t9"
+      },
+      {
+        "rule": "stepped_terraces",
+        "pass": true,
+        "value": 8.0,
+        "limit": ">= 2.5 m per step",
+        "detail": "outer 21.8 m < inner 29.8 m"
+      },
+      {
+        "rule": "roofs_break_skyline",
+        "pass": true,
+        "value": 11.0,
+        "limit": ">= 4 pitched apexes on the skyline of every view",
+        "detail": "hero_castle: 12 of 30; castle_lake: 11 of 30"
+      },
+      {
+        "rule": "ridge_aspect",
+        "pass": true,
+        "value": 2.175,
+        "limit": ">= 1.8 (outer ward length along the ridge / width)",
+        "detail": "67.4 m along 24 deg, 31.0 m across"
+      },
+      {
+        "rule": "outline_asymmetry",
+        "pass": true,
+        "value": 0.205,
+        "limit": ">= 0.12 (1 - IoU with its mirror, both axes)",
+        "detail": "mirror across the ridge 0.250, across its normal 0.205"
+      },
+      {
+        "rule": "reentrant_corners",
+        "pass": true,
+        "value": 1.0,
+        "limit": ">= 1",
+        "detail": "17 curtain corners"
+      },
+      {
+        "rule": "keep_off_centre",
+        "pass": true,
+        "value": 0.391,
+        "limit": ">= 0.2 (distance from the inner ward centroid / its mean radius)",
+        "detail": "keep at [37.0, -15.0], inner centroid [33.5, -18.8]"
+      }
+    ],
+    "wall_ground_error_m": 0.0
+  }
+}

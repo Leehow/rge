@@ -1,0 +1,500 @@
+{
+  "profile": "release",
+  "msaa_samples": 4,
+  "coordinate_origin": "top-left, zero-based",
+  "metadata": {
+    "base": {
+      "job": "20261128-122244-50467-m1b-base-6d2ce8",
+      "host": "leehowpc (Windows 11, native)",
+      "backend": "dx12 (native Windows, WGPU_BACKEND override)",
+      "adapter": "NVIDIA GeForce RTX 5080 driver  621.40",
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "exit": 0,
+      "total_seconds": 323,
+      "commit": "cc8101c9b439c5b3aa3169eadeb5888247c4536f",
+      "lpc_run_sha256": "5654b4c79f44294dc993a43ca338361aed89ec50aa653c9f1981d057bb447021"
+    },
+    "candidate": {
+      "job": "20261128-133622-89088-integ-s01-5f6882",
+      "host": "leehowpc (Windows 11, native)",
+      "backend": "dx12 (native Windows, WGPU_BACKEND override)",
+      "adapter": "NVIDIA GeForce RTX 5080 driver  621.40",
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "exit": 0,
+      "total_seconds": 1019,
+      "commit": "5824a133ca30368620ba35530d8be36ea445fb5c",
+      "lpc_run_sha256": "7dda9cfff9a5610a36d3d0af8042d047e720be05a654429128ffa81efa1b429a"
+    },
+    "base_same_checkout": {
+      "job": "20261128-130914-2343-m1b-base-6d2ce8",
+      "host": "leehowpc (Windows 11, native)",
+      "backend": "dx12 (native Windows, WGPU_BACKEND override)",
+      "adapter": "NVIDIA GeForce RTX 5080 driver  621.40",
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "exit": 0,
+      "total_seconds": 430,
+      "commit": "cc8101c9b439c5b3aa3169eadeb5888247c4536f",
+      "lpc_run_sha256": "bd4f7009179bb5641d065b57189df582f0698969449c50dc07cef4eb9e44dc05"
+    },
+    "base_other_checkout": {
+      "job": "20261128-133327-29306-integ-r2check-d2e43b",
+      "host": "leehowpc (Windows 11, native)",
+      "backend": "dx12 (native Windows, WGPU_BACKEND override)",
+      "adapter": "NVIDIA GeForce RTX 5080 driver  621.40",
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "exit": 0,
+      "total_seconds": 843,
+      "commit": "cc8101c9b439c5b3aa3169eadeb5888247c4536f",
+      "lpc_run_sha256": "66ffc94b64ae9061d32b37fc8b3dda895884e24ce54c0d4519c7c16e0c53adc7"
+    }
+  },
+  "pairs": {
+    "castle-dragon/castle_road.png": {
+      "base_sha256": "7c779489cc6f50df827aad419482988f89776f0ecde5682080b8027cb2948d66",
+      "candidate": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "7c779489cc6f50df827aad419482988f89776f0ecde5682080b8027cb2948d66"
+      },
+      "base_same_checkout": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "7c779489cc6f50df827aad419482988f89776f0ecde5682080b8027cb2948d66"
+      },
+      "base_other_checkout": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "7c779489cc6f50df827aad419482988f89776f0ecde5682080b8027cb2948d66"
+      }
+    },
+    "castle-dragon/dragon_chase.png": {
+      "base_sha256": "530e0e94845c6892a8fa30dcfba51c2f146cc880fb7ace6628af09fba13d558a",
+      "candidate": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "530e0e94845c6892a8fa30dcfba51c2f146cc880fb7ace6628af09fba13d558a"
+      },
+      "base_same_checkout": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "530e0e94845c6892a8fa30dcfba51c2f146cc880fb7ace6628af09fba13d558a"
+      },
+      "base_other_checkout": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "530e0e94845c6892a8fa30dcfba51c2f146cc880fb7ace6628af09fba13d558a"
+      }
+    },
+    "castle-dragon/dragon_orbit.png": {
+      "base_sha256": "a82832bcf3bff955a6d32177898cd8c4381c6304af4d41bf99c4dd9c66147106",
+      "candidate": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "a82832bcf3bff955a6d32177898cd8c4381c6304af4d41bf99c4dd9c66147106"
+      },
+      "base_same_checkout": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "a82832bcf3bff955a6d32177898cd8c4381c6304af4d41bf99c4dd9c66147106"
+      },
+      "base_other_checkout": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "a82832bcf3bff955a6d32177898cd8c4381c6304af4d41bf99c4dd9c66147106"
+      }
+    },
+    "castle-dragon/road_lookup.png": {
+      "base_sha256": "4f1b79951eda4b3e1b5c08382939e81fc48bc77e5d8df2b7da8513fec93495e8",
+      "candidate": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "4f1b79951eda4b3e1b5c08382939e81fc48bc77e5d8df2b7da8513fec93495e8"
+      },
+      "base_same_checkout": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "4f1b79951eda4b3e1b5c08382939e81fc48bc77e5d8df2b7da8513fec93495e8"
+      },
+      "base_other_checkout": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "4f1b79951eda4b3e1b5c08382939e81fc48bc77e5d8df2b7da8513fec93495e8"
+      }
+    },
+    "rivervale/aerial_three_quarter-composition.png": {
+      "base_sha256": "70d7112ac234b4059b000fc5b51c4581b4f8be0f8633f0f85f95286e5298eaf4",
+      "candidate": {
+        "size": [
+          320,
+          180
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "70d7112ac234b4059b000fc5b51c4581b4f8be0f8633f0f85f95286e5298eaf4"
+      },
+      "base_same_checkout": {
+        "size": [
+          320,
+          180
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "70d7112ac234b4059b000fc5b51c4581b4f8be0f8633f0f85f95286e5298eaf4"
+      },
+      "base_other_checkout": {
+        "size": [
+          320,
+          180
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "70d7112ac234b4059b000fc5b51c4581b4f8be0f8633f0f85f95286e5298eaf4"
+      }
+    },
+    "rivervale/aerial_three_quarter.png": {
+      "base_sha256": "ac563ef1731840b74f7615a9db483f5b9021635a607ea0983a4550806afd38c4",
+      "candidate": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "ac563ef1731840b74f7615a9db483f5b9021635a607ea0983a4550806afd38c4"
+      },
+      "base_same_checkout": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "ac563ef1731840b74f7615a9db483f5b9021635a607ea0983a4550806afd38c4"
+      },
+      "base_other_checkout": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "ac563ef1731840b74f7615a9db483f5b9021635a607ea0983a4550806afd38c4"
+      }
+    },
+    "rivervale/concept_castle-composition.png": {
+      "base_sha256": "86587c29ca3a2c90ec5e26f6c140d9ed81e696adb1b4067abe50e0c33bc37853",
+      "candidate": {
+        "size": [
+          320,
+          180
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "86587c29ca3a2c90ec5e26f6c140d9ed81e696adb1b4067abe50e0c33bc37853"
+      },
+      "base_same_checkout": {
+        "size": [
+          320,
+          180
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "86587c29ca3a2c90ec5e26f6c140d9ed81e696adb1b4067abe50e0c33bc37853"
+      },
+      "base_other_checkout": {
+        "size": [
+          320,
+          180
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "86587c29ca3a2c90ec5e26f6c140d9ed81e696adb1b4067abe50e0c33bc37853"
+      }
+    },
+    "rivervale/concept_castle.png": {
+      "base_sha256": "37d93c5d6f172bd198f8ba0b9f7a5c6d689cf51b01d2f67f31b0213377500f6c",
+      "candidate": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "37d93c5d6f172bd198f8ba0b9f7a5c6d689cf51b01d2f67f31b0213377500f6c"
+      },
+      "base_same_checkout": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "37d93c5d6f172bd198f8ba0b9f7a5c6d689cf51b01d2f67f31b0213377500f6c"
+      },
+      "base_other_checkout": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "37d93c5d6f172bd198f8ba0b9f7a5c6d689cf51b01d2f67f31b0213377500f6c"
+      }
+    },
+    "rivervale/dragon_orbit-composition.png": {
+      "base_sha256": "0a7c05333ff735e9d5f0ac4a76dbca8a664d75f4e6294b2a3c62e1f79a02c658",
+      "candidate": {
+        "size": [
+          320,
+          180
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "0a7c05333ff735e9d5f0ac4a76dbca8a664d75f4e6294b2a3c62e1f79a02c658"
+      },
+      "base_same_checkout": {
+        "size": [
+          320,
+          180
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "0a7c05333ff735e9d5f0ac4a76dbca8a664d75f4e6294b2a3c62e1f79a02c658"
+      },
+      "base_other_checkout": {
+        "size": [
+          320,
+          180
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "0a7c05333ff735e9d5f0ac4a76dbca8a664d75f4e6294b2a3c62e1f79a02c658"
+      }
+    },
+    "rivervale/dragon_orbit.png": {
+      "base_sha256": "6f066d9b637cf579c2e58289e3748fdb1ff4f764260f86e5aa852922adea7fad",
+      "candidate": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 1,
+        "max_abs": 1,
+        "mean_abs": 3.616898148148148e-07,
+        "x_y_rgb": [
+          {
+            "x": 248,
+            "y": 672,
+            "base": [
+              59,
+              66,
+              76
+            ],
+            "candidate": [
+              59,
+              67,
+              76
+            ]
+          }
+        ],
+        "sha256": "639bc8cc1e0a4feac2364608def84c06273b65c9272bda56f6ea276914c5aba3"
+      },
+      "base_same_checkout": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "6f066d9b637cf579c2e58289e3748fdb1ff4f764260f86e5aa852922adea7fad"
+      },
+      "base_other_checkout": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "6f066d9b637cf579c2e58289e3748fdb1ff4f764260f86e5aa852922adea7fad"
+      }
+    },
+    "rivervale/road_approach-composition.png": {
+      "base_sha256": "4c97fab9935e88de28ba593c094c0e614529c4292e9a2fbe8df227674ca5303b",
+      "candidate": {
+        "size": [
+          320,
+          180
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "4c97fab9935e88de28ba593c094c0e614529c4292e9a2fbe8df227674ca5303b"
+      },
+      "base_same_checkout": {
+        "size": [
+          320,
+          180
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "4c97fab9935e88de28ba593c094c0e614529c4292e9a2fbe8df227674ca5303b"
+      },
+      "base_other_checkout": {
+        "size": [
+          320,
+          180
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "4c97fab9935e88de28ba593c094c0e614529c4292e9a2fbe8df227674ca5303b"
+      }
+    },
+    "rivervale/road_approach.png": {
+      "base_sha256": "9fcdadb6785211b98f6289a64940a887729486887a97753fb76f53e2825bad9e",
+      "candidate": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "9fcdadb6785211b98f6289a64940a887729486887a97753fb76f53e2825bad9e"
+      },
+      "base_same_checkout": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "9fcdadb6785211b98f6289a64940a887729486887a97753fb76f53e2825bad9e"
+      },
+      "base_other_checkout": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 0,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "x_y_rgb": [],
+        "sha256": "9fcdadb6785211b98f6289a64940a887729486887a97753fb76f53e2825bad9e"
+      }
+    }
+  }
+}

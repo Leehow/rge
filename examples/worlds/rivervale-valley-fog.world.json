@@ -1,0 +1,13 @@
+{
+  "extends": "rivervale.world.json",
+  "atmosphere": {
+    "valley_fog": {
+      "enabled": true,
+      "base_height_m": 14.0,
+      "scale_height_m": 72.0,
+      "extinction_per_m": 0.0008,
+      "start_m": 180.0,
+      "anisotropy": 0.50
+    }
+  }
+}

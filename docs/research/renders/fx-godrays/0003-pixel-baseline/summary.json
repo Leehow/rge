@@ -1,0 +1,120 @@
+{
+  "request": "012",
+  "job_id": "20261126-165909-25556-fx-godrays-c1-a45b68",
+  "exit_code": 0,
+  "comparison": {
+    "host": "leehowpc (Windows 11, native)",
+    "backend": "dx12 (native Windows, WGPU_BACKEND override)",
+    "base_commit": "15486f47d4f3a192c22e4293f2267262f6026ffc",
+    "commit": "6d6e33c241d8f40980e2c11217d2b5db015fb7fd",
+    "encoding": "decoded PNG",
+    "cameras": {
+      "rivervale/concept_castle": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 840296,
+        "max_abs": 183,
+        "mean_abs": 10.41687
+      },
+      "rivervale/road_approach": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 740133,
+        "max_abs": 201,
+        "mean_abs": 14.67773
+      },
+      "rivervale/aerial_three_quarter": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 737910,
+        "max_abs": 140,
+        "mean_abs": 8.81326
+      },
+      "rivervale/dragon_orbit": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 744641,
+        "max_abs": 182,
+        "mean_abs": 10.79259
+      },
+      "castle-dragon/castle_road": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 916795,
+        "max_abs": 197,
+        "mean_abs": 41.38501
+      },
+      "castle-dragon/dragon_orbit": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 881312,
+        "max_abs": 196,
+        "mean_abs": 34.71525
+      },
+      "castle-dragon/dragon_chase": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 878459,
+        "max_abs": 238,
+        "mean_abs": 28.87751
+      },
+      "castle-dragon/road_lookup": {
+        "size": [
+          1280,
+          720
+        ],
+        "changed_pixels": 908772,
+        "max_abs": 197,
+        "mean_abs": 37.35146
+      }
+    }
+  },
+  "source_png_sha256": {
+    "rivervale/concept_castle": {
+      "before": "b0eac7a0553d15253838e413f2b985a0ad6316ae7fade4ae084f3b3e9ac71810",
+      "after": "2044f20196ff0aff451349b250c94340b10b91d0a3c114a6866f99aef72f5a24"
+    },
+    "rivervale/road_approach": {
+      "before": "f88fd79dc17c5ca4dcca1e730e88981dd4319dbdefc153fe88ad5cf98936e569",
+      "after": "71f979e5835ac63e1a6a0d8b44c3dd0b326d2eb75b23393e7f3d633b33217f60"
+    },
+    "rivervale/aerial_three_quarter": {
+      "before": "7b319984a6b9ebe94d91009a8d9b425f26f2221ccb5cbb85477d8b13320909e6",
+      "after": "4bb517659cb84427fa724f7475243c8af6ce84279e14bdbe95298462833d7feb"
+    },
+    "rivervale/dragon_orbit": {
+      "before": "7fc11bd6654c187a68714f9f299cb8ce0d664470a8a43043fbcd03e0fa9fbf00",
+      "after": "4c61cbfa1547842b61e414c08475d011abf89949843bd145e0a7d8cab1796aba"
+    },
+    "castle-dragon/castle_road": {
+      "before": "404e0fa2a067e1e4c2d95d1e6cc9bd3a94f84c3587a9fb6b1214b692acb8d412",
+      "after": "531ae456b12b866179d48706a02ce0dc2dabd763a3f38611461d59b08ab0855a"
+    },
+    "castle-dragon/dragon_orbit": {
+      "before": "92458ce80f45e7c81a009125c3a328a6ec692e6afbfd0c49108119c0ac8fa5da",
+      "after": "b36d2d992d85da3b35a57ebe45911024a160266dc95f8e750f24c92bd425e1b1"
+    },
+    "castle-dragon/dragon_chase": {
+      "before": "f5599046b8897cbc5653fa3c8c24539957b7390f2fa9759e54f21762f704655d",
+      "after": "3a0a2ae6febb8858be0b4605adc7844d4513a42ee04954ae907b8594654361d2"
+    },
+    "castle-dragon/road_lookup": {
+      "before": "f2d30f527be1747cc5f886fba2b24ad7db8dddafb82980b160ec2c34323cb926",
+      "after": "7d36d97904d2ac981e7de0c60a1f66c1477a6d50fca40dcb954c2ca631980186"
+    }
+  }
+}

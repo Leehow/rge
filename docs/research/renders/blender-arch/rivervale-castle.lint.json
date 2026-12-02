@@ -1,0 +1,109 @@
+{
+  "checks": [
+    {
+      "detail": "2 ward(s) closed and simple",
+      "items": [],
+      "rule": "closed_loops",
+      "status": "pass"
+    },
+    {
+      "detail": "11 wall tower(s) straddle their line",
+      "items": [],
+      "rule": "towers_on_wall_line",
+      "status": "pass"
+    },
+    {
+      "detail": "longest unflanked run 38.7 m",
+      "items": [],
+      "rule": "corner_and_run_flanking",
+      "status": "pass"
+    },
+    {
+      "detail": "closest tower bodies 6.0 m apart",
+      "items": [],
+      "rule": "tower_clearance",
+      "status": "pass"
+    },
+    {
+      "detail": "11 tower(s) on tiers [2.0, 2.5, 3.0, 3.5, 4.0]",
+      "items": [],
+      "rule": "tower_tiers",
+      "status": "pass"
+    },
+    {
+      "detail": "2 gate(s) on their roads",
+      "items": [],
+      "rule": "gate_on_road",
+      "status": "pass"
+    },
+    {
+      "detail": "2 building(s) inside wards, no overlaps",
+      "items": [],
+      "rule": "buildings_placed",
+      "status": "pass"
+    },
+    {
+      "detail": "4 opening type(s), 4 profile(s), course 0.3 m",
+      "items": [],
+      "rule": "human_scale",
+      "status": "pass"
+    },
+    {
+      "detail": "12 walk edge(s) continuous and reachable",
+      "items": [],
+      "rule": "walk_continuous_reachable",
+      "status": "pass"
+    },
+    {
+      "detail": "high-point building on the ward's highest ground",
+      "items": [],
+      "rule": "keep_on_high_point",
+      "status": "pass"
+    },
+    {
+      "detail": "14 surface(s) reachable from the road through 30 link(s) (graph; toggles open)",
+      "items": [],
+      "rule": "reachable_from_road",
+      "status": "pass"
+    },
+    {
+      "detail": "navmesh is the NAV lane's (claude/tactical-nav); it consumes rge-arch-nav/0.1",
+      "items": [],
+      "rule": "navmesh_reachable_from_road",
+      "status": "not_run"
+    },
+    {
+      "detail": "no kit given (--kit)",
+      "items": [],
+      "rule": "kit_covers_plan",
+      "status": "not_run"
+    },
+    {
+      "detail": "no kit given (--kit)",
+      "items": [],
+      "rule": "seams",
+      "status": "not_run"
+    },
+    {
+      "detail": "no kit given (--kit)",
+      "items": [],
+      "rule": "texel_density_uniform",
+      "status": "not_run"
+    },
+    {
+      "detail": "no kit given (--kit)",
+      "items": [],
+      "rule": "grounded",
+      "status": "not_run"
+    }
+  ],
+  "kind": "arch_lint",
+  "pass": true,
+  "pending": [
+    "gate `main-gate` (Gatehouse): no gatehouse piece kind yet",
+    "gate `inner-gate` (Gateway): no gatehouse piece kind yet",
+    "building `keep` (keep): no building piece kind yet",
+    "building `great-hall` (hall): no building piece kind yet"
+  ],
+  "plan": "rivervale-castle"
+}

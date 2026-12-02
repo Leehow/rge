@@ -1,0 +1,63 @@
+ENG-PERCH-INTEG — perch_acts directory split, move-only evidence
+Pre-split commit: ff34734820a94eebeba2dea4549bbf3391577761
+Scope: crates/agf-core/src/perch_acts.rs → crates/agf-core/src/perch_acts/*.rs
+
+Commands: git diff --no-index -M --stat --summary before after
+          git diff --no-index -M25% --summary before after
+Both snapshots used repository-relative source paths below before/ and after/.
+The default 50% rename threshold cannot represent the one-to-many split.
+At 25% Git matches the largest retained piece; the other five are new paths.
+
+ .../crates/agf-core/src/perch_acts/bake.rs         | 2762 ++++++++
+ .../crates/agf-core/src/perch_acts/clip.rs         |  215 +
+ .../crates/agf-core/src/perch_acts/contact.rs      | 1651 +++++
+ .../crates/agf-core/src/perch_acts/lint.rs         | 1389 ++++
+ .../crates/agf-core/src/perch_acts/mod.rs          |   33 +
+ .../crates/agf-core/src/perch_acts/tests.rs        | 1402 ++++
+ .../crates/agf-core/src/perch_acts.rs => /dev/null | 7390 --------------------
+ 7 files changed, 7452 insertions(+), 7390 deletions(-)
+ create mode 100644 after/crates/agf-core/src/perch_acts/bake.rs
+ create mode 100644 after/crates/agf-core/src/perch_acts/clip.rs
+ create mode 100644 after/crates/agf-core/src/perch_acts/contact.rs
+ create mode 100644 after/crates/agf-core/src/perch_acts/lint.rs
+ create mode 100644 after/crates/agf-core/src/perch_acts/mod.rs
+ create mode 100644 after/crates/agf-core/src/perch_acts/tests.rs
+ delete mode 100644 before/crates/agf-core/src/perch_acts.rs
+
+ rename before/crates/agf-core/src/perch_acts.rs => after/crates/agf-core/src/perch_acts/bake.rs (39%)
+ create mode 100644 after/crates/agf-core/src/perch_acts/clip.rs
+ create mode 100644 after/crates/agf-core/src/perch_acts/contact.rs
+ create mode 100644 after/crates/agf-core/src/perch_acts/lint.rs
+ create mode 100644 after/crates/agf-core/src/perch_acts/mod.rs
+ create mode 100644 after/crates/agf-core/src/perch_acts/tests.rs
+
+Original numbered ranges (inclusive; omitted lines are old module glue or blank):
+
+clip.rs     21–229
+contact.rs  308–397, 456–470, 483–1135, 1157–1388, 2294–2569,
+            2689–2771, 4754–4887, 5841–5995
+bake.rs     231–307, 398–455, 471–482, 1136–1156, 1446–2292,
+            2571–2687, 2773–2965, 2987–3963, 3966–4401
+lint.rs     1389–1443, 2967–2985, 4403–4752, 4889–5839
+tests.rs    5999–7389, dedented from the inline tests module
+mod.rs      1–10 (module docs), module declarations, re-exports
+
+Compared the transferred lines byte-for-byte after reversing only the module
+wiring: imports and re-exports, impl wrappers, sibling-only pub(super),
+qualification through the retained scratch schedule re-export, two doc-link
+paths, and the former inline test module's indentation. This preserves the
+act generation/sampling, mathematical constants, lint rules, test assertions
+and serde definitions. The exported names and test names were also compared
+directly. This is source evidence, not a PC build or test result.
+
+Normalized transferred body SHA-256 (before and after identical):
+clip    bc56a91587d102d5550ff7f41874dea002f4fca71f44d9c0ba62e9e424a01697
+contact 33a7cd56499b08f3bf5e8eed29d7d0b673e6677db1658d4c023c325925eb72a7
+bake    ee9676700b4d8d4a019aa84b27fe10e6f27393c9e92e9dc1f28f6186213050b5
+lint    1f72b478ddc2a7b8eae36928d1adcdb672942b0cf1d18b7e011ed1556fbad4f2
+tests   f2881497e7c61d6bddd043486585a7bc34336e6ae769ff1b0ea915b7542f4aaf
+Top-level export identifiers retained: 32 (including two crate-visible names)
+Unit test names and order retained: 17
+
+To inspect the committed split patch (after the runner writes the commit):
+  git diff -M25% ff347348 <split-sha> -- crates/agf-core/src/perch_acts.rs crates/agf-core/src/perch_acts/

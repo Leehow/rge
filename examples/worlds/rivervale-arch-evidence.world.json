@@ -1,0 +1,3032 @@
+{
+ "schema": "agf-world/0.1",
+ "id": "rivervale-arch-evidence",
+ "terrain": {
+  "size_m": 2048,
+  "resolution": 1025,
+  "seed": 20261124,
+  "base_height_m": 6,
+  "noise": [
+   {
+    "kind": "fbm",
+    "frequency_per_km": 0.45,
+    "amplitude_m": 45,
+    "octaves": 5
+   },
+   {
+    "kind": "ridged",
+    "frequency_per_km": 1.3,
+    "amplitude_m": 35,
+    "octaves": 5
+   },
+   {
+    "kind": "fbm",
+    "frequency_per_km": 6,
+    "amplitude_m": 4,
+    "octaves": 4
+   }
+  ],
+  "erosion": {
+   "droplets": 150000
+  },
+  "water_level_m": 0,
+  "far_ring": {
+   "size_m": 32768,
+   "resolution": 1025,
+   "blend_m": 2500,
+   "mountains": [
+    {
+     "kind": "ridged",
+     "frequency_per_km": 0.3,
+     "amplitude_m": 2000,
+     "octaves": 7,
+     "gain": 0.5
+    },
+    {
+     "kind": "fbm",
+     "frequency_per_km": 0.7,
+     "amplitude_m": 400,
+     "octaves": 5
+    }
+   ],
+   "mountain_rise_m": [
+    4000,
+    11000
+   ]
+  }
+ },
+ "layers": [
+  {
+   "id": "meadow",
+   "role": "terrain:grass"
+  },
+  {
+   "id": "shore",
+   "role": "terrain:sand",
+   "rules": {
+    "height_m": [
+     -2,
+     1.2
+    ],
+    "blend_m": 0.8
+   }
+  },
+  {
+   "id": "cliff",
+   "role": "terrain:rock",
+   "rules": {
+    "slope_deg": [
+     30,
+     90
+    ],
+    "blend_m": 10
+   }
+  },
+  {
+   "id": "snow",
+   "role": "terrain:snow",
+   "rules": {
+    "height_m": [
+     1000,
+     6000
+    ],
+    "slope_deg": [
+     0,
+     42
+    ],
+    "blend_m": 220
+   }
+  }
+ ],
+ "scatter": [
+  {
+   "id": "door-clutter",
+   "tags": [
+    "pot",
+    "bucket",
+    "sack"
+   ],
+   "anchor": "building_door",
+   "density_per_100m2": 45,
+   "cluster": {
+    "count": 3,
+    "radius_m": 0.7,
+    "jitter": 0.6
+   },
+   "offset_m": 0.04,
+   "band_m": 0.3,
+   "scale": [
+    0.9,
+    1.1
+   ],
+   "seed": 11
+  },
+  {
+   "id": "wall-carts",
+   "tags": [
+    "cart"
+   ],
+   "anchor": "building_wall",
+   "density_per_100m2": 2,
+   "offset_m": 0.15,
+   "band_m": 0.3,
+   "min_spacing_m": 10,
+   "max_instances": 3,
+   "yaw_jitter_deg": 14,
+   "seed": 12
+  },
+  {
+   "id": "wall-clutter",
+   "tags": [
+    "barrel",
+    "crate",
+    "firewood",
+    "hay",
+    "plank",
+    "leaning"
+   ],
+   "anchor": "building_wall",
+   "density_per_100m2": 16,
+   "cluster": {
+    "count": 2,
+    "radius_m": 1.1,
+    "jitter": 0.7
+   },
+   "offset_m": 0.04,
+   "band_m": 0.2,
+   "scale": [
+    0.9,
+    1.1
+   ],
+   "seed": 13
+  },
+  {
+   "id": "benches",
+   "tags": [
+    "bench"
+   ],
+   "anchor": "building_wall",
+   "density_per_100m2": 4,
+   "offset_m": 0.1,
+   "band_m": 2.2,
+   "min_spacing_m": 5,
+   "seed": 14
+  },
+  {
+   "id": "eave-cloth",
+   "tags": [
+    "cloth"
+   ],
+   "anchor": "under_eave",
+   "density_per_100m2": 9,
+   "mount_height_m": 2.8,
+   "offset_m": 0.02,
+   "min_spacing_m": 7.0,
+   "seed": 15
+  },
+  {
+   "id": "lane-fences",
+   "tags": [
+    "fence"
+   ],
+   "anchor": "road_edge",
+   "density_per_100m2": 1,
+   "step_m": 2.04,
+   "offset_m": 0.35,
+   "region_m": [
+    -40,
+    -20,
+    -21,
+    3
+   ],
+   "seed": 16
+  },
+  {
+   "id": "castle-cliff-faces",
+   "tags": [
+    "rock_face",
+    "cliff_large"
+   ],
+   "density_per_100m2": 6,
+   "region_m": [
+    8,
+    -44,
+    62,
+    6
+   ],
+   "constraints": {
+    "slope_deg": [
+     16,
+     90
+    ],
+    "height_m": [
+     0.0,
+     20
+    ]
+   },
+   "min_spacing_m": 3.0,
+   "scale": [
+    1.2,
+    2.0
+   ],
+   "lod_distances_m": [
+    45,
+    140,
+    700
+   ],
+   "seed": 21,
+   "tilt_to_slope": true,
+   "overlap_obstacles": true
+  },
+  {
+   "id": "castle-face-rocks",
+   "tags": [
+    "rock_face",
+    "cliff_large",
+    "boulder"
+   ],
+   "density_per_100m2": 40,
+   "region_m": [
+    14,
+    -16,
+    46,
+    4
+   ],
+   "constraints": {
+    "slope_deg": [
+     14,
+     90
+    ],
+    "height_m": [
+     0.3,
+     20
+    ]
+   },
+   "min_spacing_m": 2.8,
+   "scale": [
+    1.2,
+    2.2
+   ],
+   "lod_distances_m": [
+    45,
+    140,
+    700
+   ],
+   "seed": 28,
+   "tilt_to_slope": true,
+   "overlap_obstacles": true
+  },
+  {
+   "id": "castle-cliff-rubble",
+   "tags": [
+    "rubble",
+    "boulder"
+   ],
+   "density_per_100m2": 3,
+   "region_m": [
+    8,
+    -44,
+    62,
+    6
+   ],
+   "constraints": {
+    "slope_deg": [
+     8,
+     90
+    ],
+    "height_m": [
+     0.1,
+     20
+    ]
+   },
+   "cluster": {
+    "count": 3,
+    "radius_m": 1.8,
+    "jitter": 0.7
+   },
+   "scale": [
+    0.7,
+    1.5
+   ],
+   "lod_distances_m": [
+    35,
+    110,
+    500
+   ],
+   "seed": 22,
+   "overlap_obstacles": true
+  },
+  {
+   "id": "meadow-undergrowth",
+   "tags": [
+    "shrub",
+    "fern",
+    "weed"
+   ],
+   "density_per_100m2": 1.6,
+   "region_m": [
+    -76,
+    -76,
+    76,
+    76
+   ],
+   "constraints": {
+    "slope_deg": [
+     0,
+     32
+    ],
+    "height_m": [
+     0.5,
+     40
+    ],
+    "avoid_roads_m": 0.8
+   },
+   "cluster": {
+    "count": 4,
+    "radius_m": 1.4,
+    "jitter": 0.8
+   },
+   "scale": [
+    0.8,
+    1.25
+   ],
+   "lod_distances_m": [
+    25,
+    60,
+    140
+   ],
+   "seed": 23
+  },
+  {
+   "id": "deadwood",
+   "tags": [
+    "stump",
+    "log"
+   ],
+   "density_per_100m2": 0.12,
+   "region_m": [
+    -76,
+    -76,
+    76,
+    76
+   ],
+   "constraints": {
+    "slope_deg": [
+     0,
+     22
+    ],
+    "height_m": [
+     0.6,
+     40
+    ],
+    "avoid_roads_m": 2.0
+   },
+   "min_spacing_m": 6,
+   "scale": [
+    0.8,
+    1.15
+   ],
+   "lod_distances_m": [
+    40,
+    110,
+    300
+   ],
+   "seed": 24
+  },
+  {
+   "id": "wall-base-stones",
+   "tags": [
+    "rubble",
+    "stone"
+   ],
+   "anchor": "building_wall",
+   "density_per_100m2": 9,
+   "offset_m": 0.0,
+   "band_m": 0.25,
+   "scale": [
+    0.25,
+    0.5
+   ],
+   "lod_distances_m": [
+    30,
+    80,
+    200
+   ],
+   "seed": 25
+  },
+  {
+   "id": "wall-ladders",
+   "tags": [
+    "ladder"
+   ],
+   "anchor": "building_wall",
+   "density_per_100m2": 5,
+   "offset_m": 0.1,
+   "band_m": 0.3,
+   "min_spacing_m": 12,
+   "max_instances": 3,
+   "seed": 26
+  },
+  {
+   "id": "wall-undergrowth",
+   "tags": [
+    "weed",
+    "fern"
+   ],
+   "anchor": "building_wall",
+   "density_per_100m2": 10,
+   "offset_m": 0.0,
+   "band_m": 0.35,
+   "cluster": {
+    "count": 2,
+    "radius_m": 0.8,
+    "jitter": 0.8
+   },
+   "scale": [
+    0.6,
+    1.0
+   ],
+   "lod_distances_m": [
+    25,
+    60,
+    140
+   ],
+   "seed": 27
+  },
+  {
+   "id": "shore-reeds",
+   "source": {
+    "generator": "grass",
+    "params": {
+     "species": "reed"
+    }
+   },
+   "density_per_100m2": 160,
+   "region_m": [
+    -76,
+    -76,
+    76,
+    76
+   ],
+   "constraints": {
+    "height_m": [
+     0.06,
+     1.1
+    ],
+    "slope_deg": [
+     0,
+     40
+    ]
+   },
+   "cluster": {
+    "count": 3,
+    "radius_m": 0.6,
+    "jitter": 0.8
+   },
+   "scale": [
+    0.8,
+    1.3
+   ],
+   "lod_distances_m": [
+    90
+   ],
+   "seed": 31
+  },
+  {
+   "id": "meadow-grass",
+   "source": {
+    "generator": "grass",
+    "params": {
+     "species": "meadow"
+    }
+   },
+   "density_per_100m2": 55,
+   "region_m": [
+    -76,
+    -76,
+    76,
+    76
+   ],
+   "constraints": {
+    "height_m": [
+     0.6,
+     40
+    ],
+    "slope_deg": [
+     0,
+     34
+    ],
+    "avoid_roads_m": 0.2
+   },
+   "scale": [
+    0.8,
+    1.35
+   ],
+   "lod_distances_m": [
+    75
+   ],
+   "seed": 32
+  },
+  {
+   "id": "lakeside-willows",
+   "source": {
+    "generator": "tree",
+    "params": {
+     "species": "lakeside-willow"
+    }
+   },
+   "density_per_100m2": 1.5,
+   "region_m": [
+    -58,
+    -58,
+    58,
+    58
+   ],
+   "constraints": {
+    "height_m": [
+     0.25,
+     2.2
+    ],
+    "slope_deg": [
+     0,
+     26
+    ],
+    "min_distance_m": 18,
+    "avoid_roads_m": 5.0
+   },
+   "max_instances": 4,
+   "scale": [
+    0.85,
+    1.12
+   ],
+   "seed": 41
+  },
+  {
+   "id": "castle-hillside-amber",
+   "source": {
+    "generator": "tree",
+    "params": {
+     "species": "summer-oak"
+    }
+   },
+   "density_per_100m2": 1.4,
+   "region_m": [
+    10,
+    -28,
+    58,
+    16
+   ],
+   "constraints": {
+    "height_m": [
+     0.8,
+     10.5
+    ],
+    "slope_deg": [
+     0,
+     32
+    ],
+    "min_distance_m": 7.5,
+    "avoid_roads_m": 3.5
+   },
+   "max_instances": 6,
+   "scale": [
+    0.85,
+    1.15
+   ],
+   "seed": 42
+  },
+  {
+   "id": "castle-hillside-late-green",
+   "source": {
+    "generator": "tree",
+    "params": {
+     "species": "summer-oak"
+    }
+   },
+   "density_per_100m2": 1.0,
+   "region_m": [
+    10,
+    -28,
+    58,
+    16
+   ],
+   "constraints": {
+    "height_m": [
+     0.8,
+     10.5
+    ],
+    "slope_deg": [
+     0,
+     32
+    ],
+    "min_distance_m": 9.0,
+    "avoid_roads_m": 3.5
+   },
+   "max_instances": 4,
+   "scale": [
+    0.82,
+    1.08
+   ],
+   "seed": 43
+  },
+  {
+   "id": "crag-ledge-shrubs",
+   "tags": [
+    "shrub",
+    "fern"
+   ],
+   "density_per_100m2": 5.0,
+   "region_m": [
+    8,
+    -44,
+    62,
+    8
+   ],
+   "constraints": {
+    "slope_deg": [
+     12,
+     55
+    ],
+    "height_m": [
+     2.0,
+     40
+    ]
+   },
+   "cluster": {
+    "count": 3,
+    "radius_m": 1.2,
+    "jitter": 0.8
+   },
+   "scale": [
+    0.9,
+    1.4
+   ],
+   "lod_distances_m": [
+    45,
+    120,
+    300
+   ],
+   "seed": 29,
+   "overlap_obstacles": true
+  }
+ ],
+ "patches": [
+  {
+   "id": "village",
+   "source": "builtin:rivervale-village",
+   "trees": {
+    "summer": "summer-oak",
+    "autumn": "autumn-maple",
+    "birch": "birch",
+    "conifer": "shore-pine"
+   },
+   "rect_m": [
+    -80,
+    -80,
+    80,
+    80
+   ],
+   "blend_m": [
+    60,
+    520
+   ],
+   "relief": [
+    {
+     "id": "castle-cliff",
+     "center_m": [
+      34.5,
+      -18.0
+     ],
+     "radii_m": [
+      21.5,
+      19.5
+     ],
+     "lift_m": 5.5,
+     "edge": [
+      0.52,
+      0.7
+     ],
+     "above_m": [
+      3.0,
+      7.0
+     ]
+    }
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "tudor-tavern",
+   "kit": "timber_village",
+   "form": {
+    "footprint_m": [
+     5.6,
+     4.5
+    ],
+    "floors": 2,
+    "door_offset_m": 0.4
+   },
+   "style": {
+    "sag_m": 0.16,
+    "lean_deg": 1.8,
+    "timber_jitter_m": 0.05,
+    "timber_count_scale": 1.4,
+    "overhang_m": 0.25,
+    "thatch_thickness_m": 0.18,
+    "thatch_edge_noise": 0.22,
+    "moss": 0.3,
+    "bevel_m": 0.02,
+    "plaster_tint_jitter": 0.12,
+    "plaster_wall_variation": 0.08,
+    "seed": 101
+   }
+  },
+  {
+   "id": "tudor-smithy",
+   "kit": "timber_village",
+   "form": {
+    "footprint_m": [
+     6.0,
+     4.3
+    ],
+    "floors": 2,
+    "door_offset_m": -0.6
+   },
+   "style": {
+    "sag_m": 0.16,
+    "lean_deg": 1.8,
+    "timber_jitter_m": 0.05,
+    "timber_count_scale": 1.4,
+    "overhang_m": 0.25,
+    "thatch_thickness_m": 0.18,
+    "thatch_edge_noise": 0.22,
+    "moss": 0.3,
+    "bevel_m": 0.02,
+    "plaster_tint_jitter": 0.12,
+    "plaster_wall_variation": 0.08,
+    "seed": 118
+   }
+  },
+  {
+   "id": "tudor-manor",
+   "kit": "timber_village",
+   "form": {
+    "footprint_m": [
+     5.2,
+     4.6
+    ],
+    "floors": 2,
+    "door_offset_m": -0.75,
+    "roof_pitch_deg": 55
+   },
+   "style": {
+    "sag_m": 0.16,
+    "lean_deg": 1.8,
+    "timber_jitter_m": 0.05,
+    "timber_count_scale": 1.4,
+    "overhang_m": 0.25,
+    "thatch_thickness_m": 0.18,
+    "thatch_edge_noise": 0.22,
+    "moss": 0.3,
+    "bevel_m": 0.02,
+    "plaster_tint_jitter": 0.12,
+    "plaster_wall_variation": 0.08,
+    "seed": 135
+   }
+  },
+  {
+   "id": "lakeside-cottage-south",
+   "kit": "thatched_cottage",
+   "form": {
+    "footprint_m": [
+     6.4,
+     4.5
+    ]
+   },
+   "style": {
+    "sag_m": 0.16,
+    "lean_deg": 1.8,
+    "timber_jitter_m": 0.05,
+    "timber_count_scale": 1.4,
+    "overhang_m": 0.25,
+    "thatch_thickness_m": 0.18,
+    "thatch_edge_noise": 0.22,
+    "moss": 0.55,
+    "bevel_m": 0.02,
+    "plaster_tint_jitter": 0.12,
+    "plaster_wall_variation": 0.08,
+    "seed": 152
+   }
+  },
+  {
+   "id": "lakeside-cottage-north",
+   "kit": "thatched_cottage",
+   "form": {
+    "footprint_m": [
+     5.8,
+     4.3
+    ],
+    "door_offset_m": -0.8
+   },
+   "style": {
+    "sag_m": 0.16,
+    "lean_deg": 1.8,
+    "timber_jitter_m": 0.05,
+    "timber_count_scale": 1.4,
+    "overhang_m": 0.25,
+    "thatch_thickness_m": 0.18,
+    "thatch_edge_noise": 0.22,
+    "moss": 0.55,
+    "bevel_m": 0.02,
+    "plaster_tint_jitter": 0.12,
+    "plaster_wall_variation": 0.08,
+    "seed": 169
+   }
+  },
+  {
+   "id": "fisherman-cottage",
+   "kit": "thatched_cottage",
+   "form": {
+    "footprint_m": [
+     5.2,
+     4.1
+    ],
+    "door_offset_m": 0.5
+   },
+   "style": {
+    "sag_m": 0.16,
+    "lean_deg": 1.8,
+    "timber_jitter_m": 0.05,
+    "timber_count_scale": 1.4,
+    "overhang_m": 0.25,
+    "thatch_thickness_m": 0.18,
+    "thatch_edge_noise": 0.22,
+    "moss": 0.55,
+    "bevel_m": 0.02,
+    "plaster_tint_jitter": 0.12,
+    "plaster_wall_variation": 0.08,
+    "seed": 186
+   }
+  },
+  {
+   "id": "cliffside-castle-keep",
+   "kit": "castle",
+   "form": {
+    "footprint_m": [
+     7.4,
+     6.2
+    ],
+    "floors": 3,
+    "storey_height_m": 3.6,
+    "foundation_depth_m": 4.0,
+    "banners": 2,
+    "slits_per_wall": 2,
+    "bailey": {
+     "footprint_m": [
+      14.6,
+      12.2
+     ],
+     "wall_height_m": 5.6,
+     "wall_thickness_m": 1.1,
+     "keep_offset_m": [
+      0,
+      -1.8
+     ],
+     "gate_m": [
+      2.4,
+      3.2
+     ]
+    },
+    "towers": [
+     {
+      "at_m": [
+       -7.3,
+       6.1
+      ],
+      "radius_m": 2.1,
+      "height_m": 9.2,
+      "roof": "cone",
+      "cone_ratio": 2.3
+     },
+     {
+      "at_m": [
+       7.3,
+       6.1
+      ],
+      "radius_m": 2.1,
+      "height_m": 9.2,
+      "roof": "cone",
+      "cone_ratio": 2.3
+     },
+     {
+      "at_m": [
+       -7.3,
+       -6.1
+      ],
+      "radius_m": 2.4,
+      "height_m": 10.8,
+      "roof": "crenellated"
+     },
+     {
+      "at_m": [
+       7.3,
+       -6.1
+      ],
+      "radius_m": 2.4,
+      "height_m": 10.8,
+      "roof": "crenellated"
+     }
+    ]
+   },
+   "style": {
+    "moss": 0.35,
+    "seed": 203
+   }
+  }
+ ],
+ "sky": {
+  "preset": "day",
+  "sun_azimuth_deg": 80.0,
+  "sun_elevation_deg": 34.0,
+  "light_rig": {
+   "approach": [
+    [
+     58.5,
+     56.0
+    ],
+    [
+     45.0,
+     -15.0
+    ]
+   ],
+   "key_azimuth_deg": 45.0,
+   "key_elevation_deg": 37.0,
+   "key_cct_k": 5200,
+   "key_illuminance_lux": 48000,
+   "subject_in_sun": true,
+   "subject_radius_m": 35,
+   "key_to_fill": [
+    6.0,
+    8.0
+   ]
+  }
+ },
+ "atmosphere": {
+  "aerial_perspective": {
+   "enabled": true,
+   "rayleigh_scale": 1.4,
+   "mie_per_km": 0.08,
+   "mie_scale_height_m": 1500,
+   "start_m": 60
+  }
+ },
+ "water": {
+  "shallow_color": [
+   0.03,
+   0.06,
+   0.085
+  ],
+  "deep_color": [
+   0.014,
+   0.032,
+   0.06
+  ],
+  "absorption": [
+   0.9,
+   0.42,
+   0.28
+  ],
+  "scatter_color": [
+   0.016,
+   0.036,
+   0.062
+  ],
+  "reflection_strength": 0.92,
+  "wave_strength": 0.1
+ },
+ "gi": {
+  "enabled": false
+ },
+ "windmills": [],
+ "compounds": [
+  {
+   "id": "rivervale-castle",
+   "plan": "../compounds/rivervale-castle.plan.json",
+   "kit": "castle",
+   "service_kit": "timber_village",
+   "replaces": [
+    "cliffside-castle-keep"
+   ],
+   "style": {
+    "moss": 0.45,
+    "seed": 203
+   },
+   "modules": {
+    "keep": "tripo_castle_aged_keep",
+    "great_hall": "tripo_castle_aged_great_hall",
+    "gatehouse": "tripo_castle_aged_gatehouse",
+    "round_tower": "tripo_castle_aged_round_tower",
+    "square_tower": "tripo_castle_aged_square_tower",
+    "timber_gate": "tripo_castle_aged_timber_barbican",
+    "palisade_segment": "tripo_castle_aged_palisade_segment",
+    "palisade_gate_post": "tripo_castle_aged_palisade_gate_post"
+   },
+   "cliff_dressing": {
+    "models": [
+     "tripo_rock_cliff_wall_tall",
+     "tripo_rock_cliff_ledges",
+     "tripo_rock_cliff_overhang",
+     "tripo_rock_cliff_corner",
+     "tripo_rock_crag_a",
+     "tripo_rock_crag_b",
+     "tripo_rock_crag_c"
+    ],
+    "spacing_m": 7.0,
+    "scale": [
+     0.8,
+     1.2
+    ],
+    "offset_m": 1.5,
+    "sink_m": -0.5,
+    "min_facing": 0.1,
+    "seed": 5,
+    "slope": {
+     "slope_deg": [
+      30,
+      85
+     ],
+     "spacing_m": 6.5,
+     "height_m": [
+      5.0,
+      10.0
+     ],
+     "face_toward_m": [
+      60.0,
+      56.0
+     ],
+     "min_facing": -0.2,
+     "proud_m": 1.2,
+     "sink_m": 0.6,
+     "ward_margin_m": 1.5,
+     "road_clear_m": 4.5,
+     "min_ground_m": 1.0,
+     "region_m": [
+      6.0,
+      -48.0,
+      82.0,
+      4.0
+     ]
+    }
+   },
+   "road_surface": {
+    "role": "terrain:sand",
+    "width_m": 3.2
+   },
+   "families": {
+    "castle_stone": {
+     "anchor": "keep",
+     "members": [
+      "great_hall",
+      "gatehouse",
+      "round_tower",
+      "square_tower"
+     ],
+     "strength": 0.95,
+     "max_stretch": 2.0,
+     "kit": true,
+     "target_srgb": [
+      0.66,
+      0.61,
+      0.52
+     ],
+     "measure": [
+      "castle_stone"
+     ],
+     "protect": [
+      "castle_slate"
+     ],
+     "kit_max_chroma": 12.0,
+     "kit_hue_deg": [
+      40.0,
+      105.0
+     ],
+     "kit_hints": {
+      "castle_stone": [
+       0.62,
+       0.57,
+       0.48
+      ],
+      "castle_slate": [
+       0.24,
+       0.26,
+       0.3
+      ],
+      "castle_timber": [
+       0.36,
+       0.26,
+       0.17
+      ]
+     },
+     "delight": 0.6,
+     "albedo_band": [
+      0.3,
+      0.5
+     ],
+     "world_members": [
+      "castle-windmill"
+     ]
+    },
+    "castle_timber": {
+     "anchor": "timber_gate",
+     "members": [
+      "palisade_segment",
+      "palisade_gate_post"
+     ],
+     "strength": 0.95,
+     "max_stretch": 2.0,
+     "target_srgb": [
+      0.42,
+      0.34,
+      0.25
+     ],
+     "measure": [
+      "castle_timber"
+     ],
+     "protect": [
+      "castle_stone",
+      "castle_slate"
+     ],
+     "delight": 0.5,
+     "albedo_band": [
+      0.08,
+      0.25
+     ]
+    }
+   }
+  },
+  {
+   "id": "rivervale-far-castle",
+   "whole_model": "tripo_castle_aged_far_castle",
+   "plan": "../compounds/rivervale-far-castle.plan.json",
+   "kit": "castle",
+   "style": {
+    "moss": 0.5,
+    "seed": 311
+   }
+  }
+ ],
+ "cameras": [
+  {
+   "name": "overview_day",
+   "eye": [
+    -6.2,
+    12.25,
+    52.8
+   ],
+   "target": [
+    2,
+    5,
+    2
+   ],
+   "fov_deg": 38.9611,
+   "time_of_day": 12.0
+  },
+  {
+   "name": "overview_golden",
+   "eye": [
+    -6.2,
+    12.25,
+    52.8
+   ],
+   "target": [
+    2,
+    5,
+    2
+   ],
+   "fov_deg": 38.9611,
+   "time_of_day": 17.5
+  },
+  {
+   "name": "lakeside_high",
+   "eye": [
+    6,
+    9,
+    34
+   ],
+   "target": [
+    -11,
+    2,
+    16
+   ],
+   "fov_deg": 38.9611,
+   "time_of_day": 12.0
+  },
+  {
+   "name": "village_high",
+   "eye": [
+    -4,
+    13,
+    24
+   ],
+   "target": [
+    -19,
+    2.5,
+    10
+   ],
+   "fov_deg": 38.9611,
+   "time_of_day": 12.0
+  },
+  {
+   "name": "castle_high",
+   "eye": [
+    6,
+    16,
+    14
+   ],
+   "target": [
+    33,
+    9,
+    -17
+   ],
+   "fov_deg": 38.9611,
+   "time_of_day": 12.0
+  },
+  {
+   "name": "hero_alley",
+   "eye": [
+    -13,
+    null,
+    6.5
+   ],
+   "target": [
+    -19,
+    2.8,
+    0.5
+   ],
+   "fov_deg": 62.0,
+   "time_of_day": 17.5,
+   "eye_height_m": 1.6,
+   "hero": true,
+   "exposure_bias_ev": -0.6,
+   "lut": "../luts/dusk_alley.cube"
+  },
+  {
+   "name": "hero_castle",
+   "eye": [
+    58.5,
+    null,
+    56.0
+   ],
+   "eye_height_m": 1.7,
+   "target": [
+    45.0,
+    28.0,
+    -15.0
+   ],
+   "fov_deg": 38.0,
+   "time_of_day": 12.0,
+   "hero": true,
+   "lut": "../luts/neutral_day.cube",
+   "composition": {
+    "subject": [
+     "rivervale-castle"
+    ],
+    "anchor": [
+     "castle-windmill"
+    ],
+    "foreground_max_m": 25,
+    "background_min_m": 400,
+    "foreground_share": [
+     0.2,
+     0.5
+    ],
+    "midground_share": [
+     0.25,
+     0.6
+    ],
+    "background_share": [
+     0.25,
+     0.6
+    ],
+    "subject_share": [
+     0.1,
+     0.35
+    ],
+    "subject_sky_edge": [
+     0.5,
+     1.0
+    ],
+    "horizon": [
+     0.5,
+     0.8
+    ],
+    "frame_edges": {
+     "min_edges": 2,
+     "min_cover": 0.35,
+     "edges": [
+      "left",
+      "bottom",
+      "right"
+     ]
+    },
+    "top_edge_anchor_only": true,
+    "bare_wall_base_max_px": 120,
+    "value_separation_min": 0.12,
+    "elements": [
+     {
+      "name": "castle",
+      "ids": [
+       "rivervale-castle"
+      ],
+      "box": [
+       0.21,
+       0.06,
+       0.79,
+       0.62
+      ]
+     },
+     {
+      "name": "keep",
+      "ids": [
+       "rivervale-castle/keep"
+      ],
+      "box": [
+       0.34,
+       0.06,
+       0.45,
+       0.38
+      ]
+     },
+     {
+      "name": "cliff",
+      "ids": [
+       "rivervale-castle/cliff-rock"
+      ],
+      "box": [
+       0.16,
+       0.52,
+       0.56,
+       0.8
+      ]
+     },
+     {
+      "name": "gatehouse",
+      "ids": [
+       "rivervale-castle/timber-gate",
+       "rivervale-castle/palisade-post"
+      ],
+      "box": [
+       0.65,
+       0.47,
+       0.82,
+       0.72
+      ]
+     },
+     {
+      "name": "palisade",
+      "ids": [
+       "rivervale-castle/palisade",
+       "rivervale-castle/palisade-post"
+      ],
+      "box": [
+       0.52,
+       0.6,
+       0.87,
+       0.72
+      ]
+     },
+     {
+      "name": "windmill",
+      "ids": [
+       "castle-windmill"
+      ],
+      "box": [
+       0.78,
+       0.0,
+       1.0,
+       0.72
+      ]
+     },
+     {
+      "name": "road",
+      "ids": [
+       "rivervale-castle/road"
+      ],
+      "box": [
+       0.5,
+       0.7,
+       0.76,
+       1.0
+      ]
+     },
+     {
+      "name": "framing_tree",
+      "ids": [
+       "framing-oak"
+      ],
+      "box": [
+       0.0,
+       0.0,
+       0.37,
+       1.0
+      ]
+     },
+     {
+      "name": "far_castle",
+      "ids": [
+       "rivervale-far-castle"
+      ],
+      "box": [
+       0.04,
+       0.46,
+       0.1,
+       0.52
+      ]
+     },
+     {
+      "name": "birds",
+      "ids": [
+       "keep-rooks"
+      ],
+      "box": [
+       0.62,
+       0.14,
+       0.78,
+       0.28
+      ]
+     },
+     {
+      "name": "boulders",
+      "ids": [
+       "road-boulder-1",
+       "road-boulder-2",
+       "road-boulder-3"
+      ],
+      "box": [
+       0.74,
+       0.78,
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   },
+   "corridor": {
+    "width_m": 16.0,
+    "also_to_m": [
+     [
+      62.0,
+      10.0
+     ],
+     [
+      30.0,
+      -6.0
+     ]
+    ]
+   },
+   "frame_dressing": [
+    {
+     "id": "framing-oak",
+     "tree": "summer-oak",
+     "frame_x": -0.12,
+     "distance_m": 14.0,
+     "height_m": 12.5,
+     "yaw_deg": 40.0,
+     "sink_m": 0.2
+    }
+   ]
+  },
+  {
+   "name": "castle_lake",
+   "eye": [
+    0,
+    null,
+    12
+   ],
+   "eye_height_m": 1.6,
+   "target": [
+    34,
+    14,
+    -18
+   ],
+   "fov_deg": 45.0,
+   "time_of_day": 12.0
+  },
+  {
+   "name": "hero_lakeside",
+   "eye": [
+    9,
+    0.7,
+    36
+   ],
+   "target": [
+    -8,
+    1.8,
+    18
+   ],
+   "fov_deg": 40.0,
+   "time_of_day": 12.0,
+   "hero": true,
+   "lut": "../luts/neutral_day.cube"
+  },
+  {
+   "name": "windmill_lane",
+   "eye": [
+    -21.0,
+    10.0,
+    4.5
+   ],
+   "target": [
+    -25.5,
+    12.5,
+    -8.5
+   ],
+   "fov_deg": 55.0,
+   "time_of_day": 12.0,
+   "lut": "../luts/neutral_day.cube"
+  },
+  {
+   "name": "castle_topology",
+   "eye": [
+    110.0,
+    75.0,
+    60.0
+   ],
+   "target": [
+    35.0,
+    15.0,
+    -15.0
+   ],
+   "fov_deg": 45.0,
+   "time_of_day": 12.0
+  },
+  {
+   "name": "arch_evidence",
+   "eye": [
+    71.0,
+    30.0,
+    50.0
+   ],
+   "target": [
+    70.0,
+    26.5,
+    8.0
+   ],
+   "fov_deg": 42.0,
+   "time_of_day": 12.0,
+   "lut": "../luts/neutral_day.cube"
+  }
+ ],
+ "render": {
+  "auto_exposure": {
+   "enabled": true,
+   "target_display": 0.115,
+   "incident_window_ev": 0.25,
+   "low_fraction": 0.45,
+   "high_fraction": 0.55,
+   "min_ev": -3.0,
+   "max_ev": 3.0
+  },
+  "temporal": {
+   "backend": "off",
+   "render_scale": 1.0,
+   "sharpness": 0.35,
+   "warmup_frames": 32
+  }
+ },
+ "weathering": {
+  "growth": {
+   "north": 0.6,
+   "streaks": 0.45,
+   "streak_scale_m": 2.2,
+   "variation": 0.35,
+   "variation_scale_m": 8.0
+  },
+  "grime": {
+   "strength": 0.42,
+   "height_m": 1.1,
+   "color": [
+    0.56,
+    0.51,
+    0.44
+   ],
+   "desaturate": 0.3,
+   "cavity": 0.85,
+   "occlusion": 0.6,
+   "noise_scale_m": 1.2,
+   "noise": 0.85,
+   "receivers": [
+    "models"
+   ]
+  },
+  "moss": {
+   "strength": 0.6,
+   "max_slope_deg": 45,
+   "color": [
+    0.075,
+    0.105,
+    0.035
+   ],
+   "roughness": 0.92,
+   "noise_scale_m": 0.7,
+   "coverage": 0.32,
+   "receivers": [
+    "models"
+   ]
+  },
+  "wetness": {
+   "amount": 0.0,
+   "puddle_coverage": 0.1,
+   "puddle_scale_m": 3.5,
+   "puddle_max_slope_deg": 3,
+   "puddle_receivers": [
+    "terrain"
+   ]
+  },
+  "parallax": {
+   "scale_m": 0.045,
+   "fade_m": [
+    10.0,
+    24.0
+   ],
+   "steps": 6
+  }
+ },
+ "decals": {
+  "rules": [
+   {
+    "id": "wall-damp",
+    "anchor": "building_wall",
+    "atlas": [
+     "damp_rise"
+    ],
+    "size_m": [
+     2.8,
+     1.9,
+     2.8
+    ],
+    "offset_m": -0.7,
+    "step_m": 2.2,
+    "scale": [
+     0.85,
+     1.2
+    ],
+    "lift_m": 0.0,
+    "blend": "multiply",
+    "opacity": [
+     0.48,
+     0.7
+    ],
+    "tint": [
+     2.8,
+     2.6,
+     2.3
+    ],
+    "tint_jitter": 0.1,
+    "distance_fade_m": [
+     22.0,
+     38.0
+    ],
+    "edge_fade": 0.24,
+    "roughness_weight": 0.0,
+    "normal_weight": 0.0,
+    "wetness": 0.3
+   },
+   {
+    "id": "wall-stains",
+    "anchor": "building_wall",
+    "atlas": [
+     "damp_band",
+     "damp_green"
+    ],
+    "size_m": [
+     2.6,
+     1.8,
+     2.8
+    ],
+    "offset_m": -0.7,
+    "density_per_100m2": 24,
+    "min_spacing_m": 2.2,
+    "lift_m": 0.3,
+    "blend": "multiply",
+    "opacity": [
+     0.65,
+     0.85
+    ],
+    "tint": [
+     2.2,
+     2.0,
+     1.8
+    ],
+    "tint_jitter": 0.12,
+    "distance_fade_m": [
+     20.0,
+     36.0
+    ],
+    "edge_fade": 0.22,
+    "normal_weight": 0.3,
+    "wetness": 0.2
+   },
+   {
+    "id": "eave-drips",
+    "anchor": "under_eave",
+    "atlas": [
+     "drip_a",
+     "drip_b"
+    ],
+    "size_m": [
+     2.0,
+     2.4,
+     2.8
+    ],
+    "offset_m": -0.7,
+    "density_per_100m2": 52,
+    "mount_height_m": 4.4,
+    "scale": [
+     0.8,
+     1.15
+    ],
+    "blend": "multiply",
+    "opacity": [
+     0.78,
+     0.95
+    ],
+    "tint": [
+     1.8,
+     1.55,
+     1.3
+    ],
+    "tint_jitter": 0.12,
+    "min_spacing_m": 1.5,
+    "distance_fade_m": [
+     24.0,
+     42.0
+    ],
+    "edge_fade": 0.18,
+    "normal_weight": 0.25,
+    "wetness": 0.18
+   },
+   {
+    "id": "cottage-eave-drips",
+    "anchor": "under_eave",
+    "atlas": [
+     "drip_a",
+     "drip_b"
+    ],
+    "size_m": [
+     2.0,
+     2.0,
+     2.8
+    ],
+    "offset_m": -0.7,
+    "density_per_100m2": 42,
+    "mount_height_m": 3.0,
+    "scale": [
+     0.8,
+     1.15
+    ],
+    "blend": "multiply",
+    "opacity": [
+     0.72,
+     0.9
+    ],
+    "tint": [
+     1.9,
+     1.65,
+     1.35
+    ],
+    "tint_jitter": 0.12,
+    "min_spacing_m": 1.6,
+    "distance_fade_m": [
+     24.0,
+     42.0
+    ],
+    "edge_fade": 0.18,
+    "normal_weight": 0.22,
+    "wetness": 0.16
+   },
+   {
+    "id": "door-wear",
+    "anchor": "building_door",
+    "atlas": [
+     "wear"
+    ],
+    "size_m": [
+     2.0,
+     1.6,
+     1.0
+    ],
+    "step_m": 1.6,
+    "offset_m": 0.55,
+    "opacity": [
+     0.5,
+     0.72
+    ],
+    "tint": [
+     0.92,
+     0.86,
+     0.78
+    ],
+    "distance_fade_m": [
+     18.0,
+     32.0
+    ],
+    "edge_fade": 0.3,
+    "receivers": [
+     "terrain"
+    ]
+   },
+   {
+    "id": "road-mud",
+    "anchor": "road_edge",
+    "atlas": [
+     "mud"
+    ],
+    "size_m": [
+     2.4,
+     1.5,
+     1.0
+    ],
+    "density_per_100m2": 24,
+    "min_spacing_m": 1.6,
+    "scale": [
+     0.7,
+     1.3
+    ],
+    "offset_m": -0.35,
+    "yaw_jitter_deg": 12,
+    "opacity": [
+     0.55,
+     0.82
+    ],
+    "tint": [
+     0.55,
+     0.46,
+     0.36
+    ],
+    "tint_jitter": 0.15,
+    "distance_fade_m": [
+     20.0,
+     36.0
+    ],
+    "edge_fade": 0.28,
+    "wetness": 0.42,
+    "receivers": [
+     "terrain"
+    ]
+   }
+  ]
+ },
+ "trees": {
+  "species": {
+   "summer-oak": {
+    "preset": "oak",
+    "height_m": 8.6,
+    "crown_base": 0.32,
+    "crown_radius": 0.46,
+    "crown_profile": [
+     [
+      0.0,
+      0.45
+     ],
+     [
+      0.22,
+      1.0
+     ],
+     [
+      0.52,
+      1.02
+     ],
+     [
+      0.78,
+      0.78
+     ],
+     [
+      0.94,
+      0.42
+     ],
+     [
+      1.0,
+      0.1
+     ]
+    ],
+    "crown_irregularity": 0.56,
+    "apical_dominance": 0.22,
+    "trunk_wander": 0.12,
+    "foliage": {
+     "cluster_m": 0.45,
+     "twig_fill": 0.48,
+     "normal_bend": 0.75,
+     "palette": [
+      {
+       "color": [
+        0.5,
+        0.61,
+        0.36
+       ],
+       "weight": 3.0
+      },
+      {
+       "color": [
+        0.36,
+        0.48,
+        0.28
+       ],
+       "weight": 2.0
+      },
+      {
+       "color": [
+        0.66,
+        0.74,
+        0.42
+       ],
+       "weight": 1.8
+      }
+     ],
+     "palette_coherence": 0.75,
+     "hue_jitter": 0.24,
+     "lod1_ratio": 5.5
+    },
+    "bark": {
+     "tint": [
+      1.12,
+      1.04,
+      0.94
+     ]
+    }
+   },
+   "autumn-maple": {
+    "preset": "autumn_broadleaf",
+    "height_m": 8.8,
+    "crown_base": 0.21,
+    "crown_radius": 0.45,
+    "crown_profile": [
+     [
+      0.0,
+      0.55
+     ],
+     [
+      0.22,
+      1.05
+     ],
+     [
+      0.5,
+      0.96
+     ],
+     [
+      0.76,
+      0.72
+     ],
+     [
+      0.92,
+      0.4
+     ],
+     [
+      1.0,
+      0.08
+     ]
+    ],
+    "crown_irregularity": 0.58,
+    "apical_dominance": 0.3,
+    "gravitropism": 0.04,
+    "trunk_wander": 0.14,
+    "foliage": {
+     "cluster_m": 0.44,
+     "twig_fill": 0.52,
+     "normal_bend": 0.72,
+     "palette": [
+      {
+       "color": [
+        0.76,
+        0.2,
+        0.1
+       ],
+       "weight": 2.4
+      },
+      {
+       "color": [
+        0.96,
+        0.38,
+        0.13
+       ],
+       "weight": 3.0
+      },
+      {
+       "color": [
+        1.0,
+        0.78,
+        0.26
+       ],
+       "weight": 2.6
+      },
+      {
+       "color": [
+        0.5,
+        0.58,
+        0.24
+       ],
+       "weight": 0.9
+      }
+     ],
+     "palette_coherence": 0.85,
+     "hue_jitter": 0.25,
+     "lod1_ratio": 5.5
+    },
+    "bark": {
+     "tint": [
+      1.18,
+      1.06,
+      0.96
+     ]
+    }
+   },
+   "autumn-amber": {
+    "preset": "autumn_broadleaf",
+    "height_m": 8.4,
+    "crown_base": 0.23,
+    "crown_radius": 0.44,
+    "crown_profile": [
+     [
+      0.0,
+      0.5
+     ],
+     [
+      0.24,
+      1.02
+     ],
+     [
+      0.54,
+      0.94
+     ],
+     [
+      0.78,
+      0.68
+     ],
+     [
+      0.94,
+      0.36
+     ],
+     [
+      1.0,
+      0.08
+     ]
+    ],
+    "crown_irregularity": 0.54,
+    "apical_dominance": 0.34,
+    "gravitropism": 0.03,
+    "trunk_wander": 0.13,
+    "foliage": {
+     "cluster_m": 0.43,
+     "twig_fill": 0.5,
+     "normal_bend": 0.72,
+     "palette": [
+      {
+       "color": [
+        1.0,
+        0.82,
+        0.24
+       ],
+       "weight": 4.0
+      },
+      {
+       "color": [
+        0.98,
+        0.66,
+        0.18
+       ],
+       "weight": 2.5
+      },
+      {
+       "color": [
+        0.74,
+        0.72,
+        0.26
+       ],
+       "weight": 1.2
+      }
+     ],
+     "palette_coherence": 0.82,
+     "hue_jitter": 0.24,
+     "lod1_ratio": 5.5
+    },
+    "bark": {
+     "tint": [
+      1.15,
+      1.05,
+      0.95
+     ]
+    }
+   },
+   "birch": {
+    "preset": "birch",
+    "height_m": 11.2,
+    "crown_base": 0.33,
+    "crown_radius": 0.28,
+    "crown_profile": [
+     [
+      0.0,
+      0.4
+     ],
+     [
+      0.25,
+      0.92
+     ],
+     [
+      0.55,
+      1.0
+     ],
+     [
+      0.8,
+      0.68
+     ],
+     [
+      1.0,
+      0.12
+     ]
+    ],
+    "crown_irregularity": 0.48,
+    "apical_dominance": 0.68,
+    "gravitropism": -0.07,
+    "trunk_wander": 0.1,
+    "foliage": {
+     "cluster_m": 0.36,
+     "hang": 0.42,
+     "twig_fill": 0.52,
+     "normal_bend": 0.7,
+     "palette": [
+      {
+       "color": [
+        0.56,
+        0.67,
+        0.4
+       ],
+       "weight": 2.5
+      },
+      {
+       "color": [
+        0.44,
+        0.56,
+        0.33
+       ],
+       "weight": 1.5
+      },
+      {
+       "color": [
+        0.68,
+        0.75,
+        0.44
+       ],
+       "weight": 1.0
+      }
+     ],
+     "palette_coherence": 0.7,
+     "hue_jitter": 0.22
+    },
+    "bark": {
+     "tint": [
+      2.15,
+      2.08,
+      1.96
+     ],
+     "tile_scale": 0.6
+    }
+   },
+   "shore-pine": {
+    "preset": "pine",
+    "height_m": 13.5,
+    "crown_base": 0.14,
+    "crown_radius": 0.27,
+    "crown_irregularity": 0.28,
+    "whorl_branches": [
+     6,
+     9
+    ],
+    "whorl_spacing": 0.046,
+    "branch_angle_deg": -10.0,
+    "foliage": {
+     "cluster_m": 0.76,
+     "palette": [
+      {
+       "color": [
+        0.28,
+        0.4,
+        0.26
+       ],
+       "weight": 2.5
+      },
+      {
+       "color": [
+        0.2,
+        0.32,
+        0.22
+       ],
+       "weight": 1.5
+      },
+      {
+       "color": [
+        0.38,
+        0.49,
+        0.3
+       ],
+       "weight": 1.0
+      }
+     ],
+     "hue_jitter": 0.26,
+     "lod1_ratio": 4.0
+    }
+   },
+   "lakeside-willow": {
+    "preset": "willow",
+    "height_m": 8.8,
+    "crown_base": 0.3,
+    "crown_radius": 0.48,
+    "crown_irregularity": 0.46,
+    "trunk_wander": 0.14,
+    "pendulous": 0.35,
+    "foliage": {
+     "cluster_m": 0.4,
+     "elongation": 2.3,
+     "hang": 0.92,
+     "twig_fill": 0.85,
+     "normal_bend": 0.65,
+     "palette": [
+      {
+       "color": [
+        0.48,
+        0.59,
+        0.37
+       ],
+       "weight": 2.5
+      },
+      {
+       "color": [
+        0.58,
+        0.66,
+        0.41
+       ],
+       "weight": 1.5
+      },
+      {
+       "color": [
+        0.38,
+        0.49,
+        0.3
+       ],
+       "weight": 1.0
+      }
+     ],
+     "palette_coherence": 0.72,
+     "hue_jitter": 0.22,
+     "lod1_ratio": 3.5
+    },
+    "bark": {
+     "tint": [
+      1.05,
+      0.98,
+      0.9
+     ]
+    }
+   }
+  },
+  "variants": 3,
+  "lod": {
+   "distances_m": [
+    20,
+    45,
+    70
+   ],
+   "cull_m": 1500,
+   "impostor": {
+    "frames": 8,
+    "frame_px": 160,
+    "fade_m": 8
+   }
+  },
+  "season": "summer",
+  "season_variants": {
+   "autumn-maple": {
+    "summer": "summer-oak"
+   },
+   "autumn-amber": {
+    "summer": "summer-oak"
+   }
+  }
+ },
+ "props": [
+  {
+   "id": "road-boulder-1",
+   "model": "tripo_rock_boulder_l",
+   "at_m": [
+    63.8,
+    41.5
+   ],
+   "yaw_deg": 20,
+   "scale": 0.7,
+   "sink_m": 0.6
+  },
+  {
+   "id": "road-boulder-2",
+   "model": "tripo_rock_boulder_m",
+   "at_m": [
+    62.3,
+    46.8
+   ],
+   "yaw_deg": 130,
+   "scale": 1.1,
+   "sink_m": 0.4
+  },
+  {
+   "id": "road-boulder-3",
+   "model": "tripo_rock_boulder_s",
+   "at_m": [
+    61.6,
+    44.2
+   ],
+   "yaw_deg": 200,
+   "scale": 1.0,
+   "sink_m": 0.2
+  },
+  {
+   "at_m": [
+    69.258,
+    14.596
+   ],
+   "hulls": [
+    {
+     "box": {
+      "max": [
+       4.0,
+       1.6,
+       1.45
+      ],
+      "min": [
+       -4.0,
+       0.0,
+       -1.45
+      ]
+     },
+     "role": "batter"
+    },
+    {
+     "box": {
+      "max": [
+       4.0,
+       9.0,
+       1.45
+      ],
+      "min": [
+       -4.0,
+       1.6,
+       -0.95
+      ]
+     },
+     "role": "body"
+    },
+    {
+     "box": {
+      "max": [
+       4.0,
+       10.9,
+       -0.35
+      ],
+      "min": [
+       -4.0,
+       9.0,
+       -0.95
+      ]
+     },
+     "role": "parapet"
+    }
+   ],
+   "id": "evidence-run.run-e0.151",
+   "model": "arch_evidence-run_wall-curtain-l8-h9",
+   "y_m": 17.75,
+   "yaw_deg": -169.875
+  },
+  {
+   "at_m": [
+    69.258,
+    14.596
+   ],
+   "hulls": [
+    {
+     "box": {
+      "max": [
+       4.0,
+       2.0,
+       1.45
+      ],
+      "min": [
+       -4.0,
+       0.0,
+       -1.45
+      ]
+     },
+     "role": "footing"
+    }
+   ],
+   "id": "evidence-run.run-e0.151.f",
+   "model": "arch_evidence-run_footing-curtain-l8-h2",
+   "y_m": 15.75,
+   "yaw_deg": -169.875
+  },
+  {
+   "at_m": [
+    75.164,
+    13.541
+   ],
+   "hulls": [
+    {
+     "box": {
+      "max": [
+       2.0,
+       1.6,
+       1.45
+      ],
+      "min": [
+       -2.0,
+       0.0,
+       -1.45
+      ]
+     },
+     "role": "batter"
+    },
+    {
+     "box": {
+      "max": [
+       2.0,
+       9.0,
+       1.45
+      ],
+      "min": [
+       -2.0,
+       1.6,
+       -0.95
+      ]
+     },
+     "role": "body"
+    },
+    {
+     "box": {
+      "max": [
+       2.0,
+       10.9,
+       -0.35
+      ],
+      "min": [
+       -2.0,
+       9.0,
+       -0.95
+      ]
+     },
+     "role": "parapet"
+    }
+   ],
+   "id": "evidence-run.run-e0.951",
+   "model": "arch_evidence-run_wall-curtain-l4-h9",
+   "y_m": 17.75,
+   "yaw_deg": -169.875
+  },
+  {
+   "at_m": [
+    75.164,
+    13.541
+   ],
+   "hulls": [
+    {
+     "box": {
+      "max": [
+       2.0,
+       2.0,
+       1.45
+      ],
+      "min": [
+       -2.0,
+       0.0,
+       -1.45
+      ]
+     },
+     "role": "footing"
+    }
+   ],
+   "id": "evidence-run.run-e0.951.f",
+   "model": "arch_evidence-run_footing-curtain-l4-h2",
+   "y_m": 15.75,
+   "yaw_deg": -169.875
+  },
+  {
+   "at_m": [
+    77.626,
+    13.102
+   ],
+   "hulls": [
+    {
+     "box": {
+      "max": [
+       0.5,
+       1.6,
+       1.45
+      ],
+      "min": [
+       -0.5,
+       0.0,
+       -1.45
+      ]
+     },
+     "role": "batter"
+    },
+    {
+     "box": {
+      "max": [
+       0.5,
+       9.0,
+       1.45
+      ],
+      "min": [
+       -0.5,
+       1.6,
+       -0.95
+      ]
+     },
+     "role": "body"
+    },
+    {
+     "box": {
+      "max": [
+       0.5,
+       10.9,
+       -0.35
+      ],
+      "min": [
+       -0.5,
+       9.0,
+       -0.95
+      ]
+     },
+     "role": "parapet"
+    }
+   ],
+   "id": "evidence-run.run-e0.1351",
+   "model": "arch_evidence-run_wall-curtain-l1-h9",
+   "y_m": 17.75,
+   "yaw_deg": -169.875
+  },
+  {
+   "at_m": [
+    77.626,
+    13.102
+   ],
+   "hulls": [
+    {
+     "box": {
+      "max": [
+       0.5,
+       2.0,
+       1.45
+      ],
+      "min": [
+       -0.5,
+       0.0,
+       -1.45
+      ]
+     },
+     "role": "footing"
+    }
+   ],
+   "id": "evidence-run.run-e0.1351.f",
+   "model": "arch_evidence-run_footing-curtain-l1-h2",
+   "y_m": 15.75,
+   "yaw_deg": -169.875
+  },
+  {
+   "at_m": [
+    64.0,
+    16.5
+   ],
+   "hulls": [
+    {
+     "cylinder": {
+      "center_xz": [
+       0.0,
+       0.0
+      ],
+      "radius": 3.6,
+      "y": [
+       0.0,
+       2.0
+      ]
+     },
+     "role": "tower_footing"
+    }
+   ],
+   "id": "evidence-run.flanker.90",
+   "model": "arch_evidence-run_tower-round-r3-tower-footing-h2",
+   "y_m": 16.25,
+   "yaw_deg": -169.875
+  },
+  {
+   "at_m": [
+    64.0,
+    16.5
+   ],
+   "hulls": [
+    {
+     "cylinder": {
+      "center_xz": [
+       0.0,
+       0.0
+      ],
+      "radius": 3.6,
+      "y": [
+       0.0,
+       2.0
+      ]
+     },
+     "role": "tower_base"
+    }
+   ],
+   "id": "evidence-run.flanker.0",
+   "model": "arch_evidence-run_tower-round-r3-tower-base-h2",
+   "y_m": 18.25,
+   "yaw_deg": -169.875
+  },
+  {
+   "at_m": [
+    64.004,
+    16.522
+   ],
+   "hulls": [
+    {
+     "cylinder": {
+      "center_xz": [
+       0.0,
+       0.023
+      ],
+      "radius": 3.0,
+      "y": [
+       0.0,
+       4.0
+      ]
+     },
+     "role": "tower_body"
+    }
+   ],
+   "id": "evidence-run.flanker.1",
+   "model": "arch_evidence-run_tower-round-r3-tower-body-h4-s1",
+   "y_m": 20.25,
+   "yaw_deg": -169.875
+  },
+  {
+   "at_m": [
+    64.004,
+    16.522
+   ],
+   "hulls": [
+    {
+     "cylinder": {
+      "center_xz": [
+       0.0,
+       0.023
+      ],
+      "radius": 3.0,
+      "y": [
+       0.0,
+       4.0
+      ]
+     },
+     "role": "tower_body"
+    }
+   ],
+   "id": "evidence-run.flanker.2",
+   "model": "arch_evidence-run_tower-round-r3-tower-body-h4-s1",
+   "y_m": 24.25,
+   "yaw_deg": -169.875
+  },
+  {
+   "at_m": [
+    64.0,
+    16.5
+   ],
+   "hulls": [
+    {
+     "cylinder": {
+      "center_xz": [
+       0.0,
+       0.0
+      ],
+      "radius": 3.0,
+      "y": [
+       0.0,
+       1.0
+      ]
+     },
+     "role": "tower_body"
+    }
+   ],
+   "id": "evidence-run.flanker.3",
+   "model": "arch_evidence-run_tower-round-r3-tower-body-h1-s0",
+   "y_m": 28.25,
+   "yaw_deg": -169.875
+  },
+  {
+   "at_m": [
+    64.0,
+    16.5
+   ],
+   "hulls": [
+    {
+     "cylinder": {
+      "center_xz": [
+       0.0,
+       0.0
+      ],
+      "radius": 3.0,
+      "y": [
+       0.0,
+       0.5
+      ]
+     },
+     "role": "tower_body"
+    }
+   ],
+   "id": "evidence-run.flanker.4",
+   "model": "arch_evidence-run_tower-round-r3-tower-body-h0p5-s0",
+   "y_m": 29.25,
+   "yaw_deg": -169.875
+  },
+  {
+   "at_m": [
+    64.0,
+    16.5
+   ],
+   "hulls": [
+    {
+     "cylinder": {
+      "center_xz": [
+       0.0,
+       0.0
+      ],
+      "radius": 3.0,
+      "y": [
+       0.0,
+       1.0
+      ]
+     },
+     "role": "tower_top"
+    }
+   ],
+   "id": "evidence-run.flanker.5",
+   "model": "arch_evidence-run_tower-round-r3-tower-top-cone-h1",
+   "y_m": 29.75,
+   "yaw_deg": -169.875
+  },
+  {
+   "at_m": [
+    64.0,
+    16.5
+   ],
+   "hulls": [
+    {
+     "cone": {
+      "center_xz": [
+       0.0,
+       0.0
+      ],
+      "radius": 3.35,
+      "y": [
+       0.0,
+       7.5
+      ]
+     },
+     "role": "roof"
+    }
+   ],
+   "id": "evidence-run.flanker.6",
+   "model": "arch_evidence-run_tower-round-r3-tower-roof-cone-h7p5-o0p35",
+   "y_m": 30.75,
+   "yaw_deg": -169.875
+  }
+ ],
+ "wildlife": {
+  "flocks": [
+   {
+    "id": "keep-rooks",
+    "count": 14,
+    "center_m": [
+     61.0,
+     -4.0
+    ],
+    "radius_m": 6.0,
+    "altitude_m": [
+     38.0,
+     44.0
+    ],
+    "speed_mps": 7.0,
+    "span_m": 2.0,
+    "seed": 4
+   }
+  ]
+ },
+ "clouds": {
+  "altitude_m": [
+   1100,
+   1800
+  ],
+  "coverage": 0.5,
+  "density_per_km": 40,
+  "cloud_type": 0.8,
+  "type_variation": 0.5,
+  "weather": {
+   "scale_m": 20000,
+   "cells": 12
+  },
+  "shape_scale_m": 1600,
+  "detail_scale_m": 220,
+  "detail_strength": 0.55,
+  "dome_relief": 0.6,
+  "domain_warp": 0.15,
+  "wind_m_s": [
+   6,
+   2
+  ],
+  "seed": 3,
+  "actor_shadow": 2.0,
+  "lighting": {
+   "phase_g": [
+    0.8,
+    -0.3
+   ],
+   "phase_back_weight": 0.3,
+   "multi_scatter": [
+    0.75,
+    0.45,
+    0.35
+   ],
+   "powder": 0.6,
+   "ambient": 0.4,
+   "ms_octaves": 6
+  },
+  "quality": {
+   "march_steps": 64,
+   "light_steps": 6,
+   "max_distance_m": 60000,
+   "march_scale": 0.5,
+   "temporal_blend": 0.1,
+   "near_fade_m": 80
+  },
+  "shadows": {
+   "strength": 0.75,
+   "extent_m": 20000
+  }
+ },
+ "clearings": [
+  [
+   62.0,
+   30.0,
+   14.0
+  ],
+  [
+   66.0,
+   16.0,
+   12.0
+  ],
+  [
+   57.0,
+   42.0,
+   10.0
+  ],
+  [
+   70.0,
+   22.0,
+   9.0
+  ]
+ ],
+ "relief": [
+  {
+   "id": "gate-saddle",
+   "ramp": {
+    "path_m": [
+     [
+      61.5,
+      68.0,
+      18.6
+     ],
+     [
+      62.0,
+      40.0,
+      18.8
+     ],
+     [
+      63.5,
+      24.0,
+      18.5
+     ],
+     [
+      64.5,
+      11.5,
+      18.3
+     ],
+     [
+      61.5,
+      7.0,
+      19.5
+     ]
+    ],
+    "half_width_m": 4.5,
+    "shoulder_m": 20.0,
+    "mode": "both",
+    "shoulder_left_m": 5.0
+   }
+  }
+ ],
+ "forest": {
+  "biomes": [
+   {
+    "id": "valley-broadleaf",
+    "species": {
+     "summer-oak": 3.0,
+     "autumn-maple": 2.5,
+     "autumn-amber": 1.2,
+     "birch": 1.0,
+     "shore-pine": 0.8
+    },
+    "edge_species": {
+     "birch": 2.0,
+     "autumn-amber": 1.0
+    },
+    "height_m": [
+     0.8,
+     420
+    ],
+    "height_blend_m": 60,
+    "slope_deg": [
+     30,
+     42
+    ],
+    "spacing_m": 5.0,
+    "scale": [
+     0.85,
+     1.2
+    ]
+   },
+   {
+    "id": "montane-conifer",
+    "species": {
+     "shore-pine": 4.0,
+     "birch": 0.6
+    },
+    "height_m": [
+     300,
+     1500
+    ],
+    "height_blend_m": 120,
+    "slope_deg": [
+     42,
+     58
+    ],
+    "spacing_m": 4.5,
+    "scale": [
+     0.8,
+     1.2
+    ]
+   },
+   {
+    "id": "riverbank",
+    "species": {
+     "lakeside-willow": 2.0,
+     "birch": 1.5,
+     "autumn-amber": 0.5
+    },
+    "height_m": [
+     0.4,
+     40
+    ],
+    "moisture": [
+     0.72,
+     1.0
+    ],
+    "density": 0.7,
+    "spacing_m": 8,
+    "scale": [
+     0.85,
+     1.1
+    ]
+   }
+  ],
+  "coverage": {
+   "threshold": 0.12,
+   "clearing_threshold": 0.72
+  },
+  "exclude": {
+   "patch_margin_m": 6,
+   "patch_ramp_m": 40,
+   "water_m": 5,
+   "meadow_m": 25
+  },
+  "tiers": {
+   "near_m": 90,
+   "impostor_m": 650,
+   "fade_m": 180
+  }
+ }
+}

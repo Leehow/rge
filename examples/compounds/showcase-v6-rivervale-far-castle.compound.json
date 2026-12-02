@@ -1,0 +1,128 @@
+{
+ "schema": "rge-compound/0.1",
+ "spec": {
+  "id": "rivervale-far-castle",
+  "kind": "castle",
+  "seed": 31,
+  "site": {
+   "search_center_m": [
+    25.1,
+    -425.5
+   ],
+   "search_radius_m": 20.0,
+   "crag": {
+    "half_length_m": 26.0,
+    "half_width_m": 15.0,
+    "lift_m": 26.0,
+    "cliff_band_m": 6.0,
+    "slope_band_m": 30.0,
+    "outcrop_m": 2.5
+   }
+  },
+  "approach": {
+   "from_m": [
+    -170.0,
+    -226.0
+   ],
+   "inner_gate_turn_deg": 30.0
+  },
+  "wards": [
+   {
+    "id": "outer",
+    "radius_m": 18.0,
+    "wall_height_m": 6.0,
+    "wall_thickness_m": 1.5,
+    "elongation": 1.8,
+    "outline_tolerance_m": 1.0
+   },
+   {
+    "id": "inner",
+    "radius_m": 10.0,
+    "wall_height_m": 7.0,
+    "wall_thickness_m": 1.8,
+    "elongation": 1.2,
+    "shift_m": -2.0
+   }
+  ],
+  "towers": {
+   "spacing_m": [
+    9.0,
+    15.0
+   ],
+   "radius_m": [
+    1.8,
+    2.6
+   ],
+   "rise_m": [
+    2.5,
+    6.0
+   ],
+   "square_fraction": 0.25,
+   "roofs": {
+    "conical": 0.7,
+    "pyramidal": 0.1,
+    "crenellated": 0.2
+   }
+  },
+  "buildings": [
+   {
+    "id": "keep",
+    "role": "keep",
+    "ward": "inner",
+    "footprint_m": [
+     7.0,
+     7.0
+    ],
+    "height_m": 16.0,
+    "roof": "pyramidal",
+    "roof_pitch_deg": 58,
+    "place": "cliff_edge",
+    "annexes": {
+     "stair_turret": true,
+     "bartizans": 2,
+     "forebuilding": false
+    }
+   },
+   {
+    "id": "chapel",
+    "role": "chapel",
+    "ward": "outer",
+    "footprint_m": [
+     9.0,
+     5.0
+    ],
+    "height_m": 6.5,
+    "roof": "gable",
+    "roof_pitch_deg": 58,
+    "place": "any"
+   },
+   {
+    "id": "gatehouse",
+    "role": "gatehouse",
+    "footprint_m": [
+     7.0,
+     5.0
+    ],
+    "height_m": 8.0,
+    "roof": "crenellated"
+   }
+  ],
+  "silhouette": {
+   "dominant_min_ratio": 1.2,
+   "secondary_count": [
+    2,
+    3
+   ],
+   "secondary_band": [
+    0.55,
+    0.85
+   ],
+   "adjacent_min_delta_m": 1.5,
+   "terrace_min_step_m": 2.0,
+   "skyline_min_roofs": 3,
+   "views": [
+    "hero_castle"
+   ]
+  }
+ }
+}

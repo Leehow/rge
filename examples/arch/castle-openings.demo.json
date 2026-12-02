@@ -1,0 +1,123 @@
+{
+  "schema": "rge-arch-openings-demo/0.1",
+  "id": "castle-openings-evidence",
+  "catalog": "../../assets/kits/castle-openings.openings.json",
+  "wall": {
+    "id": "evidence_wall",
+    "length_m": 16.0,
+    "height_m": 9.0,
+    "thickness_m": 2.4,
+    "batter_m": [1.4, 0.45],
+    "base_course_m": 0.36,
+    "corbels_m": [0.9, 0.45, 0.25],
+    "string_course_m": [4.35, 0.20],
+    "parapet": {
+      "height_m": 1.9,
+      "thickness_m": 0.55,
+      "merlon_width_m": 1.7,
+      "crenel_width_m": 0.7,
+      "crenel_height_m": 1.05,
+      "cap_m": 0.08
+    },
+    "origin_m": [0.0, 0.0, 0.0],
+    "yaw_deg": 0.0,
+    "openings": [
+      {
+        "id": "wall_door",
+        "opening": "door",
+        "stations_m": [2.5],
+        "elevation_m": 0.0,
+        "face": "outer",
+        "head_override": "round"
+      },
+      {
+        "id": "wall_arrow_loop",
+        "opening": "arrow_loop",
+        "stations_m": [5.2],
+        "elevation_m": 2.35,
+        "face": "outer"
+      },
+      {
+        "id": "wall_gothic_window",
+        "opening": "gothic_window",
+        "stations_m": [8.0],
+        "elevation_m": 4.95,
+        "face": "outer"
+      },
+      {
+        "id": "wall_cross_window",
+        "opening": "cross_window",
+        "stations_m": [10.8],
+        "elevation_m": 2.35,
+        "face": "outer"
+      },
+      {
+        "id": "wall_shuttered_window",
+        "opening": "shuttered_window",
+        "stations_m": [13.45],
+        "elevation_m": 5.30,
+        "face": "outer"
+      },
+      {
+        "id": "wall_mullioned_window",
+        "opening": "mullioned_window",
+        "stations_m": [2.85],
+        "elevation_m": 5.15,
+        "face": "outer"
+      }
+    ]
+  },
+  "tower": {
+    "id": "evidence_tower",
+    "shape": "round",
+    "radius_m": 3.5,
+    "height_m": 13.0,
+    "base_h_m": 1.8,
+    "top_h_m": 1.0,
+    "batter_m": [1.4, 0.50],
+    "base_course_m": 0.36,
+    "roof_height_m": 7.0,
+    "roof_overhang_m": 0.40,
+    "center_m": [0.0, 0.0, 0.0],
+    "outward_yaw_deg": 0.0,
+    "openings": [
+      {
+        "id": "tower_door",
+        "opening": "door",
+        "azimuths_deg": [0.0],
+        "elevation_m": 0.0,
+        "head_override": "pointed"
+      },
+      {
+        "id": "tower_arrow_loop",
+        "opening": "arrow_loop",
+        "azimuths_deg": [-34.0],
+        "elevation_m": 3.95
+      },
+      {
+        "id": "tower_cross_window",
+        "opening": "cross_window",
+        "azimuths_deg": [34.0],
+        "elevation_m": 3.95
+      },
+      {
+        "id": "tower_gothic_window",
+        "opening": "gothic_window",
+        "azimuths_deg": [-36.0],
+        "elevation_m": 7.65
+      },
+      {
+        "id": "tower_shuttered_window",
+        "opening": "shuttered_window",
+        "azimuths_deg": [44.0],
+        "elevation_m": 8.05
+      },
+      {
+        "id": "tower_mullioned_window",
+        "opening": "mullioned_window",
+        "azimuths_deg": [4.0],
+        "elevation_m": 7.85
+      }
+    ]
+  }
+}

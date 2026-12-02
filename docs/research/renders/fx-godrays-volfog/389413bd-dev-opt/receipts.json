@@ -1,0 +1,204 @@
+{
+  "032": {
+    "status": "failed",
+    "reason": "test-1: LPC record does not match the requested job and commit",
+    "receipt": "032.json",
+    "receipt_sha256": "7668f0704955efd9c97f60afd12769f56bb232a47858be5c15256e6ffa28410c",
+    "stages": [
+      {
+        "stage": "test-1",
+        "job": "20261128-235401-62839-fx-godrays-volfog-3b6667",
+        "requested_commit": "96b7dda839758312ca7c572873d40ad8814dca46",
+        "actual_commit": "00e98a7282841b30064616a6600a34dbb353390b",
+        "dirty": "0",
+        "host": "leehowpc",
+        "backend": "dx12",
+        "command": "cargo test --offline --locked -p agf-client --profile dev-opt --lib s01_all_example_worlds_parse_and_self_diff_is_none",
+        "exit_code": 0,
+        "elapsed_seconds": 4152.748,
+        "results": [
+          {
+            "verdict": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "filtered": 145,
+            "harness_seconds": 0.11
+          }
+        ],
+        "reported_metrics": [],
+        "log_sha256": "c9a98cf4b1e40dab07ed8aaf01f27f5a45442085ed044e29b569f4ddd94009c9",
+        "lpc_record_sha256": "a87ec1c9a1d8235e59f1e5d79136dc776d39e2ea5d6d0e943e1bf852266a228d"
+      }
+    ]
+  },
+  "033": {
+    "status": "ok",
+    "reason": "completed",
+    "receipt": "033.json",
+    "receipt_sha256": "688a60d493e5b2921a278e8dd7a38f72facce0a9741490869a48e13132112f79",
+    "stages": [
+      {
+        "stage": "test-1",
+        "job": "20261129-003700-40036-fx-godrays-volfog-3b6667",
+        "requested_commit": "389413bd7de410b4fec24d20ff1055edefec8e2c",
+        "actual_commit": "389413bd7de410b4fec24d20ff1055edefec8e2c",
+        "dirty": "0",
+        "host": "leehowpc",
+        "backend": "dx12",
+        "command": "cmd /c \"set AGF_HOT_RELOAD_EVIDENCE_DIR=runs/fx-godrays-volfog-033-test-1&& cargo test --offline --locked -p agf-render --profile dev-opt --features gpu-tests,shader-hot --test sun_shafts_gpu sun_shafts -- --nocapture\"",
+        "exit_code": 0,
+        "elapsed_seconds": 2132.658,
+        "results": [
+          {
+            "verdict": "ok",
+            "passed": 3,
+            "failed": 0,
+            "ignored": 0,
+            "filtered": 4,
+            "harness_seconds": 82.28
+          }
+        ],
+        "reported_metrics": [
+          "1× centre red: unoccluded=65, under_cap=23, near_surface=7",
+          "1× screen-space centre red: lit=73, masked=46, near=0, offscreen=21",
+          "4× centre red: unoccluded=65, under_cap=23, near_surface=7",
+          "4× screen-space centre red: lit=73, masked=46, near=0, offscreen=21"
+        ],
+        "log_sha256": "e727f5db8d1ef575be17fbb1c5d41f074bbe0aa14032f21931b2d1ac53e79572",
+        "lpc_record_sha256": "6ef26a005efb3ffc01cf9e61a9e4978bd1eb5ecdbc973d4f88e48eee3989b001"
+      }
+    ]
+  },
+  "034": {
+    "status": "ok",
+    "reason": "completed",
+    "receipt": "034.json",
+    "receipt_sha256": "cbdd12300a7d59ae4bb51998044c6137e6c03ac7dac70c530cb91a40a63aec9f",
+    "stages": [
+      {
+        "stage": "test-1",
+        "job": "20261129-003700-40108-fx-godrays-volfog-3b6667",
+        "requested_commit": "389413bd7de410b4fec24d20ff1055edefec8e2c",
+        "actual_commit": "389413bd7de410b4fec24d20ff1055edefec8e2c",
+        "dirty": "0",
+        "host": "leehowpc",
+        "backend": "dx12",
+        "command": "cmd /c \"set AGF_HOT_RELOAD_EVIDENCE_DIR=runs/fx-godrays-volfog-034-test-1&& cargo test --offline --locked -p agf-render --profile dev-opt --features gpu-tests,shader-hot --test sun_shafts_gpu bevy_volumetric_fog -- --nocapture\"",
+        "exit_code": 0,
+        "elapsed_seconds": 2511.08,
+        "results": [
+          {
+            "verdict": "ok",
+            "passed": 2,
+            "failed": 0,
+            "ignored": 0,
+            "filtered": 5,
+            "harness_seconds": 43.89
+          }
+        ],
+        "reported_metrics": [
+          "1× canopy slats: on_red=[33..69] crossings=4, vis=[0..188]",
+          "1× cloud shafts beyond CSM: vis=[113..165], insc_max=116, cascade=[101,180,183], grain before=1.87/speck=30 after=0.89/speck=0, right_horizon_max_b_r=-1.14, vol16 raw=2.61 filt=0.64",
+          "4× canopy slats: on_red=[33..69] crossings=4, vis=[0..188]",
+          "4× cloud shafts beyond CSM: vis=[113..165], insc_max=116, cascade=[101,180,183], grain before=1.87/speck=30 after=0.89/speck=0, right_horizon_max_b_r=-1.14, vol16 raw=2.61 filt=0.64"
+        ],
+        "log_sha256": "8bb5cce731da5ba8fae828815633276f992989ba2347732bf444e568219839b3",
+        "lpc_record_sha256": "497bb62edf4ff099ade77d679cbaae807b2aa3551a4885d09f1f6d5a8d39c713"
+      }
+    ]
+  },
+  "035": {
+    "status": "ok",
+    "reason": "completed",
+    "receipt": "035.json",
+    "receipt_sha256": "9b89784f010702cea19ed96e32fd2c37f532cec7c4668a51a32ddf69af01ebaa",
+    "stages": [
+      {
+        "stage": "test-1",
+        "job": "20261129-003701-40320-fx-godrays-volfog-3b6667",
+        "requested_commit": "389413bd7de410b4fec24d20ff1055edefec8e2c",
+        "actual_commit": "389413bd7de410b4fec24d20ff1055edefec8e2c",
+        "dirty": "0",
+        "host": "leehowpc",
+        "backend": "dx12",
+        "command": "cargo test --offline --locked -p agf-render --profile dev-opt --features gpu-tests,shader-hot --test sun_shafts_gpu valley_fog -- --nocapture",
+        "exit_code": 0,
+        "elapsed_seconds": 2977.229,
+        "results": [
+          {
+            "verdict": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "filtered": 6,
+            "harness_seconds": 44.49
+          }
+        ],
+        "reported_metrics": [],
+        "log_sha256": "5c78df0cc271042f9a60708577c3188f13e24d952d6a084fca05117ad079595e",
+        "lpc_record_sha256": "c8941ff0e5f5989061eb8b249e531759f94b56f6fc2672243fa3e7eb6ace8fd9"
+      }
+    ]
+  },
+  "036": {
+    "status": "ok",
+    "reason": "completed",
+    "receipt": "036.json",
+    "receipt_sha256": "02f2cc27a789cf3092ec853d17347bf5870146d3a94de70676a52eeefdbc5027",
+    "stages": [
+      {
+        "stage": "test-1",
+        "job": "20261129-010531-96486-fx-godrays-volfog-3b6667",
+        "requested_commit": "389413bd7de410b4fec24d20ff1055edefec8e2c",
+        "actual_commit": "389413bd7de410b4fec24d20ff1055edefec8e2c",
+        "dirty": "0",
+        "host": "leehowpc",
+        "backend": "dx12",
+        "command": "cargo test --offline --locked -p agf-client --profile dev-opt --lib s01_all_example_worlds_parse_and_self_diff_is_none -- --nocapture",
+        "exit_code": 0,
+        "elapsed_seconds": 1593.863,
+        "results": [
+          {
+            "verdict": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "filtered": 145,
+            "harness_seconds": 0.12
+          }
+        ],
+        "reported_metrics": [
+          "parsed 23 example worlds, including 12 with extends"
+        ],
+        "log_sha256": "b362c5be704d196328a7dc6715e126da896f3d0a8689b202b9f0d7f1887a2dae",
+        "lpc_record_sha256": "908f2832f143fa623c6820cf9a12a33defaf53686b2d6ddfd0b5927c51627828"
+      },
+      {
+        "stage": "test-2",
+        "job": "20261129-013205-3097-fx-godrays-volfog-3b6667",
+        "requested_commit": "389413bd7de410b4fec24d20ff1055edefec8e2c",
+        "actual_commit": "389413bd7de410b4fec24d20ff1055edefec8e2c",
+        "dirty": "0",
+        "host": "leehowpc",
+        "backend": "dx12",
+        "command": "cargo test --offline --locked -p agf-client --profile dev-opt --lib sun_shafts_world_edit_is_not_a_noop -- --nocapture",
+        "exit_code": 0,
+        "elapsed_seconds": 380.787,
+        "results": [
+          {
+            "verdict": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "filtered": 145,
+            "harness_seconds": 0.01
+          }
+        ],
+        "reported_metrics": [],
+        "log_sha256": "6a06a9080e064b9f7906855ea75536d48499f23fb99403d82116c932b8a0093a",
+        "lpc_record_sha256": "ef80060de8cfe9558698c62af0b6caf9cae5ede9663db56b851823a0e3fb80f9"
+      }
+    ]
+  }
+}

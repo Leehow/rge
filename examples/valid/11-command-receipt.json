@@ -1,0 +1,7 @@
+{
+  "protocol": "agf/0.1",
+  "type": "command.receipt",
+  "session_id": "session-demo-001",
+  "command_id": "cmd-open-001",
+  "status": "accepted"
+}

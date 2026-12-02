@@ -1,0 +1,16 @@
+[package]
+name = "agf-wb-terrain"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# Pure CPU terrain generation and shaping stage crate (docs/research/wbc-stage-keys.md §3, WBC slice 2).
+# No [features] (R4); uses CPU-only world-build crates.
+# IO / env / global state are banned by clippy.toml in this directory.
+[dependencies]
+agf-geom.workspace = true
+agf-wb-river.workspace = true
+agf-wb-ground.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10.9"

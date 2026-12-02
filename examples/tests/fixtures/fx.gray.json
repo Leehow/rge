@@ -1,0 +1,17 @@
+{
+  "schema_version": "agf-test/0.1",
+  "kind": "fixture",
+  "fixture_id": "fx.gray",
+  "provider": "linear_gray_patch",
+  "provider_version": 1,
+  "implementation_status": "planned",
+  "supported_modes": [
+    "offscreen_gpu",
+    "window"
+  ],
+  "supported_profiles": [
+    "2d"
+  ],
+  "description": "2D内置测试shader输出线性RGBA=(0.5,0.5,0.5,1)，经共用SDR编码，禁用UI、曝光及3D色调映射；中心sRGB8约(188,188,188,255)。",
+  "sources": []
+}

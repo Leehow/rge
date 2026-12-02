@@ -1,0 +1,199 @@
+{
+  "schema": "agf-world/0.1",
+  "terrain": {
+    "size_m": 2048,
+    "resolution": 1025,
+    "seed": 20261124,
+    "base_height_m": 6,
+    "noise": [
+      {
+        "kind": "fbm",
+        "frequency_per_km": 0.45,
+        "amplitude_m": 45,
+        "octaves": 5
+      },
+      {
+        "kind": "ridged",
+        "frequency_per_km": 1.3,
+        "amplitude_m": 35,
+        "octaves": 5
+      },
+      {
+        "kind": "fbm",
+        "frequency_per_km": 6,
+        "amplitude_m": 4,
+        "octaves": 4
+      }
+    ],
+    "erosion": {
+      "droplets": 150000
+    },
+    "water_level_m": 0,
+    "far_ring": {
+      "size_m": 32768,
+      "resolution": 1025,
+      "blend_m": 2500,
+      "mountains": [
+        {
+          "kind": "ridged",
+          "frequency_per_km": 0.3,
+          "amplitude_m": 2000,
+          "octaves": 7,
+          "gain": 0.5
+        },
+        {
+          "kind": "fbm",
+          "frequency_per_km": 0.7,
+          "amplitude_m": 400,
+          "octaves": 5
+        }
+      ],
+      "mountain_rise_m": [
+        4000,
+        11000
+      ]
+    }
+  },
+  "sky": {
+    "preset": "day",
+    "sun_azimuth_deg": 80.0,
+    "sun_elevation_deg": 34.0,
+    "light_rig": {
+      "approach": [
+        [
+          58.5,
+          56.0
+        ],
+        [
+          45.0,
+          -15.0
+        ]
+      ],
+      "key_azimuth_deg": 93.73770279108317,
+      "key_elevation_deg": 35.0,
+      "key_cct_k": 4900,
+      "key_illuminance_lux": 48000,
+      "subject_in_sun": true,
+      "subject_radius_m": 35,
+      "key_to_fill": [
+        6.0,
+        8.0
+      ]
+    },
+    "hdri": {
+      "preset": "kloofendal_48d_partly_cloudy_puresky",
+      "align_sun": false,
+      "rotation_deg": 131.328,
+      "vertical_offset_deg": 12.9
+    }
+  },
+  "atmosphere": {
+    "aerial_perspective": {
+      "enabled": true,
+      "rayleigh_scale": 1.4,
+      "mie_per_km": 0.08,
+      "mie_scale_height_m": 1500,
+      "start_m": 60
+    },
+    "ground_color": [
+      0.72,
+      0.82,
+      0.58
+    ],
+    "scattering": {
+      "enabled": true,
+      "rayleigh_scattering_per_km": [
+        0.0058,
+        0.0145,
+        0.0375
+      ],
+      "ozone_absorption_per_km": [
+        0.00105,
+        0.003,
+        0.00014
+      ],
+      "mie_scattering_per_km": 0.055,
+      "mie_absorption_per_km": 0.0025,
+      "mie_scale_height_km": 1.2,
+      "mie_g": 0.68
+    }
+  },
+  "clouds": {
+    "enabled": false,
+    "altitude_m": [
+      1200,
+      2600
+    ]
+  },
+  "gi": {
+    "enabled": false
+  },
+  "render": {
+    "auto_exposure": {
+      "enabled": true,
+      "target_display": 0.115,
+      "incident_window_ev": 0.25,
+      "low_fraction": 0.45,
+      "high_fraction": 0.55,
+      "min_ev": -3.0,
+      "max_ev": 3.0
+    },
+    "temporal": {
+      "backend": "off",
+      "render_scale": 1.0,
+      "sharpness": 0.35,
+      "warmup_frames": 32
+    }
+  },
+  "id": "headscratch-r8-shot-b-review",
+  "props": [
+    {
+      "at_m": [
+        53.14,
+        -43.66
+      ],
+      "hulls": [
+        {
+          "box": {
+            "max": [
+              7.5,
+              35.1,
+              7.75
+            ],
+            "min": [
+              -7.5,
+              0,
+              -7.75
+            ]
+          },
+          "role": "building"
+        }
+      ],
+      "id": "rivervale-castle.bldg-keep",
+      "model": "castle_flat_top_donjon",
+      "y_m": 59.5,
+      "yaw_deg": 51.03,
+      "scale": 1
+    }
+  ],
+  "cameras": [
+    {
+      "name": "dragon_visit_pov",
+      "eye": [
+        -14.346,
+        21.511,
+        127.057
+      ],
+      "target": [
+        53.1,
+        94.2,
+        -37.6
+      ],
+      "focal_length_mm": 248.5,
+      "sensor_height_mm": 24.0,
+      "time_of_day": 12.0,
+      "exposure_bias_ev": 0.1,
+      "lut": "../luts/neutral_day.cube"
+    }
+  ]
+}

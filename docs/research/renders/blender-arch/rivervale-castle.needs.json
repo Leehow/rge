@@ -1,0 +1,434 @@
+{
+  "schema": "rge-arch-needs/0.1",
+  "plan": "rivervale-castle",
+  "pieces": [
+    {
+      "id": "tower-round-r2-tower-base-h4",
+      "kind": "tower_base",
+      "params": {
+        "height_m": 4,
+        "profile": "tower",
+        "radius_m": 2.0,
+        "shape": "round"
+      }
+    },
+    {
+      "id": "tower-round-r2-tower-body-h1-s0",
+      "kind": "tower_body",
+      "params": {
+        "height_m": 1,
+        "profile": "tower",
+        "radius_m": 2.0,
+        "shape": "round",
+        "slits": 0
+      }
+    },
+    {
+      "id": "tower-round-r2-tower-body-h2-s0",
+      "kind": "tower_body",
+      "params": {
+        "height_m": 2,
+        "profile": "tower",
+        "radius_m": 2.0,
+        "shape": "round",
+        "slits": 0
+      }
+    },
+    {
+      "id": "tower-round-r2-tower-body-h4-s1",
+      "kind": "tower_body",
+      "params": {
+        "height_m": 4,
+        "profile": "tower",
+        "radius_m": 2.0,
+        "shape": "round",
+        "slits": 1
+      }
+    },
+    {
+      "id": "tower-round-r2-tower-roof-cone-h6-o0p35",
+      "kind": "tower_roof",
+      "params": {
+        "material": "roof",
+        "overhang_m": 0.35,
+        "profile": "tower",
+        "radius_m": 2.0,
+        "roof": "cone",
+        "roof_height_m": 6.0,
+        "shape": "round"
+      }
+    },
+    {
+      "id": "tower-round-r2-tower-roof-cone-h6p5-o0p35",
+      "kind": "tower_roof",
+      "params": {
+        "material": "roof",
+        "overhang_m": 0.35,
+        "profile": "tower",
+        "radius_m": 2.0,
+        "roof": "cone",
+        "roof_height_m": 6.5,
+        "shape": "round"
+      }
+    },
+    {
+      "id": "tower-round-r2-tower-top-cone-h1",
+      "kind": "tower_top",
+      "params": {
+        "height_m": 1,
+        "profile": "tower",
+        "radius_m": 2.0,
+        "roof": "cone",
+        "shape": "round"
+      }
+    },
+    {
+      "id": "tower-round-r2-tower-top-crenellated-h3",
+      "kind": "tower_top",
+      "params": {
+        "height_m": 3,
+        "profile": "tower",
+        "radius_m": 2.0,
+        "roof": "crenellated",
+        "shape": "round"
+      }
+    },
+    {
+      "id": "tower-round-r2p5-tower-base-h4",
+      "kind": "tower_base",
+      "params": {
+        "height_m": 4,
+        "profile": "tower",
+        "radius_m": 2.5,
+        "shape": "round"
+      }
+    },
+    {
+      "id": "tower-round-r2p5-tower-body-h2-s0",
+      "kind": "tower_body",
+      "params": {
+        "height_m": 2,
+        "profile": "tower",
+        "radius_m": 2.5,
+        "shape": "round",
+        "slits": 0
+      }
+    },
+    {
+      "id": "tower-round-r2p5-tower-body-h4-s1",
+      "kind": "tower_body",
+      "params": {
+        "height_m": 4,
+        "profile": "tower",
+        "radius_m": 2.5,
+        "shape": "round",
+        "slits": 1
+      }
+    },
+    {
+      "id": "tower-round-r2p5-tower-roof-cone-h6p5-o0p35",
+      "kind": "tower_roof",
+      "params": {
+        "material": "roof",
+        "overhang_m": 0.35,
+        "profile": "tower",
+        "radius_m": 2.5,
+        "roof": "cone",
+        "roof_height_m": 6.5,
+        "shape": "round"
+      }
+    },
+    {
+      "id": "tower-round-r2p5-tower-top-cone-h1",
+      "kind": "tower_top",
+      "params": {
+        "height_m": 1,
+        "profile": "tower",
+        "radius_m": 2.5,
+        "roof": "cone",
+        "shape": "round"
+      }
+    },
+    {
+      "id": "tower-round-r2p5-tower-top-crenellated-h3",
+      "kind": "tower_top",
+      "params": {
+        "height_m": 3,
+        "profile": "tower",
+        "radius_m": 2.5,
+        "roof": "crenellated",
+        "shape": "round"
+      }
+    },
+    {
+      "id": "tower-round-r3-tower-base-h4",
+      "kind": "tower_base",
+      "params": {
+        "height_m": 4,
+        "profile": "tower",
+        "radius_m": 3.0,
+        "shape": "round"
+      }
+    },
+    {
+      "id": "tower-round-r3-tower-body-h1-s0",
+      "kind": "tower_body",
+      "params": {
+        "height_m": 1,
+        "profile": "tower",
+        "radius_m": 3.0,
+        "shape": "round",
+        "slits": 0
+      }
+    },
+    {
+      "id": "tower-round-r3-tower-body-h2-s0",
+      "kind": "tower_body",
+      "params": {
+        "height_m": 2,
+        "profile": "tower",
+        "radius_m": 3.0,
+        "shape": "round",
+        "slits": 0
+      }
+    },
+    {
+      "id": "tower-round-r3-tower-body-h4-s1",
+      "kind": "tower_body",
+      "params": {
+        "height_m": 4,
+        "profile": "tower",
+        "radius_m": 3.0,
+        "shape": "round",
+        "slits": 1
+      }
+    },
+    {
+      "id": "tower-round-r3-tower-roof-cone-h7p5-o0p35",
+      "kind": "tower_roof",
+      "params": {
+        "material": "roof",
+        "overhang_m": 0.35,
+        "profile": "tower",
+        "radius_m": 3.0,
+        "roof": "cone",
+        "roof_height_m": 7.5,
+        "shape": "round"
+      }
+    },
+    {
+      "id": "tower-round-r3-tower-roof-cone-h8-o0p35",
+      "kind": "tower_roof",
+      "params": {
+        "material": "roof",
+        "overhang_m": 0.35,
+        "profile": "tower",
+        "radius_m": 3.0,
+        "roof": "cone",
+        "roof_height_m": 8.0,
+        "shape": "round"
+      }
+    },
+    {
+      "id": "tower-round-r3-tower-roof-cone-h8p5-o0p35",
+      "kind": "tower_roof",
+      "params": {
+        "material": "roof",
+        "overhang_m": 0.35,
+        "profile": "tower",
+        "radius_m": 3.0,
+        "roof": "cone",
+        "roof_height_m": 8.5,
+        "shape": "round"
+      }
+    },
+    {
+      "id": "tower-round-r3-tower-top-cone-h1",
+      "kind": "tower_top",
+      "params": {
+        "height_m": 1,
+        "profile": "tower",
+        "radius_m": 3.0,
+        "roof": "cone",
+        "shape": "round"
+      }
+    },
+    {
+      "id": "wall-inner-l1-h14",
+      "kind": "wall",
+      "params": {
+        "height_m": 14,
+        "length_m": 1,
+        "profile": "inner"
+      }
+    },
+    {
+      "id": "wall-inner-l2-h14",
+      "kind": "wall",
+      "params": {
+        "height_m": 14,
+        "length_m": 2,
+        "profile": "inner"
+      }
+    },
+    {
+      "id": "wall-inner-l4-h13",
+      "kind": "wall",
+      "params": {
+        "height_m": 13,
+        "length_m": 4,
+        "profile": "inner"
+      }
+    },
+    {
+      "id": "wall-inner-l4-h14",
+      "kind": "wall",
+      "params": {
+        "height_m": 14,
+        "length_m": 4,
+        "profile": "inner"
+      }
+    },
+    {
+      "id": "wall-inner-l8-h13",
+      "kind": "wall",
+      "params": {
+        "height_m": 13,
+        "length_m": 8,
+        "profile": "inner"
+      }
+    },
+    {
+      "id": "wall-inner-l8-h14",
+      "kind": "wall",
+      "params": {
+        "height_m": 14,
+        "length_m": 8,
+        "profile": "inner"
+      }
+    },
+    {
+      "id": "wall-outer-l1-h12",
+      "kind": "wall",
+      "params": {
+        "height_m": 12,
+        "length_m": 1,
+        "profile": "outer"
+      }
+    },
+    {
+      "id": "wall-outer-l1-h15",
+      "kind": "wall",
+      "params": {
+        "height_m": 15,
+        "length_m": 1,
+        "profile": "outer"
+      }
+    },
+    {
+      "id": "wall-outer-l1-h17",
+      "kind": "wall",
+      "params": {
+        "height_m": 17,
+        "length_m": 1,
+        "profile": "outer"
+      }
+    },
+    {
+      "id": "wall-outer-l1-h18",
+      "kind": "wall",
+      "params": {
+        "height_m": 18,
+        "length_m": 1,
+        "profile": "outer"
+      }
+    },
+    {
+      "id": "wall-outer-l2-h16",
+      "kind": "wall",
+      "params": {
+        "height_m": 16,
+        "length_m": 2,
+        "profile": "outer"
+      }
+    },
+    {
+      "id": "wall-outer-l2-h18",
+      "kind": "wall",
+      "params": {
+        "height_m": 18,
+        "length_m": 2,
+        "profile": "outer"
+      }
+    },
+    {
+      "id": "wall-outer-l4-h16",
+      "kind": "wall",
+      "params": {
+        "height_m": 16,
+        "length_m": 4,
+        "profile": "outer"
+      }
+    },
+    {
+      "id": "wall-outer-l8-h12",
+      "kind": "wall",
+      "params": {
+        "height_m": 12,
+        "length_m": 8,
+        "profile": "outer"
+      }
+    },
+    {
+      "id": "wall-outer-l8-h14",
+      "kind": "wall",
+      "params": {
+        "height_m": 14,
+        "length_m": 8,
+        "profile": "outer"
+      }
+    },
+    {
+      "id": "wall-outer-l8-h15",
+      "kind": "wall",
+      "params": {
+        "height_m": 15,
+        "length_m": 8,
+        "profile": "outer"
+      }
+    },
+    {
+      "id": "wall-outer-l8-h16",
+      "kind": "wall",
+      "params": {
+        "height_m": 16,
+        "length_m": 8,
+        "profile": "outer"
+      }
+    },
+    {
+      "id": "wall-outer-l8-h17",
+      "kind": "wall",
+      "params": {
+        "height_m": 17,
+        "length_m": 8,
+        "profile": "outer"
+      }
+    },
+    {
+      "id": "wall-outer-l8-h18",
+      "kind": "wall",
+      "params": {
+        "height_m": 18,
+        "length_m": 8,
+        "profile": "outer"
+      }
+    }
+  ],
+  "pending": [
+    "gate `main-gate` (Gatehouse): no gatehouse piece kind yet",
+    "gate `inner-gate` (Gateway): no gatehouse piece kind yet",
+    "building `keep` (keep): no building piece kind yet",
+    "building `great-hall` (hall): no building piece kind yet"
+  ]
+}
